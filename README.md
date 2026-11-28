@@ -19,7 +19,7 @@ NOTORYX Core turns your phone or computer and a [MeshCore](https://meshcore.io/)
   <img src="docs/screenshots/traffic_map.png" width="200" alt="Live traffic map: a packet's route drawn hop by hop">
 </p>
 
-> **Latest stable: [10.0.0](https://github.com/TheLogsAreScreaming/notoryx-core-releases/releases/tag/v10.0.0)** (14 November 2026). **Latest pre-release: [10.1.0-rc.17](https://github.com/TheLogsAreScreaming/notoryx-core-releases/releases/tag/v10.1.0-rc.17)** (22 November 2026) with the new **BLACKOUT** look and app icon shown here, plus SARNEG code words, the rebuilt wardrive, up to 5,000 remembered nodes, the live traffic map, stale-node badges, range rings and the on-device spam filter.
+> **Latest stable: [10.0.0](https://github.com/TheLogsAreScreaming/notoryx-core-releases/releases/tag/v10.0.0)** (14 November 2026). **Latest pre-release: [10.1.0-rc.28](https://github.com/TheLogsAreScreaming/notoryx-core-releases/releases/tag/v10.1.0-rc.28)** (28 November 2026) with RSSI and SNR on every node, a reachability label, an RF-neighbours panel, a hop count badge, recency, plus the BLACKOUT look and app icon, SARNEG code words, the rebuilt wardrive, up to 5,000 remembered nodes, the live traffic map, stale-node badges, range rings, the on-device spam filter, and coverage mapping.
 >
 > NOTORYX Core is checked by automated tests and a mesh simulator but not yet on a wide range of phones and radios: see [Known limitations](docs/KNOWN_LIMITATIONS.md). It is not a replacement for an emergency service or a satellite messenger. Please [report problems in notoryx-core-releases](https://github.com/TheLogsAreScreaming/notoryx-core-releases/issues/new/choose) (issues are off in this source repository).
 
@@ -31,7 +31,7 @@ Get the latest build from **[NOTORYX Core releases](https://github.com/TheLogsAr
 |---|---|---|
 | Android (ARM64 phones) | `NOTORYX-Core-…-arm64-v8a.apk` | Signed with the existing release key |
 | Android, Lite | `NOTORYX-Core-Lite-…-arm64-v8a.apk` | Smaller, with no closed-source parts: no on-device translation, picture messages, camera QR scanner or phone GPS. Signed with the same key |
-| macOS (Intel and Apple silicon, macOS 14+) | `NOTORYX-Core-…-macOS-universal.zip` | Not notarized by Apple (see below). The newest Mac build is 10.1.0-rc.10: rc.11 to rc.17 are Android-only while a build dependency's download server is fixed |
+| macOS (Intel and Apple silicon, macOS 14+) | `NOTORYX-Core-…-macOS-universal.zip` | Not notarized by Apple (see below) |
 
 iOS, Windows, Linux and web builds compile in CI but aren't released yet.
 
@@ -129,6 +129,7 @@ The tabs at the bottom are **Home**, **Chats**, **Nodes**, **Map** and **More**.
 - **Node journal:** every node your radio has ever heard, with first and last heard, how far away, labels, tags and your own notes. **Timeline** puts messages, new nodes, signal changes and places in one feed.
 - **Mesh health:** a plain-words grade of your local mesh, warnings when a route is getting worse, and alerts when a favorite repeater goes quiet or a new one shows up nearby.
 - **Observer reach:** check which online observers heard a message you sent, how many hops it took and the best signal. Repeaters you don't have as contacts can be named online. Both use a CoreScope analyzer you choose in Settings.
+- **Signal details on every node:** RSSI and SNR, a **reachability label** (can this node be reached right now), an **RF-neighbours panel** (the repeaters your radio hears directly with signal quality), a **hop count badge** and a **recency** indicator so you can see at a glance how fresh each reading is.
 - **Coverage hexagons:** record where your radio got through and upload to your own HTTPS endpoints, with a privacy delay. Each observation is signed, so edited or fake reports can be rejected.
 - **Antenna coverage** over the terrain with estimated signal strength, and coverage capture sessions.
 - **Line of sight** with the **Fresnel zone** shaded, so you can see when a path is clear of the ground but still too close to it to work well.
