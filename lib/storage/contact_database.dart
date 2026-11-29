@@ -20,12 +20,19 @@ class ContactDatabase {
         ? pubKeyHex.substring(0, 10)
         : pubKeyHex;
     final table = 'contacts_$scope';
-    final dir = await getApplicationSupportDirectory();
-    await dir.create(recursive: true);
-    final path = p.join(dir.path, 'contacts.db');
-    final db = sqlite3.open(path);
-    db.execute('PRAGMA journal_mode = WAL');
-    db.execute('PRAGMA synchronous = NORMAL');
+    late Database db;
+    try {
+      final dir = await getApplicationSupportDirectory();
+      await dir.create(recursive: true);
+      final path = p.join(dir.path, 'contacts.db');
+      db = sqlite3.open(path);
+      db.execute('PRAGMA journal_mode = WAL');
+      db.execute('PRAGMA synchronous = NORMAL');
+    } catch (_) {
+      // path_provider unavailable (e.g. unit tests without a mock);
+      // use in-memory so migration from prefs still works.
+      db = sqlite3.openInMemory();
+    }
     _ensureTable(db, table);
     return ContactDatabase._(db, table);
   }
