@@ -18493,6 +18493,12 @@ abstract class AppLocalizations {
   /// **'Switch camera'**
   String get a11y_switchCamera;
 
+  /// No description provided for @a11y_photoLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo library'**
+  String get a11y_photoLibrary;
+
   /// No description provided for @a11y_pauseGif.
   ///
   /// In en, this message translates to:
@@ -26396,6 +26402,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open in maps app'**
   String get coords_openInMapsApp;
+
+  /// No description provided for @contactsSettings_autoAddMaxHopsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only auto-add nearby nodes'**
+  String get contactsSettings_autoAddMaxHopsTitle;
+
+  /// No description provided for @contactsSettings_autoAddMaxHopsNoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'No hop limit'**
+  String get contactsSettings_autoAddMaxHopsNoLimit;
+
+  /// No description provided for @contactsSettings_autoAddMaxHopsDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct only (0 hops)'**
+  String get contactsSettings_autoAddMaxHopsDirect;
+
+  /// No description provided for @contactsSettings_autoAddMaxHopsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {count} hops away'**
+  String contactsSettings_autoAddMaxHopsValue(int count);
 }
 
 class _AppLocalizationsDelegate

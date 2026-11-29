@@ -5906,5 +5906,9 @@
   "chat_deliveredRouted": "enrutado",
   "chat_deliveredFlood": "inundación",
   "coords_showOnMap": "Mostrar en el mapa",
-  "coords_openInMapsApp": "Abrir en la app de mapas"
+  "coords_openInMapsApp": "Abrir en la app de mapas",
+  "contactsSettings_autoAddMaxHopsTitle": "Añadir automáticamente solo nodos cercanos",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Sin límite de saltos",
+  "contactsSettings_autoAddMaxHopsDirect": "Solo directos (0 saltos)",
+  "contactsSettings_autoAddMaxHopsValue": "Hasta {count} saltos"
 }

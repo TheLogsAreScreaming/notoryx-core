@@ -5772,5 +5772,9 @@
   "chat_deliveredRouted": "по маршрут",
   "chat_deliveredFlood": "наводняване",
   "coords_showOnMap": "Покажи на картата",
-  "coords_openInMapsApp": "Отвори в приложение за карти"
+  "coords_openInMapsApp": "Отвори в приложение за карти",
+  "contactsSettings_autoAddMaxHopsTitle": "Автоматично добавяй само близки възли",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Без ограничение на скоковете",
+  "contactsSettings_autoAddMaxHopsDirect": "Само директни (0 скока)",
+  "contactsSettings_autoAddMaxHopsValue": "До {count} скока"
 }

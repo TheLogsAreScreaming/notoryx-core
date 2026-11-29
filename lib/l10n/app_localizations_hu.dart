@@ -11172,6 +11172,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get a11y_switchCamera => 'Kameraváltás';
 
   @override
+  String get a11y_photoLibrary => 'Képkönyvtár';
+
+  @override
   String get a11y_pauseGif => 'GIF lejátszása vagy szüneteltetése';
 
   @override
@@ -15949,4 +15952,20 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'Megnyitás térképalkalmazásban';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Csak a közeli csomópontok automatikus hozzáadása';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Nincs ugráskorlát';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect =>
+      'Csak közvetlen (0 ugrás)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Legfeljebb $count ugrásnyira';
+  }
 }

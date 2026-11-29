@@ -11165,6 +11165,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get a11y_switchCamera => 'Prepnúť kameru';
 
   @override
+  String get a11y_photoLibrary => 'Fotoknižnica';
+
+  @override
   String get a11y_pauseGif => 'Prehrať alebo pozastaviť GIF';
 
   @override
@@ -15927,4 +15930,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'Otvoriť v aplikácii máp';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Automaticky pridávať iba blízke uzly';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Bez limitu skokov';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => 'Iba priame (0 skokov)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Do $count skokov';
+  }
 }

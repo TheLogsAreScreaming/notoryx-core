@@ -5752,5 +5752,9 @@
   "chat_deliveredRouted": "за маршрутом",
   "chat_deliveredFlood": "флуд",
   "coords_showOnMap": "Показати на мапі",
-  "coords_openInMapsApp": "Відкрити в застосунку мап"
+  "coords_openInMapsApp": "Відкрити в застосунку мап",
+  "contactsSettings_autoAddMaxHopsTitle": "Автододавання лише близьких вузлів",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Без обмеження стрибків",
+  "contactsSettings_autoAddMaxHopsDirect": "Лише напряму (0 стрибків)",
+  "contactsSettings_autoAddMaxHopsValue": "До {count} стрибків"
 }

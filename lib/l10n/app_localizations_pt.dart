@@ -11175,6 +11175,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get a11y_switchCamera => 'Mudar de câmara';
 
   @override
+  String get a11y_photoLibrary => 'Biblioteca de fotos';
+
+  @override
   String get a11y_pauseGif => 'Reproduzir ou pausar GIF';
 
   @override
@@ -15963,4 +15966,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'Abrir no app de mapas';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Adicionar automaticamente só nós próximos';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Sem limite de saltos';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => 'Só diretos (0 saltos)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Até $count saltos';
+  }
 }

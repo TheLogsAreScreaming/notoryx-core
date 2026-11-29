@@ -5906,5 +5906,9 @@
   "chat_deliveredRouted": "routé",
   "chat_deliveredFlood": "inondation",
   "coords_showOnMap": "Afficher sur la carte",
-  "coords_openInMapsApp": "Ouvrir dans l'app de cartes"
+  "coords_openInMapsApp": "Ouvrir dans l'app de cartes",
+  "contactsSettings_autoAddMaxHopsTitle": "Ajouter automatiquement seulement les nœuds proches",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Aucune limite de sauts",
+  "contactsSettings_autoAddMaxHopsDirect": "Directs uniquement (0 saut)",
+  "contactsSettings_autoAddMaxHopsValue": "Jusqu'à {count} sauts"
 }

@@ -5810,5 +5810,9 @@
   "chat_deliveredRouted": "útvonalon",
   "chat_deliveredFlood": "elárasztás",
   "coords_showOnMap": "Megjelenítés a térképen",
-  "coords_openInMapsApp": "Megnyitás térképalkalmazásban"
+  "coords_openInMapsApp": "Megnyitás térképalkalmazásban",
+  "contactsSettings_autoAddMaxHopsTitle": "Csak a közeli csomópontok automatikus hozzáadása",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Nincs ugráskorlát",
+  "contactsSettings_autoAddMaxHopsDirect": "Csak közvetlen (0 ugrás)",
+  "contactsSettings_autoAddMaxHopsValue": "Legfeljebb {count} ugrásnyira"
 }

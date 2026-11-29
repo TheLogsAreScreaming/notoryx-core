@@ -5906,5 +5906,9 @@
   "chat_deliveredRouted": "経路",
   "chat_deliveredFlood": "フラッド",
   "coords_showOnMap": "地図に表示",
-  "coords_openInMapsApp": "地図アプリで開く"
+  "coords_openInMapsApp": "地図アプリで開く",
+  "contactsSettings_autoAddMaxHopsTitle": "近くのノードのみ自動追加",
+  "contactsSettings_autoAddMaxHopsNoLimit": "ホップ数制限なし",
+  "contactsSettings_autoAddMaxHopsDirect": "直接のみ（0ホップ）",
+  "contactsSettings_autoAddMaxHopsValue": "最大{count}ホップ"
 }

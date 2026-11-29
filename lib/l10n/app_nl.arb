@@ -5772,5 +5772,9 @@
   "chat_deliveredRouted": "gerouteerd",
   "chat_deliveredFlood": "flood",
   "coords_showOnMap": "Op kaart tonen",
-  "coords_openInMapsApp": "Openen in kaarten-app"
+  "coords_openInMapsApp": "Openen in kaarten-app",
+  "contactsSettings_autoAddMaxHopsTitle": "Alleen nabije nodes automatisch toevoegen",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Geen hoplimiet",
+  "contactsSettings_autoAddMaxHopsDirect": "Alleen direct (0 hops)",
+  "contactsSettings_autoAddMaxHopsValue": "Tot {count} hops ver"
 }

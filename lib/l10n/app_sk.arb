@@ -5772,5 +5772,9 @@
   "chat_deliveredRouted": "smerované",
   "chat_deliveredFlood": "záplava",
   "coords_showOnMap": "Zobraziť na mape",
-  "coords_openInMapsApp": "Otvoriť v aplikácii máp"
+  "coords_openInMapsApp": "Otvoriť v aplikácii máp",
+  "contactsSettings_autoAddMaxHopsTitle": "Automaticky pridávať iba blízke uzly",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Bez limitu skokov",
+  "contactsSettings_autoAddMaxHopsDirect": "Iba priame (0 skokov)",
+  "contactsSettings_autoAddMaxHopsValue": "Do {count} skokov"
 }

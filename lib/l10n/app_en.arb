@@ -8538,5 +8538,10 @@
   "chat_deliveredRouted": "routed",
   "chat_deliveredFlood": "flood",
   "coords_showOnMap": "Show on map",
-  "coords_openInMapsApp": "Open in maps app"
+  "coords_openInMapsApp": "Open in maps app",
+  "contactsSettings_autoAddMaxHopsTitle": "Only auto-add nearby nodes",
+  "contactsSettings_autoAddMaxHopsNoLimit": "No hop limit",
+  "contactsSettings_autoAddMaxHopsDirect": "Direct only (0 hops)",
+  "contactsSettings_autoAddMaxHopsValue": "Up to {count} hops away",
+  "@contactsSettings_autoAddMaxHopsValue": {"placeholders": {"count": {"type": "int"}}}
 }

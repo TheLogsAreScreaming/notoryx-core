@@ -5810,5 +5810,9 @@
   "chat_deliveredRouted": "trasowany",
   "chat_deliveredFlood": "flood",
   "coords_showOnMap": "Pokaż na mapie",
-  "coords_openInMapsApp": "Otwórz w aplikacji map"
+  "coords_openInMapsApp": "Otwórz w aplikacji map",
+  "contactsSettings_autoAddMaxHopsTitle": "Automatycznie dodawaj tylko pobliskie węzły",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Bez limitu przeskoków",
+  "contactsSettings_autoAddMaxHopsDirect": "Tylko bezpośrednie (0 przeskoków)",
+  "contactsSettings_autoAddMaxHopsValue": "Do {count} przeskoków"
 }

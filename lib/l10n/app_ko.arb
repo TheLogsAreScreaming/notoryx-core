@@ -5906,5 +5906,9 @@
   "chat_deliveredRouted": "경로",
   "chat_deliveredFlood": "플러드",
   "coords_showOnMap": "지도에 표시",
-  "coords_openInMapsApp": "지도 앱에서 열기"
+  "coords_openInMapsApp": "지도 앱에서 열기",
+  "contactsSettings_autoAddMaxHopsTitle": "가까운 노드만 자동 추가",
+  "contactsSettings_autoAddMaxHopsNoLimit": "홉 제한 없음",
+  "contactsSettings_autoAddMaxHopsDirect": "직접만 (0홉)",
+  "contactsSettings_autoAddMaxHopsValue": "최대 {count}홉"
 }

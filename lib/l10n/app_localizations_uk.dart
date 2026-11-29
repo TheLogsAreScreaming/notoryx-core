@@ -11226,6 +11226,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get a11y_switchCamera => 'Змінити камеру';
 
   @override
+  String get a11y_photoLibrary => 'Медіатека';
+
+  @override
   String get a11y_pauseGif => 'Запустити або зупинити GIF';
 
   @override
@@ -16013,4 +16016,20 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'Відкрити в застосунку мап';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Автододавання лише близьких вузлів';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Без обмеження стрибків';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect =>
+      'Лише напряму (0 стрибків)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'До $count стрибків';
+  }
 }

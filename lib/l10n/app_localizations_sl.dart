@@ -11183,6 +11183,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get a11y_switchCamera => 'Zamenjaj kamero';
 
   @override
+  String get a11y_photoLibrary => 'Knjižnica fotografij';
+
+  @override
   String get a11y_pauseGif => 'Predvajaj ali ustavi GIF';
 
   @override
@@ -15955,4 +15958,20 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'Odpri v aplikaciji za zemljevide';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Samodejno dodaj samo bližnja vozlišča';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Brez omejitve skokov';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect =>
+      'Samo neposredno (0 skokov)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Do $count skokov';
+  }
 }

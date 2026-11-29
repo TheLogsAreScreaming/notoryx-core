@@ -5772,5 +5772,9 @@
   "chat_deliveredRouted": "usmerjeno",
   "chat_deliveredFlood": "poplava",
   "coords_showOnMap": "Prikaži na zemljevidu",
-  "coords_openInMapsApp": "Odpri v aplikaciji za zemljevide"
+  "coords_openInMapsApp": "Odpri v aplikaciji za zemljevide",
+  "contactsSettings_autoAddMaxHopsTitle": "Samodejno dodaj samo bližnja vozlišča",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Brez omejitve skokov",
+  "contactsSettings_autoAddMaxHopsDirect": "Samo neposredno (0 skokov)",
+  "contactsSettings_autoAddMaxHopsValue": "Do {count} skokov"
 }

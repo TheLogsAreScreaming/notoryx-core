@@ -10666,6 +10666,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get a11y_switchCamera => 'カメラを切り替え';
 
   @override
+  String get a11y_photoLibrary => 'フォトライブラリ';
+
+  @override
   String get a11y_pauseGif => 'GIFを再生または一時停止';
 
   @override
@@ -15278,4 +15281,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => '地図アプリで開く';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle => '近くのノードのみ自動追加';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'ホップ数制限なし';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => '直接のみ（0ホップ）';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return '最大$countホップ';
+  }
 }

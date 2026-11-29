@@ -5906,5 +5906,9 @@
   "chat_deliveredRouted": "instradato",
   "chat_deliveredFlood": "flood",
   "coords_showOnMap": "Mostra sulla mappa",
-  "coords_openInMapsApp": "Apri nell'app mappe"
+  "coords_openInMapsApp": "Apri nell'app mappe",
+  "contactsSettings_autoAddMaxHopsTitle": "Aggiungi automaticamente solo nodi vicini",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Nessun limite di hop",
+  "contactsSettings_autoAddMaxHopsDirect": "Solo diretti (0 hop)",
+  "contactsSettings_autoAddMaxHopsValue": "Fino a {count} hop"
 }

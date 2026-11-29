@@ -337,6 +337,7 @@ class MeshCoreConnector extends ChangeNotifier {
   bool _autoAddRoomServers = false;
   bool _autoAddSensors = false;
   bool _overwriteOldest = false;
+  int? _autoAddMaxHopsWire;
   bool _manualAddContacts = false;
   bool _contactsFull = false;
   int _telemetryModeBase = 0;
@@ -793,6 +794,10 @@ class MeshCoreConnector extends ChangeNotifier {
   bool? get autoAddRoomServers => _autoAddRoomServers;
   bool? get autoAddSensors => _autoAddSensors;
   bool? get autoAddOverwriteOldest => _overwriteOldest;
+
+  /// The radio's auto-add hop byte (see [autoAddMaxHopsFromWire]); null when
+  /// its firmware has no hop limit.
+  int? get autoAddMaxHopsWire => _autoAddMaxHopsWire;
   int get telemetryModeBase => _telemetryModeBase;
   int get telemetryModeLoc => _telemetryModeLoc;
   int get telemetryModeEnv => _telemetryModeEnv;

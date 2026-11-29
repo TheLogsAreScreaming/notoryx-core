@@ -5772,5 +5772,9 @@
   "chat_deliveredRouted": "dirigerat",
   "chat_deliveredFlood": "flood",
   "coords_showOnMap": "Visa på kartan",
-  "coords_openInMapsApp": "Öppna i kartappen"
+  "coords_openInMapsApp": "Öppna i kartappen",
+  "contactsSettings_autoAddMaxHopsTitle": "Lägg bara till närliggande noder automatiskt",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Ingen hoppgräns",
+  "contactsSettings_autoAddMaxHopsDirect": "Endast direkt (0 hopp)",
+  "contactsSettings_autoAddMaxHopsValue": "Upp till {count} hopp bort"
 }
