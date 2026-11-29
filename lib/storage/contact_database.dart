@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:sqflite/sqflite.dart';
+import 'package:sqlite3/sqlite3.dart';
 
 import '../models/contact.dart';
 import '../utils/app_logger.dart';
@@ -21,41 +21,17 @@ class ContactDatabase {
         : pubKeyHex;
     final table = 'contacts_$scope';
     final dir = await getApplicationSupportDirectory();
+    await dir.create(recursive: true);
     final path = p.join(dir.path, 'contacts.db');
-    final db = await openDatabase(
-      path,
-      version: 1,
-      onCreate: (db, _) => _createTable(db, table),
-      onOpen: (db) => _ensureTable(db, table),
-    );
+    final db = sqlite3.open(path);
+    db.execute('PRAGMA journal_mode = WAL');
+    db.execute('PRAGMA synchronous = NORMAL');
+    _ensureTable(db, table);
     return ContactDatabase._(db, table);
   }
 
-  static Future<void> _createTable(Database db, String table) async {
-    await db.execute('''
-      CREATE TABLE IF NOT EXISTS $table (
-        pub_key_hex TEXT PRIMARY KEY,
-        name        TEXT NOT NULL,
-        type        INTEGER NOT NULL,
-        flags       INTEGER NOT NULL DEFAULT 0,
-        path_length INTEGER NOT NULL DEFAULT 0,
-        path        BLOB,
-        path_override INTEGER,
-        path_override_bytes BLOB,
-        latitude    REAL,
-        longitude   REAL,
-        last_seen   INTEGER NOT NULL,
-        last_message_at INTEGER NOT NULL,
-        last_modified INTEGER,
-        is_active   INTEGER NOT NULL DEFAULT 1,
-        was_pulled  INTEGER NOT NULL DEFAULT 0,
-        raw_packet  BLOB
-      )
-    ''');
-  }
-
-  static Future<void> _ensureTable(Database db, String table) async {
-    await db.execute('''
+  static void _ensureTable(Database db, String table) {
+    db.execute('''
       CREATE TABLE IF NOT EXISTS $table (
         pub_key_hex TEXT PRIMARY KEY,
         name        TEXT NOT NULL,
@@ -78,20 +54,26 @@ class ContactDatabase {
   }
 
   Future<void> saveContact(Contact c) async {
-    await _db.insert(
-      _table,
-      _toRow(c),
-      conflictAlgorithm: ConflictAlgorithm.replace,
+    final row = _toRow(c);
+    final keys = row.keys.join(', ');
+    final placeholders = List.filled(row.length, '?').join(', ');
+    final stmt = _db.prepare(
+      'INSERT OR REPLACE INTO $_table ($keys) VALUES ($placeholders)',
     );
+    try {
+      stmt.execute(row.values.toList());
+    } finally {
+      stmt.close();
+    }
   }
 
   Future<List<Contact>> loadContacts() async {
-    final rows = await _db.query(_table);
+    final rows = _db.select('SELECT * FROM $_table');
     return rows.map(_fromRow).toList();
   }
 
   Future<void> deleteContact(String pubKeyHex) async {
-    await _db.delete(_table, where: 'pub_key_hex = ?', whereArgs: [pubKeyHex]);
+    _db.execute('DELETE FROM $_table WHERE pub_key_hex = ?', [pubKeyHex]);
   }
 
   /// Copies contacts from the SecurePrefs JSON blob the old ContactStore wrote,
@@ -109,15 +91,29 @@ class ContactDatabase {
           .map((e) => _contactFromLegacyJson(e as Map<String, dynamic>))
           .whereType<Contact>()
           .toList();
-      await _db.transaction((txn) async {
-        for (final c in contacts) {
-          await txn.insert(
-            _table,
-            _toRow(c),
-            conflictAlgorithm: ConflictAlgorithm.ignore,
-          );
+      _db.execute('BEGIN');
+      try {
+        final stmt = _db.prepare(
+          'INSERT OR IGNORE INTO $_table '
+          '(pub_key_hex, name, type, flags, path_length, path, '
+          'path_override, path_override_bytes, latitude, longitude, '
+          'last_seen, last_message_at, last_modified, is_active, '
+          'was_pulled, raw_packet) '
+          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        );
+        try {
+          for (final c in contacts) {
+            final row = _toRow(c);
+            stmt.execute(row.values.toList());
+          }
+        } finally {
+          stmt.close();
         }
-      });
+        _db.execute('COMMIT');
+      } catch (e) {
+        _db.execute('ROLLBACK');
+        rethrow;
+      }
       await SecurePrefs.remove(prefsKey);
       appLogger.info(
         'Migrated ${contacts.length} contacts from prefs to sqlite ($scope)',
@@ -131,7 +127,7 @@ class ContactDatabase {
     }
   }
 
-  Future<void> close() => _db.close();
+  void close() => _db.close();
 
   Map<String, Object?> _toRow(Contact c) => {
     'pub_key_hex': c.publicKeyHex,
@@ -152,7 +148,7 @@ class ContactDatabase {
     'raw_packet': c.rawPacket,
   };
 
-  Contact _fromRow(Map<String, Object?> row) {
+  Contact _fromRow(Row row) {
     final pathBlob = row['path'];
     final pathOverrideBlob = row['path_override_bytes'];
     final rawPacketBlob = row['raw_packet'];
