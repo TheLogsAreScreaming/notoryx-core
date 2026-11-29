@@ -15953,6 +15953,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tak_consentAgree => 'Enviar';
 
   @override
+  String get chat_deliveredRouted => 'roteado';
+
+  @override
+  String get chat_deliveredFlood => 'inundação';
+
+  @override
   String get coords_showOnMap => 'Mostrar no mapa';
 
   @override

@@ -5768,6 +5768,8 @@
   "tak_consentTitle": "Enviar as posições dos nós?",
   "tak_consentBody": "Os nomes e posições deste rádio e dos nós ouvidos serão enviados, sem cifra, para {target} a cada 30 segundos até desligar. Envie-os só para uma app TAK de confiança.",
   "tak_consentAgree": "Enviar",
+  "chat_deliveredRouted": "roteado",
+  "chat_deliveredFlood": "inundação",
   "coords_showOnMap": "Mostrar no mapa",
   "coords_openInMapsApp": "Abrir no app de mapas"
 }

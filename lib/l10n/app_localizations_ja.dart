@@ -15268,6 +15268,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tak_consentAgree => '送信';
 
   @override
+  String get chat_deliveredRouted => '経路';
+
+  @override
+  String get chat_deliveredFlood => 'フラッド';
+
+  @override
   String get coords_showOnMap => '地図に表示';
 
   @override

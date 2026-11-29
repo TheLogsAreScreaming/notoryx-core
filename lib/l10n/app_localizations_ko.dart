@@ -15281,6 +15281,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tak_consentAgree => '보내기';
 
   @override
+  String get chat_deliveredRouted => '경로';
+
+  @override
+  String get chat_deliveredFlood => '플러드';
+
+  @override
   String get coords_showOnMap => '지도에 표시';
 
   @override

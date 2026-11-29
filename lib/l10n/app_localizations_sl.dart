@@ -15945,6 +15945,12 @@ class AppLocalizationsSl extends AppLocalizations {
   String get tak_consentAgree => 'Pošiljaj';
 
   @override
+  String get chat_deliveredRouted => 'usmerjeno';
+
+  @override
+  String get chat_deliveredFlood => 'poplava';
+
+  @override
   String get coords_showOnMap => 'Prikaži na zemljevidu';
 
   @override

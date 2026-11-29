@@ -15981,6 +15981,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tak_consentAgree => 'Enviar';
 
   @override
+  String get chat_deliveredRouted => 'enrutado';
+
+  @override
+  String get chat_deliveredFlood => 'inundación';
+
+  @override
   String get coords_showOnMap => 'Mostrar en el mapa';
 
   @override

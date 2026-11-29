@@ -15923,6 +15923,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tak_consentAgree => 'Versturen';
 
   @override
+  String get chat_deliveredRouted => 'gerouteerd';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
   String get coords_showOnMap => 'Op kaart tonen';
 
   @override

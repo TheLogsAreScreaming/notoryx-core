@@ -26373,6 +26373,18 @@ abstract class AppLocalizations {
   /// **'Send'**
   String get tak_consentAgree;
 
+  /// No description provided for @chat_deliveredRouted.
+  ///
+  /// In en, this message translates to:
+  /// **'routed'**
+  String get chat_deliveredRouted;
+
+  /// No description provided for @chat_deliveredFlood.
+  ///
+  /// In en, this message translates to:
+  /// **'flood'**
+  String get chat_deliveredFlood;
+
   /// No description provided for @coords_showOnMap.
   ///
   /// In en, this message translates to:

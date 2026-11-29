@@ -15954,6 +15954,12 @@ class AppLocalizationsBg extends AppLocalizations {
   String get tak_consentAgree => 'Изпращане';
 
   @override
+  String get chat_deliveredRouted => 'по маршрут';
+
+  @override
+  String get chat_deliveredFlood => 'наводняване';
+
+  @override
   String get coords_showOnMap => 'Покажи на картата';
 
   @override

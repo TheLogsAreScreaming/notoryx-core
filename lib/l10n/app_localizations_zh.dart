@@ -14989,6 +14989,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tak_consentAgree => '发送';
 
   @override
+  String get chat_deliveredRouted => '路由';
+
+  @override
+  String get chat_deliveredFlood => '泛洪';
+
+  @override
   String get coords_showOnMap => '在地图上显示';
 
   @override

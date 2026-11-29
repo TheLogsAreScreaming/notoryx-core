@@ -15997,6 +15997,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tak_consentAgree => 'Wysyłaj';
 
   @override
+  String get chat_deliveredRouted => 'trasowany';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
   String get coords_showOnMap => 'Pokaż na mapie';
 
   @override

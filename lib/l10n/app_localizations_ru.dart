@@ -16001,6 +16001,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tak_consentAgree => 'Отправлять';
 
   @override
+  String get chat_deliveredRouted => 'по маршруту';
+
+  @override
+  String get chat_deliveredFlood => 'рассылка';
+
+  @override
   String get coords_showOnMap => 'Показать на карте';
 
   @override

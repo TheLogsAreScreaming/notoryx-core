@@ -15939,6 +15939,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tak_consentAgree => 'Küldés';
 
   @override
+  String get chat_deliveredRouted => 'útvonalon';
+
+  @override
+  String get chat_deliveredFlood => 'elárasztás';
+
+  @override
   String get coords_showOnMap => 'Megjelenítés a térképen';
 
   @override

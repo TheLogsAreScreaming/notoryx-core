@@ -15917,6 +15917,12 @@ class AppLocalizationsSk extends AppLocalizations {
   String get tak_consentAgree => 'Posielať';
 
   @override
+  String get chat_deliveredRouted => 'smerované';
+
+  @override
+  String get chat_deliveredFlood => 'záplava';
+
+  @override
   String get coords_showOnMap => 'Zobraziť na mape';
 
   @override

@@ -5902,6 +5902,8 @@
   "tak_consentTitle": "Inviare le posizioni dei nodi?",
   "tak_consentBody": "Nomi e posizioni di questa radio e dei nodi sentiti verranno inviati, non cifrati, a {target} ogni 30 secondi finché non disattivi. Inviali solo a un'app TAK di cui ti fidi.",
   "tak_consentAgree": "Invia",
+  "chat_deliveredRouted": "instradato",
+  "chat_deliveredFlood": "flood",
   "coords_showOnMap": "Mostra sulla mappa",
   "coords_openInMapsApp": "Apri nell'app mappe"
 }

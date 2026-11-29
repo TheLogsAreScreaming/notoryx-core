@@ -5902,6 +5902,8 @@
   "tak_consentTitle": "Envoyer les positions des nœuds ?",
   "tak_consentBody": "Les noms et positions de cette radio et des nœuds entendus seront envoyés, non chiffrés, à {target} toutes les 30 secondes jusqu'à désactivation. Envoyez-les uniquement à une application TAK de confiance.",
   "tak_consentAgree": "Envoyer",
+  "chat_deliveredRouted": "routé",
+  "chat_deliveredFlood": "inondation",
   "coords_showOnMap": "Afficher sur la carte",
   "coords_openInMapsApp": "Ouvrir dans l'app de cartes"
 }

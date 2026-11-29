@@ -16032,6 +16032,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tak_consentAgree => 'Envoyer';
 
   @override
+  String get chat_deliveredRouted => 'routé';
+
+  @override
+  String get chat_deliveredFlood => 'inondation';
+
+  @override
   String get coords_showOnMap => 'Afficher sur la carte';
 
   @override

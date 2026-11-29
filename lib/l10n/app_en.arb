@@ -8534,6 +8534,8 @@
     }
   },
   "tak_consentAgree": "Send",
+  "chat_deliveredRouted": "routed",
+  "chat_deliveredFlood": "flood",
   "coords_showOnMap": "Show on map",
   "coords_openInMapsApp": "Open in maps app"
 }

@@ -15862,6 +15862,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get tak_consentAgree => 'Skicka';
 
   @override
+  String get chat_deliveredRouted => 'dirigerat';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
   String get coords_showOnMap => 'Visa på kartan';
 
   @override
