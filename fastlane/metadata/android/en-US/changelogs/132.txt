@@ -1,0 +1,3 @@
+• Chats tab lists only contacts you have exchanged messages with, newest first
+• Repeaters, rooms and sensors no longer show up as empty chats
+• Chats search still finds people you have not messaged yet
