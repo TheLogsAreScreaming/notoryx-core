@@ -9405,7 +9405,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'Aktuális időjárás a rádiónál (Open-Meteo). A helyet kb. 1 km-re kerekítve küldi.';
 
   @override
-  String get botCmd_dice => 'Kockadobás: !dice, !dice 20 vagy !dice 2d6.';
+  String get botCmd_dice => 'Kockadobás: dice, dice 20 vagy dice 2d6.';
 
   @override
   String get botCmd_trace =>
@@ -9818,14 +9818,14 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tools_botHint =>
-      'Automatikus válaszok, !parancsok és időjárási riasztások a csatornákon';
+      'Automatikus válaszok, parancsok és időjárási riasztások a csatornákon';
 
   @override
   String get botChannels_title => 'Csatornák';
 
   @override
   String get botChannels_hint =>
-      'A bot a bekapcsolt csatornákon is válaszol a !parancsokra, ugyanabban a csatornában. Távollét-választ ott sosem küld.';
+      'A bot a bekapcsolt csatornákon is válaszol a parancsokra, ugyanabban a csatornában. Távollét-választ ott sosem küld.';
 
   @override
   String get botChannels_none => 'Ezen a rádión még nincs csatorna.';
@@ -12630,7 +12630,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get botUi_commands => 'Parancsok';
 
   @override
-  String get botUi_allowWhere => '!where helyzetválaszok engedélyezése';
+  String get botUi_allowWhere => 'where helyzetválaszok engedélyezése';
 
   @override
   String get botUi_whereHint =>

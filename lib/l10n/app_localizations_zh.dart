@@ -8794,7 +8794,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get botCmd_weather => '电台处的当前天气（Open-Meteo）。发送约取整到 1 公里的位置。';
 
   @override
-  String get botCmd_dice => '掷骰子：!dice、!dice 20 或 !dice 2d6。';
+  String get botCmd_dice => '掷骰子：dice、dice 20 或 dice 2d6。';
 
   @override
   String get botCmd_trace => '列出发送者消息经过的中继器。';
@@ -9175,13 +9175,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tools_bot => '机器人模式';
 
   @override
-  String get tools_botHint => '频道自动回复、!命令和天气警报';
+  String get tools_botHint => '频道自动回复、命令和天气警报';
 
   @override
   String get botChannels_title => '频道';
 
   @override
-  String get botChannels_hint => '机器人也会在你开启的频道中回复!命令，回复发在该频道。它不会在频道中发送离开回复。';
+  String get botChannels_hint => '机器人也会在你开启的频道中回复命令，回复发在该频道。它不会在频道中发送离开回复。';
 
   @override
   String get botChannels_none => '此电台还没有频道。';
@@ -11849,7 +11849,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get botUi_commands => '命令';
 
   @override
-  String get botUi_allowWhere => '允许 !where 位置回复';
+  String get botUi_allowWhere => '允许 where 位置回复';
 
   @override
   String get botUi_whereHint => '向允许的联系人共享电台广播的坐标。坐标可能已过时。默认关闭。';

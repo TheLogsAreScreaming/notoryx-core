@@ -9405,7 +9405,7 @@ class AppLocalizationsBg extends AppLocalizations {
       'Текущо време при радиото (Open-Meteo). Изпраща позицията, закръглена до около 1 км.';
 
   @override
-  String get botCmd_dice => 'Хвърля зарове: !dice, !dice 20 или !dice 2d6.';
+  String get botCmd_dice => 'Хвърля зарове: dice, dice 20 или dice 2d6.';
 
   @override
   String get botCmd_trace =>
@@ -9819,14 +9819,14 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get tools_botHint =>
-      'Автоматични отговори, !команди и метео предупреждения в каналите';
+      'Автоматични отговори, команди и метео предупреждения в каналите';
 
   @override
   String get botChannels_title => 'Канали';
 
   @override
   String get botChannels_hint =>
-      'Ботът отговаря и на !команди във включените канали, в същия канал. Там никога не изпраща отговор „отсъствам“.';
+      'Ботът отговаря и на команди във включените канали, в същия канал. Там никога не изпраща отговор „отсъствам“.';
 
   @override
   String get botChannels_none => 'Все още няма канали на това радио.';
@@ -12635,7 +12635,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get botUi_commands => 'Команди';
 
   @override
-  String get botUi_allowWhere => 'Разреши отговори за местоположение !where';
+  String get botUi_allowWhere => 'Разреши отговори за местоположение where';
 
   @override
   String get botUi_whereHint =>

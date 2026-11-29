@@ -9385,7 +9385,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Huidig weer bij de radio (Open-Meteo). Stuurt de positie, afgerond op ongeveer 1 km.';
 
   @override
-  String get botCmd_dice => 'Gooit dobbelstenen: !dice, !dice 20 of !dice 2d6.';
+  String get botCmd_dice => 'Gooit dobbelstenen: dice, dice 20 of dice 2d6.';
 
   @override
   String get botCmd_trace => 'Toont de repeaters waarlangs het bericht kwam.';
@@ -9797,14 +9797,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tools_botHint =>
-      'Automatische antwoorden, !opdrachten en weerwaarschuwingen in kanalen';
+      'Automatische antwoorden, opdrachten en weerwaarschuwingen in kanalen';
 
   @override
   String get botChannels_title => 'Kanalen';
 
   @override
   String get botChannels_hint =>
-      'De bot beantwoordt !opdrachten ook in de kanalen die je aanzet, in dat kanaal. Afwezigheidsantwoorden stuurt hij daar nooit.';
+      'De bot beantwoordt opdrachten ook in de kanalen die je aanzet, in dat kanaal. Afwezigheidsantwoorden stuurt hij daar nooit.';
 
   @override
   String get botChannels_none => 'Nog geen kanalen op deze radio.';
@@ -12610,7 +12610,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get botUi_commands => 'Opdrachten';
 
   @override
-  String get botUi_allowWhere => '!where-locatieantwoorden toestaan';
+  String get botUi_allowWhere => 'where-locatieantwoorden toestaan';
 
   @override
   String get botUi_whereHint =>

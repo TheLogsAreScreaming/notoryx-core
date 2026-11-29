@@ -9439,7 +9439,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aktuelles Wetter am Funkgerät (Open-Meteo). Sendet die Position, auf etwa 1 km gerundet.';
 
   @override
-  String get botCmd_dice => 'Würfelt: !dice, !dice 20 oder !dice 2d6.';
+  String get botCmd_dice => 'Würfelt: dice, dice 20 oder dice 2d6.';
 
   @override
   String get botCmd_trace => 'Listet die Repeater, über die die Nachricht kam.';
@@ -9852,14 +9852,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tools_botHint =>
-      'Automatische Antworten, !Befehle und Wetterwarnungen in Kanälen';
+      'Automatische Antworten, Befehle und Wetterwarnungen in Kanälen';
 
   @override
   String get botChannels_title => 'Kanäle';
 
   @override
   String get botChannels_hint =>
-      'Der Bot beantwortet !Befehle auch in den eingeschalteten Kanälen, im selben Kanal. Abwesenheitsantworten sendet er dort nie.';
+      'Der Bot beantwortet Befehle auch in den eingeschalteten Kanälen, im selben Kanal. Abwesenheitsantworten sendet er dort nie.';
 
   @override
   String get botChannels_none => 'Noch keine Kanäle auf diesem Funkgerät.';
@@ -12667,7 +12667,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get botUi_commands => 'Befehle';
 
   @override
-  String get botUi_allowWhere => '!where-Standortantworten erlauben';
+  String get botUi_allowWhere => 'where-Standortantworten erlauben';
 
   @override
   String get botUi_whereHint =>

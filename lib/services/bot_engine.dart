@@ -39,9 +39,6 @@ class BotEngine {
         text.trimLeft().startsWith(botPrefix.trim()) ||
         legacyBotPrefixes.any(text.trimLeft().startsWith) ||
         isCheckInText(text) ||
-        // In a channel only !commands are answered: no away replies or
-        // keyword matches in a room full of people.
-        (channel && !text.trimLeft().startsWith('!')) ||
         (settings.allowedSenders.isNotEmpty &&
             !settings.allowedSenders.contains(sender))) {
       return null;
@@ -55,16 +52,16 @@ class BotEngine {
       return null;
     }
 
-    final command = text.trim().toLowerCase();
+    final command = normalizeBotCommand(text);
+    final words = command.split(RegExp(r'\s+'));
     String? response;
     if (settings.commands.contains(command) ||
-        (command == '!where' && settings.shareLocation && !channel)) {
+        (command == 'where' && settings.shareLocation && !channel)) {
       response = commandResponses[command];
     }
-    // Commands that take an argument, like "!dice 2d6", match on the first
-    // word; the rest are exact matches so "!ping now" stays unanswered.
+    // Commands that take an argument, like "dice 2d6", match on the first
+    // word; the rest are exact matches so "ping now" stays unanswered.
     if (response == null) {
-      final words = command.split(RegExp(r'\s+'));
       final handler = argCommands[words.first];
       if (handler != null && settings.commands.contains(words.first)) {
         response = handler(words.skip(1).join(' '));
@@ -79,10 +76,14 @@ class BotEngine {
         }
       }
     }
-    // Unknown/disabled commands do not trigger an away reply.
+    // Commands, even disabled ones, never get an away reply, and channels
+    // never get one at all.
     if (response == null &&
         !channel &&
-        !command.startsWith('!') &&
+        !text.trimLeft().startsWith('!') &&
+        !botCommands.contains(command) &&
+        !argCommands.containsKey(words.first) &&
+        command != 'where' &&
         settings.awayEnabled) {
       response = settings.awayMessage;
     }

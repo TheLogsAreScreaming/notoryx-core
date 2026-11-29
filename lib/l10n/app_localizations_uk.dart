@@ -9444,7 +9444,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Поточна погода біля радіо (Open-Meteo). Надсилає позицію, округлену до ~1 км.';
 
   @override
-  String get botCmd_dice => 'Кидає кубики: !dice, !dice 20 або !dice 2d6.';
+  String get botCmd_dice => 'Кидає кубики: dice, dice 20 або dice 2d6.';
 
   @override
   String get botCmd_trace =>
@@ -9856,14 +9856,14 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tools_botHint =>
-      'Автовідповіді, !команди та погодні попередження в каналах';
+      'Автовідповіді, команди та погодні попередження в каналах';
 
   @override
   String get botChannels_title => 'Канали';
 
   @override
   String get botChannels_hint =>
-      'Бот також відповідає на !команди в увімкнених каналах, у тому ж каналі. Відповідей про відсутність туди не надсилає.';
+      'Бот також відповідає на команди в увімкнених каналах, у тому ж каналі. Відповідей про відсутність туди не надсилає.';
 
   @override
   String get botChannels_none => 'На цьому радіо ще немає каналів.';
@@ -12679,7 +12679,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get botUi_commands => 'Команди';
 
   @override
-  String get botUi_allowWhere => 'Дозволити відповіді про місце !where';
+  String get botUi_allowWhere => 'Дозволити відповіді про місце where';
 
   @override
   String get botUi_whereHint =>

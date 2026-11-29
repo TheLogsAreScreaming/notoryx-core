@@ -8972,7 +8972,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get botCmd_weather => '無線機の現在の天気（Open-Meteo）。約 1 km に丸めた位置を送信します。';
 
   @override
-  String get botCmd_dice => 'サイコロを振ります：!dice、!dice 20、!dice 2d6。';
+  String get botCmd_dice => 'サイコロを振ります：dice、dice 20、dice 2d6。';
 
   @override
   String get botCmd_trace => '送信者のメッセージが経由したリピーターを一覧表示します。';
@@ -9367,14 +9367,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tools_bot => 'ボットモード';
 
   @override
-  String get tools_botHint => 'チャンネルでの自動返信、!コマンド、気象警報';
+  String get tools_botHint => 'チャンネルでの自動返信、コマンド、気象警報';
 
   @override
   String get botChannels_title => 'チャンネル';
 
   @override
   String get botChannels_hint =>
-      'オンにしたチャンネルでも、ボットはそのチャンネル内で!コマンドに応答します。不在返信は送りません。';
+      'オンにしたチャンネルでも、ボットはそのチャンネル内でコマンドに応答します。不在返信は送りません。';
 
   @override
   String get botChannels_none => 'この無線機にはまだチャンネルがありません。';
@@ -12079,7 +12079,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get botUi_commands => 'コマンド';
 
   @override
-  String get botUi_allowWhere => '!where の位置返信を許可';
+  String get botUi_allowWhere => 'where の位置返信を許可';
 
   @override
   String get botUi_whereHint =>

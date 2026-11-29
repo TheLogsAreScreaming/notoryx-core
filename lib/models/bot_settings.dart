@@ -9,19 +9,26 @@ const botPrefix = '[NOTORYX Bot] ';
 /// two bots can't keep replying to each other.
 const legacyBotPrefixes = ['[Bastion Bot]', '[BCS Bot]'];
 const botCommands = <String>[
-  '!ping',
-  '!status',
-  '!battery',
-  '!help',
-  '!info',
-  '!checkin',
-  '!repeater',
-  '!sun',
-  '!moon',
-  '!weather',
-  '!dice',
-  '!trace',
+  'ping',
+  'status',
+  'battery',
+  'help',
+  'info',
+  'checkin',
+  'repeater',
+  'sun',
+  'moon',
+  'weather',
+  'dice',
+  'trace',
 ];
+
+/// [text] as a command name: trimmed, lower case, without a leading `!`.
+/// Commands work typed plain ("ping") or the older way ("!ping").
+String normalizeBotCommand(String text) {
+  final t = text.trim().toLowerCase();
+  return t.startsWith('!') ? t.substring(1).trimLeft() : t;
+}
 
 class BotRule {
   final String trigger;
@@ -44,7 +51,7 @@ class BotRule {
       trigger.trim().isNotEmpty &&
       (contains
           ? text.toLowerCase().contains(trigger.trim().toLowerCase())
-          : text.trim().toLowerCase() == trigger.trim().toLowerCase());
+          : normalizeBotCommand(text) == normalizeBotCommand(trigger));
 
   Map<String, dynamic> toJson() => {
     'trigger': trigger,
@@ -85,7 +92,7 @@ class BotSettings {
   final List<BotRule> rules;
   final Set<String> allowedSenders;
 
-  /// Channels where the bot answers !commands, by [botChannelId]. None by
+  /// Channels where the bot answers commands, by [botChannelId]. None by
   /// default: the bot only answers direct messages.
   final Set<String> channels;
 
@@ -161,7 +168,10 @@ class BotSettings {
     checkIn: json['checkIn'] as String? ?? 'No check-in status configured.',
     cooldownSeconds: (json['cooldownSeconds'] as int? ?? 300).clamp(60, 3600),
     repliesPerMinute: (json['repliesPerMinute'] as int? ?? 3).clamp(1, 6),
-    commands: (json['commands'] as List?)?.cast<String>().toSet(),
+    commands: (json['commands'] as List?)
+        ?.cast<String>()
+        .map(normalizeBotCommand)
+        .toSet(),
     rules: (json['rules'] as List? ?? [])
         .map((r) => BotRule.fromJson(Map<String, dynamic>.from(r as Map)))
         .toList(),

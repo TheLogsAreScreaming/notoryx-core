@@ -9404,7 +9404,7 @@ class AppLocalizationsSl extends AppLocalizations {
       'Trenutno vreme pri radiu (Open-Meteo). Pošlje položaj, zaokrožen na približno 1 km.';
 
   @override
-  String get botCmd_dice => 'Vrže kocke: !dice, !dice 20 ali !dice 2d6.';
+  String get botCmd_dice => 'Vrže kocke: dice, dice 20 ali dice 2d6.';
 
   @override
   String get botCmd_trace =>
@@ -9816,14 +9816,14 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get tools_botHint =>
-      'Samodejni odgovori, !ukazi in vremenska opozorila v kanalih';
+      'Samodejni odgovori, ukazi in vremenska opozorila v kanalih';
 
   @override
   String get botChannels_title => 'Kanali';
 
   @override
   String get botChannels_hint =>
-      'Bot odgovarja na !ukaze tudi v vklopljenih kanalih, v istem kanalu. Odgovorov o odsotnosti tam nikoli ne pošlje.';
+      'Bot odgovarja na ukaze tudi v vklopljenih kanalih, v istem kanalu. Odgovorov o odsotnosti tam nikoli ne pošlje.';
 
   @override
   String get botChannels_none => 'Na tem radiu še ni kanalov.';
@@ -12637,7 +12637,7 @@ class AppLocalizationsSl extends AppLocalizations {
   String get botUi_commands => 'Ukazi';
 
   @override
-  String get botUi_allowWhere => 'Dovoli odgovore položaja !where';
+  String get botUi_allowWhere => 'Dovoli odgovore položaja where';
 
   @override
   String get botUi_whereHint =>

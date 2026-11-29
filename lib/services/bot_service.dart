@@ -116,7 +116,7 @@ class BotService extends ChangeNotifier {
   ) {
     final commands = [
       ..._settings.commands,
-      if (_settings.shareLocation) '!where',
+      if (_settings.shareLocation) 'where',
       ..._settings.rules
           .where((r) => r.enabled && !r.contains)
           .map((r) => r.trigger),
@@ -134,31 +134,31 @@ class BotService extends ChangeNotifier {
         (latitude != 0 || longitude != 0);
     // Advertised coordinates may be configured/stale. Never claim live GPS.
     return {
-      '!ping': pingReply(pathLength),
-      '!status':
+      'ping': pingReply(pathLength),
+      'status':
           'Radio connected; ${connector.contacts.length} contacts; '
           '${connector.contacts.where((c) => c.type == advTypeRepeater).length} known repeaters.',
-      '!battery': connector.batteryPercent == null
+      'battery': connector.batteryPercent == null
           ? 'Radio battery unavailable.'
           : 'Radio battery: ${connector.batteryPercent}%',
-      '!help': isValidBotResponse(help)
+      'help': isValidBotResponse(help)
           ? help
           : 'Command list is too long. Ask the owner for enabled commands.',
-      '!info': _settings.info,
-      '!checkin': _settings.checkIn,
-      '!repeater':
+      'info': _settings.info,
+      'checkin': _settings.checkIn,
+      'repeater':
           '${connector.contacts.where((c) => c.type == advTypeRepeater).length} known repeaters; '
           '${connector.directRepeaters.length} in direct-repeater history. Availability is not guaranteed.',
-      '!sun': hasLocation
+      'sun': hasLocation
           ? sunReply(latitude, longitude, DateTime.now())
           : 'Sun times need the radio\u2019s GPS position.',
-      '!moon': moonReply(DateTime.now()),
-      '!weather':
+      'moon': moonReply(DateTime.now()),
+      'weather':
           weatherNow?.reply(DateTime.now()) ??
           'Weather unavailable: needs the radio\u2019s GPS and phone internet.',
-      '!trace': traceReply(pathBytes, pathLength),
+      'trace': traceReply(pathBytes, pathLength),
       if (_settings.shareLocation)
-        '!where': hasLocation
+        'where': hasLocation
             ? 'Radio advertised location (may be stale): ${latitude.toStringAsFixed(5)}, ${longitude.toStringAsFixed(5)}'
             : 'Radio advertised location unavailable.',
     };
@@ -171,11 +171,11 @@ class BotService extends ChangeNotifier {
     final contact = connector.getContactByPubKeyHex(message.senderKeyHex);
     final radioKey = connector.selfPublicKeyHex;
     final revision = _revision;
-    // Only !weather needs the network; fetch before the synchronous engine.
+    // Only weather needs the network; fetch before the synchronous engine.
     final wantsWeather =
-        message.text.trim().toLowerCase() == '!weather' &&
+        normalizeBotCommand(message.text) == 'weather' &&
         _settings.enabled &&
-        _settings.commands.contains('!weather');
+        _settings.commands.contains('weather');
     final weatherNow = wantsWeather ? await weather?.weather() : null;
     if (_disposed) return;
     final response = _engine.reply(
@@ -191,8 +191,8 @@ class BotService extends ChangeNotifier {
         weatherNow,
       ),
       argCommands: {
-        '!dice': (args) =>
-            rollDice(args, _random) ?? 'Try !dice, !dice 20 or !dice 2d6.',
+        'dice': (args) =>
+            rollDice(args, _random) ?? 'Try dice, dice 20 or dice 2d6.',
       },
       eligible:
           !message.isOutgoing &&
@@ -220,7 +220,7 @@ class BotService extends ChangeNotifier {
     }
   }
 
-  /// Answers a !command in a channel the bot is switched on for, in that
+  /// Answers a command in a channel the bot is switched on for, in that
   /// channel. Shares the cooldown and reply budget with direct messages.
   Future<void> _receiveChannel(ChannelMessage message) async {
     if (_disposed || !_ready || !connector.isConnected) return;
@@ -246,8 +246,8 @@ class BotService extends ChangeNotifier {
     final radioKey = connector.selfPublicKeyHex;
     final revision = _revision;
     final wantsWeather =
-        message.text.trim().toLowerCase() == '!weather' &&
-        _settings.commands.contains('!weather');
+        normalizeBotCommand(message.text) == 'weather' &&
+        _settings.commands.contains('weather');
     final weatherNow = wantsWeather ? await weather?.weather() : null;
     if (_disposed) return;
     final response = _engine.reply(
@@ -263,8 +263,8 @@ class BotService extends ChangeNotifier {
         weatherNow,
       ),
       argCommands: {
-        '!dice': (args) =>
-            rollDice(args, _random) ?? 'Try !dice, !dice 20 or !dice 2d6.',
+        'dice': (args) =>
+            rollDice(args, _random) ?? 'Try dice, dice 20 or dice 2d6.',
       },
       eligible: Message.parseReaction(message.text) == null,
       channel: true,

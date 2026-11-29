@@ -15646,7 +15646,7 @@ abstract class AppLocalizations {
   /// No description provided for @botCmd_dice.
   ///
   /// In en, this message translates to:
-  /// **'Rolls dice: !dice, !dice 20 or !dice 2d6.'**
+  /// **'Rolls dice: dice, dice 20 or dice 2d6.'**
   String get botCmd_dice;
 
   /// No description provided for @botCmd_trace.
@@ -16354,7 +16354,7 @@ abstract class AppLocalizations {
   /// No description provided for @tools_botHint.
   ///
   /// In en, this message translates to:
-  /// **'Auto replies, !commands and weather alerts on channels'**
+  /// **'Auto replies, commands and weather alerts on channels'**
   String get tools_botHint;
 
   /// No description provided for @botChannels_title.
@@ -16366,7 +16366,7 @@ abstract class AppLocalizations {
   /// No description provided for @botChannels_hint.
   ///
   /// In en, this message translates to:
-  /// **'The bot also answers !commands in the channels you turn on, in that channel. It never sends away replies there.'**
+  /// **'The bot also answers commands in the channels you turn on, in that channel. It never sends away replies there.'**
   String get botChannels_hint;
 
   /// No description provided for @botChannels_none.
@@ -20986,7 +20986,7 @@ abstract class AppLocalizations {
   /// No description provided for @botUi_allowWhere.
   ///
   /// In en, this message translates to:
-  /// **'Allow !where location replies'**
+  /// **'Allow where location replies'**
   String get botUi_allowWhere;
 
   /// No description provided for @botUi_whereHint.
