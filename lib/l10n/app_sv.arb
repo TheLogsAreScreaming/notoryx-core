@@ -5767,5 +5767,7 @@
   "tak_badTarget": "Ange en adress och en port från 1 till 65535",
   "tak_consentTitle": "Skicka nodpositioner?",
   "tak_consentBody": "Namn och positioner för den här radion och de hörda noderna skickas okrypterat till {target} var 30:e sekund tills du stänger av. Skicka dem bara till en TAK-app du litar på.",
-  "tak_consentAgree": "Skicka"
+  "tak_consentAgree": "Skicka",
+  "chat_deliveredRouted": "dirigerat",
+  "chat_deliveredFlood": "flood"
 }

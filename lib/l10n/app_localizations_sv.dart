@@ -15860,4 +15860,10 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Skicka';
+
+  @override
+  String get chat_deliveredRouted => 'dirigerat';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
 }

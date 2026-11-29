@@ -15809,4 +15809,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Send';
+
+  @override
+  String get chat_deliveredRouted => 'routed';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
 }

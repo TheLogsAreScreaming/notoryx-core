@@ -5805,5 +5805,7 @@
   "tak_badTarget": "Wpisz adres i port od 1 do 65535",
   "tak_consentTitle": "Wysyłać pozycje węzłów?",
   "tak_consentBody": "Nazwy i pozycje tej radiostacji oraz usłyszanych węzłów będą wysyłane bez szyfrowania do {target} co 30 sekund, dopóki tego nie wyłączysz. Wysyłaj je tylko do zaufanej aplikacji TAK.",
-  "tak_consentAgree": "Wysyłaj"
+  "tak_consentAgree": "Wysyłaj",
+  "chat_deliveredRouted": "trasowany",
+  "chat_deliveredFlood": "flood"
 }

@@ -5767,5 +5767,7 @@
   "tak_badTarget": "Voer een adres en een poort van 1 tot 65535 in",
   "tak_consentTitle": "Posities van knooppunten versturen?",
   "tak_consentBody": "De namen en posities van deze radio en de gehoorde knooppunten worden onversleuteld elke 30 seconden naar {target} gestuurd tot je dit uitzet. Stuur ze alleen naar een TAK-app die je vertrouwt.",
-  "tak_consentAgree": "Versturen"
+  "tak_consentAgree": "Versturen",
+  "chat_deliveredRouted": "gerouteerd",
+  "chat_deliveredFlood": "flood"
 }

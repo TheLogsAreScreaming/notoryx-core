@@ -15937,4 +15937,10 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Küldés';
+
+  @override
+  String get chat_deliveredRouted => 'útvonalon';
+
+  @override
+  String get chat_deliveredFlood => 'elárasztás';
 }

@@ -5901,5 +5901,7 @@
   "tak_badTarget": "주소와 1~65535 사이의 포트를 입력하세요",
   "tak_consentTitle": "노드 위치를 보낼까요?",
   "tak_consentBody": "이 무전기와 수신한 노드의 이름과 위치가 끌 때까지 30초마다 암호화되지 않은 채 {target}(으)로 전송됩니다. 신뢰하는 TAK 앱에만 보내세요.",
-  "tak_consentAgree": "보내기"
+  "tak_consentAgree": "보내기",
+  "chat_deliveredRouted": "경로",
+  "chat_deliveredFlood": "플러드"
 }

@@ -16030,4 +16030,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Envoyer';
+
+  @override
+  String get chat_deliveredRouted => 'routé';
+
+  @override
+  String get chat_deliveredFlood => 'inondation';
 }

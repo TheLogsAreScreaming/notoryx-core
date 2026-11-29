@@ -15915,4 +15915,10 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Posielať';
+
+  @override
+  String get chat_deliveredRouted => 'smerované';
+
+  @override
+  String get chat_deliveredFlood => 'záplava';
 }

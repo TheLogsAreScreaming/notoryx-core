@@ -8533,5 +8533,7 @@
       }
     }
   },
-  "tak_consentAgree": "Send"
+  "tak_consentAgree": "Send",
+  "chat_deliveredRouted": "routed",
+  "chat_deliveredFlood": "flood"
 }
