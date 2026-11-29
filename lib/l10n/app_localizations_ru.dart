@@ -94,10 +94,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reachability_twoWay => 'Two-way';
 
   @override
-  String get reachability_theyHeardYou => "They've heard you";
+  String get reachability_theyHeardYou => 'They\'ve heard you';
 
   @override
   String get reachability_noAnswerYet => 'No answer yet';
+
+  @override
   String get chats_jumpToUnread => 'Jump to unread';
 
   @override
@@ -7291,7 +7293,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get rxSignalStats_subtitle => 'RSSI and SNR from all received packets';
 
   @override
-  String rxSignalStats_packets(int count) => '$count packets';
+  String rxSignalStats_packets(int count) {
+    return '$count packets';
+  }
 
   @override
   String get rxSignalStats_empty => 'No packets received yet';
@@ -9510,7 +9514,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hunt_toolSubtitle =>
       'Крупный измеритель сигнала, щёлкает чаще при усилении';
 
-
   @override
   String get whoRepeat_title => 'RF neighbours';
 
@@ -9742,6 +9745,13 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settings_linkPreviewsHint =>
       'Показывает заголовок ссылки в сообщении. По умолчанию выключено: загрузка страницы раскрывает сайту ваш IP-адрес.';
+
+  @override
+  String get settings_shareNetworkStats => 'Share network stats';
+
+  @override
+  String get settings_shareNetworkStatsHint =>
+      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names or locations. Off by default: sending tells that site your IP address.';
 
   @override
   String get guide_title => 'Полевое руководство';
