@@ -15999,4 +15999,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Отправлять';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Автодобавление только близких узлов';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Без ограничения хопов';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect =>
+      'Только напрямую (0 хопов)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'До $count хопов';
+  }
 }

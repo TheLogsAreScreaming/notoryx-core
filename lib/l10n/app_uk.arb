@@ -5747,5 +5747,9 @@
   "tak_badTarget": "Вкажіть адресу й порт від 1 до 65535",
   "tak_consentTitle": "Надсилати позиції вузлів?",
   "tak_consentBody": "Назви та позиції цієї радіостанції й почутих вузлів кожні 30 секунд без шифрування надсилатимуться на {target}, доки ви це не вимкнете. Надсилайте їх лише в довірений застосунок TAK.",
-  "tak_consentAgree": "Надсилати"
+  "tak_consentAgree": "Надсилати",
+  "contactsSettings_autoAddMaxHopsTitle": "Автододавання лише близьких вузлів",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Без обмеження стрибків",
+  "contactsSettings_autoAddMaxHopsDirect": "Лише напряму (0 стрибків)",
+  "contactsSettings_autoAddMaxHopsValue": "До {count} стрибків"
 }

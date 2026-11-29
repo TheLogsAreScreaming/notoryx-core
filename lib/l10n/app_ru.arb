@@ -5070,5 +5070,9 @@
   "tak_badTarget": "Укажите адрес и порт от 1 до 65535",
   "tak_consentTitle": "Отправлять позиции узлов?",
   "tak_consentBody": "Имена и позиции этой радиостанции и услышанных узлов будут каждые 30 секунд без шифрования отправляться на {target}, пока вы это не выключите. Отправляйте их только в доверенное приложение TAK.",
-  "tak_consentAgree": "Отправлять"
+  "tak_consentAgree": "Отправлять",
+  "contactsSettings_autoAddMaxHopsTitle": "Автодобавление только близких узлов",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Без ограничения хопов",
+  "contactsSettings_autoAddMaxHopsDirect": "Только напрямую (0 хопов)",
+  "contactsSettings_autoAddMaxHopsValue": "До {count} хопов"
 }

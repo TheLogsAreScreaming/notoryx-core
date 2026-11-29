@@ -15266,4 +15266,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tak_consentAgree => '送信';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle => '近くのノードのみ自動追加';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'ホップ数制限なし';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => '直接のみ（0ホップ）';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return '最大$countホップ';
+  }
 }

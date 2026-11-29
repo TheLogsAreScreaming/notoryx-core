@@ -15279,4 +15279,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tak_consentAgree => '보내기';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle => '가까운 노드만 자동 추가';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => '홉 제한 없음';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => '직접만 (0홉)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return '최대 $count홉';
+  }
 }

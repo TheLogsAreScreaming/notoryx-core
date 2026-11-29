@@ -15979,4 +15979,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Enviar';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Añadir automáticamente solo nodos cercanos';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Sin límite de saltos';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect =>
+      'Solo directos (0 saltos)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Hasta $count saltos';
+  }
 }

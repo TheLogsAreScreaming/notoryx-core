@@ -15995,4 +15995,20 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Wysyłaj';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Automatycznie dodawaj tylko pobliskie węzły';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Bez limitu przeskoków';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect =>
+      'Tylko bezpośrednie (0 przeskoków)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Do $count przeskoków';
+  }
 }

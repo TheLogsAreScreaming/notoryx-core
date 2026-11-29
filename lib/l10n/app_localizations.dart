@@ -26372,6 +26372,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get tak_consentAgree;
+
+  /// No description provided for @contactsSettings_autoAddMaxHopsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only auto-add nearby nodes'**
+  String get contactsSettings_autoAddMaxHopsTitle;
+
+  /// No description provided for @contactsSettings_autoAddMaxHopsNoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'No hop limit'**
+  String get contactsSettings_autoAddMaxHopsNoLimit;
+
+  /// No description provided for @contactsSettings_autoAddMaxHopsDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct only (0 hops)'**
+  String get contactsSettings_autoAddMaxHopsDirect;
+
+  /// No description provided for @contactsSettings_autoAddMaxHopsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {count} hops away'**
+  String contactsSettings_autoAddMaxHopsValue(int count);
 }
 
 class _AppLocalizationsDelegate

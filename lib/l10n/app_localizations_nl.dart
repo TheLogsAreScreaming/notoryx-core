@@ -15921,4 +15921,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Versturen';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Alleen nabije nodes automatisch toevoegen';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Geen hoplimiet';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => 'Alleen direct (0 hops)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Tot $count hops ver';
+  }
 }

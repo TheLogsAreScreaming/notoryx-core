@@ -14987,4 +14987,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tak_consentAgree => '发送';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle => '仅自动添加附近节点';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => '无跳数限制';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => '仅直连（0 跳）';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return '最多 $count 跳';
+  }
 }

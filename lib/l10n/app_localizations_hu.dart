@@ -15937,4 +15937,20 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Küldés';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Csak a közeli csomópontok automatikus hozzáadása';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Nincs ugráskorlát';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect =>
+      'Csak közvetlen (0 ugrás)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Legfeljebb $count ugrásnyira';
+  }
 }

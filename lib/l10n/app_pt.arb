@@ -5767,5 +5767,9 @@
   "tak_badTarget": "Introduza um endereço e uma porta de 1 a 65535",
   "tak_consentTitle": "Enviar as posições dos nós?",
   "tak_consentBody": "Os nomes e posições deste rádio e dos nós ouvidos serão enviados, sem cifra, para {target} a cada 30 segundos até desligar. Envie-os só para uma app TAK de confiança.",
-  "tak_consentAgree": "Enviar"
+  "tak_consentAgree": "Enviar",
+  "contactsSettings_autoAddMaxHopsTitle": "Adicionar automaticamente só nós próximos",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Sem limite de saltos",
+  "contactsSettings_autoAddMaxHopsDirect": "Só diretos (0 saltos)",
+  "contactsSettings_autoAddMaxHopsValue": "Até {count} saltos"
 }

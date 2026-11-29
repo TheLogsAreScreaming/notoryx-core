@@ -8533,5 +8533,10 @@
       }
     }
   },
-  "tak_consentAgree": "Send"
+  "tak_consentAgree": "Send",
+  "contactsSettings_autoAddMaxHopsTitle": "Only auto-add nearby nodes",
+  "contactsSettings_autoAddMaxHopsNoLimit": "No hop limit",
+  "contactsSettings_autoAddMaxHopsDirect": "Direct only (0 hops)",
+  "contactsSettings_autoAddMaxHopsValue": "Up to {count} hops away",
+  "@contactsSettings_autoAddMaxHopsValue": {"placeholders": {"count": {"type": "int"}}}
 }

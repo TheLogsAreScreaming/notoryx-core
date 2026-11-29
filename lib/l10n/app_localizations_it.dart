@@ -15987,4 +15987,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Invia';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Aggiungi automaticamente solo nodi vicini';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Nessun limite di hop';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => 'Solo diretti (0 hop)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Fino a $count hop';
+  }
 }

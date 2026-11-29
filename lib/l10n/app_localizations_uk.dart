@@ -16001,4 +16001,20 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Надсилати';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Автододавання лише близьких вузлів';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Без обмеження стрибків';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect =>
+      'Лише напряму (0 стрибків)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'До $count стрибків';
+  }
 }

@@ -15943,4 +15943,20 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Pošiljaj';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Samodejno dodaj samo bližnja vozlišča';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Brez omejitve skokov';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect =>
+      'Samo neposredno (0 skokov)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Do $count skokov';
+  }
 }

@@ -15860,4 +15860,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Skicka';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Lägg bara till närliggande noder automatiskt';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Ingen hoppgräns';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => 'Endast direkt (0 hopp)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Upp till $count hopp bort';
+  }
 }

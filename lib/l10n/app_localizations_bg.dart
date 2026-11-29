@@ -15952,4 +15952,20 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Изпращане';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Автоматично добавяй само близки възли';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit =>
+      'Без ограничение на скоковете';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => 'Само директни (0 скока)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'До $count скока';
+  }
 }

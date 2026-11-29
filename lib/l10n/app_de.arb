@@ -5901,5 +5901,9 @@
   "tak_badTarget": "Adresse und einen Port von 1 bis 65535 eingeben",
   "tak_consentTitle": "Knotenpositionen senden?",
   "tak_consentBody": "Namen und Positionen dieses Funkgeräts und der gehörten Knoten werden unverschlüsselt alle 30 Sekunden an {target} gesendet, bis du das ausschaltest. Nur an eine TAK-App senden, der du vertraust.",
-  "tak_consentAgree": "Senden"
+  "tak_consentAgree": "Senden",
+  "contactsSettings_autoAddMaxHopsTitle": "Nur nahe Knoten automatisch hinzufügen",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Kein Hop-Limit",
+  "contactsSettings_autoAddMaxHopsDirect": "Nur direkt (0 Hops)",
+  "contactsSettings_autoAddMaxHopsValue": "Bis zu {count} Hops entfernt"
 }

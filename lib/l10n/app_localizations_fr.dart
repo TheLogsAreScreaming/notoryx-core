@@ -16030,4 +16030,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Envoyer';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Ajouter automatiquement seulement les nœuds proches';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Aucune limite de sauts';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect =>
+      'Directs uniquement (0 saut)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Jusqu\'à $count sauts';
+  }
 }

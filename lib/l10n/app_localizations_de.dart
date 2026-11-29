@@ -15997,4 +15997,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Senden';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Nur nahe Knoten automatisch hinzufügen';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Kein Hop-Limit';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => 'Nur direkt (0 Hops)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Bis zu $count Hops entfernt';
+  }
 }

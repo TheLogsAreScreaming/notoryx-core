@@ -15915,4 +15915,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Posielať';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Automaticky pridávať iba blízke uzly';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Bez limitu skokov';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => 'Iba priame (0 skokov)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Do $count skokov';
+  }
 }
