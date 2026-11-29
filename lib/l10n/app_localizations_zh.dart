@@ -93,10 +93,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reachability_twoWay => 'Two-way';
 
   @override
-  String get reachability_theyHeardYou => "They've heard you";
+  String get reachability_theyHeardYou => 'They\'ve heard you';
 
   @override
   String get reachability_noAnswerYet => 'No answer yet';
+
+  @override
   String get chats_jumpToUnread => 'Jump to unread';
 
   @override
@@ -6754,7 +6756,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rxSignalStats_subtitle => 'RSSI and SNR from all received packets';
 
   @override
-  String rxSignalStats_packets(int count) => '$count packets';
+  String rxSignalStats_packets(int count) {
+    return '$count packets';
+  }
 
   @override
   String get rxSignalStats_empty => 'No packets received yet';
@@ -8853,7 +8857,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get hunt_toolSubtitle => '信号越强点击越快的大型实时信号表';
 
-
   @override
   String get whoRepeat_title => 'RF neighbours';
 
@@ -9072,6 +9075,13 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get settings_linkPreviewsHint =>
       '显示消息中链接的标题。默认关闭：获取页面会让该网站得知你的 IP 地址。';
+
+  @override
+  String get settings_shareNetworkStats => 'Share network stats';
+
+  @override
+  String get settings_shareNetworkStatsHint =>
+      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names or locations. Off by default: sending tells that site your IP address.';
 
   @override
   String get guide_title => '野外指南';
