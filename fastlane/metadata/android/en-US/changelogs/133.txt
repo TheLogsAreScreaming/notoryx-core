@@ -1,0 +1,2 @@
+• The Channels list shows only channels; direct messages stay in the Conversations tab
+• Earlier in rc.30 and rc.31: routed or flood label on delivered messages, "trying flood" retries, tappable GPS coordinates, trace legs coloured by signal, auto-add hop limit, 16 contact colours, QR from a photo
