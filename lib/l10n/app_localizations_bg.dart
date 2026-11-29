@@ -15952,4 +15952,10 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Изпращане';
+
+  @override
+  String get coords_showOnMap => 'Покажи на картата';
+
+  @override
+  String get coords_openInMapsApp => 'Отвори в приложение за карти';
 }

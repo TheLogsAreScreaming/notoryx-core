@@ -15997,4 +15997,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Senden';
+
+  @override
+  String get coords_showOnMap => 'Auf Karte zeigen';
+
+  @override
+  String get coords_openInMapsApp => 'In Karten-App öffnen';
 }

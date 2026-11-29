@@ -5805,5 +5805,7 @@
   "tak_badTarget": "Adjon meg egy címet és egy 1 és 65535 közötti portot",
   "tak_consentTitle": "Elküldi a csomópontok helyzetét?",
   "tak_consentBody": "Ennek a rádiónak és a hallott csomópontoknak a neve és helyzete titkosítás nélkül 30 másodpercenként elküldésre kerül ide: {target}, amíg ki nem kapcsolja. Csak megbízható TAK-alkalmazásnak küldje.",
-  "tak_consentAgree": "Küldés"
+  "tak_consentAgree": "Küldés",
+  "coords_showOnMap": "Megjelenítés a térképen",
+  "coords_openInMapsApp": "Megnyitás térképalkalmazásban"
 }

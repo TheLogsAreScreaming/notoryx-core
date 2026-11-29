@@ -5901,5 +5901,7 @@
   "tak_badTarget": "アドレスと1〜65535のポートを入力してください",
   "tak_consentTitle": "ノードの位置を送信しますか？",
   "tak_consentBody": "この無線機と受信したノードの名前と位置が、オフにするまで30秒ごとに暗号化なしで{target}へ送信されます。信頼できるTAKアプリにのみ送信してください。",
-  "tak_consentAgree": "送信"
+  "tak_consentAgree": "送信",
+  "coords_showOnMap": "地図に表示",
+  "coords_openInMapsApp": "地図アプリで開く"
 }

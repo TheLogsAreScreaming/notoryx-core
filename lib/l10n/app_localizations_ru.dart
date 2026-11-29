@@ -15999,4 +15999,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Отправлять';
+
+  @override
+  String get coords_showOnMap => 'Показать на карте';
+
+  @override
+  String get coords_openInMapsApp => 'Открыть в приложении карт';
 }

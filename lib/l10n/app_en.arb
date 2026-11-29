@@ -8533,5 +8533,7 @@
       }
     }
   },
-  "tak_consentAgree": "Send"
+  "tak_consentAgree": "Send",
+  "coords_showOnMap": "Show on map",
+  "coords_openInMapsApp": "Open in maps app"
 }

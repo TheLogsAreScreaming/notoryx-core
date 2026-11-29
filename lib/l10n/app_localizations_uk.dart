@@ -16001,4 +16001,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Надсилати';
+
+  @override
+  String get coords_showOnMap => 'Показати на мапі';
+
+  @override
+  String get coords_openInMapsApp => 'Відкрити в застосунку мап';
 }

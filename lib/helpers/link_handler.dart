@@ -5,6 +5,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../l10n/l10n.dart';
 import '../utils/platform_info.dart';
 import '../helpers/snack_bar_builder.dart';
+import '../widgets/coordinate_actions_sheet.dart';
+import 'coordinate_linkifier.dart';
 
 class LinkHandler {
   static TextStyle defaultLinkStyle(BuildContext context, TextStyle base) {
@@ -30,8 +32,14 @@ class LinkHandler {
   }) {
     final effectiveLinkStyle = linkStyle ?? defaultLinkStyle(context, style);
     const options = LinkifyOptions(humanize: false, defaultToHttps: false);
-    const linkifiers = [UrlLinkifier(), EmailLinkifier()];
-    void onOpen(LinkableElement link) => handleLinkTap(context, link.url);
+    const linkifiers = [
+      UrlLinkifier(),
+      EmailLinkifier(),
+      CoordinateLinkifier(),
+    ];
+    void onOpen(LinkableElement link) => link is CoordinateElement
+        ? showCoordinateActions(context, link.latitude, link.longitude)
+        : handleLinkTap(context, link.url);
 
     if (PlatformInfo.isDesktop) {
       final linkify = SelectableLinkify(

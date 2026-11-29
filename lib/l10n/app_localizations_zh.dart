@@ -14987,4 +14987,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tak_consentAgree => '发送';
+
+  @override
+  String get coords_showOnMap => '在地图上显示';
+
+  @override
+  String get coords_openInMapsApp => '在地图应用中打开';
 }

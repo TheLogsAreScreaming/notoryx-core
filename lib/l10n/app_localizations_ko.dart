@@ -15279,4 +15279,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tak_consentAgree => '보내기';
+
+  @override
+  String get coords_showOnMap => '지도에 표시';
+
+  @override
+  String get coords_openInMapsApp => '지도 앱에서 열기';
 }

@@ -15809,4 +15809,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Send';
+
+  @override
+  String get coords_showOnMap => 'Show on map';
+
+  @override
+  String get coords_openInMapsApp => 'Open in maps app';
 }

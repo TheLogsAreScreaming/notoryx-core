@@ -15860,4 +15860,10 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Skicka';
+
+  @override
+  String get coords_showOnMap => 'Visa på kartan';
+
+  @override
+  String get coords_openInMapsApp => 'Öppna i kartappen';
 }

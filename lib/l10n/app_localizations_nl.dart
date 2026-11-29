@@ -15921,4 +15921,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Versturen';
+
+  @override
+  String get coords_showOnMap => 'Op kaart tonen';
+
+  @override
+  String get coords_openInMapsApp => 'Openen in kaarten-app';
 }

@@ -15951,4 +15951,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Enviar';
+
+  @override
+  String get coords_showOnMap => 'Mostrar no mapa';
+
+  @override
+  String get coords_openInMapsApp => 'Abrir no app de mapas';
 }

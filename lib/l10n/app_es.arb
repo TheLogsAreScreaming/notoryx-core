@@ -5901,5 +5901,7 @@
   "tak_badTarget": "Escribe una dirección y un puerto de 1 a 65535",
   "tak_consentTitle": "¿Enviar las posiciones de los nodos?",
   "tak_consentBody": "Los nombres y posiciones de esta radio y de los nodos oídos se enviarán sin cifrar a {target} cada 30 segundos hasta que lo desactives. Envíalos solo a una app TAK de confianza.",
-  "tak_consentAgree": "Enviar"
+  "tak_consentAgree": "Enviar",
+  "coords_showOnMap": "Mostrar en el mapa",
+  "coords_openInMapsApp": "Abrir en la app de mapas"
 }

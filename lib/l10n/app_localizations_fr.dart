@@ -16030,4 +16030,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Envoyer';
+
+  @override
+  String get coords_showOnMap => 'Afficher sur la carte';
+
+  @override
+  String get coords_openInMapsApp => 'Ouvrir dans l\'app de cartes';
 }

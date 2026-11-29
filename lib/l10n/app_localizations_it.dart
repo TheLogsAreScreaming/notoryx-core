@@ -15987,4 +15987,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Invia';
+
+  @override
+  String get coords_showOnMap => 'Mostra sulla mappa';
+
+  @override
+  String get coords_openInMapsApp => 'Apri nell\'app mappe';
 }
