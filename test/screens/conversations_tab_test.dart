@@ -42,15 +42,15 @@ void main() {
     String search = '',
     Map<String, int> unread = const {},
     Map<String, List<Message>>? withMessages,
-  }) => [
-    for (final c in conversationContacts(
+  }) {
+    final shown = conversationContacts(
       contacts: all,
       messagesOf: (c) => (withMessages ?? messages)[c.publicKeyHex] ?? [],
       unreadOf: (c) => unread[c.publicKeyHex] ?? 0,
       search: search,
-    ))
-      c.name,
-  ];
+    );
+    return [for (final c in shown) c.name];
+  }
 
   test('only contacts you have exchanged messages with, newest first', () {
     expect(names(), ['Alex', 'Sam']);
