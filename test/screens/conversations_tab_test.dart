@@ -57,7 +57,10 @@ void main() {
   });
 
   test('a repeater or room shows once it has messages', () {
-    final withRoom = {...messages, room.publicKeyHex: [_msg(room, 45)]};
+    final withRoom = {
+      ...messages,
+      room.publicKeyHex: [_msg(room, 45)],
+    };
     expect(names(withMessages: withRoom), ['Hill Room', 'Alex', 'Sam']);
   });
 
