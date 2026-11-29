@@ -15943,4 +15943,10 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'elárasztás';
+
+  @override
+  String get coords_showOnMap => 'Megjelenítés a térképen';
+
+  @override
+  String get coords_openInMapsApp => 'Megnyitás térképalkalmazásban';
 }

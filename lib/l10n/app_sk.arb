@@ -5770,5 +5770,7 @@
   "tak_consentBody": "Názvy a polohy tohto rádia a počutých uzlov sa budú každých 30 sekúnd nešifrovane posielať na {target}, kým to nevypnete. Posielajte ich len do aplikácie TAK, ktorej dôverujete.",
   "tak_consentAgree": "Posielať",
   "chat_deliveredRouted": "smerované",
-  "chat_deliveredFlood": "záplava"
+  "chat_deliveredFlood": "záplava",
+  "coords_showOnMap": "Zobraziť na mape",
+  "coords_openInMapsApp": "Otvoriť v aplikácii máp"
 }

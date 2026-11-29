@@ -16007,4 +16007,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'флуд';
+
+  @override
+  String get coords_showOnMap => 'Показати на мапі';
+
+  @override
+  String get coords_openInMapsApp => 'Відкрити в застосунку мап';
 }

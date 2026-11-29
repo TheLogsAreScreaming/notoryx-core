@@ -15927,4 +15927,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get coords_showOnMap => 'Op kaart tonen';
+
+  @override
+  String get coords_openInMapsApp => 'Openen in kaarten-app';
 }

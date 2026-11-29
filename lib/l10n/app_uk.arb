@@ -5750,5 +5750,7 @@
   "tak_consentBody": "Назви та позиції цієї радіостанції й почутих вузлів кожні 30 секунд без шифрування надсилатимуться на {target}, доки ви це не вимкнете. Надсилайте їх лише в довірений застосунок TAK.",
   "tak_consentAgree": "Надсилати",
   "chat_deliveredRouted": "за маршрутом",
-  "chat_deliveredFlood": "флуд"
+  "chat_deliveredFlood": "флуд",
+  "coords_showOnMap": "Показати на мапі",
+  "coords_openInMapsApp": "Відкрити в застосунку мап"
 }

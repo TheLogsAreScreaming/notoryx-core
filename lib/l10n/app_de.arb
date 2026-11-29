@@ -5904,5 +5904,7 @@
   "tak_consentBody": "Namen und Positionen dieses Funkgeräts und der gehörten Knoten werden unverschlüsselt alle 30 Sekunden an {target} gesendet, bis du das ausschaltest. Nur an eine TAK-App senden, der du vertraust.",
   "tak_consentAgree": "Senden",
   "chat_deliveredRouted": "geroutet",
-  "chat_deliveredFlood": "geflutet"
+  "chat_deliveredFlood": "geflutet",
+  "coords_showOnMap": "Auf Karte zeigen",
+  "coords_openInMapsApp": "In Karten-App öffnen"
 }

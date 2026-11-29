@@ -15815,4 +15815,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get coords_showOnMap => 'Show on map';
+
+  @override
+  String get coords_openInMapsApp => 'Open in maps app';
 }

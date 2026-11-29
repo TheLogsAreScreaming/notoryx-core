@@ -16003,4 +16003,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'geflutet';
+
+  @override
+  String get coords_showOnMap => 'Auf Karte zeigen';
+
+  @override
+  String get coords_openInMapsApp => 'In Karten-App öffnen';
 }

@@ -15949,4 +15949,10 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'poplava';
+
+  @override
+  String get coords_showOnMap => 'Prikaži na zemljevidu';
+
+  @override
+  String get coords_openInMapsApp => 'Odpri v aplikaciji za zemljevide';
 }

@@ -15921,4 +15921,10 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'záplava';
+
+  @override
+  String get coords_showOnMap => 'Zobraziť na mape';
+
+  @override
+  String get coords_openInMapsApp => 'Otvoriť v aplikácii máp';
 }

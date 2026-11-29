@@ -16036,4 +16036,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'inondation';
+
+  @override
+  String get coords_showOnMap => 'Afficher sur la carte';
+
+  @override
+  String get coords_openInMapsApp => 'Ouvrir dans l\'app de cartes';
 }

@@ -14993,4 +14993,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => '泛洪';
+
+  @override
+  String get coords_showOnMap => '在地图上显示';
+
+  @override
+  String get coords_openInMapsApp => '在地图应用中打开';
 }

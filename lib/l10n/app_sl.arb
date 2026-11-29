@@ -5770,5 +5770,7 @@
   "tak_consentBody": "Imena in položaji tega radia in slišanih vozlišč bodo vsakih 30 sekund nešifrirano poslani na {target}, dokler tega ne izklopite. Pošiljajte jih le aplikaciji TAK, ki ji zaupate.",
   "tak_consentAgree": "Pošiljaj",
   "chat_deliveredRouted": "usmerjeno",
-  "chat_deliveredFlood": "poplava"
+  "chat_deliveredFlood": "poplava",
+  "coords_showOnMap": "Prikaži na zemljevidu",
+  "coords_openInMapsApp": "Odpri v aplikaciji za zemljevide"
 }

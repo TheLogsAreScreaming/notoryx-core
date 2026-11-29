@@ -5904,5 +5904,7 @@
   "tak_consentBody": "이 무전기와 수신한 노드의 이름과 위치가 끌 때까지 30초마다 암호화되지 않은 채 {target}(으)로 전송됩니다. 신뢰하는 TAK 앱에만 보내세요.",
   "tak_consentAgree": "보내기",
   "chat_deliveredRouted": "경로",
-  "chat_deliveredFlood": "플러드"
+  "chat_deliveredFlood": "플러드",
+  "coords_showOnMap": "지도에 표시",
+  "coords_openInMapsApp": "지도 앱에서 열기"
 }

@@ -26384,6 +26384,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'flood'**
   String get chat_deliveredFlood;
+
+  /// No description provided for @coords_showOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on map'**
+  String get coords_showOnMap;
+
+  /// No description provided for @coords_openInMapsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in maps app'**
+  String get coords_openInMapsApp;
 }
 
 class _AppLocalizationsDelegate

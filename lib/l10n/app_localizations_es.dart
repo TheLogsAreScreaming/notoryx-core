@@ -15985,4 +15985,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'inundación';
+
+  @override
+  String get coords_showOnMap => 'Mostrar en el mapa';
+
+  @override
+  String get coords_openInMapsApp => 'Abrir en la app de mapas';
 }

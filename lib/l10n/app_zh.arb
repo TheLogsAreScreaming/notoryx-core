@@ -5775,5 +5775,7 @@
   "tak_consentBody": "本无线电和已收到节点的名称与位置将以未加密方式每 30 秒发送到 {target}，直到你关闭此功能。只发送给你信任的 TAK 应用。",
   "tak_consentAgree": "发送",
   "chat_deliveredRouted": "路由",
-  "chat_deliveredFlood": "泛洪"
+  "chat_deliveredFlood": "泛洪",
+  "coords_showOnMap": "在地图上显示",
+  "coords_openInMapsApp": "在地图应用中打开"
 }

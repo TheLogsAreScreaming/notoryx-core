@@ -5770,5 +5770,7 @@
   "tak_consentBody": "Namn och positioner för den här radion och de hörda noderna skickas okrypterat till {target} var 30:e sekund tills du stänger av. Skicka dem bara till en TAK-app du litar på.",
   "tak_consentAgree": "Skicka",
   "chat_deliveredRouted": "dirigerat",
-  "chat_deliveredFlood": "flood"
+  "chat_deliveredFlood": "flood",
+  "coords_showOnMap": "Visa på kartan",
+  "coords_openInMapsApp": "Öppna i kartappen"
 }
