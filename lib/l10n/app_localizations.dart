@@ -274,6 +274,12 @@ abstract class AppLocalizations {
   /// **'Yesterday'**
   String get messages_yesterday;
 
+  /// No description provided for @messages_unreadCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unread'**
+  String messages_unreadCount(int count);
+
   /// No description provided for @reachability_twoWay.
   ///
   /// In en, this message translates to:
@@ -283,7 +289,7 @@ abstract class AppLocalizations {
   /// No description provided for @reachability_theyHeardYou.
   ///
   /// In en, this message translates to:
-  /// **"They've heard you"**
+  /// **'They\'ve heard you'**
   String get reachability_theyHeardYou;
 
   /// No description provided for @reachability_noAnswerYet.
@@ -291,12 +297,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No answer yet'**
   String get reachability_noAnswerYet;
-
-  /// No description provided for @messages_unreadCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} unread'**
-  String messages_unreadCount(int count);
 
   /// No description provided for @chats_jumpToUnread.
   ///
@@ -15757,9 +15757,28 @@ abstract class AppLocalizations {
   /// **'A big live signal meter that clicks faster as it gets stronger'**
   String get hunt_toolSubtitle;
 
+  /// No description provided for @whoRepeat_title.
+  ///
+  /// In en, this message translates to:
+  /// **'RF neighbours'**
   String get whoRepeat_title;
+
+  /// No description provided for @whoRepeat_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every node your radio hears directly, strongest first'**
   String get whoRepeat_subtitle;
+
+  /// No description provided for @whoRepeat_emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No RF neighbours yet'**
   String get whoRepeat_emptyTitle;
+
+  /// No description provided for @whoRepeat_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nodes your radio hears directly show up here as it receives traffic. Keep the app open while the radio is on and the list fills in.'**
   String get whoRepeat_empty;
 
   /// No description provided for @hunt_noSignal.
@@ -16145,6 +16164,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shows the title of a link in a message. Off by default: fetching the page tells that site your IP address.'**
   String get settings_linkPreviewsHint;
+
+  /// No description provided for @settings_shareNetworkStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Share network stats'**
+  String get settings_shareNetworkStats;
+
+  /// No description provided for @settings_shareNetworkStatsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names or locations. Off by default: sending tells that site your IP address.'**
+  String get settings_shareNetworkStatsHint;
 
   /// No description provided for @guide_title.
   ///
