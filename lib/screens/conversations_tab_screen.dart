@@ -3,6 +3,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
+import '../connector/meshcore_protocol.dart';
 import '../l10n/l10n.dart';
 import '../models/contact.dart';
 import '../models/message.dart';
@@ -18,6 +19,45 @@ import '../widgets/quick_switch_bar.dart';
 import '../widgets/sync_progress_overlay.dart';
 import 'channels_screen.dart';
 import 'chat_screen.dart';
+
+/// The last message of a conversation, leaving out repeater CLI traffic.
+Message? lastChatMessage(List<Message> messages) {
+  for (var i = messages.length - 1; i >= 0; i--) {
+    if (!messages[i].isCli) return messages[i];
+  }
+  return null;
+}
+
+/// The contacts the chats list shows: those you have exchanged messages with
+/// (or that have unread ones), newest first. A search also finds people you
+/// haven't messaged yet, after the conversations, so a chat can be started
+/// from here; repeaters, rooms and sensors only ever show once messaged.
+List<Contact> conversationContacts({
+  required Iterable<Contact> contacts,
+  required List<Message> Function(Contact) messagesOf,
+  required int Function(Contact) unreadOf,
+  String search = '',
+}) {
+  final query = search.trim().toLowerCase();
+  final chats = <({Contact contact, DateTime at})>[];
+  final others = <Contact>[];
+  for (final contact in contacts) {
+    if (query.isNotEmpty && !contact.name.toLowerCase().contains(query)) {
+      continue;
+    }
+    final last = lastChatMessage(messagesOf(contact));
+    if (last != null) {
+      chats.add((contact: contact, at: last.timestamp));
+    } else if (unreadOf(contact) > 0) {
+      chats.add((contact: contact, at: contact.lastMessageAt));
+    } else if (query.isNotEmpty && contact.type == advTypeChat) {
+      others.add(contact);
+    }
+  }
+  chats.sort((a, b) => b.at.compareTo(a.at));
+  others.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+  return [for (final chat in chats) chat.contact, ...others];
+}
 
 class ConversationsTabScreen extends StatefulWidget {
   final bool hideBackButton;
@@ -50,14 +90,12 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
           return const SizedBox.shrink();
         }
 
-        final contacts = List<Contact>.from(connector.contacts)
-          ..sort((a, b) => b.lastMessageAt.compareTo(a.lastMessageAt));
-
-        final filtered = _searchText.isEmpty
-            ? contacts
-            : contacts.where((c) {
-                return c.name.toLowerCase().contains(_searchText.toLowerCase());
-              }).toList();
+        final filtered = conversationContacts(
+          contacts: connector.contacts,
+          messagesOf: connector.getMessages,
+          unreadOf: connector.getUnreadCountForContact,
+          search: _searchText,
+        );
 
         final firstUnreadIndex = filtered.indexWhere(
           (c) => connector.getUnreadCountForContact(c) > 0,
@@ -118,40 +156,37 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
               body: Column(
                 children: [
                   Expanded(
-                    child: filtered.isEmpty && _searchText.isNotEmpty
-                        ? _EmptySearch(message: l10n.messages_noMatches)
-                        : filtered.isEmpty
-                        ? _EmptyState(
-                            message: l10n.messages_empty,
-                            hint: l10n.messages_emptyHint,
-                          )
-                        : ListView.builder(
-                            controller: _scrollController,
-                            padding: const EdgeInsets.only(bottom: 88),
-                            itemCount: filtered.length + 1,
-                            itemBuilder: (context, index) {
-                              if (index == 0) {
-                                return _ChannelsEntry(
-                                  unreadCount: totalChannelUnread,
+                    child: ListView.builder(
+                      controller: _scrollController,
+                      padding: const EdgeInsets.only(bottom: 88),
+                      itemCount: filtered.isEmpty ? 2 : filtered.length + 1,
+                      itemBuilder: (context, index) {
+                        if (index == 0) {
+                          return _ChannelsEntry(
+                            unreadCount: totalChannelUnread,
+                          );
+                        }
+                        if (filtered.isEmpty) {
+                          return _searchText.isNotEmpty
+                              ? _EmptySearch(message: l10n.messages_noMatches)
+                              : _EmptyState(
+                                  message: l10n.messages_empty,
+                                  hint: l10n.messages_emptyHint,
                                 );
-                              }
-                              final contact = filtered[index - 1];
-                              final unread = connector.getUnreadCountForContact(
-                                contact,
-                              );
-                              final messages = connector.getMessages(contact);
-                              final lastMsg = messages.isNotEmpty
-                                  ? messages.last
-                                  : null;
-                              return _ConversationTile(
-                                contact: contact,
-                                unreadCount: unread,
-                                lastMessage: lastMsg,
-                                onTap: () =>
-                                    _openChat(context, connector, contact),
-                              );
-                            },
+                        }
+                        final contact = filtered[index - 1];
+                        return _ConversationTile(
+                          contact: contact,
+                          unreadCount: connector.getUnreadCountForContact(
+                            contact,
                           ),
+                          lastMessage: lastChatMessage(
+                            connector.getMessages(contact),
+                          ),
+                          onTap: () => _openChat(context, connector, contact),
+                        );
+                      },
+                    ),
                   ),
                   if (isTab) QuickSwitchBar(current: MainTab.chats),
                 ],
@@ -447,9 +482,11 @@ class _EmptySearch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
+    return Padding(
+      padding: const EdgeInsets.all(32),
       child: Text(
         message,
+        textAlign: TextAlign.center,
         style: TextStyle(
           fontSize: 15,
           color: Theme.of(context).colorScheme.onSurfaceVariant,
