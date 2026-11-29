@@ -15921,4 +15921,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Versturen';
+
+  @override
+  String get chat_retryByFlood => 'probeert flood';
 }

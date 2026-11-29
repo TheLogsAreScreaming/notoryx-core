@@ -15943,4 +15943,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Pošiljaj';
+
+  @override
+  String get chat_retryByFlood => 'poskus s poplavo';
 }

@@ -15997,4 +15997,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Senden';
+
+  @override
+  String get chat_retryByFlood => 'versuche Flood';
 }

@@ -5767,5 +5767,6 @@
   "tak_badTarget": "Vnesite naslov in vrata od 1 do 65535",
   "tak_consentTitle": "Želite pošiljati položaje vozlišč?",
   "tak_consentBody": "Imena in položaji tega radia in slišanih vozlišč bodo vsakih 30 sekund nešifrirano poslani na {target}, dokler tega ne izklopite. Pošiljajte jih le aplikaciji TAK, ki ji zaupate.",
-  "tak_consentAgree": "Pošiljaj"
+  "tak_consentAgree": "Pošiljaj",
+  "chat_retryByFlood": "poskus s poplavo"
 }

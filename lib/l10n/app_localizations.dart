@@ -26372,6 +26372,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get tak_consentAgree;
+
+  /// No description provided for @chat_retryByFlood.
+  ///
+  /// In en, this message translates to:
+  /// **'trying flood'**
+  String get chat_retryByFlood;
 }
 
 class _AppLocalizationsDelegate

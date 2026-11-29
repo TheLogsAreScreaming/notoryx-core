@@ -15266,4 +15266,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tak_consentAgree => '送信';
+
+  @override
+  String get chat_retryByFlood => 'フラッドで再試行中';
 }

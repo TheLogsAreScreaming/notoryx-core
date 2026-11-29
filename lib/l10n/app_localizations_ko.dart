@@ -15279,4 +15279,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tak_consentAgree => '보내기';
+
+  @override
+  String get chat_retryByFlood => '플러드로 시도 중';
 }

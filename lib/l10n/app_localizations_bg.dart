@@ -15952,4 +15952,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Изпращане';
+
+  @override
+  String get chat_retryByFlood => 'опит с наводняване';
 }

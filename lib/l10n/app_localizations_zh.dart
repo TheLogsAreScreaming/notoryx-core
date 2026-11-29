@@ -14987,4 +14987,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tak_consentAgree => '发送';
+
+  @override
+  String get chat_retryByFlood => '尝试泛洪';
 }

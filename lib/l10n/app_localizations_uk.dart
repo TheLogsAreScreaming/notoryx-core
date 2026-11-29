@@ -16001,4 +16001,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Надсилати';
+
+  @override
+  String get chat_retryByFlood => 'пробую розсилку';
 }

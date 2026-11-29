@@ -15999,4 +15999,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Отправлять';
+
+  @override
+  String get chat_retryByFlood => 'пробую рассылку';
 }

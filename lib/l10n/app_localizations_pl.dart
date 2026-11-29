@@ -15995,4 +15995,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Wysyłaj';
+
+  @override
+  String get chat_retryByFlood => 'próba przez flood';
 }
