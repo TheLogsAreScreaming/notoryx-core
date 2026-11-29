@@ -11109,6 +11109,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get a11y_switchCamera => 'Byt kamera';
 
   @override
+  String get a11y_photoLibrary => 'Bildbibliotek';
+
+  @override
   String get a11y_pauseGif => 'Spela upp eller pausa GIF';
 
   @override
@@ -15860,6 +15863,33 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Skicka';
+
+  @override
+  String get chat_deliveredRouted => 'dirigerat';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get coords_showOnMap => 'Visa på kartan';
+
+  @override
+  String get coords_openInMapsApp => 'Öppna i kartappen';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Lägg bara till närliggande noder automatiskt';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Ingen hoppgräns';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => 'Endast direkt (0 hopp)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Upp till $count hopp bort';
+  }
 
   @override
   String get chat_retryByFlood => 'försöker med flood';

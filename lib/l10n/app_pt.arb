@@ -4458,6 +4458,7 @@
   "a11y_showHide": "Mostrar ou ocultar",
   "a11y_flash": "Flash",
   "a11y_switchCamera": "Mudar de câmara",
+  "a11y_photoLibrary": "Biblioteca de fotos",
   "a11y_pauseGif": "Reproduzir ou pausar GIF",
   "a11y_chooseGif": "Escolher este GIF",
   "privacy_title": "Privacidade",
@@ -5768,5 +5769,13 @@
   "tak_consentTitle": "Enviar as posições dos nós?",
   "tak_consentBody": "Os nomes e posições deste rádio e dos nós ouvidos serão enviados, sem cifra, para {target} a cada 30 segundos até desligar. Envie-os só para uma app TAK de confiança.",
   "tak_consentAgree": "Enviar",
+  "chat_deliveredRouted": "roteado",
+  "chat_deliveredFlood": "inundação",
+  "coords_showOnMap": "Mostrar no mapa",
+  "coords_openInMapsApp": "Abrir no app de mapas",
+  "contactsSettings_autoAddMaxHopsTitle": "Adicionar automaticamente só nós próximos",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Sem limite de saltos",
+  "contactsSettings_autoAddMaxHopsDirect": "Só diretos (0 saltos)",
+  "contactsSettings_autoAddMaxHopsValue": "Até {count} saltos",
   "chat_retryByFlood": "tentando inundação"
 }

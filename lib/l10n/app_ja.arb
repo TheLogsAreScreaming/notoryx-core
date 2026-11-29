@@ -4592,6 +4592,7 @@
   "a11y_showHide": "表示または非表示",
   "a11y_flash": "フラッシュ",
   "a11y_switchCamera": "カメラを切り替え",
+  "a11y_photoLibrary": "フォトライブラリ",
   "a11y_pauseGif": "GIFを再生または一時停止",
   "a11y_chooseGif": "このGIFを選択",
   "privacy_title": "プライバシー",
@@ -5902,5 +5903,13 @@
   "tak_consentTitle": "ノードの位置を送信しますか？",
   "tak_consentBody": "この無線機と受信したノードの名前と位置が、オフにするまで30秒ごとに暗号化なしで{target}へ送信されます。信頼できるTAKアプリにのみ送信してください。",
   "tak_consentAgree": "送信",
+  "chat_deliveredRouted": "経路",
+  "chat_deliveredFlood": "フラッド",
+  "coords_showOnMap": "地図に表示",
+  "coords_openInMapsApp": "地図アプリで開く",
+  "contactsSettings_autoAddMaxHopsTitle": "近くのノードのみ自動追加",
+  "contactsSettings_autoAddMaxHopsNoLimit": "ホップ数制限なし",
+  "contactsSettings_autoAddMaxHopsDirect": "直接のみ（0ホップ）",
+  "contactsSettings_autoAddMaxHopsValue": "最大{count}ホップ",
   "chat_retryByFlood": "フラッドで再試行中"
 }

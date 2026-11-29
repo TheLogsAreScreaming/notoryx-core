@@ -1208,14 +1208,27 @@ Uint8List buildSetOtherParamsFrame(
   return writer.toBytes();
 }
 
+/// Highest hop limit the firmware stores for auto-add (wire value 64).
+const int autoAddMaxHopsCeiling = 63;
+
+/// The firmware's auto-add hop byte for [hops]: 0 means no limit, otherwise
+/// the radio adds nodes heard through at most `wire - 1` hops.
+int autoAddMaxHopsToWire(int? hops) =>
+    hops == null ? 0 : hops.clamp(0, autoAddMaxHopsCeiling) + 1;
+
+/// The hop limit in a firmware auto-add hop byte; null means no limit.
+int? autoAddMaxHopsFromWire(int wire) => wire == 0 ? null : wire - 1;
+
 // Build CMD_SET_AUTO_ADD_CONFIG frame
-// Format: [cmd][flags]
+// Format: [cmd][flags][max hops?]; without the last byte the radio keeps
+// its stored hop limit.
 Uint8List buildSetAutoAddConfigFrame({
   required bool autoAddChat,
   required bool autoAddRepeater,
   required bool autoAddRoomServer,
   required bool autoAddSensor,
   required bool overwriteOldest,
+  int? maxHopsWire,
 }) {
   final writer = BufferWriter();
   writer.writeByte(cmdSetAutoAddConfig);
@@ -1226,6 +1239,7 @@ Uint8List buildSetAutoAddConfigFrame({
   if (autoAddSensor) flags |= autoAddSensorFlag;
   if (overwriteOldest) flags |= autoAddOverwriteOldestFlag;
   writer.writeByte(flags);
+  if (maxHopsWire != null) writer.writeByte(maxHopsWire);
   return writer.toBytes();
 }
 

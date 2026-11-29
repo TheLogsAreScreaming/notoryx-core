@@ -11227,6 +11227,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get a11y_switchCamera => 'Changer de caméra';
 
   @override
+  String get a11y_photoLibrary => 'Médiathèque';
+
+  @override
   String get a11y_pauseGif => 'Lire ou mettre en pause le GIF';
 
   @override
@@ -16030,6 +16033,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Envoyer';
+
+  @override
+  String get chat_deliveredRouted => 'routé';
+
+  @override
+  String get chat_deliveredFlood => 'inondation';
+
+  @override
+  String get coords_showOnMap => 'Afficher sur la carte';
+
+  @override
+  String get coords_openInMapsApp => 'Ouvrir dans l\'app de cartes';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Ajouter automatiquement seulement les nœuds proches';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Aucune limite de sauts';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect =>
+      'Directs uniquement (0 saut)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Jusqu\'à $count sauts';
+  }
 
   @override
   String get chat_retryByFlood => 'essai par inondation';

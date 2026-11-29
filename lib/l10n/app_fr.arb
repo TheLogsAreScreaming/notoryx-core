@@ -4592,6 +4592,7 @@
   "a11y_showHide": "Afficher ou masquer",
   "a11y_flash": "Flash",
   "a11y_switchCamera": "Changer de caméra",
+  "a11y_photoLibrary": "Médiathèque",
   "a11y_pauseGif": "Lire ou mettre en pause le GIF",
   "a11y_chooseGif": "Choisir ce GIF",
   "privacy_title": "Confidentialité",
@@ -5902,5 +5903,13 @@
   "tak_consentTitle": "Envoyer les positions des nœuds ?",
   "tak_consentBody": "Les noms et positions de cette radio et des nœuds entendus seront envoyés, non chiffrés, à {target} toutes les 30 secondes jusqu'à désactivation. Envoyez-les uniquement à une application TAK de confiance.",
   "tak_consentAgree": "Envoyer",
+  "chat_deliveredRouted": "routé",
+  "chat_deliveredFlood": "inondation",
+  "coords_showOnMap": "Afficher sur la carte",
+  "coords_openInMapsApp": "Ouvrir dans l'app de cartes",
+  "contactsSettings_autoAddMaxHopsTitle": "Ajouter automatiquement seulement les nœuds proches",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Aucune limite de sauts",
+  "contactsSettings_autoAddMaxHopsDirect": "Directs uniquement (0 saut)",
+  "contactsSettings_autoAddMaxHopsValue": "Jusqu'à {count} sauts",
   "chat_retryByFlood": "essai par inondation"
 }

@@ -6194,6 +6194,7 @@
   "a11y_showHide": "Show or hide",
   "a11y_flash": "Flash",
   "a11y_switchCamera": "Switch camera",
+  "a11y_photoLibrary": "Photo library",
   "a11y_pauseGif": "Play or pause GIF",
   "a11y_chooseGif": "Choose this GIF",
   "privacy_title": "Privacy",
@@ -8534,5 +8535,14 @@
     }
   },
   "tak_consentAgree": "Send",
+  "chat_deliveredRouted": "routed",
+  "chat_deliveredFlood": "flood",
+  "coords_showOnMap": "Show on map",
+  "coords_openInMapsApp": "Open in maps app",
+  "contactsSettings_autoAddMaxHopsTitle": "Only auto-add nearby nodes",
+  "contactsSettings_autoAddMaxHopsNoLimit": "No hop limit",
+  "contactsSettings_autoAddMaxHopsDirect": "Direct only (0 hops)",
+  "contactsSettings_autoAddMaxHopsValue": "Up to {count} hops away",
+  "@contactsSettings_autoAddMaxHopsValue": {"placeholders": {"count": {"type": "int"}}},
   "chat_retryByFlood": "trying flood"
 }

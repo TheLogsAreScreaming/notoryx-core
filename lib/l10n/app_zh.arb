@@ -4463,6 +4463,7 @@
   "a11y_showHide": "显示或隐藏",
   "a11y_flash": "闪光灯",
   "a11y_switchCamera": "切换摄像头",
+  "a11y_photoLibrary": "照片图库",
   "a11y_pauseGif": "播放或暂停 GIF",
   "a11y_chooseGif": "选择此 GIF",
   "privacy_title": "隐私",
@@ -5773,5 +5774,13 @@
   "tak_consentTitle": "发送节点位置？",
   "tak_consentBody": "本无线电和已收到节点的名称与位置将以未加密方式每 30 秒发送到 {target}，直到你关闭此功能。只发送给你信任的 TAK 应用。",
   "tak_consentAgree": "发送",
+  "chat_deliveredRouted": "路由",
+  "chat_deliveredFlood": "泛洪",
+  "coords_showOnMap": "在地图上显示",
+  "coords_openInMapsApp": "在地图应用中打开",
+  "contactsSettings_autoAddMaxHopsTitle": "仅自动添加附近节点",
+  "contactsSettings_autoAddMaxHopsNoLimit": "无跳数限制",
+  "contactsSettings_autoAddMaxHopsDirect": "仅直连（0 跳）",
+  "contactsSettings_autoAddMaxHopsValue": "最多 {count} 跳",
   "chat_retryByFlood": "尝试泛洪"
 }

@@ -10679,6 +10679,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get a11y_switchCamera => '카메라 전환';
 
   @override
+  String get a11y_photoLibrary => '사진 라이브러리';
+
+  @override
   String get a11y_pauseGif => 'GIF 재생 또는 일시정지';
 
   @override
@@ -15279,6 +15282,32 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tak_consentAgree => '보내기';
+
+  @override
+  String get chat_deliveredRouted => '경로';
+
+  @override
+  String get chat_deliveredFlood => '플러드';
+
+  @override
+  String get coords_showOnMap => '지도에 표시';
+
+  @override
+  String get coords_openInMapsApp => '지도 앱에서 열기';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle => '가까운 노드만 자동 추가';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => '홉 제한 없음';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => '직접만 (0홉)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return '최대 $count홉';
+  }
 
   @override
   String get chat_retryByFlood => '플러드로 시도 중';

@@ -10458,6 +10458,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get a11y_switchCamera => '切换摄像头';
 
   @override
+  String get a11y_photoLibrary => '照片图库';
+
+  @override
   String get a11y_pauseGif => '播放或暂停 GIF';
 
   @override
@@ -14987,6 +14990,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tak_consentAgree => '发送';
+
+  @override
+  String get chat_deliveredRouted => '路由';
+
+  @override
+  String get chat_deliveredFlood => '泛洪';
+
+  @override
+  String get coords_showOnMap => '在地图上显示';
+
+  @override
+  String get coords_openInMapsApp => '在地图应用中打开';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle => '仅自动添加附近节点';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => '无跳数限制';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => '仅直连（0 跳）';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return '最多 $count 跳';
+  }
 
   @override
   String get chat_retryByFlood => '尝试泛洪';

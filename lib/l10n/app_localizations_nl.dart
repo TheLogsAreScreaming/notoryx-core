@@ -11150,6 +11150,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get a11y_switchCamera => 'Camera wisselen';
 
   @override
+  String get a11y_photoLibrary => 'Fotobibliotheek';
+
+  @override
   String get a11y_pauseGif => 'GIF afspelen of pauzeren';
 
   @override
@@ -15921,6 +15924,33 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Versturen';
+
+  @override
+  String get chat_deliveredRouted => 'gerouteerd';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get coords_showOnMap => 'Op kaart tonen';
+
+  @override
+  String get coords_openInMapsApp => 'Openen in kaarten-app';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Alleen nabije nodes automatisch toevoegen';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Geen hoplimiet';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => 'Alleen direct (0 hops)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Tot $count hops ver';
+  }
 
   @override
   String get chat_retryByFlood => 'probeert flood';

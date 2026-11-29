@@ -11059,6 +11059,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get a11y_switchCamera => 'Switch camera';
 
   @override
+  String get a11y_photoLibrary => 'Photo library';
+
+  @override
   String get a11y_pauseGif => 'Play or pause GIF';
 
   @override
@@ -15809,6 +15812,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Send';
+
+  @override
+  String get chat_deliveredRouted => 'routed';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get coords_showOnMap => 'Show on map';
+
+  @override
+  String get coords_openInMapsApp => 'Open in maps app';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Only auto-add nearby nodes';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'No hop limit';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect => 'Direct only (0 hops)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'Up to $count hops away';
+  }
 
   @override
   String get chat_retryByFlood => 'trying flood';

@@ -4458,6 +4458,7 @@
   "a11y_showHide": "Tonen of verbergen",
   "a11y_flash": "Flits",
   "a11y_switchCamera": "Camera wisselen",
+  "a11y_photoLibrary": "Fotobibliotheek",
   "a11y_pauseGif": "GIF afspelen of pauzeren",
   "a11y_chooseGif": "Deze GIF kiezen",
   "privacy_title": "Privacy",
@@ -5768,5 +5769,13 @@
   "tak_consentTitle": "Posities van knooppunten versturen?",
   "tak_consentBody": "De namen en posities van deze radio en de gehoorde knooppunten worden onversleuteld elke 30 seconden naar {target} gestuurd tot je dit uitzet. Stuur ze alleen naar een TAK-app die je vertrouwt.",
   "tak_consentAgree": "Versturen",
+  "chat_deliveredRouted": "gerouteerd",
+  "chat_deliveredFlood": "flood",
+  "coords_showOnMap": "Op kaart tonen",
+  "coords_openInMapsApp": "Openen in kaarten-app",
+  "contactsSettings_autoAddMaxHopsTitle": "Alleen nabije nodes automatisch toevoegen",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Geen hoplimiet",
+  "contactsSettings_autoAddMaxHopsDirect": "Alleen direct (0 hops)",
+  "contactsSettings_autoAddMaxHopsValue": "Tot {count} hops ver",
   "chat_retryByFlood": "probeert flood"
 }

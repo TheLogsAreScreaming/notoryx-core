@@ -11231,6 +11231,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get a11y_switchCamera => 'Сменить камеру';
 
   @override
+  String get a11y_photoLibrary => 'Медиатека';
+
+  @override
   String get a11y_pauseGif => 'Запустить или остановить GIF';
 
   @override
@@ -15999,6 +16002,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Отправлять';
+
+  @override
+  String get chat_deliveredRouted => 'по маршруту';
+
+  @override
+  String get chat_deliveredFlood => 'рассылка';
+
+  @override
+  String get coords_showOnMap => 'Показать на карте';
+
+  @override
+  String get coords_openInMapsApp => 'Открыть в приложении карт';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsTitle =>
+      'Автодобавление только близких узлов';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsNoLimit => 'Без ограничения хопов';
+
+  @override
+  String get contactsSettings_autoAddMaxHopsDirect =>
+      'Только напрямую (0 хопов)';
+
+  @override
+  String contactsSettings_autoAddMaxHopsValue(int count) {
+    return 'До $count хопов';
+  }
 
   @override
   String get chat_retryByFlood => 'пробую рассылку';

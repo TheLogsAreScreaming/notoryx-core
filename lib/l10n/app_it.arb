@@ -4592,6 +4592,7 @@
   "a11y_showHide": "Mostra o nascondi",
   "a11y_flash": "Flash",
   "a11y_switchCamera": "Cambia fotocamera",
+  "a11y_photoLibrary": "Libreria foto",
   "a11y_pauseGif": "Riproduci o metti in pausa la GIF",
   "a11y_chooseGif": "Scegli questa GIF",
   "privacy_title": "Privacy",
@@ -5902,5 +5903,13 @@
   "tak_consentTitle": "Inviare le posizioni dei nodi?",
   "tak_consentBody": "Nomi e posizioni di questa radio e dei nodi sentiti verranno inviati, non cifrati, a {target} ogni 30 secondi finché non disattivi. Inviali solo a un'app TAK di cui ti fidi.",
   "tak_consentAgree": "Invia",
+  "chat_deliveredRouted": "instradato",
+  "chat_deliveredFlood": "flood",
+  "coords_showOnMap": "Mostra sulla mappa",
+  "coords_openInMapsApp": "Apri nell'app mappe",
+  "contactsSettings_autoAddMaxHopsTitle": "Aggiungi automaticamente solo nodi vicini",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Nessun limite di hop",
+  "contactsSettings_autoAddMaxHopsDirect": "Solo diretti (0 hop)",
+  "contactsSettings_autoAddMaxHopsValue": "Fino a {count} hop",
   "chat_retryByFlood": "provo il flood"
 }

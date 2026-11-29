@@ -1395,6 +1395,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     autoAddRoomServer = connector.autoAddRoomServers ?? false;
     autoAddSensor = connector.autoAddSensors ?? false;
     overwriteOldest = connector.autoAddOverwriteOldest ?? false;
+    final hopWire = connector.autoAddMaxHopsWire;
+    final hopLimitSupported = hopWire != null;
+    // The slider's last stop means no limit.
+    const noLimitStop = 33;
+    var hopStop = hopWire == null
+        ? noLimitStop
+        : (autoAddMaxHopsFromWire(hopWire) ?? noLimitStop).clamp(
+            0,
+            noLimitStop,
+          );
 
     showDialog(
       context: context,
@@ -1449,6 +1459,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     setDialogState(() => overwriteOldest = value);
                   },
                 ),
+                if (hopLimitSupported) ...[
+                  const Divider(height: 4),
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.contactsSettings_autoAddMaxHopsTitle),
+                    subtitle: Text(
+                      hopStop == noLimitStop
+                          ? l10n.contactsSettings_autoAddMaxHopsNoLimit
+                          : hopStop == 0
+                          ? l10n.contactsSettings_autoAddMaxHopsDirect
+                          : l10n.contactsSettings_autoAddMaxHopsValue(hopStop),
+                    ),
+                  ),
+                  Slider(
+                    value: hopStop.toDouble(),
+                    max: noLimitStop.toDouble(),
+                    divisions: noLimitStop,
+                    onChanged: (value) {
+                      setDialogState(() => hopStop = value.round());
+                    },
+                  ),
+                ],
               ],
             ),
           ),
@@ -1466,6 +1498,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   autoAddRoomServer,
                   autoAddSensor,
                   overwriteOldest,
+                  hopLimitSupported
+                      ? autoAddMaxHopsToWire(
+                          hopStop == noLimitStop ? null : hopStop,
+                        )
+                      : null,
                 );
                 Navigator.pop(context);
               },
@@ -1484,6 +1521,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     bool autoAddRoomServer,
     bool autoAddSensor,
     bool overwriteOldest,
+    int? maxHopsWire,
   ) async {
     final frame = buildSetAutoAddConfigFrame(
       autoAddChat: autoAddChat,
@@ -1491,6 +1529,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       autoAddRoomServer: autoAddRoomServer,
       autoAddSensor: autoAddSensor,
       overwriteOldest: overwriteOldest,
+      maxHopsWire: maxHopsWire,
     );
     await connector.sendFrame(frame);
     await connector.sendFrame(buildGetAutoAddFlagsFrame());

@@ -4496,6 +4496,7 @@
   "a11y_showHide": "Pokaż lub ukryj",
   "a11y_flash": "Lampa",
   "a11y_switchCamera": "Przełącz aparat",
+  "a11y_photoLibrary": "Biblioteka zdjęć",
   "a11y_pauseGif": "Odtwórz lub wstrzymaj GIF",
   "a11y_chooseGif": "Wybierz ten GIF",
   "privacy_title": "Prywatność",
@@ -5806,5 +5807,13 @@
   "tak_consentTitle": "Wysyłać pozycje węzłów?",
   "tak_consentBody": "Nazwy i pozycje tej radiostacji oraz usłyszanych węzłów będą wysyłane bez szyfrowania do {target} co 30 sekund, dopóki tego nie wyłączysz. Wysyłaj je tylko do zaufanej aplikacji TAK.",
   "tak_consentAgree": "Wysyłaj",
+  "chat_deliveredRouted": "trasowany",
+  "chat_deliveredFlood": "flood",
+  "coords_showOnMap": "Pokaż na mapie",
+  "coords_openInMapsApp": "Otwórz w aplikacji map",
+  "contactsSettings_autoAddMaxHopsTitle": "Automatycznie dodawaj tylko pobliskie węzły",
+  "contactsSettings_autoAddMaxHopsNoLimit": "Bez limitu przeskoków",
+  "contactsSettings_autoAddMaxHopsDirect": "Tylko bezpośrednie (0 przeskoków)",
+  "contactsSettings_autoAddMaxHopsValue": "Do {count} przeskoków",
   "chat_retryByFlood": "próba przez flood"
 }
