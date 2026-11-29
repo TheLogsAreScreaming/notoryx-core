@@ -46,9 +46,11 @@ Depending on the features and settings used, the app may request map tiles from 
 
 **Community moderation** is off unless you turn it on (More → Tools → Community moderation). While it is on, the app downloads the moderators' advisory ban list (node IDs and case numbers only) from sentinel-relay.meshmayhem.org every few hours. When you report a node, it sends that node's ID and name, the reason you pick, your optional note and, if you leave it ticked, the one message you reported (at most 280 characters). An appeal sends the case number, your statement and any contact you give. Reports and appeals are read by NOTORYX moderators; your own name, key and location are not sent, but the relay sees your IP address. Turning the feature off deletes the downloaded list and any unsent reports.
 
+**Network stats sharing** is off unless you turn it on (Settings → Share network stats). While it is on, every few minutes the app sends sentinel.meshmayhem.org a summary of what your radio heard: how many packets, the best signal, the most hops and a short scrambled ID for each node whose advert it heard, so a node heard by several people is counted once. The totals are shown on meshmayhem.org. No message text, names, keys or locations are sent, and nothing identifies you or your radio, but the server sees your IP address. It keeps a scrambled form of that address for a day to limit how often one address can send, and the summaries for 30 days. Turning the feature off stops sending and drops anything not yet sent.
+
 ## What NOTORYX Core doesn't do
 
-No account, no analytics, no advertising and no crash reporting. The developers receive nothing unless you send it yourself, for example by attaching an exported log to an issue.
+No account, no advertising, no crash reporting and no analytics about how you use the app. The developers receive nothing unless you turn on one of the sharing features above or send it yourself, for example by attaching an exported log to an issue.
 
 ## Diagnostics and data removal
 
