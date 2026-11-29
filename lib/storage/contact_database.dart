@@ -16,8 +16,9 @@ class ContactDatabase {
   final String _table;
 
   static Future<ContactDatabase> open(String pubKeyHex) async {
-    final scope =
-        pubKeyHex.length > 10 ? pubKeyHex.substring(0, 10) : pubKeyHex;
+    final scope = pubKeyHex.length > 10
+        ? pubKeyHex.substring(0, 10)
+        : pubKeyHex;
     final table = 'contacts_$scope';
     final dir = await getApplicationSupportDirectory();
     final path = p.join(dir.path, 'contacts.db');
@@ -96,8 +97,9 @@ class ContactDatabase {
   /// Copies contacts from the SecurePrefs JSON blob the old ContactStore wrote,
   /// then removes the blob so the migration only runs once.
   Future<void> migrateFromPrefsIfNeeded(String pubKeyHex) async {
-    final scope =
-        pubKeyHex.length > 10 ? pubKeyHex.substring(0, 10) : pubKeyHex;
+    final scope = pubKeyHex.length > 10
+        ? pubKeyHex.substring(0, 10)
+        : pubKeyHex;
     final prefsKey = 'contacts$scope';
     final jsonString = SecurePrefs.getString(prefsKey);
     if (jsonString == null || jsonString.isEmpty) return;
@@ -122,7 +124,10 @@ class ContactDatabase {
         tag: 'ContactDatabase',
       );
     } catch (e) {
-      appLogger.error('Contact prefs migration failed: $e', tag: 'ContactDatabase');
+      appLogger.error(
+        'Contact prefs migration failed: $e',
+        tag: 'ContactDatabase',
+      );
     }
   }
 
@@ -216,7 +221,9 @@ class ContactDatabase {
         decodedPath = Uint8List(0);
       }
       return Contact(
-        publicKey: Uint8List.fromList(base64Decode(json['publicKey'] as String)),
+        publicKey: Uint8List.fromList(
+          base64Decode(json['publicKey'] as String),
+        ),
         name: json['name'] as String? ?? 'Unknown',
         type: json['type'] as int? ?? 0,
         flags: json['flags'] as int? ?? 0,

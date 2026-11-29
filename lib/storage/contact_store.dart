@@ -26,7 +26,10 @@ class ContactStore {
       final db = await _getDb();
       return await db.loadContacts();
     } catch (e) {
-      appLogger.error('Failed to load contacts from db: $e', tag: 'ContactStore');
+      appLogger.error(
+        'Failed to load contacts from db: $e',
+        tag: 'ContactStore',
+      );
       return [];
     }
   }
@@ -45,5 +48,4 @@ class ContactStore {
       appLogger.error('Failed to save contacts to db: $e', tag: 'ContactStore');
     }
   }
-
 }
