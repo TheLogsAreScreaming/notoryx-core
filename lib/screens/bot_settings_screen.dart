@@ -14,11 +14,11 @@ import '../widgets/ember_backdrop.dart';
 
 /// What the newer commands do, shown under their switches.
 String? _commandHint(AppLocalizations t, String command) => switch (command) {
-  '!sun' => t.botCmd_sun,
-  '!moon' => t.botCmd_moon,
-  '!weather' => t.botCmd_weather,
-  '!dice' => t.botCmd_dice,
-  '!trace' => t.botCmd_trace,
+  'sun' => t.botCmd_sun,
+  'moon' => t.botCmd_moon,
+  'weather' => t.botCmd_weather,
+  'dice' => t.botCmd_dice,
+  'trace' => t.botCmd_trace,
   _ => null,
 };
 
@@ -130,7 +130,7 @@ class BotSettingsScreen extends StatelessWidget {
                   controller: trigger,
                   decoration: InputDecoration(
                     labelText: context.l10n.botUi_trigger,
-                    hintText: '!club',
+                    hintText: 'club',
                   ),
                 ),
                 TextField(

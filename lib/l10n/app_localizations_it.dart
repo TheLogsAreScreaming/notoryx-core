@@ -9438,7 +9438,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Meteo attuale alla radio (Open-Meteo). Invia la posizione arrotondata a circa 1 km.';
 
   @override
-  String get botCmd_dice => 'Tira dadi: !dice, !dice 20 o !dice 2d6.';
+  String get botCmd_dice => 'Tira dadi: dice, dice 20 o dice 2d6.';
 
   @override
   String get botCmd_trace =>
@@ -9849,14 +9849,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tools_botHint =>
-      'Risposte automatiche, !comandi e allerte meteo nei canali';
+      'Risposte automatiche, comandi e allerte meteo nei canali';
 
   @override
   String get botChannels_title => 'Canali';
 
   @override
   String get botChannels_hint =>
-      'Il bot risponde ai !comandi anche nei canali attivati, nello stesso canale. Lì non invia mai risposte di assenza.';
+      'Il bot risponde ai comandi anche nei canali attivati, nello stesso canale. Lì non invia mai risposte di assenza.';
 
   @override
   String get botChannels_none => 'Nessun canale su questa radio.';
@@ -12667,7 +12667,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get botUi_commands => 'Comandi';
 
   @override
-  String get botUi_allowWhere => 'Consenti risposte di posizione !where';
+  String get botUi_allowWhere => 'Consenti risposte di posizione where';
 
   @override
   String get botUi_whereHint =>

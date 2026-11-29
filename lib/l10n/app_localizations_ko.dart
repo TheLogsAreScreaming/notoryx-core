@@ -8983,7 +8983,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '무전기 위치의 현재 날씨(Open-Meteo). 약 1km로 반올림한 위치를 보냅니다.';
 
   @override
-  String get botCmd_dice => '주사위 굴리기: !dice, !dice 20, !dice 2d6.';
+  String get botCmd_dice => '주사위 굴리기: dice, dice 20, dice 2d6.';
 
   @override
   String get botCmd_trace => '보낸 사람의 메시지가 거친 리피터를 보여 줍니다.';
@@ -9376,14 +9376,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tools_bot => '봇 모드';
 
   @override
-  String get tools_botHint => '채널 자동 응답, !명령, 기상 경보';
+  String get tools_botHint => '채널 자동 응답, 명령, 기상 경보';
 
   @override
   String get botChannels_title => '채널';
 
   @override
   String get botChannels_hint =>
-      '켠 채널에서도 봇이 해당 채널에서 !명령에 답합니다. 부재 응답은 보내지 않습니다.';
+      '켠 채널에서도 봇이 해당 채널에서 명령에 답합니다. 부재 응답은 보내지 않습니다.';
 
   @override
   String get botChannels_none => '이 무전기에 아직 채널이 없습니다.';
@@ -12093,7 +12093,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get botUi_commands => '명령';
 
   @override
-  String get botUi_allowWhere => '!where 위치 답장 허용';
+  String get botUi_allowWhere => 'where 위치 답장 허용';
 
   @override
   String get botUi_whereHint =>

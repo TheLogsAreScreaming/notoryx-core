@@ -75,18 +75,20 @@ void main() {
           text: text,
           timestamp: now,
           now: now,
-          commandResponses: {'!ping': 'Pong', '!where': 'Here'},
+          commandResponses: {'ping': 'Pong', 'where': 'Here'},
           channel: true,
         );
 
     test('answers commands only: no away replies or keyword rules', () {
       expect(reply(BotEngine(), '!ping'), '${botPrefix}Pong');
+      expect(reply(BotEngine(), 'ping'), '${botPrefix}Pong');
       expect(reply(BotEngine(), 'anyone around?'), isNull);
       expect(reply(BotEngine(), 'hello all'), isNull);
     });
 
     test('never shares the location in a channel', () {
       expect(reply(BotEngine(), '!where'), isNull);
+      expect(reply(BotEngine(), 'where'), isNull);
     });
   });
 

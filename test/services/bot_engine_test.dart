@@ -23,7 +23,7 @@ void main() {
     timestamp: time ?? now,
     now: clock ?? now,
     eligible: eligible,
-    commandResponses: {'!ping': 'Pong', '!where': 'Private location'},
+    commandResponses: {'ping': 'Pong', 'where': 'Private location'},
   );
 
   test('field check-ins never trigger automatic bot replies', () {
@@ -209,12 +209,71 @@ void main() {
       text: text,
       timestamp: now,
       now: now,
-      commandResponses: {'!ping': 'Pong'},
-      argCommands: {'!dice': (args) => 'rolled [$args]'},
+      commandResponses: {'ping': 'Pong'},
+      argCommands: {'dice': (args) => 'rolled [$args]'},
     );
     expect(roll('!dice 2d6'), endsWith('rolled [2d6]'));
     expect(roll('!DICE'), endsWith('rolled []'));
-    expect(roll('!dice 2d6', commands: {'!ping'}), isNull);
+    expect(roll('!dice 2d6', commands: {'ping'}), isNull);
     expect(roll('!ping now'), isNull);
+    expect(roll('dice 2d6'), endsWith('rolled [2d6]'));
+  });
+
+  group('commands without the ! prefix', () {
+    String? say(String text, {BotSettings? settings}) => BotEngine().reply(
+      settings: settings ?? BotSettings(enabled: true),
+      messageId: text,
+      sender: 'alice',
+      text: text,
+      timestamp: now,
+      now: now,
+      commandResponses: {'ping': 'Pong'},
+    );
+
+    test('answer typed plain or the older way', () {
+      expect(say('ping'), '${botPrefix}Pong');
+      expect(say('  PING '), '${botPrefix}Pong');
+      expect(say('!ping'), '${botPrefix}Pong');
+    });
+
+    test('still need the whole message', () {
+      expect(
+        say('ping me later'),
+        '${botPrefix}I\'m away. Your message was received by NOTORYX Core.',
+      );
+      expect(
+        say(
+          'ping me later',
+          settings: BotSettings(enabled: true, awayEnabled: false),
+        ),
+        isNull,
+      );
+    });
+
+    test('a disabled command gets no away reply', () {
+      expect(
+        say('ping', settings: BotSettings(enabled: true, commands: {'info'})),
+        isNull,
+      );
+    });
+
+    test('saved settings from older builds lose the prefix', () {
+      final old = BotSettings.fromJson({
+        'enabled': true,
+        'commands': ['!ping', '!dice'],
+      });
+      expect(old.commands, {'ping', 'dice'});
+    });
+
+    test('custom triggers match with or without the prefix', () {
+      const rule = BotRule(trigger: '!club', response: 'BCS');
+      expect(rule.matches('club', 'x'), isTrue);
+      expect(rule.matches('!CLUB', 'x'), isTrue);
+      expect(rule.matches('club night', 'x'), isFalse);
+    });
+
+    test('built-in names carry no prefix', () {
+      expect(botCommands.where((c) => c.startsWith('!')), isEmpty);
+    });
   });
 }

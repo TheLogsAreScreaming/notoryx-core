@@ -9395,7 +9395,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Aktuálne počasie pri rádiu (Open-Meteo). Posiela polohu zaokrúhlenú na asi 1 km.';
 
   @override
-  String get botCmd_dice => 'Hádže kockami: !dice, !dice 20 alebo !dice 2d6.';
+  String get botCmd_dice => 'Hádže kockami: dice, dice 20 alebo dice 2d6.';
 
   @override
   String get botCmd_trace => 'Vypíše opakovače, cez ktoré prišla správa.';
@@ -9806,14 +9806,14 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tools_botHint =>
-      'Automatické odpovede, !príkazy a výstrahy počasia v kanáloch';
+      'Automatické odpovede, príkazy a výstrahy počasia v kanáloch';
 
   @override
   String get botChannels_title => 'Kanály';
 
   @override
   String get botChannels_hint =>
-      'Bot odpovedá na !príkazy aj v zapnutých kanáloch, v tom istom kanáli. Odpovede o neprítomnosti tam nikdy neposiela.';
+      'Bot odpovedá na príkazy aj v zapnutých kanáloch, v tom istom kanáli. Odpovede o neprítomnosti tam nikdy neposiela.';
 
   @override
   String get botChannels_none => 'Na tomto rádiu zatiaľ nie sú kanály.';
@@ -12617,7 +12617,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get botUi_commands => 'Príkazy';
 
   @override
-  String get botUi_allowWhere => 'Povoliť odpovede polohy !where';
+  String get botUi_allowWhere => 'Povoliť odpovede polohy where';
 
   @override
   String get botUi_whereHint =>
