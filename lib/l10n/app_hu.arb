@@ -5815,5 +5815,8 @@
   "contactsSettings_autoAddMaxHopsNoLimit": "Nincs ugráskorlát",
   "contactsSettings_autoAddMaxHopsDirect": "Csak közvetlen (0 ugrás)",
   "contactsSettings_autoAddMaxHopsValue": "Legfeljebb {count} ugrásnyira",
-  "chat_retryByFlood": "elárasztással próbálja"
+  "chat_retryByFlood": "elárasztással próbálja",
+  "botCmd_signal": "Visszaküldi, milyen jellel (SNR) érkezett az üzenet, és hány ugrással.",
+  "botUi_allowLocation": "where és dist válaszok engedélyezése",
+  "botUi_locationHint": "A where elküldi a rádió hirdetett koordinátáit; a dist megmondja a küldőnek, milyen messze és merre van. Csak közvetlen üzenetben, csatornában soha. A pozíció elavult lehet. Alapból ki van kapcsolva."
 }

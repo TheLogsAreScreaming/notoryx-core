@@ -15893,4 +15893,15 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'försöker med flood';
+
+  @override
+  String get botCmd_signal =>
+      'Svarar med signalen (SNR) meddelandet kom fram med och antal hopp.';
+
+  @override
+  String get botUi_allowLocation => 'Tillåt svar på where och dist';
+
+  @override
+  String get botUi_locationHint =>
+      'where skickar radions annonserade koordinater; dist berättar för avsändaren hur långt bort och åt vilket håll de är. Bara i direktmeddelanden, aldrig i kanaler. Positionen kan vara gammal. Av som standard.';
 }

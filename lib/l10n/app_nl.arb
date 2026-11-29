@@ -5777,5 +5777,8 @@
   "contactsSettings_autoAddMaxHopsNoLimit": "Geen hoplimiet",
   "contactsSettings_autoAddMaxHopsDirect": "Alleen direct (0 hops)",
   "contactsSettings_autoAddMaxHopsValue": "Tot {count} hops ver",
-  "chat_retryByFlood": "probeert flood"
+  "chat_retryByFlood": "probeert flood",
+  "botCmd_signal": "Antwoordt met het signaal (SNR) waarmee het bericht binnenkwam en het aantal hops.",
+  "botUi_allowLocation": "where- en dist-antwoorden toestaan",
+  "botUi_locationHint": "where stuurt de geadverteerde coördinaten van de radio; dist vertelt de afzender hoe ver weg en welke kant op die is. Alleen in directe berichten, nooit in kanalen. De positie kan verouderd zijn. Standaard uit."
 }

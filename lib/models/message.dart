@@ -30,6 +30,9 @@ class Message {
   final int? tripTimeMs;
   final int? pathLength;
   final Uint8List pathBytes;
+
+  /// SNR (dB) the radio heard the last hop at; not stored.
+  final double? snr;
   final Map<String, List<String?>> reactions;
   final Map<String, MessageStatus> reactionStatuses;
   final Uint8List fourByteRoomContactKey;
@@ -54,6 +57,7 @@ class Message {
     this.deliveredAt,
     this.tripTimeMs,
     this.pathLength,
+    this.snr,
     Uint8List? pathBytes,
     Uint8List? fourByteRoomContactKey,
     Map<String, List<String?>>? reactions,
@@ -77,6 +81,7 @@ class Message {
     DateTime? deliveredAt,
     int? tripTimeMs,
     int? pathLength,
+    double? snr,
     Uint8List? pathBytes,
     bool? isCli,
     Object? originalText = _unset,
@@ -116,6 +121,7 @@ class Message {
       deliveredAt: deliveredAt ?? this.deliveredAt,
       tripTimeMs: tripTimeMs ?? this.tripTimeMs,
       pathLength: pathLength ?? this.pathLength,
+      snr: snr ?? this.snr,
       pathBytes: pathBytes ?? this.pathBytes,
       reactions: reactions ?? this.reactions,
       reactionStatuses: reactionStatuses ?? this.reactionStatuses,

@@ -5777,5 +5777,8 @@
   "contactsSettings_autoAddMaxHopsNoLimit": "Без ограничение на скоковете",
   "contactsSettings_autoAddMaxHopsDirect": "Само директни (0 скока)",
   "contactsSettings_autoAddMaxHopsValue": "До {count} скока",
-  "chat_retryByFlood": "опит с наводняване"
+  "chat_retryByFlood": "опит с наводняване",
+  "botCmd_signal": "Отговаря със сигнала (SNR), с който е пристигнало съобщението, и броя скокове.",
+  "botUi_allowLocation": "Разреши отговори where и dist",
+  "botUi_locationHint": "where изпраща обявените координати на радиото; dist казва на подателя колко далеч и в каква посока е. Само в лични съобщения, никога в канали. Позицията може да е стара. Изключено по подразбиране."
 }

@@ -26432,6 +26432,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'trying flood'**
   String get chat_retryByFlood;
+
+  /// No description provided for @botCmd_signal.
+  ///
+  /// In en, this message translates to:
+  /// **'Replies with the signal (SNR) the message arrived at and its hop count.'**
+  String get botCmd_signal;
+
+  /// No description provided for @botUi_allowLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow where and dist replies'**
+  String get botUi_allowLocation;
+
+  /// No description provided for @botUi_locationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'where sends the radio’s advertised coordinates; dist tells the sender how far away and which way they are. Direct messages only, never in channels. The position may be stale. Off by default.'**
+  String get botUi_locationHint;
 }
 
 class _AppLocalizationsDelegate

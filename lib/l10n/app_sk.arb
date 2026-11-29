@@ -5777,5 +5777,8 @@
   "contactsSettings_autoAddMaxHopsNoLimit": "Bez limitu skokov",
   "contactsSettings_autoAddMaxHopsDirect": "Iba priame (0 skokov)",
   "contactsSettings_autoAddMaxHopsValue": "Do {count} skokov",
-  "chat_retryByFlood": "skúša záplavu"
+  "chat_retryByFlood": "skúša záplavu",
+  "botCmd_signal": "Odpovie signálom (SNR), s ktorým správa prišla, a počtom skokov.",
+  "botUi_allowLocation": "Povoliť odpovede where a dist",
+  "botUi_locationHint": "where pošle ohlásené súradnice rádia; dist povie odosielateľovi, ako ďaleko a ktorým smerom je. Len v priamych správach, nikdy v kanáloch. Poloha môže byť zastaraná. Predvolene vypnuté."
 }

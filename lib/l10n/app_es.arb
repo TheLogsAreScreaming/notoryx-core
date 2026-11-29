@@ -5911,5 +5911,8 @@
   "contactsSettings_autoAddMaxHopsNoLimit": "Sin límite de saltos",
   "contactsSettings_autoAddMaxHopsDirect": "Solo directos (0 saltos)",
   "contactsSettings_autoAddMaxHopsValue": "Hasta {count} saltos",
-  "chat_retryByFlood": "probando inundación"
+  "chat_retryByFlood": "probando inundación",
+  "botCmd_signal": "Responde con la señal (SNR) con la que llegó el mensaje y el número de saltos.",
+  "botUi_allowLocation": "Permitir respuestas where y dist",
+  "botUi_locationHint": "where envía las coordenadas anunciadas de la radio; dist le dice al remitente a qué distancia y en qué dirección está. Solo en mensajes directos, nunca en canales. La posición puede estar desactualizada. Desactivado por defecto."
 }

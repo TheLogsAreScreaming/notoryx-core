@@ -83,6 +83,9 @@ class ChannelMessage {
   final ChannelSignature signature;
   final Uint8List? signerKey;
 
+  /// SNR (dB) the radio heard the last hop at; not stored.
+  final double? snr;
+
   /// The region the post was scoped to by its sender, when it was: the
   /// region's name, or [unknownRegion] for a region this app can't name.
   final String? region;
@@ -126,6 +129,7 @@ class ChannelMessage {
     MessageSource? source,
     this.signature = ChannelSignature.none,
     this.signerKey,
+    this.snr,
     this.region,
     this.filterReason,
     this.filterDetail,
@@ -165,6 +169,7 @@ class ChannelMessage {
     MessageSource? source,
     ChannelSignature? signature,
     Uint8List? signerKey,
+    double? snr,
     String? region,
     String? filterReason,
     String? filterDetail,
@@ -210,6 +215,7 @@ class ChannelMessage {
               : (viaMqtt ? MessageSource.mqtt : MessageSource.radio)),
       signature: signature ?? this.signature,
       signerKey: signerKey ?? this.signerKey,
+      snr: snr ?? this.snr,
       region: region ?? this.region,
       filterReason: clearFilter ? null : (filterReason ?? this.filterReason),
       filterDetail: clearFilter ? null : (filterDetail ?? this.filterDetail),
@@ -233,8 +239,9 @@ class ChannelMessage {
       int? packetPathHashWidth;
       Uint8List pathBytes = Uint8List(0);
       int channelIdx;
+      double? snr;
       if (code == respCodeChannelMsgRecvV3) {
-        reader.skipBytes(1); // Skip SNR
+        snr = reader.readInt8() / 4;
         final flags = reader.readByte();
         final hasPath = (flags & 0x01) != 0;
         reader.skipBytes(1); // Skip reserved byte
@@ -294,6 +301,7 @@ class ChannelMessage {
         pathHashWidth: packetPathHashWidth,
         pathBytes: pathBytes,
         channelIndex: channelIdx,
+        snr: snr,
       );
     } catch (e) {
       appLogger.error('Error parsing channel message frame: $e');

@@ -15948,4 +15948,15 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'skúša záplavu';
+
+  @override
+  String get botCmd_signal =>
+      'Odpovie signálom (SNR), s ktorým správa prišla, a počtom skokov.';
+
+  @override
+  String get botUi_allowLocation => 'Povoliť odpovede where a dist';
+
+  @override
+  String get botUi_locationHint =>
+      'where pošle ohlásené súradnice rádia; dist povie odosielateľovi, ako ďaleko a ktorým smerom je. Len v priamych správach, nikdy v kanáloch. Poloha môže byť zastaraná. Predvolene vypnuté.';
 }

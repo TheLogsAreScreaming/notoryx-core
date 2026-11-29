@@ -16020,4 +16020,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'provo il flood';
+
+  @override
+  String get botCmd_signal =>
+      'Risponde con il segnale (SNR) con cui è arrivato il messaggio e il numero di hop.';
+
+  @override
+  String get botUi_allowLocation => 'Consenti risposte where e dist';
+
+  @override
+  String get botUi_locationHint =>
+      'where invia le coordinate annunciate della radio; dist dice al mittente quanto è lontano e in che direzione. Solo messaggi diretti, mai nei canali. La posizione può essere vecchia. Disattivato per impostazione predefinita.';
 }

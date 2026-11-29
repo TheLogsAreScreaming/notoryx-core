@@ -15986,4 +15986,15 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'опит с наводняване';
+
+  @override
+  String get botCmd_signal =>
+      'Отговаря със сигнала (SNR), с който е пристигнало съобщението, и броя скокове.';
+
+  @override
+  String get botUi_allowLocation => 'Разреши отговори where и dist';
+
+  @override
+  String get botUi_locationHint =>
+      'where изпраща обявените координати на радиото; dist казва на подателя колко далеч и в каква посока е. Само в лични съобщения, никога в канали. Позицията може да е стара. Изключено по подразбиране.';
 }

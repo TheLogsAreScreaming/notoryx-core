@@ -5757,5 +5757,8 @@
   "contactsSettings_autoAddMaxHopsNoLimit": "Без обмеження стрибків",
   "contactsSettings_autoAddMaxHopsDirect": "Лише напряму (0 стрибків)",
   "contactsSettings_autoAddMaxHopsValue": "До {count} стрибків",
-  "chat_retryByFlood": "пробую розсилку"
+  "chat_retryByFlood": "пробую розсилку",
+  "botCmd_signal": "Відповідає рівнем сигналу (SNR), з яким прийшло повідомлення, і кількістю стрибків.",
+  "botUi_allowLocation": "Дозволити відповіді where і dist",
+  "botUi_locationHint": "where надсилає оголошені координати радіо; dist повідомляє відправнику відстань і напрямок. Лише в особистих повідомленнях, ніколи в каналах. Позиція може бути застарілою. Типово вимкнено."
 }

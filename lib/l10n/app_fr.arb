@@ -5911,5 +5911,8 @@
   "contactsSettings_autoAddMaxHopsNoLimit": "Aucune limite de sauts",
   "contactsSettings_autoAddMaxHopsDirect": "Directs uniquement (0 saut)",
   "contactsSettings_autoAddMaxHopsValue": "Jusqu'à {count} sauts",
-  "chat_retryByFlood": "essai par inondation"
+  "chat_retryByFlood": "essai par inondation",
+  "botCmd_signal": "Répond avec le signal (SNR) de réception du message et le nombre de sauts.",
+  "botUi_allowLocation": "Autoriser les réponses where et dist",
+  "botUi_locationHint": "where envoie les coordonnées annoncées de la radio ; dist indique à l'expéditeur à quelle distance et dans quelle direction il se trouve. Messages directs seulement, jamais dans les canaux. La position peut être ancienne. Désactivé par défaut."
 }

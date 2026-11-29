@@ -15019,4 +15019,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => '尝试泛洪';
+
+  @override
+  String get botCmd_signal => '回复消息到达时的信号（SNR）和跳数。';
+
+  @override
+  String get botUi_allowLocation => '允许 where 和 dist 回复';
+
+  @override
+  String get botUi_locationHint =>
+      'where 发送电台广播的坐标；dist 告诉发送者距离和方向。仅限私信，从不在频道中。位置可能过时。默认关闭。';
 }

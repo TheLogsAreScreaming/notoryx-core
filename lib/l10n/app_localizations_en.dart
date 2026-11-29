@@ -15842,4 +15842,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'trying flood';
+
+  @override
+  String get botCmd_signal =>
+      'Replies with the signal (SNR) the message arrived at and its hop count.';
+
+  @override
+  String get botUi_allowLocation => 'Allow where and dist replies';
+
+  @override
+  String get botUi_locationHint =>
+      'where sends the radio’s advertised coordinates; dist tells the sender how far away and which way they are. Direct messages only, never in channels. The position may be stale. Off by default.';
 }
