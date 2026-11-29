@@ -11170,6 +11170,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get a11y_switchCamera => 'Смени камерата';
 
   @override
+  String get a11y_photoLibrary => 'Фотобиблиотека';
+
+  @override
   String get a11y_pauseGif => 'Пусни или спри GIF';
 
   @override
@@ -15952,6 +15955,18 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Изпращане';
+
+  @override
+  String get chat_deliveredRouted => 'по маршрут';
+
+  @override
+  String get chat_deliveredFlood => 'наводняване';
+
+  @override
+  String get coords_showOnMap => 'Покажи на картата';
+
+  @override
+  String get coords_openInMapsApp => 'Отвори в приложение за карти';
 
   @override
   String get contactsSettings_autoAddMaxHopsTitle =>

@@ -11109,6 +11109,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get a11y_switchCamera => 'Byt kamera';
 
   @override
+  String get a11y_photoLibrary => 'Bildbibliotek';
+
+  @override
   String get a11y_pauseGif => 'Spela upp eller pausa GIF';
 
   @override
@@ -15860,6 +15863,18 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Skicka';
+
+  @override
+  String get chat_deliveredRouted => 'dirigerat';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get coords_showOnMap => 'Visa på kartan';
+
+  @override
+  String get coords_openInMapsApp => 'Öppna i kartappen';
 
   @override
   String get contactsSettings_autoAddMaxHopsTitle =>

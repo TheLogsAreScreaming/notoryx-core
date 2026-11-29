@@ -11206,6 +11206,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get a11y_switchCamera => 'Cambia fotocamera';
 
   @override
+  String get a11y_photoLibrary => 'Libreria foto';
+
+  @override
   String get a11y_pauseGif => 'Riproduci o metti in pausa la GIF';
 
   @override
@@ -15987,6 +15990,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Invia';
+
+  @override
+  String get chat_deliveredRouted => 'instradato';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get coords_showOnMap => 'Mostra sulla mappa';
+
+  @override
+  String get coords_openInMapsApp => 'Apri nell\'app mappe';
 
   @override
   String get contactsSettings_autoAddMaxHopsTitle =>

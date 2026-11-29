@@ -11165,6 +11165,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get a11y_switchCamera => 'Prepnúť kameru';
 
   @override
+  String get a11y_photoLibrary => 'Fotoknižnica';
+
+  @override
   String get a11y_pauseGif => 'Prehrať alebo pozastaviť GIF';
 
   @override
@@ -15915,6 +15918,18 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Posielať';
+
+  @override
+  String get chat_deliveredRouted => 'smerované';
+
+  @override
+  String get chat_deliveredFlood => 'záplava';
+
+  @override
+  String get coords_showOnMap => 'Zobraziť na mape';
+
+  @override
+  String get coords_openInMapsApp => 'Otvoriť v aplikácii máp';
 
   @override
   String get contactsSettings_autoAddMaxHopsTitle =>

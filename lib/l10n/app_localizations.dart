@@ -18493,6 +18493,12 @@ abstract class AppLocalizations {
   /// **'Switch camera'**
   String get a11y_switchCamera;
 
+  /// No description provided for @a11y_photoLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo library'**
+  String get a11y_photoLibrary;
+
   /// No description provided for @a11y_pauseGif.
   ///
   /// In en, this message translates to:
@@ -26372,6 +26378,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get tak_consentAgree;
+
+  /// No description provided for @chat_deliveredRouted.
+  ///
+  /// In en, this message translates to:
+  /// **'routed'**
+  String get chat_deliveredRouted;
+
+  /// No description provided for @chat_deliveredFlood.
+  ///
+  /// In en, this message translates to:
+  /// **'flood'**
+  String get chat_deliveredFlood;
+
+  /// No description provided for @coords_showOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on map'**
+  String get coords_showOnMap;
+
+  /// No description provided for @coords_openInMapsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in maps app'**
+  String get coords_openInMapsApp;
 
   /// No description provided for @contactsSettings_autoAddMaxHopsTitle.
   ///

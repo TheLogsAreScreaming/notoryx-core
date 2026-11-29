@@ -11226,6 +11226,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get a11y_switchCamera => 'Змінити камеру';
 
   @override
+  String get a11y_photoLibrary => 'Медіатека';
+
+  @override
   String get a11y_pauseGif => 'Запустити або зупинити GIF';
 
   @override
@@ -16001,6 +16004,18 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Надсилати';
+
+  @override
+  String get chat_deliveredRouted => 'за маршрутом';
+
+  @override
+  String get chat_deliveredFlood => 'флуд';
+
+  @override
+  String get coords_showOnMap => 'Показати на мапі';
+
+  @override
+  String get coords_openInMapsApp => 'Відкрити в застосунку мап';
 
   @override
   String get contactsSettings_autoAddMaxHopsTitle =>

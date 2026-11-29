@@ -10666,6 +10666,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get a11y_switchCamera => 'カメラを切り替え';
 
   @override
+  String get a11y_photoLibrary => 'フォトライブラリ';
+
+  @override
   String get a11y_pauseGif => 'GIFを再生または一時停止';
 
   @override
@@ -15266,6 +15269,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tak_consentAgree => '送信';
+
+  @override
+  String get chat_deliveredRouted => '経路';
+
+  @override
+  String get chat_deliveredFlood => 'フラッド';
+
+  @override
+  String get coords_showOnMap => '地図に表示';
+
+  @override
+  String get coords_openInMapsApp => '地図アプリで開く';
 
   @override
   String get contactsSettings_autoAddMaxHopsTitle => '近くのノードのみ自動追加';

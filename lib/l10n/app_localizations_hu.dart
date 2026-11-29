@@ -11172,6 +11172,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get a11y_switchCamera => 'Kameraváltás';
 
   @override
+  String get a11y_photoLibrary => 'Képkönyvtár';
+
+  @override
   String get a11y_pauseGif => 'GIF lejátszása vagy szüneteltetése';
 
   @override
@@ -15937,6 +15940,18 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tak_consentAgree => 'Küldés';
+
+  @override
+  String get chat_deliveredRouted => 'útvonalon';
+
+  @override
+  String get chat_deliveredFlood => 'elárasztás';
+
+  @override
+  String get coords_showOnMap => 'Megjelenítés a térképen';
+
+  @override
+  String get coords_openInMapsApp => 'Megnyitás térképalkalmazásban';
 
   @override
   String get contactsSettings_autoAddMaxHopsTitle =>
