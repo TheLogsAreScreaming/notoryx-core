@@ -16033,4 +16033,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'пробую рассылку';
+
+  @override
+  String get botCmd_signal =>
+      'Отвечает уровнем сигнала (SNR), с которым пришло сообщение, и числом хопов.';
+
+  @override
+  String get botUi_allowLocation => 'Разрешить ответы where и dist';
+
+  @override
+  String get botUi_locationHint =>
+      'where отправляет объявленные координаты радио; dist сообщает отправителю расстояние и направление. Только в личных сообщениях, никогда в каналах. Позиция может быть устаревшей. По умолчанию выключено.';
 }

@@ -5777,5 +5777,8 @@
   "contactsSettings_autoAddMaxHopsNoLimit": "Brez omejitve skokov",
   "contactsSettings_autoAddMaxHopsDirect": "Samo neposredno (0 skokov)",
   "contactsSettings_autoAddMaxHopsValue": "Do {count} skokov",
-  "chat_retryByFlood": "poskus s poplavo"
+  "chat_retryByFlood": "poskus s poplavo",
+  "botCmd_signal": "Odgovori s signalom (SNR), s katerim je sporočilo prispelo, in številom skokov.",
+  "botUi_allowLocation": "Dovoli odgovora where in dist",
+  "botUi_locationHint": "where pošlje oglašene koordinate radia; dist pošiljatelju pove, kako daleč in v kateri smeri je. Samo v neposrednih sporočilih, nikoli v kanalih. Položaj je lahko zastarel. Privzeto izklopljeno."
 }

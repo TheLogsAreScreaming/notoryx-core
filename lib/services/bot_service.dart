@@ -10,6 +10,7 @@ import '../models/bot_replies.dart';
 import '../models/bot_settings.dart';
 import '../models/channel.dart';
 import '../models/channel_message.dart';
+import '../models/contact.dart';
 import '../models/message.dart';
 import '../storage/prefs_manager.dart';
 import 'bot_engine.dart';
@@ -112,11 +113,13 @@ class BotService extends ChangeNotifier {
   Map<String, String> _responses(
     Uint8List pathBytes,
     int? pathLength,
-    WeatherNow? weatherNow,
-  ) {
+    WeatherNow? weatherNow, {
+    double? snr,
+    Contact? sender,
+  }) {
     final commands = [
       ..._settings.commands,
-      if (_settings.shareLocation) 'where',
+      if (_settings.shareLocation) ...botLocationCommands,
       ..._settings.rules
           .where((r) => r.enabled && !r.contains)
           .map((r) => r.trigger),
@@ -157,6 +160,18 @@ class BotService extends ChangeNotifier {
           weatherNow?.reply(DateTime.now()) ??
           'Weather unavailable: needs the radio\u2019s GPS and phone internet.',
       'trace': traceReply(pathBytes, pathLength),
+      'signal': signalReply(snr, pathLength),
+      if (_settings.shareLocation)
+        'dist': !hasLocation
+            ? 'My radio has no position to measure from.'
+            : sender == null || !sender.hasLocation
+            ? 'I don\u2019t have your position. Send an advert with your location first.'
+            : distReply(
+                latitude,
+                longitude,
+                sender.latitude!,
+                sender.longitude!,
+              ),
       if (_settings.shareLocation)
         'where': hasLocation
             ? 'Radio advertised location (may be stale): ${latitude.toStringAsFixed(5)}, ${longitude.toStringAsFixed(5)}'
@@ -189,6 +204,8 @@ class BotService extends ChangeNotifier {
         message.pathBytes,
         message.pathLength,
         weatherNow,
+        snr: message.snr,
+        sender: contact,
       ),
       argCommands: {
         'dice': (args) =>
@@ -238,9 +255,11 @@ class BotService extends ChangeNotifier {
     // Channel posts carry only a name; use the matching contact's key when
     // there is one, so allowed contacts and cooldowns work as in DMs.
     String sender = 'channel:${message.senderName}';
+    Contact? senderContact;
     for (final c in connector.contacts) {
       if (c.type == advTypeChat && c.name == message.senderName) {
         sender = c.publicKeyHex;
+        senderContact = c;
       }
     }
     final radioKey = connector.selfPublicKeyHex;
@@ -261,6 +280,8 @@ class BotService extends ChangeNotifier {
         message.pathBytes,
         message.pathLength,
         weatherNow,
+        snr: message.snr,
+        sender: senderContact,
       ),
       argCommands: {
         'dice': (args) =>

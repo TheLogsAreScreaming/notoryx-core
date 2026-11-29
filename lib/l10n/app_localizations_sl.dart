@@ -15977,4 +15977,15 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'poskus s poplavo';
+
+  @override
+  String get botCmd_signal =>
+      'Odgovori s signalom (SNR), s katerim je sporočilo prispelo, in številom skokov.';
+
+  @override
+  String get botUi_allowLocation => 'Dovoli odgovora where in dist';
+
+  @override
+  String get botUi_locationHint =>
+      'where pošlje oglašene koordinate radia; dist pošiljatelju pove, kako daleč in v kateri smeri je. Samo v neposrednih sporočilih, nikoli v kanalih. Položaj je lahko zastarel. Privzeto izklopljeno.';
 }

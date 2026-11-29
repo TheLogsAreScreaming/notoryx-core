@@ -16030,4 +16030,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'versuche Flood';
+
+  @override
+  String get botCmd_signal =>
+      'Antwortet mit dem Signal (SNR), mit dem die Nachricht ankam, und der Hop-Anzahl.';
+
+  @override
+  String get botUi_allowLocation => 'where- und dist-Antworten erlauben';
+
+  @override
+  String get botUi_locationHint =>
+      'where sendet die gemeldeten Koordinaten des Funkgeräts; dist sagt dem Absender, wie weit entfernt und in welcher Richtung er ist. Nur in Direktnachrichten, nie in Kanälen. Die Position kann veraltet sein. Standardmäßig aus.';
 }

@@ -19,6 +19,7 @@ String? _commandHint(AppLocalizations t, String command) => switch (command) {
   'weather' => t.botCmd_weather,
   'dice' => t.botCmd_dice,
   'trace' => t.botCmd_trace,
+  'signal' => t.botCmd_signal,
   _ => null,
 };
 
@@ -361,8 +362,8 @@ class BotSettingsScreen extends StatelessWidget {
                   },
                 ),
               SwitchListTile(
-                title: Text(context.l10n.botUi_allowWhere),
-                subtitle: Text(context.l10n.botUi_whereHint),
+                title: Text(context.l10n.botUi_allowLocation),
+                subtitle: Text(context.l10n.botUi_locationHint),
                 value: settings.shareLocation,
                 onChanged: (value) =>
                     _save(context, settings.copyWith(shareLocation: value)),

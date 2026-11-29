@@ -15954,4 +15954,15 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'probeert flood';
+
+  @override
+  String get botCmd_signal =>
+      'Antwoordt met het signaal (SNR) waarmee het bericht binnenkwam en het aantal hops.';
+
+  @override
+  String get botUi_allowLocation => 'where- en dist-antwoorden toestaan';
+
+  @override
+  String get botUi_locationHint =>
+      'where stuurt de geadverteerde coördinaten van de radio; dist vertelt de afzender hoe ver weg en welke kant op die is. Alleen in directe berichten, nooit in kanalen. De positie kan verouderd zijn. Standaard uit.';
 }

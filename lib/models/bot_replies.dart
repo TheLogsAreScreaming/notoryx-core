@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import '../helpers/path_helper.dart';
 import 'sky.dart';
 
-/// Rolls dice for `!dice`: no argument is one six-sided die; `2d6`, `d20`
+/// Rolls dice for `dice`: no argument is one six-sided die; `2d6`, `d20`
 /// or `20` pick the count and sides. Null when the argument doesn't parse
 /// or asks for more than 10 dice or fewer than 2 / more than 1000 sides.
 String? rollDice(String args, math.Random random) {
@@ -26,7 +26,7 @@ String? rollDice(String args, math.Random random) {
   return 'Rolled ${count}d$sides: ${rolls.join(' + ')} = $total';
 }
 
-/// How a direct message reached this radio, for `!trace`: "direct" or the
+/// How a direct message reached this radio, for `trace`: "direct" or the
 /// repeater IDs along the way, last repeater nearest this radio.
 String traceReply(List<int> pathBytes, int? pathLength) {
   if (pathBytes.isEmpty) {
@@ -77,7 +77,7 @@ String hopEmoji(int? pathLength) {
   return digits[hops - 1];
 }
 
-/// `!ping` reply: hop count emoji and the hop count.
+/// `ping` reply: hop count emoji and the hop count.
 String pingReply(int? pathLength) {
   final emoji = hopEmoji(pathLength);
   final hops = pingHops(pathLength);
@@ -85,7 +85,43 @@ String pingReply(int? pathLength) {
   return '$emoji $hops hop${hops == 1 ? '' : 's'}.';
 }
 
-/// `!moon` reply: phase name and how much of the disc is lit.
+/// `signal` reply: the SNR the last hop arrived at and the hop count.
+/// [snr] is null on radio firmware that doesn't report it.
+String signalReply(double? snr, int? pathLength) {
+  final hops = pingHops(pathLength);
+  final route = hops == 0 ? 'direct' : '$hops hop${hops == 1 ? '' : 's'}';
+  if (snr == null) return '📶 Signal not reported by my radio; $route.';
+  return '📶 SNR ${snr.toStringAsFixed(1)} dB on the last hop; $route.';
+}
+
+const _compass = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+
+/// `dist` reply: how far the sender's advertised position is from this
+/// radio's, and which way, in miles and kilometres.
+String distReply(double myLat, double myLon, double theirLat, double theirLon) {
+  const earthKm = 6371.0;
+  double rad(double d) => d * math.pi / 180;
+  final dLat = rad(theirLat - myLat);
+  final dLon = rad(theirLon - myLon);
+  final a =
+      math.pow(math.sin(dLat / 2), 2) +
+      math.cos(rad(myLat)) *
+          math.cos(rad(theirLat)) *
+          math.pow(math.sin(dLon / 2), 2);
+  final km = 2 * earthKm * math.asin(math.min(1, math.sqrt(a)));
+  final y = math.sin(dLon) * math.cos(rad(theirLat));
+  final x =
+      math.cos(rad(myLat)) * math.sin(rad(theirLat)) -
+      math.sin(rad(myLat)) * math.cos(rad(theirLat)) * math.cos(dLon);
+  final bearing = (math.atan2(y, x) * 180 / math.pi + 360) % 360;
+  final dir = _compass[((bearing + 22.5) ~/ 45) % 8];
+  final miles = km * 0.621371;
+  String fmt(double v) => v < 10 ? v.toStringAsFixed(1) : v.round().toString();
+  if (km < 0.05) return '📍 You are right next to me.';
+  return '📍 You are ${fmt(miles)} mi (${fmt(km)} km) $dir of me.';
+}
+
+/// `moon` reply: phase name and how much of the disc is lit.
 String moonReply(DateTime now) {
   final moon = moonPhase(now);
   final name = moon.name;
@@ -93,7 +129,7 @@ String moonReply(DateTime now) {
       '${(moon.illumination * 100).round()}% lit.';
 }
 
-/// Current conditions from Open-Meteo, as the `!weather` reply shows them.
+/// Current conditions from Open-Meteo, as the `weather` reply shows them.
 class WeatherNow {
   final double temperatureC;
   final int weatherCode;

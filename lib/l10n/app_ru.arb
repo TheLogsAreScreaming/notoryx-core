@@ -5080,5 +5080,8 @@
   "contactsSettings_autoAddMaxHopsNoLimit": "Без ограничения хопов",
   "contactsSettings_autoAddMaxHopsDirect": "Только напрямую (0 хопов)",
   "contactsSettings_autoAddMaxHopsValue": "До {count} хопов",
-  "chat_retryByFlood": "пробую рассылку"
+  "chat_retryByFlood": "пробую рассылку",
+  "botCmd_signal": "Отвечает уровнем сигнала (SNR), с которым пришло сообщение, и числом хопов.",
+  "botUi_allowLocation": "Разрешить ответы where и dist",
+  "botUi_locationHint": "where отправляет объявленные координаты радио; dist сообщает отправителю расстояние и направление. Только в личных сообщениях, никогда в каналах. Позиция может быть устаревшей. По умолчанию выключено."
 }

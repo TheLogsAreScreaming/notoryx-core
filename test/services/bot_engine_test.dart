@@ -262,7 +262,7 @@ void main() {
         'enabled': true,
         'commands': ['!ping', '!dice'],
       });
-      expect(old.commands, {'ping', 'dice'});
+      expect(old.commands, {'ping', 'dice', 'signal'});
     });
 
     test('custom triggers match with or without the prefix', () {

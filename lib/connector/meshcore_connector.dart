@@ -4387,11 +4387,9 @@ class MeshCoreConnector extends ChangeNotifier {
 
       // Companion radio layout:
       // [code][snr?][res?][res?][prefix x6][path_len][txt_type][timestamp x4][extra?][text...]
-      // double snr = 0;
+      double? snr;
       if (code == respCodeContactMsgRecvV3) {
-        // Older firmware layout with SNR as a signed byte after the code
-        // snr = reader.readInt8().toDouble() * 4; // SNR in dB, scaled by 4
-        reader.skipBytes(1); // Skip SNR byte
+        snr = reader.readInt8() / 4; // signed, in quarter dB
         reader.skipBytes(2); // Skip reserved bytes
       }
 
@@ -4467,6 +4465,7 @@ class MeshCoreConnector extends ChangeNotifier {
         status: MessageStatus.delivered,
         pathLength: pathLength == 0xFF ? -1 : (pathLength & 0x3F),
         pathBytes: Uint8List(0),
+        snr: snr,
         fourByteRoomContactKey: roomAuthorPrefix,
       );
     } catch (e) {

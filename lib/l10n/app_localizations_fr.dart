@@ -16064,4 +16064,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'essai par inondation';
+
+  @override
+  String get botCmd_signal =>
+      'Répond avec le signal (SNR) de réception du message et le nombre de sauts.';
+
+  @override
+  String get botUi_allowLocation => 'Autoriser les réponses where et dist';
+
+  @override
+  String get botUi_locationHint =>
+      'where envoie les coordonnées annoncées de la radio ; dist indique à l\'expéditeur à quelle distance et dans quelle direction il se trouve. Messages directs seulement, jamais dans les canaux. La position peut être ancienne. Désactivé par défaut.';
 }

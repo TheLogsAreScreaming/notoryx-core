@@ -21,7 +21,29 @@ const botCommands = <String>[
   'weather',
   'dice',
   'trace',
+  'signal',
 ];
+
+/// Commands that give away this radio's position; answered only when
+/// [BotSettings.shareLocation] is on, and never in a channel.
+const botLocationCommands = <String>{'where', 'dist'};
+
+/// The commands builds before `signal` knew; any built-in command not in a
+/// saved list it was saved without starts switched on.
+const _commandsBeforeSignal = <String>{
+  'ping',
+  'status',
+  'battery',
+  'help',
+  'info',
+  'checkin',
+  'repeater',
+  'sun',
+  'moon',
+  'weather',
+  'dice',
+  'trace',
+};
 
 /// [text] as a command name: trimmed, lower case, without a leading `!`.
 /// Commands work typed plain ("ping") or the older way ("!ping").
@@ -152,6 +174,7 @@ class BotSettings {
     'cooldownSeconds': cooldownSeconds,
     'repliesPerMinute': repliesPerMinute,
     'commands': commands.toList(),
+    'knownCommands': botCommands,
     'rules': rules.map((r) => r.toJson()).toList(),
     'allowedSenders': allowedSenders.toList(),
     'channels': channels.toList(),
@@ -168,10 +191,7 @@ class BotSettings {
     checkIn: json['checkIn'] as String? ?? 'No check-in status configured.',
     cooldownSeconds: (json['cooldownSeconds'] as int? ?? 300).clamp(60, 3600),
     repliesPerMinute: (json['repliesPerMinute'] as int? ?? 3).clamp(1, 6),
-    commands: (json['commands'] as List?)
-        ?.cast<String>()
-        .map(normalizeBotCommand)
-        .toSet(),
+    commands: _savedCommands(json),
     rules: (json['rules'] as List? ?? [])
         .map((r) => BotRule.fromJson(Map<String, dynamic>.from(r as Map)))
         .toList(),
@@ -180,6 +200,20 @@ class BotSettings {
         .toSet(),
     channels: (json['channels'] as List? ?? []).cast<String>().toSet(),
   );
+}
+
+/// Saved command choices, without the old `!` prefix, plus any built-in
+/// command added since they were saved (switched on by default).
+Set<String>? _savedCommands(Map<String, dynamic> json) {
+  final saved = (json['commands'] as List?)
+      ?.cast<String>()
+      .map(normalizeBotCommand)
+      .toSet();
+  if (saved == null) return null;
+  final known =
+      (json['knownCommands'] as List?)?.cast<String>().toSet() ??
+      _commandsBeforeSignal;
+  return {...saved, ...botCommands.where((c) => !known.contains(c))};
 }
 
 /// Keep automated replies comfortably below MeshCore's text payload limit.

@@ -16029,4 +16029,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'próba przez flood';
+
+  @override
+  String get botCmd_signal =>
+      'Odpowiada sygnałem (SNR), z jakim dotarła wiadomość, i liczbą przeskoków.';
+
+  @override
+  String get botUi_allowLocation => 'Zezwól na odpowiedzi where i dist';
+
+  @override
+  String get botUi_locationHint =>
+      'where wysyła ogłaszane współrzędne radia; dist mówi nadawcy, jak daleko i w jakim kierunku jest. Tylko w wiadomościach bezpośrednich, nigdy na kanałach. Pozycja może być nieaktualna. Domyślnie wyłączone.';
 }

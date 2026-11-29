@@ -15971,4 +15971,15 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'elárasztással próbálja';
+
+  @override
+  String get botCmd_signal =>
+      'Visszaküldi, milyen jellel (SNR) érkezett az üzenet, és hány ugrással.';
+
+  @override
+  String get botUi_allowLocation => 'where és dist válaszok engedélyezése';
+
+  @override
+  String get botUi_locationHint =>
+      'A where elküldi a rádió hirdetett koordinátáit; a dist megmondja a küldőnek, milyen messze és merre van. Csak közvetlen üzenetben, csatornában soha. A pozíció elavult lehet. Alapból ki van kapcsolva.';
 }

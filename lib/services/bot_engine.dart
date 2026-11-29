@@ -56,7 +56,9 @@ class BotEngine {
     final words = command.split(RegExp(r'\s+'));
     String? response;
     if (settings.commands.contains(command) ||
-        (command == 'where' && settings.shareLocation && !channel)) {
+        (botLocationCommands.contains(command) &&
+            settings.shareLocation &&
+            !channel)) {
       response = commandResponses[command];
     }
     // Commands that take an argument, like "dice 2d6", match on the first
@@ -83,7 +85,7 @@ class BotEngine {
         !text.trimLeft().startsWith('!') &&
         !botCommands.contains(command) &&
         !argCommands.containsKey(words.first) &&
-        command != 'where' &&
+        !botLocationCommands.contains(command) &&
         settings.awayEnabled) {
       response = settings.awayMessage;
     }

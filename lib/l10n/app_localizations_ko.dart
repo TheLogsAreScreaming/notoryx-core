@@ -15311,4 +15311,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => '플러드로 시도 중';
+
+  @override
+  String get botCmd_signal => '메시지가 도착한 신호(SNR)와 홉 수로 답장합니다.';
+
+  @override
+  String get botUi_allowLocation => 'where 및 dist 답장 허용';
+
+  @override
+  String get botUi_locationHint =>
+      'where는 무전기가 알린 좌표를 보내고, dist는 보낸 사람에게 거리와 방향을 알려줍니다. 다이렉트 메시지에서만, 채널에서는 안 됩니다. 위치가 오래되었을 수 있습니다. 기본값은 꺼짐.';
 }

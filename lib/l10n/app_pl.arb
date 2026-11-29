@@ -5815,5 +5815,8 @@
   "contactsSettings_autoAddMaxHopsNoLimit": "Bez limitu przeskoków",
   "contactsSettings_autoAddMaxHopsDirect": "Tylko bezpośrednie (0 przeskoków)",
   "contactsSettings_autoAddMaxHopsValue": "Do {count} przeskoków",
-  "chat_retryByFlood": "próba przez flood"
+  "chat_retryByFlood": "próba przez flood",
+  "botCmd_signal": "Odpowiada sygnałem (SNR), z jakim dotarła wiadomość, i liczbą przeskoków.",
+  "botUi_allowLocation": "Zezwól na odpowiedzi where i dist",
+  "botUi_locationHint": "where wysyła ogłaszane współrzędne radia; dist mówi nadawcy, jak daleko i w jakim kierunku jest. Tylko w wiadomościach bezpośrednich, nigdy na kanałach. Pozycja może być nieaktualna. Domyślnie wyłączone."
 }

@@ -15298,4 +15298,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get chat_retryByFlood => 'フラッドで再試行中';
+
+  @override
+  String get botCmd_signal => 'メッセージが届いた信号（SNR）とホップ数を返信します。';
+
+  @override
+  String get botUi_allowLocation => 'where と dist の返信を許可';
+
+  @override
+  String get botUi_locationHint =>
+      'where は無線機が広告した座標を送り、dist は送信者に距離と方角を伝えます。ダイレクトメッセージのみで、チャンネルでは使えません。位置が古い場合があります。既定でオフ。';
 }
