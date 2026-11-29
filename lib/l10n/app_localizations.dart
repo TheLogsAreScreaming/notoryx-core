@@ -2851,7 +2851,7 @@ abstract class AppLocalizations {
   /// No description provided for @channels_title.
   ///
   /// In en, this message translates to:
-  /// **'Chats & Channels'**
+  /// **'Channels'**
   String get channels_title;
 
   /// No description provided for @channels_noChannelsConfigured.

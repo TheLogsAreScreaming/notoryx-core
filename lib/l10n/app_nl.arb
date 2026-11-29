@@ -346,7 +346,7 @@
       }
     }
   },
-  "channels_title": "Kanaal",
+  "channels_title": "Kanalen",
   "channels_noChannelsConfigured": "Geen kanalen geconfigureerd",
   "channels_addPublicChannel": "Maak Open Kanaal",
   "channels_searchChannels": "Zoek kanalen...",
