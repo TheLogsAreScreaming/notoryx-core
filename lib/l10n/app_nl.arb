@@ -5776,5 +5776,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Alleen nabije nodes automatisch toevoegen",
   "contactsSettings_autoAddMaxHopsNoLimit": "Geen hoplimiet",
   "contactsSettings_autoAddMaxHopsDirect": "Alleen direct (0 hops)",
-  "contactsSettings_autoAddMaxHopsValue": "Tot {count} hops ver"
+  "contactsSettings_autoAddMaxHopsValue": "Tot {count} hops ver",
+  "chat_retryByFlood": "probeert flood"
 }

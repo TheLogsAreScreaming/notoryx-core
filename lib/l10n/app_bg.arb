@@ -5776,5 +5776,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Автоматично добавяй само близки възли",
   "contactsSettings_autoAddMaxHopsNoLimit": "Без ограничение на скоковете",
   "contactsSettings_autoAddMaxHopsDirect": "Само директни (0 скока)",
-  "contactsSettings_autoAddMaxHopsValue": "До {count} скока"
+  "contactsSettings_autoAddMaxHopsValue": "До {count} скока",
+  "chat_retryByFlood": "опит с наводняване"
 }

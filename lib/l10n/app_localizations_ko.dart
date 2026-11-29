@@ -15308,4 +15308,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String contactsSettings_autoAddMaxHopsValue(int count) {
     return '최대 $count홉';
   }
+
+  @override
+  String get chat_retryByFlood => '플러드로 시도 중';
 }

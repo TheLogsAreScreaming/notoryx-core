@@ -5776,5 +5776,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Adicionar automaticamente só nós próximos",
   "contactsSettings_autoAddMaxHopsNoLimit": "Sem limite de saltos",
   "contactsSettings_autoAddMaxHopsDirect": "Só diretos (0 saltos)",
-  "contactsSettings_autoAddMaxHopsValue": "Até {count} saltos"
+  "contactsSettings_autoAddMaxHopsValue": "Até {count} saltos",
+  "chat_retryByFlood": "tentando inundação"
 }

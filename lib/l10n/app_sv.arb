@@ -5776,5 +5776,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Lägg bara till närliggande noder automatiskt",
   "contactsSettings_autoAddMaxHopsNoLimit": "Ingen hoppgräns",
   "contactsSettings_autoAddMaxHopsDirect": "Endast direkt (0 hopp)",
-  "contactsSettings_autoAddMaxHopsValue": "Upp till {count} hopp bort"
+  "contactsSettings_autoAddMaxHopsValue": "Upp till {count} hopp bort",
+  "chat_retryByFlood": "försöker med flood"
 }

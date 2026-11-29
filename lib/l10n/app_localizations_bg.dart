@@ -15983,4 +15983,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String contactsSettings_autoAddMaxHopsValue(int count) {
     return 'До $count скока';
   }
+
+  @override
+  String get chat_retryByFlood => 'опит с наводняване';
 }

@@ -5756,5 +5756,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Автододавання лише близьких вузлів",
   "contactsSettings_autoAddMaxHopsNoLimit": "Без обмеження стрибків",
   "contactsSettings_autoAddMaxHopsDirect": "Лише напряму (0 стрибків)",
-  "contactsSettings_autoAddMaxHopsValue": "До {count} стрибків"
+  "contactsSettings_autoAddMaxHopsValue": "До {count} стрибків",
+  "chat_retryByFlood": "пробую розсилку"
 }

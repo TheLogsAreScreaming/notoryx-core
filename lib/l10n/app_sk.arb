@@ -5776,5 +5776,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Automaticky pridávať iba blízke uzly",
   "contactsSettings_autoAddMaxHopsNoLimit": "Bez limitu skokov",
   "contactsSettings_autoAddMaxHopsDirect": "Iba priame (0 skokov)",
-  "contactsSettings_autoAddMaxHopsValue": "Do {count} skokov"
+  "contactsSettings_autoAddMaxHopsValue": "Do {count} skokov",
+  "chat_retryByFlood": "skúša záplavu"
 }

@@ -5776,5 +5776,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Samodejno dodaj samo bližnja vozlišča",
   "contactsSettings_autoAddMaxHopsNoLimit": "Brez omejitve skokov",
   "contactsSettings_autoAddMaxHopsDirect": "Samo neposredno (0 skokov)",
-  "contactsSettings_autoAddMaxHopsValue": "Do {count} skokov"
+  "contactsSettings_autoAddMaxHopsValue": "Do {count} skokov",
+  "chat_retryByFlood": "poskus s poplavo"
 }

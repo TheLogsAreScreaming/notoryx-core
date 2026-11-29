@@ -5910,5 +5910,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Ajouter automatiquement seulement les nœuds proches",
   "contactsSettings_autoAddMaxHopsNoLimit": "Aucune limite de sauts",
   "contactsSettings_autoAddMaxHopsDirect": "Directs uniquement (0 saut)",
-  "contactsSettings_autoAddMaxHopsValue": "Jusqu'à {count} sauts"
+  "contactsSettings_autoAddMaxHopsValue": "Jusqu'à {count} sauts",
+  "chat_retryByFlood": "essai par inondation"
 }

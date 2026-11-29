@@ -5814,5 +5814,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Csak a közeli csomópontok automatikus hozzáadása",
   "contactsSettings_autoAddMaxHopsNoLimit": "Nincs ugráskorlát",
   "contactsSettings_autoAddMaxHopsDirect": "Csak közvetlen (0 ugrás)",
-  "contactsSettings_autoAddMaxHopsValue": "Legfeljebb {count} ugrásnyira"
+  "contactsSettings_autoAddMaxHopsValue": "Legfeljebb {count} ugrásnyira",
+  "chat_retryByFlood": "elárasztással próbálja"
 }

@@ -15968,4 +15968,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String contactsSettings_autoAddMaxHopsValue(int count) {
     return 'Legfeljebb $count ugrásnyira';
   }
+
+  @override
+  String get chat_retryByFlood => 'elárasztással próbálja';
 }

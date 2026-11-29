@@ -5814,5 +5814,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Automatycznie dodawaj tylko pobliskie węzły",
   "contactsSettings_autoAddMaxHopsNoLimit": "Bez limitu przeskoków",
   "contactsSettings_autoAddMaxHopsDirect": "Tylko bezpośrednie (0 przeskoków)",
-  "contactsSettings_autoAddMaxHopsValue": "Do {count} przeskoków"
+  "contactsSettings_autoAddMaxHopsValue": "Do {count} przeskoków",
+  "chat_retryByFlood": "próba przez flood"
 }

@@ -5910,5 +5910,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "近くのノードのみ自動追加",
   "contactsSettings_autoAddMaxHopsNoLimit": "ホップ数制限なし",
   "contactsSettings_autoAddMaxHopsDirect": "直接のみ（0ホップ）",
-  "contactsSettings_autoAddMaxHopsValue": "最大{count}ホップ"
+  "contactsSettings_autoAddMaxHopsValue": "最大{count}ホップ",
+  "chat_retryByFlood": "フラッドで再試行中"
 }

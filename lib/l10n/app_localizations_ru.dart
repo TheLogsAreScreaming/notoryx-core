@@ -16030,4 +16030,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String contactsSettings_autoAddMaxHopsValue(int count) {
     return 'До $count хопов';
   }
+
+  @override
+  String get chat_retryByFlood => 'пробую рассылку';
 }

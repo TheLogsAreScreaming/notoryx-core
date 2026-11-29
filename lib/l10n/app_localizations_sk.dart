@@ -15945,4 +15945,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String contactsSettings_autoAddMaxHopsValue(int count) {
     return 'Do $count skokov';
   }
+
+  @override
+  String get chat_retryByFlood => 'skúša záplavu';
 }

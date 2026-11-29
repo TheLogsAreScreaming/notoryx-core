@@ -5910,5 +5910,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Nur nahe Knoten automatisch hinzufügen",
   "contactsSettings_autoAddMaxHopsNoLimit": "Kein Hop-Limit",
   "contactsSettings_autoAddMaxHopsDirect": "Nur direkt (0 Hops)",
-  "contactsSettings_autoAddMaxHopsValue": "Bis zu {count} Hops entfernt"
+  "contactsSettings_autoAddMaxHopsValue": "Bis zu {count} Hops entfernt",
+  "chat_retryByFlood": "versuche Flood"
 }

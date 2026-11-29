@@ -5910,5 +5910,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "가까운 노드만 자동 추가",
   "contactsSettings_autoAddMaxHopsNoLimit": "홉 제한 없음",
   "contactsSettings_autoAddMaxHopsDirect": "직접만 (0홉)",
-  "contactsSettings_autoAddMaxHopsValue": "최대 {count}홉"
+  "contactsSettings_autoAddMaxHopsValue": "최대 {count}홉",
+  "chat_retryByFlood": "플러드로 시도 중"
 }

@@ -5781,5 +5781,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "仅自动添加附近节点",
   "contactsSettings_autoAddMaxHopsNoLimit": "无跳数限制",
   "contactsSettings_autoAddMaxHopsDirect": "仅直连（0 跳）",
-  "contactsSettings_autoAddMaxHopsValue": "最多 {count} 跳"
+  "contactsSettings_autoAddMaxHopsValue": "最多 {count} 跳",
+  "chat_retryByFlood": "尝试泛洪"
 }

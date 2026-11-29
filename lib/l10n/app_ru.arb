@@ -5079,5 +5079,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Автодобавление только близких узлов",
   "contactsSettings_autoAddMaxHopsNoLimit": "Без ограничения хопов",
   "contactsSettings_autoAddMaxHopsDirect": "Только напрямую (0 хопов)",
-  "contactsSettings_autoAddMaxHopsValue": "До {count} хопов"
+  "contactsSettings_autoAddMaxHopsValue": "До {count} хопов",
+  "chat_retryByFlood": "пробую рассылку"
 }

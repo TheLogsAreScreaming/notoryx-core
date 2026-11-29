@@ -5910,5 +5910,6 @@
   "contactsSettings_autoAddMaxHopsTitle": "Aggiungi automaticamente solo nodi vicini",
   "contactsSettings_autoAddMaxHopsNoLimit": "Nessun limite di hop",
   "contactsSettings_autoAddMaxHopsDirect": "Solo diretti (0 hop)",
-  "contactsSettings_autoAddMaxHopsValue": "Fino a {count} hop"
+  "contactsSettings_autoAddMaxHopsValue": "Fino a {count} hop",
+  "chat_retryByFlood": "provo il flood"
 }

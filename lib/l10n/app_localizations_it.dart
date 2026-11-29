@@ -16017,4 +16017,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String contactsSettings_autoAddMaxHopsValue(int count) {
     return 'Fino a $count hop';
   }
+
+  @override
+  String get chat_retryByFlood => 'provo il flood';
 }

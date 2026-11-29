@@ -15016,4 +15016,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String contactsSettings_autoAddMaxHopsValue(int count) {
     return '最多 $count 跳';
   }
+
+  @override
+  String get chat_retryByFlood => '尝试泛洪';
 }

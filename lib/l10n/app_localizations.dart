@@ -26426,6 +26426,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Up to {count} hops away'**
   String contactsSettings_autoAddMaxHopsValue(int count);
+
+  /// No description provided for @chat_retryByFlood.
+  ///
+  /// In en, this message translates to:
+  /// **'trying flood'**
+  String get chat_retryByFlood;
 }
 
 class _AppLocalizationsDelegate

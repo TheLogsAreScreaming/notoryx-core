@@ -8543,5 +8543,6 @@
   "contactsSettings_autoAddMaxHopsNoLimit": "No hop limit",
   "contactsSettings_autoAddMaxHopsDirect": "Direct only (0 hops)",
   "contactsSettings_autoAddMaxHopsValue": "Up to {count} hops away",
-  "@contactsSettings_autoAddMaxHopsValue": {"placeholders": {"count": {"type": "int"}}}
+  "@contactsSettings_autoAddMaxHopsValue": {"placeholders": {"count": {"type": "int"}}},
+  "chat_retryByFlood": "trying flood"
 }

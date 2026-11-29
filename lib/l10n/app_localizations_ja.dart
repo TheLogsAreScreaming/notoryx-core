@@ -15295,4 +15295,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String contactsSettings_autoAddMaxHopsValue(int count) {
     return '最大$countホップ';
   }
+
+  @override
+  String get chat_retryByFlood => 'フラッドで再試行中';
 }
