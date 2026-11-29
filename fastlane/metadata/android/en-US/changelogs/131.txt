@@ -1,0 +1,7 @@
+• Delivered DMs say whether they went routed or by flood, next to the delivery time
+• A retry that falls back to flood says "trying flood" instead of looking stuck
+• GPS coordinates in messages are tappable: show on map, open in maps app, copy or share
+• Trace map legs are coloured by signal quality
+• Auto-add can be limited to nearby nodes by hop count (firmware with hop limit)
+• Contact colours: 16 to pick from
+• QR codes can be scanned from a photo
