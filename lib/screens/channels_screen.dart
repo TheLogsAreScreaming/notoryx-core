@@ -27,7 +27,6 @@ import '../widgets/mesh_ui.dart';
 import '../widgets/qr_code_display.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../widgets/instrument.dart';
-import '../widgets/glass_chat_card.dart';
 import '../widgets/tactical_glass_panel.dart';
 import '../helpers/gif_helper.dart';
 import '../helpers/snack_bar_builder.dart';
@@ -36,7 +35,6 @@ import '../widgets/quick_switch_bar.dart';
 import 'channel_chat_screen.dart';
 import '../helpers/join_channel.dart';
 import '../services/channel_discovery_service.dart';
-import 'chat_screen.dart';
 import 'channel_directory_screen.dart';
 import 'bookmarks_screen.dart';
 import 'message_search_screen.dart';
@@ -326,7 +324,6 @@ class _ChannelsScreenState extends State<ChannelsScreen>
                         ? ReorderableListView.builder(
                             padding: const EdgeInsets.only(bottom: 88),
                             buildDefaultDragHandles: false,
-                            footer: _DirectChats(connector: connector),
                             itemCount: filteredChannels.length,
                             onReorderItem: (oldIndex, newIndex) {
                               final reordered = List<Channel>.from(
@@ -355,15 +352,8 @@ class _ChannelsScreenState extends State<ChannelsScreen>
                           )
                         : ListView.builder(
                             padding: const EdgeInsets.only(bottom: 88),
-                            // Direct chats follow the channels, but not while
-                            // searching channels.
-                            itemCount:
-                                filteredChannels.length +
-                                (viewState.channelsSearchText.isEmpty ? 1 : 0),
+                            itemCount: filteredChannels.length,
                             itemBuilder: (context, index) {
-                              if (index == filteredChannels.length) {
-                                return _DirectChats(connector: connector);
-                              }
                               final channel = filteredChannels[index];
                               return _buildChannelTile(
                                 context,
@@ -2154,96 +2144,6 @@ class _ChannelsScreenState extends State<ChannelsScreen>
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Contacts you have a conversation with, newest first, under the channels:
-/// one list for everything you read.
-class _DirectChats extends StatelessWidget {
-  const _DirectChats({required this.connector});
-
-  final MeshCoreConnector connector;
-
-  static String _clock(DateTime t) {
-    final local = t.toLocal();
-    final now = DateTime.now();
-    if (local.year == now.year &&
-        local.month == now.month &&
-        local.day == now.day) {
-      return '${local.hour.toString().padLeft(2, '0')}:'
-          '${local.minute.toString().padLeft(2, '0')}';
-    }
-    return '${local.month}/${local.day}';
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final chats = [
-      for (final c in connector.contacts)
-        if (connector.getMessages(c).isNotEmpty)
-          (contact: c, last: connector.getMessages(c).last),
-    ]..sort((a, b) => b.last.timestamp.compareTo(a.last.timestamp));
-    if (chats.isEmpty) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        InstrumentLabel(context.l10n.messages_filterDirect),
-        for (final chat in chats.take(30))
-          () {
-            final unread = connector.getUnreadCountForContact(chat.contact);
-            final hops = chat.contact.pathLength;
-            return GlassChatCard(
-              unreadCount: unread,
-              child: InstrumentRow(
-                divider: false,
-                key: ValueKey('direct_${chat.contact.publicKeyHex}'),
-                title: chat.contact.name,
-                subtitle: chat.last.text,
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => ChatScreen(
-                        contact: chat.contact,
-                        initialUnreadCount: unread,
-                      ),
-                    ),
-                  );
-                },
-                trailing: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      _clock(chat.last.timestamp),
-                      style: MeshTheme.mono(
-                        fontSize: 12,
-                        color: MeshPalette.ink3,
-                      ),
-                    ),
-                    Text(
-                      unread > 0
-                          ? '$unread'
-                          : hops < 0
-                          ? ''
-                          : hops == 0
-                          ? 'direct'
-                          : '$hops hop${hops == 1 ? '' : 's'}',
-                      style: MeshTheme.mono(
-                        fontSize: 12,
-                        fontWeight: unread > 0 ? FontWeight.w700 : null,
-                        color: unread > 0
-                            ? MeshPalette.accent
-                            : MeshPalette.ink4,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          }(),
-      ],
     );
   }
 }

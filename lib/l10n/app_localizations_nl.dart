@@ -1546,7 +1546,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get contact_teleEnvSubtitle => 'Delen van omgevingsensordata toestaan';
 
   @override
-  String get channels_title => 'Kanaal';
+  String get channels_title => 'Kanalen';
 
   @override
   String get channels_noChannelsConfigured => 'Geen kanalen geconfigureerd';

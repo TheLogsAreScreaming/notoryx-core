@@ -1531,7 +1531,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contact_teleEnvSubtitle => 'Allow sharing environment sensor data';
 
   @override
-  String get channels_title => 'Chats & Channels';
+  String get channels_title => 'Channels';
 
   @override
   String get channels_noChannelsConfigured => 'No channels configured';
