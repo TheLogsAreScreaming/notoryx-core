@@ -7,6 +7,8 @@ class ContactStore {
   set setPublicKeyHex(String value) =>
       publicKeyHex = value.length > 10 ? value.substring(0, 10) : '';
 
+  String get keyFor => 'contacts$publicKeyHex';
+
   ContactDatabase? _db;
 
   Future<ContactDatabase> _getDb() async {
