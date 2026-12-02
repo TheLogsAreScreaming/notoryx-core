@@ -1641,6 +1641,20 @@ class _ChatScreenState extends State<ChatScreen> {
                   context.read<MeshCoreConnector>().stopRetrying(message);
                 },
               ),
+            if (message.isOutgoing &&
+                !message.isCli &&
+                message.status == MessageStatus.sent)
+              ListTile(
+                key: const ValueKey('message-cancel-sending'),
+                leading: const Icon(Icons.cancel_outlined),
+                title: Text(context.l10n.common_cancel),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  context
+                      .read<MeshCoreConnector>()
+                      .cancelRetryingMessage(message.messageId);
+                },
+              ),
             if (message.isOutgoing && message.status == MessageStatus.failed)
               ListTile(
                 leading: const Icon(Icons.refresh),
