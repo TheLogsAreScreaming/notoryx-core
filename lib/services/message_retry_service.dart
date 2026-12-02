@@ -546,6 +546,20 @@ class MessageRetryService extends ChangeNotifier {
     _cleanupMessage(messageId);
   }
 
+  /// Cancels a pending or in-flight message, marking it failed immediately
+  /// and stopping all retries. Returns true if the message was found.
+  bool cancelMessage(String messageId) {
+    final message = _pendingMessages[messageId];
+    if (message == null) return false;
+    _timeoutTimers[messageId]?.cancel();
+    final cancelled = message.copyWith(status: MessageStatus.failed);
+    _pendingMessages[messageId] = cancelled;
+    _config?.updateMessage(cancelled);
+    notifyListeners();
+    _cleanupMessage(messageId);
+    return true;
+  }
+
   void _cleanupMessage(String messageId) {
     _moveAckHashesToHistory(messageId);
     _ackHashToMessageId.removeWhere(
