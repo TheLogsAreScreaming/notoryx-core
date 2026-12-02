@@ -7,7 +7,7 @@
 # Settings → CI/CD → Variables.
 
 default:
-  image: ghcr.io/cirruslabs/flutter:stable
+  image: ghcr.io/cirruslabs/flutter:3.47.6
 
 variables:
   FLUTTER_VERSION: "3.47.6"
