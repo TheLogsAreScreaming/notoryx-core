@@ -543,6 +543,9 @@ class MeshCoreConnector extends ChangeNotifier {
     return disconnect();
   }
 
+  bool cancelRetryingMessage(String messageId) =>
+      _retryService?.cancelMessage(messageId) ?? false;
+
   /// Replaces the platform BLE link steps (connect, MTU, discovery, notify)
   /// in tests, so connection bookkeeping can run without a radio.
   @visibleForTesting
