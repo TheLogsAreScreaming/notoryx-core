@@ -1587,9 +1587,8 @@ class _ChatScreenState extends State<ChatScreen> {
               onTap: () {
                 Navigator.pop(sheetContext);
                 _copyMessageText(
-                  ChannelMessage.parseReplyMention(
-                        message.text,
-                      )?.actualMessage ??
+                  ChannelMessage.parseReplyMention(message.text)
+                          ?.actualMessage ??
                       message.text,
                 );
               },
@@ -1650,9 +1649,9 @@ class _ChatScreenState extends State<ChatScreen> {
                 title: Text(context.l10n.common_cancel),
                 onTap: () {
                   Navigator.pop(sheetContext);
-                  context
-                      .read<MeshCoreConnector>()
-                      .cancelRetryingMessage(message.messageId);
+                  context.read<MeshCoreConnector>().cancelRetryingMessage(
+                    message.messageId,
+                  );
                 },
               ),
             if (message.isOutgoing && message.status == MessageStatus.failed)

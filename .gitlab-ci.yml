@@ -1,0 +1,73 @@
+# GitLab CI for NOTORYX Core
+# Mirrors the GitHub Actions workflows: flutter_dart.yml (validate) and
+# build-apk.yml (build). The APK artifact is debug-signed; re-sign with
+# ~/Documents/Bastion\ signing/sign-android.sh before publishing.
+#
+# Required CI/CD variable: GIPHY_API_KEY (masked) — set in
+# Settings → CI/CD → Variables.
+#
+# Flutter 3.47.6 is not available as a pre-built Cirrus Labs Docker image;
+# the validate job clones Flutter from GitHub at that tag.
+# The build job uses the Cirrus Labs stable image for its Android SDK and
+# upgrades Flutter in-place to 3.47.6.
+
+variables:
+  FLUTTER_VERSION: "3.47.6"
+
+stages:
+  - validate
+  - build
+
+# ── Analyze, format-check, and test ────────────────────────────────────────
+flutter-dart:
+  image: ubuntu:24.04
+  stage: validate
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq git curl xz-utils unzip libglu1-mesa
+    - git clone https://github.com/flutter/flutter.git --depth 1 --branch ${FLUTTER_VERSION} /opt/flutter
+    - export PATH="$PATH:/opt/flutter/bin"
+    - flutter pub get
+  script:
+    - flutter analyze --fatal-warnings
+    - dart format --output=none .
+    - flutter test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+
+# ── Android ARM64 APK build ─────────────────────────────────────────────────
+# Runs only on dev and release/* branches (not on MRs) to keep MR pipelines fast.
+# Uses the Cirrus Labs stable image for its pre-installed Android SDK;
+# Flutter is upgraded in-place to match the project's required version.
+android-apk:
+  image: ghcr.io/cirruslabs/flutter:stable
+  stage: build
+  before_script:
+    - FLUTTER_PATH=$(which flutter | xargs dirname | xargs dirname)
+    - git -C "$FLUTTER_PATH" remote set-url origin https://github.com/flutter/flutter.git
+    - git -C "$FLUTTER_PATH" fetch origin refs/tags/${FLUTTER_VERSION}:refs/tags/${FLUTTER_VERSION} --depth 1
+    - git -C "$FLUTTER_PATH" checkout ${FLUTTER_VERSION}
+    - flutter --version
+    - ${ANDROID_SDK_ROOT:-$ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager
+        --install "cmake;3.22.1" > /dev/null 2>&1 || true
+    - flutter pub get
+  script:
+    - flutter build apk
+        --dart-define=GIPHY_API_KEY=${GIPHY_API_KEY:-}
+        --release
+        --target-platform android-arm64
+        --no-pub
+    - mkdir -p dist
+    - VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
+    - cp build/app/outputs/flutter-apk/app-release.apk
+        "dist/NOTORYX-Core-${VERSION}-arm64-v8a.apk"
+    - cd dist && sha256sum *.apk > SHA256SUMS.txt
+    - cat SHA256SUMS.txt
+  artifacts:
+    name: "NOTORYX-Core-Android-ARM64-${CI_COMMIT_REF_SLUG}"
+    paths:
+      - dist/
+    expire_in: 30 days
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+    - if: '$CI_COMMIT_BRANCH =~ /^release\//'
