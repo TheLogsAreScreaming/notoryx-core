@@ -33,7 +33,6 @@ flutter-dart:
 android-apk:
   stage: build
   before_script:
-    - bash ci/free-android-disk.sh
     - ${ANDROID_SDK_ROOT:-$ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager
         --install "cmake;3.22.1" > /dev/null 2>&1 || true
     - flutter pub get
@@ -56,5 +55,5 @@ android-apk:
     expire_in: 30 days
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'
-    - if: '$CI_COMMIT_BRANCH =~ /^\/release\//'
+    - if: '$CI_COMMIT_BRANCH =~ /^release\//'
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
