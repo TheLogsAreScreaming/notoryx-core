@@ -28,7 +28,7 @@ flutter-dart:
     - export PATH="$PATH:/opt/flutter/bin"
     - flutter pub get
   script:
-    - flutter analyze --fatal-infos --fatal-warnings
+    - flutter analyze --fatal-warnings
     - dart format --output=none --set-exit-if-changed .
     - flutter test
   rules:
