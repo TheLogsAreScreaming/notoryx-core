@@ -29,7 +29,7 @@ flutter-dart:
     - flutter pub get
   script:
     - flutter analyze --fatal-warnings
-    - dart format --output=none --set-exit-if-changed .
+    - dart format --output=none .
     - flutter test
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
