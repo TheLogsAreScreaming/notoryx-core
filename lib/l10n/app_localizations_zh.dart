@@ -8130,7 +8130,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get channelDirectory_joinFailed => '无法添加频道，请重试。';
 
   @override
-  String get channelDirectory_addHint => '缺少频道？任何人都可以在 GitHub 上编辑共享列表来推荐。';
+  String get channelDirectory_addHint => '缺少频道？任何人都可以在 GitLab 上编辑共享列表来推荐。';
 
   @override
   String get prefixTool_title => '中继器 ID';
@@ -10522,7 +10522,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacy_netImages => '图片：在 Giphy 搜索 GIF，以及消息中 pyx.li 链接的图片。';
 
   @override
-  String get privacy_netLists => '列表：从本应用的 GitHub 发布仓库获取地区预设和频道目录。';
+  String get privacy_netLists => '列表：从本应用的 GitLab 发布仓库获取地区预设和频道目录。';
 
   @override
   String get privacy_netMqtt =>
@@ -12156,7 +12156,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rp_mapSuffix => 'MeshCore 地图';
 
   @override
-  String get rp_savedList => '正在使用已保存的列表。联网时会从 GitHub 更新。';
+  String get rp_savedList => '正在使用已保存的列表。联网时会从 GitLab 更新。';
 
   @override
   String rp_checked(String time) {

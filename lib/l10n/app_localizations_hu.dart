@@ -8702,7 +8702,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Hiányzik egy csatorna? Bárki javasolhat egyet a közös lista GitHubon való szerkesztésével.';
+      'Hiányzik egy csatorna? Bárki javasolhat egyet a közös lista GitLabon való szerkesztésével.';
 
   @override
   String get prefixTool_title => 'Átjátszó-azonosítók';
@@ -11243,7 +11243,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Listák: regionális beállítások és csatornajegyzék az alkalmazás GitHub kiadási tárolójából.';
+      'Listák: regionális beállítások és csatornajegyzék az alkalmazás GitLab kiadási tárolójából.';
 
   @override
   String get privacy_netMqtt =>
@@ -12960,7 +12960,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'A mentett listát használja. Online frissül a GitHubról.';
+      'A mentett listát használja. Online frissül a GitLabról.';
 
   @override
   String rp_checked(String time) {

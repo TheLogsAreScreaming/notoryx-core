@@ -8745,7 +8745,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Бракує каналу? Будь-хто може запропонувати його, відредагувавши спільний список на GitHub.';
+      'Бракує каналу? Будь-хто може запропонувати його, відредагувавши спільний список на GitLab.';
 
   @override
   String get prefixTool_title => 'ID ретрансляторів';
@@ -11297,7 +11297,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Списки: регіональні налаштування й каталог каналів з GitHub-репозиторію релізів застосунку.';
+      'Списки: регіональні налаштування й каталог каналів з GitLab-репозиторію релізів застосунку.';
 
   @override
   String get privacy_netMqtt =>
@@ -13008,7 +13008,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Використовується збережений список. Він оновлюється з GitHub онлайн.';
+      'Використовується збережений список. Він оновлюється з GitLab онлайн.';
 
   @override
   String rp_checked(String time) {

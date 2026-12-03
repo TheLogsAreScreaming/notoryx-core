@@ -284,8 +284,7 @@ class WeatherService extends ChangeNotifier {
           .get(
             uri,
             headers: {
-              'User-Agent':
-                  'NOTORYX Core (github.com/TheLogsAreScreaming/notoryx-core)',
+              'User-Agent': 'NOTORYX Core (meshmayhem.org/notoryx)',
               'Accept': 'application/geo+json',
             },
           )

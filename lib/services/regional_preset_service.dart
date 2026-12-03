@@ -15,7 +15,7 @@ import 'notification_service.dart';
 /// Where the shared list lives; the app also bundles a copy. It is in the
 /// public releases repository because this source repository is private.
 const regionalPresetsUrl =
-    'https://raw.githubusercontent.com/TheLogsAreScreaming/notoryx-core-releases/main/regional_presets.json';
+    'https://gitlab.com/notoryx1/notoryx-core-releases/-/raw/main/regional_presets.json';
 
 /// Keeps the list of local mesh radio settings up to date, works out which
 /// area the radio is in, and offers that area's settings when the radio
@@ -74,7 +74,7 @@ class RegionalPresetService extends ChangeNotifier {
     }
   }
 
-  /// Loads the cached (or bundled) list, then checks GitHub now and every
+  /// Loads the cached (or bundled) list, then checks GitLab now and every
   /// 12 hours.
   Future<void> start() async {
     final cached = _pref(_cacheKey);

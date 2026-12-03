@@ -8703,7 +8703,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Manjka kanal? Vsak ga lahko predlaga z urejanjem skupnega seznama na GitHubu.';
+      'Manjka kanal? Vsak ga lahko predlaga z urejanjem skupnega seznama na GitLabu.';
 
   @override
   String get prefixTool_title => 'ID-ji repetitorjev';
@@ -11253,7 +11253,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Seznami: regionalne nastavitve in imenik kanalov iz repozitorija izdaj aplikacije na GitHubu.';
+      'Seznami: regionalne nastavitve in imenik kanalov iz repozitorija izdaj aplikacije na GitLabu.';
 
   @override
   String get privacy_netMqtt =>
@@ -12962,7 +12962,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Uporablja se shranjeni seznam. Ob povezavi se posodobi z GitHuba.';
+      'Uporablja se shranjeni seznam. Ob povezavi se posodobi z GitLaba.';
 
   @override
   String rp_checked(String time) {

@@ -8730,7 +8730,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Fehlt ein Kanal? Jeder kann einen vorschlagen, indem er die gemeinsame Liste auf GitHub bearbeitet.';
+      'Fehlt ein Kanal? Jeder kann einen vorschlagen, indem er die gemeinsame Liste auf GitLab bearbeitet.';
 
   @override
   String get prefixTool_title => 'Repeater-IDs';
@@ -11276,7 +11276,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Listen: regionale Voreinstellungen und das Kanalverzeichnis aus dem GitHub-Release-Repository dieser App.';
+      'Listen: regionale Voreinstellungen und das Kanalverzeichnis aus dem GitLab-Release-Repository dieser App.';
 
   @override
   String get privacy_netMqtt =>
@@ -12996,7 +12996,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Gespeicherte Liste in Verwendung. Sie wird online von GitHub aktualisiert.';
+      'Gespeicherte Liste in Verwendung. Sie wird online von GitLab aktualisiert.';
 
   @override
   String rp_checked(String time) {

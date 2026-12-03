@@ -8647,7 +8647,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Saknas en kanal? Vem som helst kan föreslå en genom att redigera den delade listan på GitHub.';
+      'Saknas en kanal? Vem som helst kan föreslå en genom att redigera den delade listan på GitLab.';
 
   @override
   String get prefixTool_title => 'Repeater-ID:n';
@@ -11180,7 +11180,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Listor: regionala förval och kanalkatalogen från appens release-arkiv på GitHub.';
+      'Listor: regionala förval och kanalkatalogen från appens release-arkiv på GitLab.';
 
   @override
   String get privacy_netMqtt =>
@@ -12885,7 +12885,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Använder den sparade listan. Den uppdateras från GitHub när du är online.';
+      'Använder den sparade listan. Den uppdateras från GitLab när du är online.';
 
   @override
   String rp_checked(String time) {

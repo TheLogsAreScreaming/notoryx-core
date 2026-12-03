@@ -8748,7 +8748,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Brakuje kanału? Każdy może go zaproponować, edytując wspólną listę na GitHubie.';
+      'Brakuje kanału? Każdy może go zaproponować, edytując wspólną listę na GitLabie.';
 
   @override
   String get prefixTool_title => 'ID przemienników';
@@ -11299,7 +11299,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Listy: ustawienia regionalne i katalog kanałów z repozytorium wydań aplikacji na GitHubie.';
+      'Listy: ustawienia regionalne i katalog kanałów z repozytorium wydań aplikacji na GitLabie.';
 
   @override
   String get privacy_netMqtt =>
@@ -13008,7 +13008,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Używana jest zapisana lista. Aktualizuje się z GitHuba online.';
+      'Używana jest zapisana lista. Aktualizuje się z GitLaba online.';
 
   @override
   String rp_checked(String time) {

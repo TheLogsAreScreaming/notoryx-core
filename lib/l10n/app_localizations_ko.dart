@@ -8306,7 +8306,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      '찾는 채널이 없나요? GitHub의 공유 목록을 수정해 누구나 제안할 수 있습니다.';
+      '찾는 채널이 없나요? GitLab의 공유 목록을 수정해 누구나 제안할 수 있습니다.';
 
   @override
   String get prefixTool_title => '리피터 ID';
@@ -10746,7 +10746,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      '목록: 지역 프리셋과 채널 목록을 이 앱의 GitHub 릴리스 저장소에서 가져옵니다.';
+      '목록: 지역 프리셋과 채널 목록을 이 앱의 GitLab 릴리스 저장소에서 가져옵니다.';
 
   @override
   String get privacy_netMqtt =>
@@ -12405,7 +12405,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rp_mapSuffix => 'MeshCore 지도';
 
   @override
-  String get rp_savedList => '저장된 목록을 사용 중입니다. 온라인일 때 GitHub에서 업데이트됩니다.';
+  String get rp_savedList => '저장된 목록을 사용 중입니다. 온라인일 때 GitLab에서 업데이트됩니다.';
 
   @override
   String rp_checked(String time) {

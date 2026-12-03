@@ -8697,7 +8697,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Chýba kanál? Ktokoľvek ho môže navrhnúť úpravou zdieľaného zoznamu na GitHube.';
+      'Chýba kanál? Ktokoľvek ho môže navrhnúť úpravou zdieľaného zoznamu na GitLabe.';
 
   @override
   String get prefixTool_title => 'ID opakovačov';
@@ -11235,7 +11235,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Zoznamy: regionálne predvoľby a adresár kanálov z GitHub repozitára vydaní aplikácie.';
+      'Zoznamy: regionálne predvoľby a adresár kanálov z GitLab repozitára vydaní aplikácie.';
 
   @override
   String get privacy_netMqtt =>
@@ -12940,7 +12940,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Používa sa uložený zoznam. Online sa aktualizuje z GitHubu.';
+      'Používa sa uložený zoznam. Online sa aktualizuje z GitLabu.';
 
   @override
   String rp_checked(String time) {

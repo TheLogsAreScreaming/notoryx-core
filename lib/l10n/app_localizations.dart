@@ -14524,7 +14524,7 @@ abstract class AppLocalizations {
   /// No description provided for @channelDirectory_addHint.
   ///
   /// In en, this message translates to:
-  /// **'Missing a channel? Anyone can suggest one by editing the shared list on GitHub.'**
+  /// **'Missing a channel? Anyone can suggest one by editing the shared list on GitLab.'**
   String get channelDirectory_addHint;
 
   /// No description provided for @prefixTool_title.
@@ -18616,7 +18616,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacy_netLists.
   ///
   /// In en, this message translates to:
-  /// **'Lists: regional presets and the channel directory from this app\'s GitHub releases repository.'**
+  /// **'Lists: regional presets and the channel directory from this app\'s GitLab releases repository.'**
   String get privacy_netLists;
 
   /// No description provided for @privacy_netMqtt.
@@ -21520,7 +21520,7 @@ abstract class AppLocalizations {
   /// No description provided for @rp_savedList.
   ///
   /// In en, this message translates to:
-  /// **'Using the saved list. It updates from GitHub when online.'**
+  /// **'Using the saved list. It updates from GitLab when online.'**
   String get rp_savedList;
 
   /// No description provided for @rp_checked.

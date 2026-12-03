@@ -8748,7 +8748,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Нет нужного канала? Любой может предложить его, отредактировав общий список на GitHub.';
+      'Нет нужного канала? Любой может предложить его, отредактировав общий список на GitLab.';
 
   @override
   String get prefixTool_title => 'ID ретрансляторов';
@@ -11301,7 +11301,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Списки: региональные настройки и каталог каналов из GitHub-репозитория релизов приложения.';
+      'Списки: региональные настройки и каталог каналов из GitLab-репозитория релизов приложения.';
 
   @override
   String get privacy_netMqtt =>
@@ -13013,7 +13013,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Используется сохранённый список. Он обновляется с GitHub при подключении.';
+      'Используется сохранённый список. Он обновляется с GitLab при подключении.';
 
   @override
   String rp_checked(String time) {

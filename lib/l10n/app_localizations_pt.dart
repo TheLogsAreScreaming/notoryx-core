@@ -8705,7 +8705,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Falta um canal? Qualquer pessoa pode sugerir um editando a lista compartilhada no GitHub.';
+      'Falta um canal? Qualquer pessoa pode sugerir um editando a lista compartilhada no GitLab.';
 
   @override
   String get prefixTool_title => 'IDs dos repetidores';
@@ -11246,7 +11246,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Listas: predefinições regionais e o diretório de canais do repositório de versões desta app no GitHub.';
+      'Listas: predefinições regionais e o diretório de canais do repositório de versões desta app no GitLab.';
 
   @override
   String get privacy_netMqtt =>
@@ -12965,7 +12965,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'A usar a lista guardada. Atualiza-se a partir do GitHub quando online.';
+      'A usar a lista guardada. Atualiza-se a partir do GitLab quando online.';
 
   @override
   String rp_checked(String time) {

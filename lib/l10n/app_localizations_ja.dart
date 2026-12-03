@@ -8298,7 +8298,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'チャンネルが見つかりませんか？GitHub の共有リストを編集すれば誰でも提案できます。';
+      'チャンネルが見つかりませんか？GitLab の共有リストを編集すれば誰でも提案できます。';
 
   @override
   String get prefixTool_title => 'リピーターID';
@@ -10733,7 +10733,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'リスト: 地域プリセットとチャンネル一覧をこのアプリのGitHubリリースリポジトリから取得。';
+      'リスト: 地域プリセットとチャンネル一覧をこのアプリのGitLabリリースリポジトリから取得。';
 
   @override
   String get privacy_netMqtt =>
@@ -12391,7 +12391,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rp_mapSuffix => 'MeshCoreマップ';
 
   @override
-  String get rp_savedList => '保存済みの一覧を使用中。オンライン時にGitHubから更新されます。';
+  String get rp_savedList => '保存済みの一覧を使用中。オンライン時にGitLabから更新されます。';
 
   @override
   String rp_checked(String time) {
