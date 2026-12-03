@@ -16067,4 +16067,21 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get gettingStarted_teamCode =>
       'Imate kodo za nastavitev ekipe? Skenirajte jo';
+
+  @override
+  String get ant_keep => 'Obdrži to mesto za primerjavo';
+
+  @override
+  String get ant_compareTitle => 'Primerjana mesta, najboljše prvo';
+
+  @override
+  String get ant_compareClear => 'Počisti';
+
+  @override
+  String get ant_best => 'Najboljše';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return 'Mesto $label: uporabno na $percent% območja, do $km km';
+  }
 }

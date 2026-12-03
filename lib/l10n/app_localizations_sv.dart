@@ -15984,4 +15984,21 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get gettingStarted_teamCode =>
       'Har du en kod för laginställning? Skanna den';
+
+  @override
+  String get ant_keep => 'Spara platsen för jämförelse';
+
+  @override
+  String get ant_compareTitle => 'Jämförda platser, bäst först';
+
+  @override
+  String get ant_compareClear => 'Rensa';
+
+  @override
+  String get ant_best => 'Bäst';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return 'Plats $label: användbar i $percent% av området, upp till $km km';
+  }
 }

@@ -16154,4 +16154,21 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get gettingStarted_teamCode =>
       'Vous avez un code de configuration d\'équipe ? Scannez-le';
+
+  @override
+  String get ant_keep => 'Garder cet emplacement pour comparer';
+
+  @override
+  String get ant_compareTitle => 'Emplacements comparés, le meilleur d\'abord';
+
+  @override
+  String get ant_compareClear => 'Effacer';
+
+  @override
+  String get ant_best => 'Meilleur';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return 'Emplacement $label : utilisable sur $percent% de la zone, jusqu\'à $km km';
+  }
 }

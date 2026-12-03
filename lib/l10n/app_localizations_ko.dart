@@ -15395,4 +15395,21 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gettingStarted_teamCode => '팀 설정 코드가 있나요? 스캔하세요';
+
+  @override
+  String get ant_keep => '이 지점을 비교용으로 저장';
+
+  @override
+  String get ant_compareTitle => '지점 비교, 좋은 순';
+
+  @override
+  String get ant_compareClear => '지우기';
+
+  @override
+  String get ant_best => '최고';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return '지점 $label: 영역의 $percent% 사용 가능, 최대 $km km';
+  }
 }

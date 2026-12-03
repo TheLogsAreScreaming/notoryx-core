@@ -5802,5 +5802,10 @@
   "gettingStarted_test": "Pošlite testovaciu správu",
   "tools_showAll": "Zobraziť všetky nástroje (ďalších {count})",
   "tools_showFewer": "Zobraziť menej nástrojov",
-  "gettingStarted_teamCode": "Máte kód tímového nastavenia? Naskenujte ho"
+  "gettingStarted_teamCode": "Máte kód tímového nastavenia? Naskenujte ho",
+  "ant_keep": "Ponechať toto miesto na porovnanie",
+  "ant_compareTitle": "Porovnané miesta, najlepšie prvé",
+  "ant_compareClear": "Vymazať",
+  "ant_best": "Najlepšie",
+  "ant_spotLine": "Miesto {label}: použiteľné na {percent}% oblasti, do {km} km"
 }

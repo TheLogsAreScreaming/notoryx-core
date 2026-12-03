@@ -15382,4 +15382,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get gettingStarted_teamCode => 'チーム設定コードをお持ちですか？スキャンしてください';
+
+  @override
+  String get ant_keep => 'この地点を比較用に保存';
+
+  @override
+  String get ant_compareTitle => '地点の比較（良い順）';
+
+  @override
+  String get ant_compareClear => 'クリア';
+
+  @override
+  String get ant_best => '最良';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return '地点 $label：エリアの $percent% で利用可能、最大 $km km';
+  }
 }

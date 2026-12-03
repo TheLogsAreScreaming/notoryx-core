@@ -152,6 +152,83 @@ void main() {
     service.dispose();
   });
 
+  group('comparing spots', () {
+    CoverageResult result(LatLng origin, List<bool> visible) => CoverageResult(
+      origin: origin,
+      antennaHeightMeters: 10,
+      radiusMeters: 4000,
+      rays: [
+        CoverageRay(
+          bearing: 0,
+          points: [for (var i = 0; i < visible.length; i++) origin],
+          visible: visible,
+          distances: [for (var i = 1; i <= visible.length; i++) i * 1000.0],
+        ),
+      ],
+    );
+
+    test('the spot that sees more ranks first', () {
+      final poor = ComparedSpot(
+        'A',
+        result(_origin, [true, false, false, false]),
+      );
+      final good = ComparedSpot(
+        'B',
+        result(_origin, [true, true, true, false]),
+      );
+      expect(rankSpots([poor, good]).map((s) => s.label), ['B', 'A']);
+      expect(good.usableFraction, .75);
+    });
+
+    test('labels fill the first free letter', () {
+      final a = ComparedSpot('A', result(_origin, [true]));
+      final c = ComparedSpot('C', result(_origin, [true]));
+      expect(nextSpotLabel([]), 'A');
+      expect(nextSpotLabel([a, c]), 'B');
+    });
+  });
+
+  testWidgets('a checked spot can be kept and is listed', (tester) async {
+    final settings = AppSettingsService();
+    final service = LineOfSightService(
+      elevationDataSource: (p) => _terrain(p, []),
+    );
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<MeshCoreConnector>.value(value: _Radio()),
+          ChangeNotifierProvider<MapTileCacheService>(
+            create: (_) => MapTileCacheService(appSettingsService: settings),
+          ),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AntennaCoverageScreen(service: service),
+        ),
+      ),
+    );
+    expect(find.byKey(const ValueKey('keep-spot')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('analyze-coverage')));
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    final keep = find.byKey(const ValueKey('keep-spot'));
+    await tester.ensureVisible(keep);
+    await tester.tap(keep);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('spot-A')), findsOneWidget);
+    expect(find.textContaining('Spot A: usable to'), findsOneWidget);
+    // The same place can't be kept twice.
+    expect(keep, findsNothing);
+    final clear = find.byKey(const ValueKey('clear-spots'));
+    await tester.ensureVisible(clear);
+    await tester.tap(clear);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('spot-comparison')), findsNothing);
+    expect(tester.takeException(), isNull);
+    service.dispose();
+  });
+
   group('signal estimate', () {
     const radio = CoverageRadio(
       txPowerDbm: 22,

@@ -5782,5 +5782,10 @@
   "gettingStarted_test": "Надішліть тестове повідомлення",
   "tools_showAll": "Показати всі інструменти (ще {count})",
   "tools_showFewer": "Показати менше інструментів",
-  "gettingStarted_teamCode": "Маєте код налаштування команди? Скануйте його"
+  "gettingStarted_teamCode": "Маєте код налаштування команди? Скануйте його",
+  "ant_keep": "Запам'ятати це місце для порівняння",
+  "ant_compareTitle": "Порівняння місць, найкраще першим",
+  "ant_compareClear": "Очистити",
+  "ant_best": "Найкраще",
+  "ant_spotLine": "Місце {label}: покриває {percent}% площі, до {km} км"
 }

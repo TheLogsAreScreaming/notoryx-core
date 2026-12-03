@@ -5802,5 +5802,10 @@
   "gettingStarted_test": "Stuur een testbericht",
   "tools_showAll": "Alle hulpmiddelen tonen ({count} meer)",
   "tools_showFewer": "Minder hulpmiddelen tonen",
-  "gettingStarted_teamCode": "Heb je een teamcode? Scan hem"
+  "gettingStarted_teamCode": "Heb je een teamcode? Scan hem",
+  "ant_keep": "Deze plek bewaren om te vergelijken",
+  "ant_compareTitle": "Plekken vergeleken, beste eerst",
+  "ant_compareClear": "Wissen",
+  "ant_best": "Beste",
+  "ant_spotLine": "Plek {label}: bruikbaar in {percent}% van het gebied, tot {km} km"
 }

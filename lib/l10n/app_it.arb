@@ -5936,5 +5936,10 @@
   "gettingStarted_test": "Invia un messaggio di prova",
   "tools_showAll": "Mostra tutti gli strumenti (altri {count})",
   "tools_showFewer": "Mostra meno strumenti",
-  "gettingStarted_teamCode": "Hai un codice di configurazione del team? Scansionalo"
+  "gettingStarted_teamCode": "Hai un codice di configurazione del team? Scansionalo",
+  "ant_keep": "Tieni questo punto per il confronto",
+  "ant_compareTitle": "Punti a confronto, il migliore per primo",
+  "ant_compareClear": "Cancella",
+  "ant_best": "Migliore",
+  "ant_spotLine": "Punto {label}: utilizzabile sul {percent}% dell'area, fino a {km} km"
 }

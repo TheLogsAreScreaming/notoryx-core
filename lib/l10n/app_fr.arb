@@ -5936,5 +5936,10 @@
   "gettingStarted_test": "Envoyez un message de test",
   "tools_showAll": "Afficher tous les outils ({count} de plus)",
   "tools_showFewer": "Afficher moins d'outils",
-  "gettingStarted_teamCode": "Vous avez un code de configuration d'équipe ? Scannez-le"
+  "gettingStarted_teamCode": "Vous avez un code de configuration d'équipe ? Scannez-le",
+  "ant_keep": "Garder cet emplacement pour comparer",
+  "ant_compareTitle": "Emplacements comparés, le meilleur d'abord",
+  "ant_compareClear": "Effacer",
+  "ant_best": "Meilleur",
+  "ant_spotLine": "Emplacement {label} : utilisable sur {percent}% de la zone, jusqu'à {km} km"
 }

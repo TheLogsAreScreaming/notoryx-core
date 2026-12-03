@@ -15102,4 +15102,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get gettingStarted_teamCode => '有团队设置码？扫描它';
+
+  @override
+  String get ant_keep => '保留此地点以便比较';
+
+  @override
+  String get ant_compareTitle => '地点比较，最佳在前';
+
+  @override
+  String get ant_compareClear => '清除';
+
+  @override
+  String get ant_best => '最佳';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return '地点 $label：可覆盖 $percent% 的区域，最远 $km 公里';
+  }
 }

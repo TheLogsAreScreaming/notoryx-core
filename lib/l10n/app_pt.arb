@@ -5802,5 +5802,10 @@
   "gettingStarted_test": "Envie uma mensagem de teste",
   "tools_showAll": "Mostrar todas as ferramentas (mais {count})",
   "tools_showFewer": "Mostrar menos ferramentas",
-  "gettingStarted_teamCode": "Tem um código de configuração de equipa? Leia-o"
+  "gettingStarted_teamCode": "Tem um código de configuração de equipa? Leia-o",
+  "ant_keep": "Guardar este local para comparar",
+  "ant_compareTitle": "Locais comparados, o melhor primeiro",
+  "ant_compareClear": "Limpar",
+  "ant_best": "Melhor",
+  "ant_spotLine": "Local {label}: utilizável em {percent}% da área, até {km} km"
 }

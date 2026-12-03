@@ -5840,5 +5840,10 @@
   "gettingStarted_test": "Küldj tesztüzenetet",
   "tools_showAll": "Összes eszköz megjelenítése (még {count})",
   "tools_showFewer": "Kevesebb eszköz megjelenítése",
-  "gettingStarted_teamCode": "Van csapatbeállító kódod? Olvasd be"
+  "gettingStarted_teamCode": "Van csapatbeállító kódod? Olvasd be",
+  "ant_keep": "Hely megtartása összehasonlításhoz",
+  "ant_compareTitle": "Összehasonlított helyek, a legjobb elöl",
+  "ant_compareClear": "Törlés",
+  "ant_best": "Legjobb",
+  "ant_spotLine": "{label} hely: a terület {percent}%-án használható, legfeljebb {km} km"
 }

@@ -16060,4 +16060,21 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get gettingStarted_teamCode => 'Van csapatbeállító kódod? Olvasd be';
+
+  @override
+  String get ant_keep => 'Hely megtartása összehasonlításhoz';
+
+  @override
+  String get ant_compareTitle => 'Összehasonlított helyek, a legjobb elöl';
+
+  @override
+  String get ant_compareClear => 'Törlés';
+
+  @override
+  String get ant_best => 'Legjobb';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return '$label hely: a terület $percent%-án használható, legfeljebb $km km';
+  }
 }

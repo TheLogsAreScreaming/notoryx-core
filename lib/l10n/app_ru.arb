@@ -5105,5 +5105,10 @@
   "gettingStarted_test": "Отправьте тестовое сообщение",
   "tools_showAll": "Показать все инструменты (ещё {count})",
   "tools_showFewer": "Показать меньше инструментов",
-  "gettingStarted_teamCode": "Есть код настройки команды? Отсканируйте его"
+  "gettingStarted_teamCode": "Есть код настройки команды? Отсканируйте его",
+  "ant_keep": "Запомнить это место для сравнения",
+  "ant_compareTitle": "Сравнение мест, лучшее первым",
+  "ant_compareClear": "Очистить",
+  "ant_best": "Лучшее",
+  "ant_spotLine": "Место {label}: покрывает {percent}% площади, до {km} км"
 }

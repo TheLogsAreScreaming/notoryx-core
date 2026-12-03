@@ -16038,4 +16038,21 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get gettingStarted_teamCode =>
       'Máte kód tímového nastavenia? Naskenujte ho';
+
+  @override
+  String get ant_keep => 'Ponechať toto miesto na porovnanie';
+
+  @override
+  String get ant_compareTitle => 'Porovnané miesta, najlepšie prvé';
+
+  @override
+  String get ant_compareClear => 'Vymazať';
+
+  @override
+  String get ant_best => 'Najlepšie';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return 'Miesto $label: použiteľné na $percent% oblasti, do $km km';
+  }
 }
