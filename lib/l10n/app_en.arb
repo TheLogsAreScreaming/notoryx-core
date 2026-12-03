@@ -8547,5 +8547,12 @@
   "chat_retryByFlood": "trying flood",
   "botCmd_signal": "Replies with the signal (SNR) the message arrived at and its hop count.",
   "botUi_allowLocation": "Allow where and dist replies",
-  "botUi_locationHint": "where sends the radio’s advertised coordinates; dist tells the sender how far away and which way they are. Direct messages only, never in channels. The position may be stale. Off by default."
+  "botUi_locationHint": "where sends the radio’s advertised coordinates; dist tells the sender how far away and which way they are. Direct messages only, never in channels. The position may be stale. Off by default.",
+  "appSettings_notificationPreview": "Message previews",
+  "appSettings_notificationPreviewFull": "Show sender and message",
+  "appSettings_notificationPreviewLockScreen": "Keep off the lock screen",
+  "appSettings_notificationPreviewHidden": "Hide sender and message",
+  "appSettings_notificationPreviewNote": "SOS, check-in and emergency alerts always show in full. On iPhone and Mac, the lock screen follows the system notification settings.",
+  "notification_hiddenTitle": "New message",
+  "notification_hiddenBody": "Open the app to read it."
 }

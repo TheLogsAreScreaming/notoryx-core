@@ -5818,5 +5818,12 @@
   "chat_retryByFlood": "elárasztással próbálja",
   "botCmd_signal": "Visszaküldi, milyen jellel (SNR) érkezett az üzenet, és hány ugrással.",
   "botUi_allowLocation": "where és dist válaszok engedélyezése",
-  "botUi_locationHint": "A where elküldi a rádió hirdetett koordinátáit; a dist megmondja a küldőnek, milyen messze és merre van. Csak közvetlen üzenetben, csatornában soha. A pozíció elavult lehet. Alapból ki van kapcsolva."
+  "botUi_locationHint": "A where elküldi a rádió hirdetett koordinátáit; a dist megmondja a küldőnek, milyen messze és merre van. Csak közvetlen üzenetben, csatornában soha. A pozíció elavult lehet. Alapból ki van kapcsolva.",
+  "appSettings_notificationPreview": "Üzenetelőnézet",
+  "appSettings_notificationPreviewFull": "Feladó és üzenet megjelenítése",
+  "appSettings_notificationPreviewLockScreen": "Ne jelenjen meg a zárolási képernyőn",
+  "appSettings_notificationPreviewHidden": "Feladó és üzenet elrejtése",
+  "appSettings_notificationPreviewNote": "Az SOS-, bejelentkezési és vészriasztások mindig teljes egészében megjelennek. iPhone-on és Macen a zárolási képernyő a rendszer értesítési beállításait követi.",
+  "notification_hiddenTitle": "Új üzenet",
+  "notification_hiddenBody": "Nyisd meg az appot az elolvasáshoz."
 }

@@ -15904,4 +15904,30 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where skickar radions annonserade koordinater; dist berättar för avsändaren hur långt bort och åt vilket håll de är. Bara i direktmeddelanden, aldrig i kanaler. Positionen kan vara gammal. Av som standard.';
+
+  @override
+  String get appSettings_notificationPreview =>
+      'Förhandsvisning av meddelanden';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Visa avsändare och meddelande';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Visa inte på låsskärmen';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Dölj avsändare och meddelande';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS-, incheckning- och nödlarm visas alltid i sin helhet. På iPhone och Mac följer låsskärmen systemets aviseringsinställningar.';
+
+  @override
+  String get notification_hiddenTitle => 'Nytt meddelande';
+
+  @override
+  String get notification_hiddenBody => 'Öppna appen för att läsa det.';
 }

@@ -5780,5 +5780,12 @@
   "chat_retryByFlood": "skúša záplavu",
   "botCmd_signal": "Odpovie signálom (SNR), s ktorým správa prišla, a počtom skokov.",
   "botUi_allowLocation": "Povoliť odpovede where a dist",
-  "botUi_locationHint": "where pošle ohlásené súradnice rádia; dist povie odosielateľovi, ako ďaleko a ktorým smerom je. Len v priamych správach, nikdy v kanáloch. Poloha môže byť zastaraná. Predvolene vypnuté."
+  "botUi_locationHint": "where pošle ohlásené súradnice rádia; dist povie odosielateľovi, ako ďaleko a ktorým smerom je. Len v priamych správach, nikdy v kanáloch. Poloha môže byť zastaraná. Predvolene vypnuté.",
+  "appSettings_notificationPreview": "Náhľad správ",
+  "appSettings_notificationPreviewFull": "Zobraziť odosielateľa a správu",
+  "appSettings_notificationPreviewLockScreen": "Nezobrazovať na uzamknutej obrazovke",
+  "appSettings_notificationPreviewHidden": "Skryť odosielateľa a správu",
+  "appSettings_notificationPreviewNote": "Upozornenia SOS, hlásenia a núdzové upozornenia sa vždy zobrazia celé. Na iPhone a Macu sa uzamknutá obrazovka riadi systémovými nastaveniami upozornení.",
+  "notification_hiddenTitle": "Nová správa",
+  "notification_hiddenBody": "Otvorte aplikáciu a prečítajte si ju."
 }

@@ -15982,4 +15982,29 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'A where elküldi a rádió hirdetett koordinátáit; a dist megmondja a küldőnek, milyen messze és merre van. Csak közvetlen üzenetben, csatornában soha. A pozíció elavult lehet. Alapból ki van kapcsolva.';
+
+  @override
+  String get appSettings_notificationPreview => 'Üzenetelőnézet';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Feladó és üzenet megjelenítése';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Ne jelenjen meg a zárolási képernyőn';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Feladó és üzenet elrejtése';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Az SOS-, bejelentkezési és vészriasztások mindig teljes egészében megjelennek. iPhone-on és Macen a zárolási képernyő a rendszer értesítési beállításait követi.';
+
+  @override
+  String get notification_hiddenTitle => 'Új üzenet';
+
+  @override
+  String get notification_hiddenBody => 'Nyisd meg az appot az elolvasáshoz.';
 }

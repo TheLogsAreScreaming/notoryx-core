@@ -5780,5 +5780,12 @@
   "chat_retryByFlood": "probeert flood",
   "botCmd_signal": "Antwoordt met het signaal (SNR) waarmee het bericht binnenkwam en het aantal hops.",
   "botUi_allowLocation": "where- en dist-antwoorden toestaan",
-  "botUi_locationHint": "where stuurt de geadverteerde coördinaten van de radio; dist vertelt de afzender hoe ver weg en welke kant op die is. Alleen in directe berichten, nooit in kanalen. De positie kan verouderd zijn. Standaard uit."
+  "botUi_locationHint": "where stuurt de geadverteerde coördinaten van de radio; dist vertelt de afzender hoe ver weg en welke kant op die is. Alleen in directe berichten, nooit in kanalen. De positie kan verouderd zijn. Standaard uit.",
+  "appSettings_notificationPreview": "Berichtvoorbeeld",
+  "appSettings_notificationPreviewFull": "Afzender en bericht tonen",
+  "appSettings_notificationPreviewLockScreen": "Niet op het vergrendelscherm",
+  "appSettings_notificationPreviewHidden": "Afzender en bericht verbergen",
+  "appSettings_notificationPreviewNote": "SOS-, check-in- en noodmeldingen worden altijd volledig getoond. Op iPhone en Mac volgt het vergrendelscherm de meldingsinstellingen van het systeem.",
+  "notification_hiddenTitle": "Nieuw bericht",
+  "notification_hiddenBody": "Open de app om het te lezen."
 }

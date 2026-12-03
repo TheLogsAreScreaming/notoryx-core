@@ -15988,4 +15988,29 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where pošlje oglašene koordinate radia; dist pošiljatelju pove, kako daleč in v kateri smeri je. Samo v neposrednih sporočilih, nikoli v kanalih. Položaj je lahko zastarel. Privzeto izklopljeno.';
+
+  @override
+  String get appSettings_notificationPreview => 'Predogled sporočil';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Prikaži pošiljatelja in sporočilo';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Ne prikazuj na zaklenjenem zaslonu';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Skrij pošiljatelja in sporočilo';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Opozorila SOS, prijave in nujna opozorila so vedno prikazana v celoti. Na iPhonu in Macu zaklenjeni zaslon sledi sistemskim nastavitvam obvestil.';
+
+  @override
+  String get notification_hiddenTitle => 'Novo sporočilo';
+
+  @override
+  String get notification_hiddenBody => 'Odprite aplikacijo, da ga preberete.';
 }

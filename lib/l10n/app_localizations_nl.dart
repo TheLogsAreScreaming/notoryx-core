@@ -15965,4 +15965,28 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where stuurt de geadverteerde coördinaten van de radio; dist vertelt de afzender hoe ver weg en welke kant op die is. Alleen in directe berichten, nooit in kanalen. De positie kan verouderd zijn. Standaard uit.';
+
+  @override
+  String get appSettings_notificationPreview => 'Berichtvoorbeeld';
+
+  @override
+  String get appSettings_notificationPreviewFull => 'Afzender en bericht tonen';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Niet op het vergrendelscherm';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Afzender en bericht verbergen';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS-, check-in- en noodmeldingen worden altijd volledig getoond. Op iPhone en Mac volgt het vergrendelscherm de meldingsinstellingen van het systeem.';
+
+  @override
+  String get notification_hiddenTitle => 'Nieuw bericht';
+
+  @override
+  String get notification_hiddenBody => 'Open de app om het te lezen.';
 }

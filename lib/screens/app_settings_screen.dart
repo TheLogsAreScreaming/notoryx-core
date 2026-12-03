@@ -379,6 +379,25 @@ class AppSettingsScreen extends StatelessWidget {
               : null,
         ),
         const Divider(height: 1, indent: 16),
+        ListTile(
+          key: const ValueKey('settings-notification-preview'),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 4,
+          ),
+          enabled: notifEnabled,
+          leading: const Icon(Icons.visibility_off_outlined),
+          title: Text(context.l10n.appSettings_notificationPreview),
+          subtitle: Text(
+            _notificationPreviewLabel(
+              context,
+              settingsService.settings.notificationPreview,
+            ),
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _pickNotificationPreview(context, settingsService),
+        ),
+        const Divider(height: 1, indent: 16),
         SwitchListTile(
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 16,
@@ -3004,4 +3023,52 @@ String staleAfterLabel(BuildContext context, int hours) {
   if (hours <= 0) return l10n.stale_off;
   if (hours % 24 == 0 && hours > 24) return l10n.stale_days(hours ~/ 24);
   return l10n.stale_hours(hours);
+}
+
+String _notificationPreviewLabel(
+  BuildContext context,
+  NotificationPreview preview,
+) => switch (preview) {
+  NotificationPreview.full => context.l10n.appSettings_notificationPreviewFull,
+  NotificationPreview.lockScreen =>
+    context.l10n.appSettings_notificationPreviewLockScreen,
+  NotificationPreview.hidden =>
+    context.l10n.appSettings_notificationPreviewHidden,
+};
+
+Future<void> _pickNotificationPreview(
+  BuildContext context,
+  AppSettingsService settingsService,
+) async {
+  final current = settingsService.settings.notificationPreview;
+  final picked = await showDialog<NotificationPreview>(
+    context: context,
+    builder: (dialogContext) => SimpleDialog(
+      title: Text(dialogContext.l10n.appSettings_notificationPreview),
+      children: [
+        for (final option in NotificationPreview.values)
+          ListTile(
+            key: ValueKey('notification-preview-${option.name}'),
+            leading: Icon(
+              option == current
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_unchecked,
+            ),
+            title: Text(_notificationPreviewLabel(dialogContext, option)),
+            selected: option == current,
+            onTap: () => Navigator.pop(dialogContext, option),
+          ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+          child: Text(
+            dialogContext.l10n.appSettings_notificationPreviewNote,
+            style: Theme.of(dialogContext).textTheme.bodySmall,
+          ),
+        ),
+      ],
+    ),
+  );
+  if (picked != null && picked != current) {
+    await settingsService.setNotificationPreview(picked);
+  }
 }

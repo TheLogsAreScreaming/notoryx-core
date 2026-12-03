@@ -5914,5 +5914,12 @@
   "chat_retryByFlood": "provo il flood",
   "botCmd_signal": "Risponde con il segnale (SNR) con cui è arrivato il messaggio e il numero di hop.",
   "botUi_allowLocation": "Consenti risposte where e dist",
-  "botUi_locationHint": "where invia le coordinate annunciate della radio; dist dice al mittente quanto è lontano e in che direzione. Solo messaggi diretti, mai nei canali. La posizione può essere vecchia. Disattivato per impostazione predefinita."
+  "botUi_locationHint": "where invia le coordinate annunciate della radio; dist dice al mittente quanto è lontano e in che direzione. Solo messaggi diretti, mai nei canali. La posizione può essere vecchia. Disattivato per impostazione predefinita.",
+  "appSettings_notificationPreview": "Anteprima dei messaggi",
+  "appSettings_notificationPreviewFull": "Mostra mittente e messaggio",
+  "appSettings_notificationPreviewLockScreen": "Nascondi dalla schermata di blocco",
+  "appSettings_notificationPreviewHidden": "Nascondi mittente e messaggio",
+  "appSettings_notificationPreviewNote": "Gli avvisi SOS, di check-in e di emergenza vengono sempre mostrati per intero. Su iPhone e Mac, la schermata di blocco segue le impostazioni di notifica del sistema.",
+  "notification_hiddenTitle": "Nuovo messaggio",
+  "notification_hiddenBody": "Apri l'app per leggerlo."
 }

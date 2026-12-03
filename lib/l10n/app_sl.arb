@@ -5780,5 +5780,12 @@
   "chat_retryByFlood": "poskus s poplavo",
   "botCmd_signal": "Odgovori s signalom (SNR), s katerim je sporočilo prispelo, in številom skokov.",
   "botUi_allowLocation": "Dovoli odgovora where in dist",
-  "botUi_locationHint": "where pošlje oglašene koordinate radia; dist pošiljatelju pove, kako daleč in v kateri smeri je. Samo v neposrednih sporočilih, nikoli v kanalih. Položaj je lahko zastarel. Privzeto izklopljeno."
+  "botUi_locationHint": "where pošlje oglašene koordinate radia; dist pošiljatelju pove, kako daleč in v kateri smeri je. Samo v neposrednih sporočilih, nikoli v kanalih. Položaj je lahko zastarel. Privzeto izklopljeno.",
+  "appSettings_notificationPreview": "Predogled sporočil",
+  "appSettings_notificationPreviewFull": "Prikaži pošiljatelja in sporočilo",
+  "appSettings_notificationPreviewLockScreen": "Ne prikazuj na zaklenjenem zaslonu",
+  "appSettings_notificationPreviewHidden": "Skrij pošiljatelja in sporočilo",
+  "appSettings_notificationPreviewNote": "Opozorila SOS, prijave in nujna opozorila so vedno prikazana v celoti. Na iPhonu in Macu zaklenjeni zaslon sledi sistemskim nastavitvam obvestil.",
+  "notification_hiddenTitle": "Novo sporočilo",
+  "notification_hiddenBody": "Odprite aplikacijo, da ga preberete."
 }

@@ -16046,4 +16046,30 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where надсилає оголошені координати радіо; dist повідомляє відправнику відстань і напрямок. Лише в особистих повідомленнях, ніколи в каналах. Позиція може бути застарілою. Типово вимкнено.';
+
+  @override
+  String get appSettings_notificationPreview =>
+      'Попередній перегляд повідомлень';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Показувати відправника й текст';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Не показувати на екрані блокування';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Приховувати відправника й текст';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Сигнали SOS, відмітки та екстрені сповіщення завжди показуються повністю. На iPhone і Mac екран блокування відповідає системним налаштуванням сповіщень.';
+
+  @override
+  String get notification_hiddenTitle => 'Нове повідомлення';
+
+  @override
+  String get notification_hiddenBody => 'Відкрийте застосунок, щоб прочитати.';
 }

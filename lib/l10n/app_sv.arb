@@ -5780,5 +5780,12 @@
   "chat_retryByFlood": "försöker med flood",
   "botCmd_signal": "Svarar med signalen (SNR) meddelandet kom fram med och antal hopp.",
   "botUi_allowLocation": "Tillåt svar på where och dist",
-  "botUi_locationHint": "where skickar radions annonserade koordinater; dist berättar för avsändaren hur långt bort och åt vilket håll de är. Bara i direktmeddelanden, aldrig i kanaler. Positionen kan vara gammal. Av som standard."
+  "botUi_locationHint": "where skickar radions annonserade koordinater; dist berättar för avsändaren hur långt bort och åt vilket håll de är. Bara i direktmeddelanden, aldrig i kanaler. Positionen kan vara gammal. Av som standard.",
+  "appSettings_notificationPreview": "Förhandsvisning av meddelanden",
+  "appSettings_notificationPreviewFull": "Visa avsändare och meddelande",
+  "appSettings_notificationPreviewLockScreen": "Visa inte på låsskärmen",
+  "appSettings_notificationPreviewHidden": "Dölj avsändare och meddelande",
+  "appSettings_notificationPreviewNote": "SOS-, incheckning- och nödlarm visas alltid i sin helhet. På iPhone och Mac följer låsskärmen systemets aviseringsinställningar.",
+  "notification_hiddenTitle": "Nytt meddelande",
+  "notification_hiddenBody": "Öppna appen för att läsa det."
 }

@@ -16040,4 +16040,27 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where wysyła ogłaszane współrzędne radia; dist mówi nadawcy, jak daleko i w jakim kierunku jest. Tylko w wiadomościach bezpośrednich, nigdy na kanałach. Pozycja może być nieaktualna. Domyślnie wyłączone.';
+
+  @override
+  String get appSettings_notificationPreview => 'Podgląd wiadomości';
+
+  @override
+  String get appSettings_notificationPreviewFull => 'Pokazuj nadawcę i treść';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Nie pokazuj na ekranie blokady';
+
+  @override
+  String get appSettings_notificationPreviewHidden => 'Ukrywaj nadawcę i treść';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Alarmy SOS, meldunki i alarmy awaryjne zawsze są pokazywane w całości. Na iPhonie i Macu ekran blokady działa według systemowych ustawień powiadomień.';
+
+  @override
+  String get notification_hiddenTitle => 'Nowa wiadomość';
+
+  @override
+  String get notification_hiddenBody => 'Otwórz aplikację, aby przeczytać.';
 }

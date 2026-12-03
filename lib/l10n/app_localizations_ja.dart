@@ -15308,4 +15308,26 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where は無線機が広告した座標を送り、dist は送信者に距離と方角を伝えます。ダイレクトメッセージのみで、チャンネルでは使えません。位置が古い場合があります。既定でオフ。';
+
+  @override
+  String get appSettings_notificationPreview => 'メッセージのプレビュー';
+
+  @override
+  String get appSettings_notificationPreviewFull => '送信者とメッセージを表示';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen => 'ロック画面に表示しない';
+
+  @override
+  String get appSettings_notificationPreviewHidden => '送信者とメッセージを隠す';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS、チェックイン、緊急アラートは常にすべて表示されます。iPhoneとMacでは、ロック画面の表示はシステムの通知設定に従います。';
+
+  @override
+  String get notification_hiddenTitle => '新しいメッセージ';
+
+  @override
+  String get notification_hiddenBody => 'アプリを開いて読んでください。';
 }

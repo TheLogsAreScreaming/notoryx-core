@@ -15997,4 +15997,30 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where изпраща обявените координати на радиото; dist казва на подателя колко далеч и в каква посока е. Само в лични съобщения, никога в канали. Позицията може да е стара. Изключено по подразбиране.';
+
+  @override
+  String get appSettings_notificationPreview => 'Преглед на съобщенията';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Показване на подателя и съобщението';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Без показване на заключения екран';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Скриване на подателя и съобщението';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS, отметките и спешните сигнали винаги се показват изцяло. На iPhone и Mac заключеният екран следва системните настройки за известия.';
+
+  @override
+  String get notification_hiddenTitle => 'Ново съобщение';
+
+  @override
+  String get notification_hiddenBody =>
+      'Отворете приложението, за да го прочетете.';
 }

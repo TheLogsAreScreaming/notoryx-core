@@ -15029,4 +15029,26 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where 发送电台广播的坐标；dist 告诉发送者距离和方向。仅限私信，从不在频道中。位置可能过时。默认关闭。';
+
+  @override
+  String get appSettings_notificationPreview => '消息预览';
+
+  @override
+  String get appSettings_notificationPreviewFull => '显示发送者和消息';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen => '不在锁屏上显示';
+
+  @override
+  String get appSettings_notificationPreviewHidden => '隐藏发送者和消息';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS、签到和紧急警报始终完整显示。在 iPhone 和 Mac 上，锁屏显示遵循系统通知设置。';
+
+  @override
+  String get notification_hiddenTitle => '新消息';
+
+  @override
+  String get notification_hiddenBody => '打开应用查看。';
 }

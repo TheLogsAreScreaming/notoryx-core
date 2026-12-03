@@ -5914,5 +5914,12 @@
   "chat_retryByFlood": "フラッドで再試行中",
   "botCmd_signal": "メッセージが届いた信号（SNR）とホップ数を返信します。",
   "botUi_allowLocation": "where と dist の返信を許可",
-  "botUi_locationHint": "where は無線機が広告した座標を送り、dist は送信者に距離と方角を伝えます。ダイレクトメッセージのみで、チャンネルでは使えません。位置が古い場合があります。既定でオフ。"
+  "botUi_locationHint": "where は無線機が広告した座標を送り、dist は送信者に距離と方角を伝えます。ダイレクトメッセージのみで、チャンネルでは使えません。位置が古い場合があります。既定でオフ。",
+  "appSettings_notificationPreview": "メッセージのプレビュー",
+  "appSettings_notificationPreviewFull": "送信者とメッセージを表示",
+  "appSettings_notificationPreviewLockScreen": "ロック画面に表示しない",
+  "appSettings_notificationPreviewHidden": "送信者とメッセージを隠す",
+  "appSettings_notificationPreviewNote": "SOS、チェックイン、緊急アラートは常にすべて表示されます。iPhoneとMacでは、ロック画面の表示はシステムの通知設定に従います。",
+  "notification_hiddenTitle": "新しいメッセージ",
+  "notification_hiddenBody": "アプリを開いて読んでください。"
 }

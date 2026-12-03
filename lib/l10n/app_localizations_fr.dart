@@ -16075,4 +16075,29 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where envoie les coordonnées annoncées de la radio ; dist indique à l\'expéditeur à quelle distance et dans quelle direction il se trouve. Messages directs seulement, jamais dans les canaux. La position peut être ancienne. Désactivé par défaut.';
+
+  @override
+  String get appSettings_notificationPreview => 'Aperçu des messages';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Afficher l\'expéditeur et le message';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Masquer sur l\'écran verrouillé';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Masquer l\'expéditeur et le message';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Les alertes SOS, de pointage et d\'urgence s\'affichent toujours en entier. Sur iPhone et Mac, l\'écran verrouillé suit les réglages de notifications du système.';
+
+  @override
+  String get notification_hiddenTitle => 'Nouveau message';
+
+  @override
+  String get notification_hiddenBody => 'Ouvrez l\'app pour le lire.';
 }

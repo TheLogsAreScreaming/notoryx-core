@@ -4,6 +4,25 @@ import 'translation_support.dart';
 
 enum UnitSystem { metric, imperial }
 
+/// How much a message notification shows. SOS, check-in and other field
+/// alerts always show in full.
+enum NotificationPreview {
+  /// Sender and message text, everywhere.
+  full,
+
+  /// Full when the phone is unlocked; "Contents hidden" on the lock screen.
+  /// Android only: on Apple devices the system setting decides.
+  lockScreen,
+
+  /// Never the sender or text: just "New message".
+  hidden;
+
+  static NotificationPreview fromName(String? name) => values.firstWhere(
+    (v) => v.name == name,
+    orElse: () => NotificationPreview.full,
+  );
+}
+
 extension UnitSystemValue on UnitSystem {
   String get value {
     switch (this) {
@@ -118,6 +137,9 @@ class AppSettings {
   /// Group a busy channel's alerts into one summary every 15 minutes.
   /// Mentions, SOS, check-ins and emergencies always alert.
   final bool channelDigest;
+
+  /// How much message notifications show; see [NotificationPreview].
+  final NotificationPreview notificationPreview;
   final bool notifyOnNewAdvert;
   final bool autoSendZeroHopAdvertOnGpsUpdate;
   final int gpsIntervalSeconds;
@@ -305,6 +327,7 @@ class AppSettings {
     this.notifyOnNewMessage = true,
     this.notifyOnNewChannelMessage = true,
     this.channelDigest = true,
+    this.notificationPreview = NotificationPreview.full,
     this.notifyOnNewAdvert = true,
     this.autoSendZeroHopAdvertOnGpsUpdate = false,
     this.gpsIntervalSeconds = 900,
@@ -408,6 +431,7 @@ class AppSettings {
       'notify_on_new_message': notifyOnNewMessage,
       'notify_on_new_channel_message': notifyOnNewChannelMessage,
       'channel_digest': channelDigest,
+      'notification_preview': notificationPreview.name,
       'notify_on_new_advert': notifyOnNewAdvert,
       'auto_send_zero_hop_advert_on_gps_update':
           autoSendZeroHopAdvertOnGpsUpdate,
@@ -518,6 +542,9 @@ class AppSettings {
       notifyOnNewChannelMessage:
           json['notify_on_new_channel_message'] as bool? ?? true,
       channelDigest: json['channel_digest'] as bool? ?? true,
+      notificationPreview: NotificationPreview.fromName(
+        json['notification_preview'] as String?,
+      ),
       notifyOnNewAdvert: json['notify_on_new_advert'] as bool? ?? true,
       autoSendZeroHopAdvertOnGpsUpdate:
           json['auto_send_zero_hop_advert_on_gps_update'] as bool? ?? false,
@@ -706,6 +733,7 @@ class AppSettings {
     bool? notifyOnNewMessage,
     bool? notifyOnNewChannelMessage,
     bool? channelDigest,
+    NotificationPreview? notificationPreview,
     bool? notifyOnNewAdvert,
     bool? autoSendZeroHopAdvertOnGpsUpdate,
     int? gpsIntervalSeconds,
@@ -797,6 +825,7 @@ class AppSettings {
       notifyOnNewChannelMessage:
           notifyOnNewChannelMessage ?? this.notifyOnNewChannelMessage,
       channelDigest: channelDigest ?? this.channelDigest,
+      notificationPreview: notificationPreview ?? this.notificationPreview,
       notifyOnNewAdvert: notifyOnNewAdvert ?? this.notifyOnNewAdvert,
       autoSendZeroHopAdvertOnGpsUpdate:
           autoSendZeroHopAdvertOnGpsUpdate ??

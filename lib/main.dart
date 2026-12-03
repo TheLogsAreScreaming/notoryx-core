@@ -152,6 +152,10 @@ void main() async {
     receivedImageStore.processAutomatically =
         appSettingsService.settings.imageProcessAutomatically;
   });
+  void syncNotificationPreview() => NotificationService().preview =
+      appSettingsService.settings.notificationPreview;
+  syncNotificationPreview();
+  appSettingsService.addListener(syncNotificationPreview);
   imageCodecService.addListener(receivedImageStore.notifyDecoderChanged);
   final imageReassembler = ImageStreamReassembler(store: receivedImageStore);
   final imageTransport = ImageChunkTransport(

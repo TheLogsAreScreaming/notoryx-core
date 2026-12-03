@@ -168,6 +168,10 @@ class AppSettingsService extends ChangeNotifier {
     await updateSettings(_settings.copyWith(channelDigest: value));
   }
 
+  Future<void> setNotificationPreview(NotificationPreview value) async {
+    await updateSettings(_settings.copyWith(notificationPreview: value));
+  }
+
   Future<void> setNotifyOnNewAdvert(bool value) async {
     await updateSettings(_settings.copyWith(notifyOnNewAdvert: value));
   }

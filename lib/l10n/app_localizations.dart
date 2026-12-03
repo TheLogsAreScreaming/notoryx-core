@@ -26450,6 +26450,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'where sends the radio’s advertised coordinates; dist tells the sender how far away and which way they are. Direct messages only, never in channels. The position may be stale. Off by default.'**
   String get botUi_locationHint;
+
+  /// No description provided for @appSettings_notificationPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Message previews'**
+  String get appSettings_notificationPreview;
+
+  /// No description provided for @appSettings_notificationPreviewFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Show sender and message'**
+  String get appSettings_notificationPreviewFull;
+
+  /// No description provided for @appSettings_notificationPreviewLockScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep off the lock screen'**
+  String get appSettings_notificationPreviewLockScreen;
+
+  /// No description provided for @appSettings_notificationPreviewHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide sender and message'**
+  String get appSettings_notificationPreviewHidden;
+
+  /// No description provided for @appSettings_notificationPreviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS, check-in and emergency alerts always show in full. On iPhone and Mac, the lock screen follows the system notification settings.'**
+  String get appSettings_notificationPreviewNote;
+
+  /// No description provided for @notification_hiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New message'**
+  String get notification_hiddenTitle;
+
+  /// No description provided for @notification_hiddenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app to read it.'**
+  String get notification_hiddenBody;
 }
 
 class _AppLocalizationsDelegate

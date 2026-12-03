@@ -10,6 +10,8 @@ import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../models/app_settings.dart' show NotificationPreview;
+
 import '../helpers/message_url_image_helper.dart';
 import '../helpers/reaction_helper.dart';
 import '../l10n/app_localizations.dart';
@@ -82,6 +84,38 @@ class NotificationService {
   /// Whether new message notifications offer a reply box. Turned off while
   /// app lock is on, so nobody can answer from the phone's lock screen.
   bool quickReplyEnabled = true;
+
+  /// How much message notifications show; set from app settings.
+  NotificationPreview preview = NotificationPreview.full;
+
+  /// Android lock screen visibility for message notifications: kept off
+  /// the lock screen when previews are hidden there.
+  NotificationVisibility? get _messageVisibility => visibilityFor(preview);
+
+  bool get _hideContent => preview == NotificationPreview.hidden;
+
+  /// Android lock screen visibility for a message notification under
+  /// [preview]: kept off the lock screen for [NotificationPreview.lockScreen].
+  @visibleForTesting
+  static NotificationVisibility? visibilityFor(NotificationPreview preview) =>
+      preview == NotificationPreview.lockScreen
+      ? NotificationVisibility.secret
+      : null;
+
+  /// The title and body a message notification shows under [preview]:
+  /// unchanged, or a generic "New message" with no sender or text.
+  @visibleForTesting
+  static ({String title, String body}) contentFor(
+    NotificationPreview preview, {
+    required String title,
+    required String body,
+    required AppLocalizations l10n,
+  }) => preview == NotificationPreview.hidden
+      ? (
+          title: l10n.notification_hiddenTitle,
+          body: l10n.notification_hiddenBody,
+        )
+      : (title: title, body: body);
 
   /// Replies typed into a notification while the app runs.
   Stream<NotificationReply> get replies => _replies.stream;
@@ -690,10 +724,13 @@ class NotificationService {
   }) async {
     if (!await _ensureCanNotify()) return;
 
-    final imagePath = await _resolveNotificationImagePath(
-      message,
-      urlImagesEnabled: urlImagesEnabled,
-    );
+    final hide = _hideContent;
+    final imagePath = hide
+        ? null
+        : await _resolveNotificationImagePath(
+            message,
+            urlImagesEnabled: urlImagesEnabled,
+          );
 
     final androidDetails = AndroidNotificationDetails(
       'messages',
@@ -704,7 +741,10 @@ class NotificationService {
       actions: _replyActions,
       icon: '@mipmap/ic_launcher',
       number: badgeCount,
-      styleInformation: imagePath != null
+      visibility: _messageVisibility,
+      styleInformation: hide
+          ? null
+          : imagePath != null
           ? BigPictureStyleInformation(
               FilePathAndroidBitmap(imagePath),
               summaryText: formatNotificationText(message),
@@ -744,11 +784,17 @@ class NotificationService {
       macOS: macDetails,
     );
 
+    final content = contentFor(
+      preview,
+      title: contactName,
+      body: formatNotificationText(message),
+      l10n: _l10n,
+    );
     try {
       await _notifications.show(
         id: contactId == null ? 0 : _idFor(radio, contactId),
-        title: contactName,
-        body: formatNotificationText(message),
+        title: content.title,
+        body: content.body,
         notificationDetails: notificationDetails,
         payload: 'message:${tagged(radio, contactId)}',
       );
@@ -817,10 +863,13 @@ class NotificationService {
   }) async {
     if (!await _ensureCanNotify()) return;
 
-    final imagePath = await _resolveNotificationImagePath(
-      message,
-      urlImagesEnabled: urlImagesEnabled,
-    );
+    final hide = _hideContent;
+    final imagePath = hide
+        ? null
+        : await _resolveNotificationImagePath(
+            message,
+            urlImagesEnabled: urlImagesEnabled,
+          );
 
     final androidDetails = AndroidNotificationDetails(
       'channel_messages',
@@ -831,7 +880,10 @@ class NotificationService {
       actions: _replyActions,
       icon: '@mipmap/ic_launcher',
       number: badgeCount,
-      styleInformation: imagePath != null
+      visibility: _messageVisibility,
+      styleInformation: hide
+          ? null
+          : imagePath != null
           ? BigPictureStyleInformation(
               FilePathAndroidBitmap(imagePath),
               summaryText: formatNotificationText(message),
@@ -875,18 +927,21 @@ class NotificationService {
       macOS: macDetails,
     );
 
-    final preview = formatNotificationText(message.trim());
-    final body = preview.isEmpty
-        ? _l10n.notification_receivedNewMessage
-        : preview;
+    final text = formatNotificationText(message.trim());
+    final content = contentFor(
+      preview,
+      title: channelName,
+      body: text.isEmpty ? _l10n.notification_receivedNewMessage : text,
+      l10n: _l10n,
+    );
 
     try {
       await _notifications.show(
         id: channelIndex == null
             ? DateTime.now().millisecondsSinceEpoch & 0x7FFFFFFF
             : _idFor(radio, channelIndex),
-        title: channelName,
-        body: body,
+        title: content.title,
+        body: content.body,
         notificationDetails: notificationDetails,
         payload: 'channel:${tagged(radio, channelIndex)}',
       );

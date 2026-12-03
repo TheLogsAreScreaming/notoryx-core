@@ -15959,4 +15959,29 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where pošle ohlásené súradnice rádia; dist povie odosielateľovi, ako ďaleko a ktorým smerom je. Len v priamych správach, nikdy v kanáloch. Poloha môže byť zastaraná. Predvolene vypnuté.';
+
+  @override
+  String get appSettings_notificationPreview => 'Náhľad správ';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Zobraziť odosielateľa a správu';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Nezobrazovať na uzamknutej obrazovke';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Skryť odosielateľa a správu';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Upozornenia SOS, hlásenia a núdzové upozornenia sa vždy zobrazia celé. Na iPhone a Macu sa uzamknutá obrazovka riadi systémovými nastaveniami upozornení.';
+
+  @override
+  String get notification_hiddenTitle => 'Nová správa';
+
+  @override
+  String get notification_hiddenBody => 'Otvorte aplikáciu a prečítajte si ju.';
 }

@@ -16041,4 +16041,29 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where sendet die gemeldeten Koordinaten des Funkgeräts; dist sagt dem Absender, wie weit entfernt und in welcher Richtung er ist. Nur in Direktnachrichten, nie in Kanälen. Die Position kann veraltet sein. Standardmäßig aus.';
+
+  @override
+  String get appSettings_notificationPreview => 'Nachrichtenvorschau';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Absender und Nachricht anzeigen';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Nicht auf dem Sperrbildschirm';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Absender und Nachricht ausblenden';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS-, Check-in- und Notfallmeldungen werden immer vollständig angezeigt. Auf iPhone und Mac gilt für den Sperrbildschirm die Mitteilungseinstellung des Systems.';
+
+  @override
+  String get notification_hiddenTitle => 'Neue Nachricht';
+
+  @override
+  String get notification_hiddenBody => 'Öffne die App, um sie zu lesen.';
 }

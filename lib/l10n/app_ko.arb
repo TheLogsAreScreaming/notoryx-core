@@ -5914,5 +5914,12 @@
   "chat_retryByFlood": "플러드로 시도 중",
   "botCmd_signal": "메시지가 도착한 신호(SNR)와 홉 수로 답장합니다.",
   "botUi_allowLocation": "where 및 dist 답장 허용",
-  "botUi_locationHint": "where는 무전기가 알린 좌표를 보내고, dist는 보낸 사람에게 거리와 방향을 알려줍니다. 다이렉트 메시지에서만, 채널에서는 안 됩니다. 위치가 오래되었을 수 있습니다. 기본값은 꺼짐."
+  "botUi_locationHint": "where는 무전기가 알린 좌표를 보내고, dist는 보낸 사람에게 거리와 방향을 알려줍니다. 다이렉트 메시지에서만, 채널에서는 안 됩니다. 위치가 오래되었을 수 있습니다. 기본값은 꺼짐.",
+  "appSettings_notificationPreview": "메시지 미리보기",
+  "appSettings_notificationPreviewFull": "보낸 사람과 메시지 표시",
+  "appSettings_notificationPreviewLockScreen": "잠금 화면에 표시 안 함",
+  "appSettings_notificationPreviewHidden": "보낸 사람과 메시지 숨기기",
+  "appSettings_notificationPreviewNote": "SOS, 체크인, 긴급 알림은 항상 전체가 표시됩니다. iPhone과 Mac에서는 잠금 화면이 시스템 알림 설정을 따릅니다.",
+  "notification_hiddenTitle": "새 메시지",
+  "notification_hiddenBody": "앱을 열어 확인하세요."
 }

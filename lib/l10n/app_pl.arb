@@ -5818,5 +5818,12 @@
   "chat_retryByFlood": "próba przez flood",
   "botCmd_signal": "Odpowiada sygnałem (SNR), z jakim dotarła wiadomość, i liczbą przeskoków.",
   "botUi_allowLocation": "Zezwól na odpowiedzi where i dist",
-  "botUi_locationHint": "where wysyła ogłaszane współrzędne radia; dist mówi nadawcy, jak daleko i w jakim kierunku jest. Tylko w wiadomościach bezpośrednich, nigdy na kanałach. Pozycja może być nieaktualna. Domyślnie wyłączone."
+  "botUi_locationHint": "where wysyła ogłaszane współrzędne radia; dist mówi nadawcy, jak daleko i w jakim kierunku jest. Tylko w wiadomościach bezpośrednich, nigdy na kanałach. Pozycja może być nieaktualna. Domyślnie wyłączone.",
+  "appSettings_notificationPreview": "Podgląd wiadomości",
+  "appSettings_notificationPreviewFull": "Pokazuj nadawcę i treść",
+  "appSettings_notificationPreviewLockScreen": "Nie pokazuj na ekranie blokady",
+  "appSettings_notificationPreviewHidden": "Ukrywaj nadawcę i treść",
+  "appSettings_notificationPreviewNote": "Alarmy SOS, meldunki i alarmy awaryjne zawsze są pokazywane w całości. Na iPhonie i Macu ekran blokady działa według systemowych ustawień powiadomień.",
+  "notification_hiddenTitle": "Nowa wiadomość",
+  "notification_hiddenBody": "Otwórz aplikację, aby przeczytać."
 }
