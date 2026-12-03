@@ -15958,4 +15958,18 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get homeQuick_announce => 'Annonsera';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Kom igång: $done av 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Anslut din radio';
+
+  @override
+  String get gettingStarted_channels => 'Gå med i lokala kanaler';
+
+  @override
+  String get gettingStarted_test => 'Skicka ett testmeddelande';
 }

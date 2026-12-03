@@ -16051,4 +16051,18 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get homeQuick_announce => 'Обяви';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Първи стъпки: $done от 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Свържете радиото';
+
+  @override
+  String get gettingStarted_channels => 'Присъединете се към местните канали';
+
+  @override
+  String get gettingStarted_test => 'Изпратете тестово съобщение';
 }

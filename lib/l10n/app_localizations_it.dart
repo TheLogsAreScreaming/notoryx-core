@@ -16084,4 +16084,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get homeQuick_announce => 'Annuncia';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Primi passi: $done di 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Collega la radio';
+
+  @override
+  String get gettingStarted_channels => 'Unisciti ai canali locali';
+
+  @override
+  String get gettingStarted_test => 'Invia un messaggio di prova';
 }

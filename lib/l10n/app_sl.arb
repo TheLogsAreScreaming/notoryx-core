@@ -5795,5 +5795,9 @@
   "update_open": "Odpri stran za prenos",
   "update_failed": "Preverjanje ni uspelo. Poskusite znova, ko boste povezani.",
   "privacy_netUpdates": "Posodobitve: ko tapnete Preveri posodobitve, seznam izdaj iz repozitorija izdaj te aplikacije na GitLabu.",
-  "homeQuick_announce": "Objavi"
+  "homeQuick_announce": "Objavi",
+  "gettingStarted_title": "Prvi koraki: {done} od 3",
+  "gettingStarted_connect": "Povežite radio",
+  "gettingStarted_channels": "Pridružite se lokalnim kanalom",
+  "gettingStarted_test": "Pošljite preskusno sporočilo"
 }

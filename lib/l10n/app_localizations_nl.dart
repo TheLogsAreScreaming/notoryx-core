@@ -16017,4 +16017,18 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get homeQuick_announce => 'Melden';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Aan de slag: $done van 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Verbind je radio';
+
+  @override
+  String get gettingStarted_channels => 'Sluit je aan bij lokale kanalen';
+
+  @override
+  String get gettingStarted_test => 'Stuur een testbericht';
 }

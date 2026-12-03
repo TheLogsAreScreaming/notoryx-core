@@ -15357,4 +15357,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get homeQuick_announce => '通知';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'はじめに：3件中$done件完了';
+  }
+
+  @override
+  String get gettingStarted_connect => '無線機を接続';
+
+  @override
+  String get gettingStarted_channels => '地域のチャンネルに参加';
+
+  @override
+  String get gettingStarted_test => 'テストメッセージを送信';
 }

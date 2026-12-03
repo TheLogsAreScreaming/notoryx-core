@@ -16012,4 +16012,18 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get homeQuick_announce => 'Oznámiť';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Začíname: $done z 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Pripojte rádio';
+
+  @override
+  String get gettingStarted_channels => 'Pridajte sa k miestnym kanálom';
+
+  @override
+  String get gettingStarted_test => 'Pošlite testovaciu správu';
 }

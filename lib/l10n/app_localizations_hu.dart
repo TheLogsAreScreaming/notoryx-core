@@ -16035,4 +16035,18 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get homeQuick_announce => 'Hirdetés';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Első lépések: $done / 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Csatlakoztasd a rádiót';
+
+  @override
+  String get gettingStarted_channels => 'Csatlakozz a helyi csatornákhoz';
+
+  @override
+  String get gettingStarted_test => 'Küldj tesztüzenetet';
 }

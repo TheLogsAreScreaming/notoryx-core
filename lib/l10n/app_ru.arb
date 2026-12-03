@@ -5098,5 +5098,9 @@
   "update_open": "Открыть страницу загрузки",
   "update_failed": "Не удалось проверить. Повторите при подключении к сети.",
   "privacy_netUpdates": "Обновления: при нажатии «Проверить обновления» — список версий из репозитория выпусков этого приложения на GitLab.",
-  "homeQuick_announce": "Объявить"
+  "homeQuick_announce": "Объявить",
+  "gettingStarted_title": "Начало работы: {done} из 3",
+  "gettingStarted_connect": "Подключите радио",
+  "gettingStarted_channels": "Присоединитесь к местным каналам",
+  "gettingStarted_test": "Отправьте тестовое сообщение"
 }

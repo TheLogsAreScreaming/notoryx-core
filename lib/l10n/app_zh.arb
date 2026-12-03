@@ -5800,5 +5800,9 @@
   "update_open": "打开下载页面",
   "update_failed": "无法检查。请联网后重试。",
   "privacy_netUpdates": "更新：当你点按“检查更新”时，从本应用的 GitLab 发布仓库获取版本列表。",
-  "homeQuick_announce": "广播"
+  "homeQuick_announce": "广播",
+  "gettingStarted_title": "入门：已完成 {done}/3",
+  "gettingStarted_connect": "连接电台",
+  "gettingStarted_channels": "加入本地频道",
+  "gettingStarted_test": "发送测试消息"
 }

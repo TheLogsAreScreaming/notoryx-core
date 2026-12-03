@@ -15077,4 +15077,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeQuick_announce => '广播';
+
+  @override
+  String gettingStarted_title(int done) {
+    return '入门：已完成 $done/3';
+  }
+
+  @override
+  String get gettingStarted_connect => '连接电台';
+
+  @override
+  String get gettingStarted_channels => '加入本地频道';
+
+  @override
+  String get gettingStarted_test => '发送测试消息';
 }

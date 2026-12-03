@@ -16094,4 +16094,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homeQuick_announce => 'Melden';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Erste Schritte: $done von 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Funkgerät verbinden';
+
+  @override
+  String get gettingStarted_channels => 'Lokalen Kanälen beitreten';
+
+  @override
+  String get gettingStarted_test => 'Testnachricht senden';
 }

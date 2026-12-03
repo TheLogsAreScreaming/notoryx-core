@@ -36,6 +36,7 @@ import '../widgets/sos_panel.dart';
 import '../widgets/quick_trip_setup.dart';
 import '../widgets/quick_switch_bar.dart';
 import '../widgets/home_quick_actions.dart';
+import '../widgets/getting_started_card.dart';
 import '../widgets/radio_list.dart';
 import '../utils/main_tab_navigation.dart';
 
@@ -154,6 +155,7 @@ class BastionHomeScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+                  const GettingStartedCard(),
                   const RegionalPresetBanner(),
                   Padding(
                     padding: const EdgeInsets.symmetric(

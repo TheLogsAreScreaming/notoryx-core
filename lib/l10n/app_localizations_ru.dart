@@ -16097,4 +16097,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get homeQuick_announce => 'Объявить';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Начало работы: $done из 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Подключите радио';
+
+  @override
+  String get gettingStarted_channels => 'Присоединитесь к местным каналам';
+
+  @override
+  String get gettingStarted_test => 'Отправьте тестовое сообщение';
 }

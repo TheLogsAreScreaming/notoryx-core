@@ -5833,5 +5833,9 @@
   "update_open": "Otwórz stronę pobierania",
   "update_failed": "Nie udało się sprawdzić. Spróbuj ponownie po połączeniu.",
   "privacy_netUpdates": "Aktualizacje: po dotknięciu Sprawdź aktualizacje lista wydań z repozytorium wydań tej aplikacji w GitLab.",
-  "homeQuick_announce": "Ogłoś"
+  "homeQuick_announce": "Ogłoś",
+  "gettingStarted_title": "Pierwsze kroki: {done} z 3",
+  "gettingStarted_connect": "Połącz radio",
+  "gettingStarted_channels": "Dołącz do lokalnych kanałów",
+  "gettingStarted_test": "Wyślij wiadomość testową"
 }

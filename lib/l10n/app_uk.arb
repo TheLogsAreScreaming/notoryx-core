@@ -5775,5 +5775,9 @@
   "update_open": "Відкрити сторінку завантаження",
   "update_failed": "Не вдалося перевірити. Спробуйте знову, коли будете онлайн.",
   "privacy_netUpdates": "Оновлення: коли ви натискаєте «Перевірити оновлення», список версій зі сховища випусків цього застосунку на GitLab.",
-  "homeQuick_announce": "Оголосити"
+  "homeQuick_announce": "Оголосити",
+  "gettingStarted_title": "Початок роботи: {done} з 3",
+  "gettingStarted_connect": "Підключіть радіо",
+  "gettingStarted_channels": "Приєднайтеся до місцевих каналів",
+  "gettingStarted_test": "Надішліть тестове повідомлення"
 }

@@ -16100,4 +16100,18 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get homeQuick_announce => 'Оголосити';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Початок роботи: $done з 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Підключіть радіо';
+
+  @override
+  String get gettingStarted_channels => 'Приєднайтеся до місцевих каналів';
+
+  @override
+  String get gettingStarted_test => 'Надішліть тестове повідомлення';
 }

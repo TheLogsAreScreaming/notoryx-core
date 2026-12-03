@@ -5833,5 +5833,9 @@
   "update_open": "Letöltési oldal megnyitása",
   "update_failed": "Nem sikerült ellenőrizni. Próbáld újra, ha van internet.",
   "privacy_netUpdates": "Frissítések: a Frissítések keresése gomb megnyomásakor a verziólista az app GitLab kiadási tárolójából.",
-  "homeQuick_announce": "Hirdetés"
+  "homeQuick_announce": "Hirdetés",
+  "gettingStarted_title": "Első lépések: {done} / 3",
+  "gettingStarted_connect": "Csatlakoztasd a rádiót",
+  "gettingStarted_channels": "Csatlakozz a helyi csatornákhoz",
+  "gettingStarted_test": "Küldj tesztüzenetet"
 }

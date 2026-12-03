@@ -5795,5 +5795,9 @@
   "update_open": "Отваряне на страницата за изтегляне",
   "update_failed": "Проверката не успя. Опитайте отново, когато сте онлайн.",
   "privacy_netUpdates": "Актуализации: когато докоснете „Проверка за актуализации“, списъкът с версии от хранилището за издания на приложението в GitLab.",
-  "homeQuick_announce": "Обяви"
+  "homeQuick_announce": "Обяви",
+  "gettingStarted_title": "Първи стъпки: {done} от 3",
+  "gettingStarted_connect": "Свържете радиото",
+  "gettingStarted_channels": "Присъединете се към местните канали",
+  "gettingStarted_test": "Изпратете тестово съобщение"
 }

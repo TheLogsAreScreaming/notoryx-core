@@ -5795,5 +5795,9 @@
   "update_open": "Downloadpagina openen",
   "update_failed": "Controleren lukte niet. Probeer het opnieuw als je online bent.",
   "privacy_netUpdates": "Updates: als je op Controleren op updates tikt, de versielijst uit de GitLab-releaserepository van deze app.",
-  "homeQuick_announce": "Melden"
+  "homeQuick_announce": "Melden",
+  "gettingStarted_title": "Aan de slag: {done} van 3",
+  "gettingStarted_connect": "Verbind je radio",
+  "gettingStarted_channels": "Sluit je aan bij lokale kanalen",
+  "gettingStarted_test": "Stuur een testbericht"
 }

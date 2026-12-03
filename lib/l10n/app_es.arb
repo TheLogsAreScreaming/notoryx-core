@@ -5929,5 +5929,9 @@
   "update_open": "Abrir página de descarga",
   "update_failed": "No se pudo comprobar. Inténtalo de nuevo con conexión.",
   "privacy_netUpdates": "Actualizaciones: al pulsar Buscar actualizaciones, la lista de versiones del repositorio de versiones de esta app en GitLab.",
-  "homeQuick_announce": "Anunciar"
+  "homeQuick_announce": "Anunciar",
+  "gettingStarted_title": "Primeros pasos: {done} de 3",
+  "gettingStarted_connect": "Conecta tu radio",
+  "gettingStarted_channels": "Únete a los canales locales",
+  "gettingStarted_test": "Envía un mensaje de prueba"
 }

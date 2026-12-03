@@ -5929,5 +5929,9 @@
   "update_open": "Ouvrir la page de téléchargement",
   "update_failed": "Vérification impossible. Réessayez une fois en ligne.",
   "privacy_netUpdates": "Mises à jour : quand vous touchez Rechercher des mises à jour, la liste des versions du dépôt de versions GitLab de cette app.",
-  "homeQuick_announce": "Annoncer"
+  "homeQuick_announce": "Annoncer",
+  "gettingStarted_title": "Premiers pas : {done} sur 3",
+  "gettingStarted_connect": "Connectez votre radio",
+  "gettingStarted_channels": "Rejoignez les canaux locaux",
+  "gettingStarted_test": "Envoyez un message de test"
 }

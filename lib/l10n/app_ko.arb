@@ -5929,5 +5929,9 @@
   "update_open": "다운로드 페이지 열기",
   "update_failed": "확인하지 못했습니다. 온라인 상태에서 다시 시도하세요.",
   "privacy_netUpdates": "업데이트: 업데이트 확인을 누르면 이 앱의 GitLab 릴리스 저장소에서 릴리스 목록을 가져옵니다.",
-  "homeQuick_announce": "알리기"
+  "homeQuick_announce": "알리기",
+  "gettingStarted_title": "시작하기: 3개 중 {done}개",
+  "gettingStarted_connect": "무전기 연결",
+  "gettingStarted_channels": "지역 채널 참여",
+  "gettingStarted_test": "테스트 메시지 보내기"
 }

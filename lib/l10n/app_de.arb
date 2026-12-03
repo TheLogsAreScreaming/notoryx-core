@@ -5929,5 +5929,9 @@
   "update_open": "Downloadseite öffnen",
   "update_failed": "Prüfung nicht möglich. Versuche es online erneut.",
   "privacy_netUpdates": "Updates: wenn du auf Nach Updates suchen tippst, die Versionsliste aus dem GitLab-Release-Repository dieser App.",
-  "homeQuick_announce": "Melden"
+  "homeQuick_announce": "Melden",
+  "gettingStarted_title": "Erste Schritte: {done} von 3",
+  "gettingStarted_connect": "Funkgerät verbinden",
+  "gettingStarted_channels": "Lokalen Kanälen beitreten",
+  "gettingStarted_test": "Testnachricht senden"
 }

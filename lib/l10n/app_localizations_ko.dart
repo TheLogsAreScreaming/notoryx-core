@@ -15370,4 +15370,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homeQuick_announce => '알리기';
+
+  @override
+  String gettingStarted_title(int done) {
+    return '시작하기: 3개 중 $done개';
+  }
+
+  @override
+  String get gettingStarted_connect => '무전기 연결';
+
+  @override
+  String get gettingStarted_channels => '지역 채널 참여';
+
+  @override
+  String get gettingStarted_test => '테스트 메시지 보내기';
 }

@@ -26540,6 +26540,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Announce'**
   String get homeQuick_announce;
+
+  /// No description provided for @gettingStarted_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started: {done} of 3'**
+  String gettingStarted_title(int done);
+
+  /// No description provided for @gettingStarted_connect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your radio'**
+  String get gettingStarted_connect;
+
+  /// No description provided for @gettingStarted_channels.
+  ///
+  /// In en, this message translates to:
+  /// **'Join your local channels'**
+  String get gettingStarted_channels;
+
+  /// No description provided for @gettingStarted_test.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test message'**
+  String get gettingStarted_test;
 }
 
 class _AppLocalizationsDelegate
