@@ -5787,5 +5787,12 @@
   "appSettings_notificationPreviewHidden": "Dölj avsändare och meddelande",
   "appSettings_notificationPreviewNote": "SOS-, incheckning- och nödlarm visas alltid i sin helhet. På iPhone och Mac följer låsskärmen systemets aviseringsinställningar.",
   "notification_hiddenTitle": "Nytt meddelande",
-  "notification_hiddenBody": "Öppna appen för att läsa det."
+  "notification_hiddenBody": "Öppna appen för att läsa det.",
+  "update_check": "Sök efter uppdateringar",
+  "update_checking": "Söker…",
+  "update_upToDate": "Du har den senaste versionen.",
+  "update_available": "Version {version} finns.",
+  "update_open": "Öppna nedladdningssidan",
+  "update_failed": "Kunde inte söka. Försök igen när du är uppkopplad.",
+  "privacy_netUpdates": "Uppdateringar: när du trycker på Sök efter uppdateringar, versionslistan från appens GitLab-förråd för versioner."
 }

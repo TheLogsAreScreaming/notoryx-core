@@ -5787,5 +5787,12 @@
   "appSettings_notificationPreviewHidden": "Скриване на подателя и съобщението",
   "appSettings_notificationPreviewNote": "SOS, отметките и спешните сигнали винаги се показват изцяло. На iPhone и Mac заключеният екран следва системните настройки за известия.",
   "notification_hiddenTitle": "Ново съобщение",
-  "notification_hiddenBody": "Отворете приложението, за да го прочетете."
+  "notification_hiddenBody": "Отворете приложението, за да го прочетете.",
+  "update_check": "Проверка за актуализации",
+  "update_checking": "Проверка…",
+  "update_upToDate": "Имате най-новата версия.",
+  "update_available": "Налична е версия {version}.",
+  "update_open": "Отваряне на страницата за изтегляне",
+  "update_failed": "Проверката не успя. Опитайте отново, когато сте онлайн.",
+  "privacy_netUpdates": "Актуализации: когато докоснете „Проверка за актуализации“, списъкът с версии от хранилището за издания на приложението в GitLab."
 }

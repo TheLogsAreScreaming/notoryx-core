@@ -5921,5 +5921,12 @@
   "appSettings_notificationPreviewHidden": "送信者とメッセージを隠す",
   "appSettings_notificationPreviewNote": "SOS、チェックイン、緊急アラートは常にすべて表示されます。iPhoneとMacでは、ロック画面の表示はシステムの通知設定に従います。",
   "notification_hiddenTitle": "新しいメッセージ",
-  "notification_hiddenBody": "アプリを開いて読んでください。"
+  "notification_hiddenBody": "アプリを開いて読んでください。",
+  "update_check": "アップデートを確認",
+  "update_checking": "確認中…",
+  "update_upToDate": "最新バージョンです。",
+  "update_available": "バージョン {version} が利用できます。",
+  "update_open": "ダウンロードページを開く",
+  "update_failed": "確認できませんでした。オンラインのときにもう一度お試しください。",
+  "privacy_netUpdates": "アップデート：「アップデートを確認」をタップしたときに、このアプリのGitLabリリースリポジトリからリリース一覧を取得します。"
 }

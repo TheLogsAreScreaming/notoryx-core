@@ -15876,4 +15876,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => 'Open the app to read it.';
+
+  @override
+  String get update_check => 'Check for updates';
+
+  @override
+  String get update_checking => 'Checking…';
+
+  @override
+  String get update_upToDate => 'You have the latest version.';
+
+  @override
+  String update_available(String version) {
+    return 'Version $version is available.';
+  }
+
+  @override
+  String get update_open => 'Open download page';
+
+  @override
+  String get update_failed => 'Couldn\'t check. Try again when you\'re online.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Updates: when you tap Check for updates, the release list from this app\'s GitLab releases repository.';
 }

@@ -5921,5 +5921,12 @@
   "appSettings_notificationPreviewHidden": "Absender und Nachricht ausblenden",
   "appSettings_notificationPreviewNote": "SOS-, Check-in- und Notfallmeldungen werden immer vollständig angezeigt. Auf iPhone und Mac gilt für den Sperrbildschirm die Mitteilungseinstellung des Systems.",
   "notification_hiddenTitle": "Neue Nachricht",
-  "notification_hiddenBody": "Öffne die App, um sie zu lesen."
+  "notification_hiddenBody": "Öffne die App, um sie zu lesen.",
+  "update_check": "Nach Updates suchen",
+  "update_checking": "Wird geprüft…",
+  "update_upToDate": "Du hast die neueste Version.",
+  "update_available": "Version {version} ist verfügbar.",
+  "update_open": "Downloadseite öffnen",
+  "update_failed": "Prüfung nicht möglich. Versuche es online erneut.",
+  "privacy_netUpdates": "Updates: wenn du auf Nach Updates suchen tippst, die Versionsliste aus dem GitLab-Release-Repository dieser App."
 }

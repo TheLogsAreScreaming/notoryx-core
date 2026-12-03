@@ -16069,4 +16069,29 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => 'Откройте приложение, чтобы прочитать.';
+
+  @override
+  String get update_check => 'Проверить обновления';
+
+  @override
+  String get update_checking => 'Проверка…';
+
+  @override
+  String get update_upToDate => 'У вас последняя версия.';
+
+  @override
+  String update_available(String version) {
+    return 'Доступна версия $version.';
+  }
+
+  @override
+  String get update_open => 'Открыть страницу загрузки';
+
+  @override
+  String get update_failed =>
+      'Не удалось проверить. Повторите при подключении к сети.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Обновления: при нажатии «Проверить обновления» — список версий из репозитория выпусков этого приложения на GitLab.';
 }

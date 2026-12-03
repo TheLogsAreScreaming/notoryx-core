@@ -15330,4 +15330,28 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => 'アプリを開いて読んでください。';
+
+  @override
+  String get update_check => 'アップデートを確認';
+
+  @override
+  String get update_checking => '確認中…';
+
+  @override
+  String get update_upToDate => '最新バージョンです。';
+
+  @override
+  String update_available(String version) {
+    return 'バージョン $version が利用できます。';
+  }
+
+  @override
+  String get update_open => 'ダウンロードページを開く';
+
+  @override
+  String get update_failed => '確認できませんでした。オンラインのときにもう一度お試しください。';
+
+  @override
+  String get privacy_netUpdates =>
+      'アップデート：「アップデートを確認」をタップしたときに、このアプリのGitLabリリースリポジトリからリリース一覧を取得します。';
 }

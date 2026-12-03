@@ -15343,4 +15343,28 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => '앱을 열어 확인하세요.';
+
+  @override
+  String get update_check => '업데이트 확인';
+
+  @override
+  String get update_checking => '확인 중…';
+
+  @override
+  String get update_upToDate => '최신 버전입니다.';
+
+  @override
+  String update_available(String version) {
+    return '$version 버전을 사용할 수 있습니다.';
+  }
+
+  @override
+  String get update_open => '다운로드 페이지 열기';
+
+  @override
+  String get update_failed => '확인하지 못했습니다. 온라인 상태에서 다시 시도하세요.';
+
+  @override
+  String get privacy_netUpdates =>
+      '업데이트: 업데이트 확인을 누르면 이 앱의 GitLab 릴리스 저장소에서 릴리스 목록을 가져옵니다.';
 }

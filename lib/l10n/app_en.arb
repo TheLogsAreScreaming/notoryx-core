@@ -8554,5 +8554,13 @@
   "appSettings_notificationPreviewHidden": "Hide sender and message",
   "appSettings_notificationPreviewNote": "SOS, check-in and emergency alerts always show in full. On iPhone and Mac, the lock screen follows the system notification settings.",
   "notification_hiddenTitle": "New message",
-  "notification_hiddenBody": "Open the app to read it."
+  "notification_hiddenBody": "Open the app to read it.",
+  "update_check": "Check for updates",
+  "update_checking": "Checking…",
+  "update_upToDate": "You have the latest version.",
+  "update_available": "Version {version} is available.",
+  "@update_available": {"placeholders": {"version": {"type": "String"}}},
+  "update_open": "Open download page",
+  "update_failed": "Couldn't check. Try again when you're online.",
+  "privacy_netUpdates": "Updates: when you tap Check for updates, the release list from this app's GitLab releases repository."
 }

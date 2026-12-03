@@ -5787,5 +5787,12 @@
   "appSettings_notificationPreviewHidden": "Afzender en bericht verbergen",
   "appSettings_notificationPreviewNote": "SOS-, check-in- en noodmeldingen worden altijd volledig getoond. Op iPhone en Mac volgt het vergrendelscherm de meldingsinstellingen van het systeem.",
   "notification_hiddenTitle": "Nieuw bericht",
-  "notification_hiddenBody": "Open de app om het te lezen."
+  "notification_hiddenBody": "Open de app om het te lezen.",
+  "update_check": "Controleren op updates",
+  "update_checking": "Controleren…",
+  "update_upToDate": "Je hebt de nieuwste versie.",
+  "update_available": "Versie {version} is beschikbaar.",
+  "update_open": "Downloadpagina openen",
+  "update_failed": "Controleren lukte niet. Probeer het opnieuw als je online bent.",
+  "privacy_netUpdates": "Updates: als je op Controleren op updates tikt, de versielijst uit de GitLab-releaserepository van deze app."
 }

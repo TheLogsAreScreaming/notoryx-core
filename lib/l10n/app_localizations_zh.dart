@@ -15051,4 +15051,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => '打开应用查看。';
+
+  @override
+  String get update_check => '检查更新';
+
+  @override
+  String get update_checking => '正在检查…';
+
+  @override
+  String get update_upToDate => '已是最新版本。';
+
+  @override
+  String update_available(String version) {
+    return '版本 $version 已发布。';
+  }
+
+  @override
+  String get update_open => '打开下载页面';
+
+  @override
+  String get update_failed => '无法检查。请联网后重试。';
+
+  @override
+  String get privacy_netUpdates => '更新：当你点按“检查更新”时，从本应用的 GitLab 发布仓库获取版本列表。';
 }

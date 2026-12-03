@@ -5787,5 +5787,12 @@
   "appSettings_notificationPreviewHidden": "Skryť odosielateľa a správu",
   "appSettings_notificationPreviewNote": "Upozornenia SOS, hlásenia a núdzové upozornenia sa vždy zobrazia celé. Na iPhone a Macu sa uzamknutá obrazovka riadi systémovými nastaveniami upozornení.",
   "notification_hiddenTitle": "Nová správa",
-  "notification_hiddenBody": "Otvorte aplikáciu a prečítajte si ju."
+  "notification_hiddenBody": "Otvorte aplikáciu a prečítajte si ju.",
+  "update_check": "Skontrolovať aktualizácie",
+  "update_checking": "Kontroluje sa…",
+  "update_upToDate": "Máte najnovšiu verziu.",
+  "update_available": "K dispozícii je verzia {version}.",
+  "update_open": "Otvoriť stránku na stiahnutie",
+  "update_failed": "Kontrola zlyhala. Skúste to znova, keď budete online.",
+  "privacy_netUpdates": "Aktualizácie: po ťuknutí na Skontrolovať aktualizácie zoznam vydaní z repozitára vydaní tejto aplikácie na GitLabe."
 }

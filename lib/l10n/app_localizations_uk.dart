@@ -16072,4 +16072,29 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => 'Відкрийте застосунок, щоб прочитати.';
+
+  @override
+  String get update_check => 'Перевірити оновлення';
+
+  @override
+  String get update_checking => 'Перевірка…';
+
+  @override
+  String get update_upToDate => 'У вас остання версія.';
+
+  @override
+  String update_available(String version) {
+    return 'Доступна версія $version.';
+  }
+
+  @override
+  String get update_open => 'Відкрити сторінку завантаження';
+
+  @override
+  String get update_failed =>
+      'Не вдалося перевірити. Спробуйте знову, коли будете онлайн.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Оновлення: коли ви натискаєте «Перевірити оновлення», список версій зі сховища випусків цього застосунку на GitLab.';
 }

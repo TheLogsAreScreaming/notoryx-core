@@ -15984,4 +15984,29 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => 'Otvorte aplikáciu a prečítajte si ju.';
+
+  @override
+  String get update_check => 'Skontrolovať aktualizácie';
+
+  @override
+  String get update_checking => 'Kontroluje sa…';
+
+  @override
+  String get update_upToDate => 'Máte najnovšiu verziu.';
+
+  @override
+  String update_available(String version) {
+    return 'K dispozícii je verzia $version.';
+  }
+
+  @override
+  String get update_open => 'Otvoriť stránku na stiahnutie';
+
+  @override
+  String get update_failed =>
+      'Kontrola zlyhala. Skúste to znova, keď budete online.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Aktualizácie: po ťuknutí na Skontrolovať aktualizácie zoznam vydaní z repozitára vydaní tejto aplikácie na GitLabe.';
 }

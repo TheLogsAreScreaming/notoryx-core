@@ -5921,5 +5921,12 @@
   "appSettings_notificationPreviewHidden": "보낸 사람과 메시지 숨기기",
   "appSettings_notificationPreviewNote": "SOS, 체크인, 긴급 알림은 항상 전체가 표시됩니다. iPhone과 Mac에서는 잠금 화면이 시스템 알림 설정을 따릅니다.",
   "notification_hiddenTitle": "새 메시지",
-  "notification_hiddenBody": "앱을 열어 확인하세요."
+  "notification_hiddenBody": "앱을 열어 확인하세요.",
+  "update_check": "업데이트 확인",
+  "update_checking": "확인 중…",
+  "update_upToDate": "최신 버전입니다.",
+  "update_available": "{version} 버전을 사용할 수 있습니다.",
+  "update_open": "다운로드 페이지 열기",
+  "update_failed": "확인하지 못했습니다. 온라인 상태에서 다시 시도하세요.",
+  "privacy_netUpdates": "업데이트: 업데이트 확인을 누르면 이 앱의 GitLab 릴리스 저장소에서 릴리스 목록을 가져옵니다."
 }

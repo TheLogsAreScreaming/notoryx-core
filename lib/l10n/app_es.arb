@@ -5921,5 +5921,12 @@
   "appSettings_notificationPreviewHidden": "Ocultar remitente y mensaje",
   "appSettings_notificationPreviewNote": "Las alertas de SOS, check-in y emergencia siempre se muestran completas. En iPhone y Mac, la pantalla de bloqueo sigue los ajustes de notificaciones del sistema.",
   "notification_hiddenTitle": "Mensaje nuevo",
-  "notification_hiddenBody": "Abre la app para leerlo."
+  "notification_hiddenBody": "Abre la app para leerlo.",
+  "update_check": "Buscar actualizaciones",
+  "update_checking": "Comprobando…",
+  "update_upToDate": "Tienes la versión más reciente.",
+  "update_available": "La versión {version} está disponible.",
+  "update_open": "Abrir página de descarga",
+  "update_failed": "No se pudo comprobar. Inténtalo de nuevo con conexión.",
+  "privacy_netUpdates": "Actualizaciones: al pulsar Buscar actualizaciones, la lista de versiones del repositorio de versiones de esta app en GitLab."
 }

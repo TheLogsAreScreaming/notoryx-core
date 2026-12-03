@@ -15989,4 +15989,29 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => 'Open de app om het te lezen.';
+
+  @override
+  String get update_check => 'Controleren op updates';
+
+  @override
+  String get update_checking => 'Controleren…';
+
+  @override
+  String get update_upToDate => 'Je hebt de nieuwste versie.';
+
+  @override
+  String update_available(String version) {
+    return 'Versie $version is beschikbaar.';
+  }
+
+  @override
+  String get update_open => 'Downloadpagina openen';
+
+  @override
+  String get update_failed =>
+      'Controleren lukte niet. Probeer het opnieuw als je online bent.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Updates: als je op Controleren op updates tikt, de versielijst uit de GitLab-releaserepository van deze app.';
 }

@@ -16020,4 +16020,29 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => 'Abra a app para a ler.';
+
+  @override
+  String get update_check => 'Procurar atualizações';
+
+  @override
+  String get update_checking => 'A verificar…';
+
+  @override
+  String get update_upToDate => 'Tem a versão mais recente.';
+
+  @override
+  String update_available(String version) {
+    return 'A versão $version está disponível.';
+  }
+
+  @override
+  String get update_open => 'Abrir página de transferência';
+
+  @override
+  String get update_failed =>
+      'Não foi possível verificar. Tente de novo com ligação.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Atualizações: quando toca em Procurar atualizações, a lista de versões do repositório de versões desta app no GitLab.';
 }

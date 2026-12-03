@@ -16023,4 +16023,29 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get notification_hiddenBody =>
       'Отворете приложението, за да го прочетете.';
+
+  @override
+  String get update_check => 'Проверка за актуализации';
+
+  @override
+  String get update_checking => 'Проверка…';
+
+  @override
+  String get update_upToDate => 'Имате най-новата версия.';
+
+  @override
+  String update_available(String version) {
+    return 'Налична е версия $version.';
+  }
+
+  @override
+  String get update_open => 'Отваряне на страницата за изтегляне';
+
+  @override
+  String get update_failed =>
+      'Проверката не успя. Опитайте отново, когато сте онлайн.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Актуализации: когато докоснете „Проверка за актуализации“, списъкът с версии от хранилището за издания на приложението в GitLab.';
 }

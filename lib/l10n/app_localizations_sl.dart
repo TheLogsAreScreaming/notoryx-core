@@ -16013,4 +16013,29 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => 'Odprite aplikacijo, da ga preberete.';
+
+  @override
+  String get update_check => 'Preveri posodobitve';
+
+  @override
+  String get update_checking => 'Preverjanje…';
+
+  @override
+  String get update_upToDate => 'Imate najnovejšo različico.';
+
+  @override
+  String update_available(String version) {
+    return 'Na voljo je različica $version.';
+  }
+
+  @override
+  String get update_open => 'Odpri stran za prenos';
+
+  @override
+  String get update_failed =>
+      'Preverjanje ni uspelo. Poskusite znova, ko boste povezani.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Posodobitve: ko tapnete Preveri posodobitve, seznam izdaj iz repozitorija izdaj te aplikacije na GitLabu.';
 }

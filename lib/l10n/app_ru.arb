@@ -5090,5 +5090,12 @@
   "appSettings_notificationPreviewHidden": "Скрывать отправителя и текст",
   "appSettings_notificationPreviewNote": "Сигналы SOS, отметки и экстренные оповещения всегда показываются полностью. На iPhone и Mac экран блокировки следует системным настройкам уведомлений.",
   "notification_hiddenTitle": "Новое сообщение",
-  "notification_hiddenBody": "Откройте приложение, чтобы прочитать."
+  "notification_hiddenBody": "Откройте приложение, чтобы прочитать.",
+  "update_check": "Проверить обновления",
+  "update_checking": "Проверка…",
+  "update_upToDate": "У вас последняя версия.",
+  "update_available": "Доступна версия {version}.",
+  "update_open": "Открыть страницу загрузки",
+  "update_failed": "Не удалось проверить. Повторите при подключении к сети.",
+  "privacy_netUpdates": "Обновления: при нажатии «Проверить обновления» — список версий из репозитория выпусков этого приложения на GitLab."
 }

@@ -5921,5 +5921,12 @@
   "appSettings_notificationPreviewHidden": "Masquer l'expéditeur et le message",
   "appSettings_notificationPreviewNote": "Les alertes SOS, de pointage et d'urgence s'affichent toujours en entier. Sur iPhone et Mac, l'écran verrouillé suit les réglages de notifications du système.",
   "notification_hiddenTitle": "Nouveau message",
-  "notification_hiddenBody": "Ouvrez l'app pour le lire."
+  "notification_hiddenBody": "Ouvrez l'app pour le lire.",
+  "update_check": "Rechercher des mises à jour",
+  "update_checking": "Vérification…",
+  "update_upToDate": "Vous avez la dernière version.",
+  "update_available": "La version {version} est disponible.",
+  "update_open": "Ouvrir la page de téléchargement",
+  "update_failed": "Vérification impossible. Réessayez une fois en ligne.",
+  "privacy_netUpdates": "Mises à jour : quand vous touchez Rechercher des mises à jour, la liste des versions du dépôt de versions GitLab de cette app."
 }

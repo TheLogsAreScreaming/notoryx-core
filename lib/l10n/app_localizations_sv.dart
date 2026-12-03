@@ -15930,4 +15930,29 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => 'Öppna appen för att läsa det.';
+
+  @override
+  String get update_check => 'Sök efter uppdateringar';
+
+  @override
+  String get update_checking => 'Söker…';
+
+  @override
+  String get update_upToDate => 'Du har den senaste versionen.';
+
+  @override
+  String update_available(String version) {
+    return 'Version $version finns.';
+  }
+
+  @override
+  String get update_open => 'Öppna nedladdningssidan';
+
+  @override
+  String get update_failed =>
+      'Kunde inte söka. Försök igen när du är uppkopplad.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Uppdateringar: när du trycker på Sök efter uppdateringar, versionslistan från appens GitLab-förråd för versioner.';
 }

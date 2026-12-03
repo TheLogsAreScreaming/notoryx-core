@@ -16100,4 +16100,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => 'Ouvrez l\'app pour le lire.';
+
+  @override
+  String get update_check => 'Rechercher des mises à jour';
+
+  @override
+  String get update_checking => 'Vérification…';
+
+  @override
+  String get update_upToDate => 'Vous avez la dernière version.';
+
+  @override
+  String update_available(String version) {
+    return 'La version $version est disponible.';
+  }
+
+  @override
+  String get update_open => 'Ouvrir la page de téléchargement';
+
+  @override
+  String get update_failed =>
+      'Vérification impossible. Réessayez une fois en ligne.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Mises à jour : quand vous touchez Rechercher des mises à jour, la liste des versions du dépôt de versions GitLab de cette app.';
 }

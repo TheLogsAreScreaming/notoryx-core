@@ -16007,4 +16007,29 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => 'Nyisd meg az appot az elolvasáshoz.';
+
+  @override
+  String get update_check => 'Frissítések keresése';
+
+  @override
+  String get update_checking => 'Ellenőrzés…';
+
+  @override
+  String get update_upToDate => 'A legújabb verzió van telepítve.';
+
+  @override
+  String update_available(String version) {
+    return 'Elérhető a(z) $version verzió.';
+  }
+
+  @override
+  String get update_open => 'Letöltési oldal megnyitása';
+
+  @override
+  String get update_failed =>
+      'Nem sikerült ellenőrizni. Próbáld újra, ha van internet.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Frissítések: a Frissítések keresése gomb megnyomásakor a verziólista az app GitLab kiadási tárolójából.';
 }

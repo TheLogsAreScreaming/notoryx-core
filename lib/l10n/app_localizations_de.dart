@@ -16066,4 +16066,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notification_hiddenBody => 'Öffne die App, um sie zu lesen.';
+
+  @override
+  String get update_check => 'Nach Updates suchen';
+
+  @override
+  String get update_checking => 'Wird geprüft…';
+
+  @override
+  String get update_upToDate => 'Du hast die neueste Version.';
+
+  @override
+  String update_available(String version) {
+    return 'Version $version ist verfügbar.';
+  }
+
+  @override
+  String get update_open => 'Downloadseite öffnen';
+
+  @override
+  String get update_failed =>
+      'Prüfung nicht möglich. Versuche es online erneut.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Updates: wenn du auf Nach Updates suchen tippst, die Versionsliste aus dem GitLab-Release-Repository dieser App.';
 }
