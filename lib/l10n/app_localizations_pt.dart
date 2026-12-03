@@ -16074,4 +16074,21 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get gettingStarted_teamCode =>
       'Tem um código de configuração de equipa? Leia-o';
+
+  @override
+  String get ant_keep => 'Guardar este local para comparar';
+
+  @override
+  String get ant_compareTitle => 'Locais comparados, o melhor primeiro';
+
+  @override
+  String get ant_compareClear => 'Limpar';
+
+  @override
+  String get ant_best => 'Melhor';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return 'Local $label: utilizável em $percent% da área, até $km km';
+  }
 }

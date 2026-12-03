@@ -16042,4 +16042,21 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get gettingStarted_teamCode => 'Heb je een teamcode? Scan hem';
+
+  @override
+  String get ant_keep => 'Deze plek bewaren om te vergelijken';
+
+  @override
+  String get ant_compareTitle => 'Plekken vergeleken, beste eerst';
+
+  @override
+  String get ant_compareClear => 'Wissen';
+
+  @override
+  String get ant_best => 'Beste';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return 'Plek $label: bruikbaar in $percent% van het gebied, tot $km km';
+  }
 }

@@ -8572,5 +8572,11 @@
   "tools_showAll": "Show all tools ({count} more)",
   "@tools_showAll": {"placeholders": {"count": {"type": "int"}}},
   "tools_showFewer": "Show fewer tools",
-  "gettingStarted_teamCode": "Have a team setup code? Scan it"
+  "gettingStarted_teamCode": "Have a team setup code? Scan it",
+  "ant_keep": "Keep this spot to compare",
+  "ant_compareTitle": "Spots compared, best first",
+  "ant_compareClear": "Clear",
+  "ant_best": "Best",
+  "ant_spotLine": "Spot {label}: usable to {percent}% of the area, up to {km} km",
+  "@ant_spotLine": {"placeholders": {"label": {"type": "String"}, "percent": {"type": "int"}, "km": {"type": "String"}}}
 }

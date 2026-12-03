@@ -26582,6 +26582,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Have a team setup code? Scan it'**
   String get gettingStarted_teamCode;
+
+  /// No description provided for @ant_keep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this spot to compare'**
+  String get ant_keep;
+
+  /// No description provided for @ant_compareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spots compared, best first'**
+  String get ant_compareTitle;
+
+  /// No description provided for @ant_compareClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get ant_compareClear;
+
+  /// No description provided for @ant_best.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get ant_best;
+
+  /// No description provided for @ant_spotLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot {label}: usable to {percent}% of the area, up to {km} km'**
+  String ant_spotLine(String label, int percent, String km);
 }
 
 class _AppLocalizationsDelegate

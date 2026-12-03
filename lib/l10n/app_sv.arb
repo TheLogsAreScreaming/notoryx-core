@@ -5802,5 +5802,10 @@
   "gettingStarted_test": "Skicka ett testmeddelande",
   "tools_showAll": "Visa alla verktyg ({count} till)",
   "tools_showFewer": "Visa färre verktyg",
-  "gettingStarted_teamCode": "Har du en kod för laginställning? Skanna den"
+  "gettingStarted_teamCode": "Har du en kod för laginställning? Skanna den",
+  "ant_keep": "Spara platsen för jämförelse",
+  "ant_compareTitle": "Jämförda platser, bäst först",
+  "ant_compareClear": "Rensa",
+  "ant_best": "Bäst",
+  "ant_spotLine": "Plats {label}: användbar i {percent}% av området, upp till {km} km"
 }

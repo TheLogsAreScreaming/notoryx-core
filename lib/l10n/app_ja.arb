@@ -5936,5 +5936,10 @@
   "gettingStarted_test": "テストメッセージを送信",
   "tools_showAll": "すべてのツールを表示（あと{count}件）",
   "tools_showFewer": "ツールの表示を減らす",
-  "gettingStarted_teamCode": "チーム設定コードをお持ちですか？スキャンしてください"
+  "gettingStarted_teamCode": "チーム設定コードをお持ちですか？スキャンしてください",
+  "ant_keep": "この地点を比較用に保存",
+  "ant_compareTitle": "地点の比較（良い順）",
+  "ant_compareClear": "クリア",
+  "ant_best": "最良",
+  "ant_spotLine": "地点 {label}：エリアの {percent}% で利用可能、最大 {km} km"
 }

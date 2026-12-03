@@ -34,6 +34,7 @@ class _AntennaCoverageScreenState extends State<AntennaCoverageScreen> {
   CoverageResult? _result;
   bool _running = false;
   int _run = 0;
+  final _kept = <ComparedSpot>[];
 
   @override
   void initState() {
@@ -107,6 +108,17 @@ class _AntennaCoverageScreenState extends State<AntennaCoverageScreen> {
     });
   }
 
+  bool get _canKeep {
+    final result = _result;
+    return result != null &&
+        result.error == null &&
+        _kept.length < maxComparedSpots &&
+        !_kept.any((s) => s.result.origin == result.origin);
+  }
+
+  void _keep() =>
+      setState(() => _kept.add(ComparedSpot(nextSpotLabel(_kept), _result!)));
+
   void _setOrigin(LatLng p) => setState(() {
     _origin = p;
     _fromRadio = false;
@@ -161,6 +173,30 @@ class _AntennaCoverageScreenState extends State<AntennaCoverageScreen> {
                       key: const ValueKey('coverage-points'),
                       circles: _coverageDots(result),
                     ),
+                  if (_kept.isNotEmpty)
+                    MarkerLayer(
+                      key: const ValueKey('kept-spots'),
+                      markers: [
+                        for (final spot in _kept)
+                          Marker(
+                            point: spot.result.origin,
+                            width: 28,
+                            height: 28,
+                            alignment: Alignment.topRight,
+                            child: CircleAvatar(
+                              backgroundColor: MapPalette.selected,
+                              child: Text(
+                                spot.label,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w800,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   if (origin != null)
                     MarkerLayer(
                       markers: [
@@ -181,79 +217,137 @@ class _AntennaCoverageScreenState extends State<AntennaCoverageScreen> {
             ),
             SafeArea(
               top: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      origin == null
-                          ? context.l10n.ant_placeHint
-                          : _fromRadio
-                          ? context.l10n.ant_fromRadio
-                          : context.l10n.ant_placed,
-                    ),
-                    const SizedBox(height: 8),
-                    _choices<double>(
-                      context.l10n.ant_height,
-                      antennaHeights,
-                      _height,
-                      (h) => '${h.toStringAsFixed(0)} m',
-                      (h) => setState(() {
-                        _height = h;
-                        _result = null;
-                      }),
-                    ),
-                    _choices<int>(
-                      context.l10n.ant_radius,
-                      coverageRadiiKm,
-                      _radiusKm,
-                      (r) => '$r km',
-                      (r) => setState(() {
-                        _radiusKm = r;
-                        _result = null;
-                      }),
-                    ),
-                    const SizedBox(height: 8),
-                    FilledButton.icon(
-                      key: const ValueKey('analyze-coverage'),
-                      onPressed: origin == null || _running ? null : _analyze,
-                      icon: _running
-                          ? const SizedBox.square(
-                              dimension: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : Icon(Icons.radar),
-                      label: Text(
-                        _running
-                            ? context.l10n.ant_checking
-                            : context.l10n.ant_estimate,
-                      ),
-                    ),
-                    if (result != null) ...[
-                      const SizedBox(height: 8),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(context).height * .55,
+                ),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
                       Text(
-                        result.error != null
-                            ? context.l10n.ant_noTerrain
-                            : _summary(result),
-                        key: const ValueKey('coverage-summary'),
-                        style: const TextStyle(fontWeight: FontWeight.w700),
+                        origin == null
+                            ? context.l10n.ant_placeHint
+                            : _fromRadio
+                            ? context.l10n.ant_fromRadio
+                            : context.l10n.ant_placed,
+                      ),
+                      const SizedBox(height: 8),
+                      _choices<double>(
+                        context.l10n.ant_height,
+                        antennaHeights,
+                        _height,
+                        (h) => '${h.toStringAsFixed(0)} m',
+                        (h) => setState(() {
+                          _height = h;
+                          _result = null;
+                        }),
+                      ),
+                      _choices<int>(
+                        context.l10n.ant_radius,
+                        coverageRadiiKm,
+                        _radiusKm,
+                        (r) => '$r km',
+                        (r) => setState(() {
+                          _radiusKm = r;
+                          _result = null;
+                        }),
+                      ),
+                      const SizedBox(height: 8),
+                      FilledButton.icon(
+                        key: const ValueKey('analyze-coverage'),
+                        onPressed: origin == null || _running ? null : _analyze,
+                        icon: _running
+                            ? const SizedBox.square(
+                                dimension: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Icon(Icons.radar),
+                        label: Text(
+                          _running
+                              ? context.l10n.ant_checking
+                              : context.l10n.ant_estimate,
+                        ),
+                      ),
+                      if (result != null) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          result.error != null
+                              ? context.l10n.ant_noTerrain
+                              : _summary(result),
+                          key: const ValueKey('coverage-summary'),
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                      if (_canKeep)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: TextButton.icon(
+                            key: const ValueKey('keep-spot'),
+                            onPressed: _keep,
+                            icon: const Icon(Icons.push_pin_outlined, size: 18),
+                            label: Text(context.l10n.ant_keep),
+                          ),
+                        ),
+                      if (_kept.isNotEmpty) _comparison(context),
+                      const SizedBox(height: 4),
+                      Text(
+                        result?.radio != null
+                            ? context.l10n.ant_legendSignal
+                            : context.l10n.ant_legendLos,
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
-                    const SizedBox(height: 4),
-                    Text(
-                      result?.radio != null
-                          ? context.l10n.ant_legendSignal
-                          : context.l10n.ant_legendLos,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+
+  /// Kept spots, best first. The best is named in words, not by colour.
+  Widget _comparison(BuildContext context) {
+    final l10n = context.l10n;
+    final ranked = rankSpots(_kept);
+    return Column(
+      key: const ValueKey('spot-comparison'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.ant_compareTitle,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+            TextButton(
+              key: const ValueKey('clear-spots'),
+              onPressed: () => setState(_kept.clear),
+              child: Text(l10n.ant_compareClear),
+            ),
+          ],
+        ),
+        for (final (i, spot) in ranked.indexed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 2),
+            child: Text(
+              (i == 0 && ranked.length > 1 ? '${l10n.ant_best}: ' : '') +
+                  l10n.ant_spotLine(
+                    spot.label,
+                    (spot.usableFraction * 100).round(),
+                    (spot.reachMeters / 1000).toStringAsFixed(1),
+                  ),
+              key: ValueKey('spot-${spot.label}'),
+            ),
+          ),
+      ],
     );
   }
 

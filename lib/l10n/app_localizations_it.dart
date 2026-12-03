@@ -16110,4 +16110,21 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get gettingStarted_teamCode =>
       'Hai un codice di configurazione del team? Scansionalo';
+
+  @override
+  String get ant_keep => 'Tieni questo punto per il confronto';
+
+  @override
+  String get ant_compareTitle => 'Punti a confronto, il migliore per primo';
+
+  @override
+  String get ant_compareClear => 'Cancella';
+
+  @override
+  String get ant_best => 'Migliore';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return 'Punto $label: utilizzabile sul $percent% dell\'area, fino a $km km';
+  }
 }

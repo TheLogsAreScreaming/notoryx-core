@@ -16126,4 +16126,21 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get gettingStarted_teamCode =>
       'Маєте код налаштування команди? Скануйте його';
+
+  @override
+  String get ant_keep => 'Запам\'ятати це місце для порівняння';
+
+  @override
+  String get ant_compareTitle => 'Порівняння місць, найкраще першим';
+
+  @override
+  String get ant_compareClear => 'Очистити';
+
+  @override
+  String get ant_best => 'Найкраще';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return 'Місце $label: покриває $percent% площі, до $km км';
+  }
 }

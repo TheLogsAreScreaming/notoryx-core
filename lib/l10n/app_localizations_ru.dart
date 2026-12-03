@@ -16123,4 +16123,21 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get gettingStarted_teamCode =>
       'Есть код настройки команды? Отсканируйте его';
+
+  @override
+  String get ant_keep => 'Запомнить это место для сравнения';
+
+  @override
+  String get ant_compareTitle => 'Сравнение мест, лучшее первым';
+
+  @override
+  String get ant_compareClear => 'Очистить';
+
+  @override
+  String get ant_best => 'Лучшее';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return 'Место $label: покрывает $percent% площади, до $km км';
+  }
 }

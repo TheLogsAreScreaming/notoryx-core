@@ -15928,4 +15928,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gettingStarted_teamCode => 'Have a team setup code? Scan it';
+
+  @override
+  String get ant_keep => 'Keep this spot to compare';
+
+  @override
+  String get ant_compareTitle => 'Spots compared, best first';
+
+  @override
+  String get ant_compareClear => 'Clear';
+
+  @override
+  String get ant_best => 'Best';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return 'Spot $label: usable to $percent% of the area, up to $km km';
+  }
 }

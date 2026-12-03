@@ -5807,5 +5807,10 @@
   "gettingStarted_test": "发送测试消息",
   "tools_showAll": "显示全部工具（还有 {count} 个）",
   "tools_showFewer": "显示较少工具",
-  "gettingStarted_teamCode": "有团队设置码？扫描它"
+  "gettingStarted_teamCode": "有团队设置码？扫描它",
+  "ant_keep": "保留此地点以便比较",
+  "ant_compareTitle": "地点比较，最佳在前",
+  "ant_compareClear": "清除",
+  "ant_best": "最佳",
+  "ant_spotLine": "地点 {label}：可覆盖 {percent}% 的区域，最远 {km} 公里"
 }

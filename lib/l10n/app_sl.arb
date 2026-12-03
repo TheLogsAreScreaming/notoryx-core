@@ -5802,5 +5802,10 @@
   "gettingStarted_test": "Pošljite preskusno sporočilo",
   "tools_showAll": "Prikaži vsa orodja (še {count})",
   "tools_showFewer": "Prikaži manj orodij",
-  "gettingStarted_teamCode": "Imate kodo za nastavitev ekipe? Skenirajte jo"
+  "gettingStarted_teamCode": "Imate kodo za nastavitev ekipe? Skenirajte jo",
+  "ant_keep": "Obdrži to mesto za primerjavo",
+  "ant_compareTitle": "Primerjana mesta, najboljše prvo",
+  "ant_compareClear": "Počisti",
+  "ant_best": "Najboljše",
+  "ant_spotLine": "Mesto {label}: uporabno na {percent}% območja, do {km} km"
 }

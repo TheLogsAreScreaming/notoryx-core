@@ -16077,4 +16077,21 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get gettingStarted_teamCode =>
       'Имате код за настройка на екипа? Сканирайте го';
+
+  @override
+  String get ant_keep => 'Запази това място за сравнение';
+
+  @override
+  String get ant_compareTitle => 'Сравнени места, най-доброто първо';
+
+  @override
+  String get ant_compareClear => 'Изчисти';
+
+  @override
+  String get ant_best => 'Най-добро';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return 'Място $label: използваемо за $percent% от района, до $km км';
+  }
 }

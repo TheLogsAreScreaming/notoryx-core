@@ -5936,5 +5936,10 @@
   "gettingStarted_test": "Testnachricht senden",
   "tools_showAll": "Alle Werkzeuge zeigen ({count} weitere)",
   "tools_showFewer": "Weniger Werkzeuge zeigen",
-  "gettingStarted_teamCode": "Team-Setup-Code erhalten? Jetzt scannen"
+  "gettingStarted_teamCode": "Team-Setup-Code erhalten? Jetzt scannen",
+  "ant_keep": "Diesen Standort zum Vergleichen merken",
+  "ant_compareTitle": "Standorte im Vergleich, bester zuerst",
+  "ant_compareClear": "Leeren",
+  "ant_best": "Bester",
+  "ant_spotLine": "Standort {label}: nutzbar für {percent}% der Fläche, bis {km} km"
 }

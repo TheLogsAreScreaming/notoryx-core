@@ -5936,5 +5936,10 @@
   "gettingStarted_test": "Envía un mensaje de prueba",
   "tools_showAll": "Mostrar todas las herramientas ({count} más)",
   "tools_showFewer": "Mostrar menos herramientas",
-  "gettingStarted_teamCode": "¿Tienes un código de configuración de equipo? Escanéalo"
+  "gettingStarted_teamCode": "¿Tienes un código de configuración de equipo? Escanéalo",
+  "ant_keep": "Guardar este punto para comparar",
+  "ant_compareTitle": "Puntos comparados, el mejor primero",
+  "ant_compareClear": "Borrar",
+  "ant_best": "Mejor",
+  "ant_spotLine": "Punto {label}: útil en el {percent}% del área, hasta {km} km"
 }

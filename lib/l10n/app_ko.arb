@@ -5936,5 +5936,10 @@
   "gettingStarted_test": "테스트 메시지 보내기",
   "tools_showAll": "모든 도구 보기 ({count}개 더)",
   "tools_showFewer": "도구 간략히 보기",
-  "gettingStarted_teamCode": "팀 설정 코드가 있나요? 스캔하세요"
+  "gettingStarted_teamCode": "팀 설정 코드가 있나요? 스캔하세요",
+  "ant_keep": "이 지점을 비교용으로 저장",
+  "ant_compareTitle": "지점 비교, 좋은 순",
+  "ant_compareClear": "지우기",
+  "ant_best": "최고",
+  "ant_spotLine": "지점 {label}: 영역의 {percent}% 사용 가능, 최대 {km} km"
 }

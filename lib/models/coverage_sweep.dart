@@ -114,6 +114,53 @@ class CoverageResult {
       rays.fold(0.0, (m, r) => r.reachMeters > m ? r.reachMeters : m);
 }
 
+/// The most antenna spots kept side by side.
+const maxComparedSpots = 4;
+
+/// An antenna spot kept to compare with others.
+class ComparedSpot {
+  const ComparedSpot(this.label, this.result);
+
+  /// A short name shown on the map and in the list: A, B, C…
+  final String label;
+  final CoverageResult result;
+
+  /// Share of the area that is usable from here, 0–1: strong or marginal
+  /// signal when radio settings are known, else terrain line of sight.
+  double get usableFraction => result.radio == null
+      ? result.visibleFraction
+      : result.fractionAt(SignalLevel.strong) +
+            result.fractionAt(SignalLevel.marginal);
+
+  /// How far this spot reaches, in metres.
+  double get reachMeters => result.radio == null
+      ? result.maxReachMeters
+      : result.maxSignalReachMeters;
+
+  /// Higher is better. Strong signal counts double marginal signal.
+  double get score => result.radio == null
+      ? result.visibleFraction
+      : result.fractionAt(SignalLevel.strong) +
+            result.fractionAt(SignalLevel.marginal) / 2;
+}
+
+/// [spots] best first: by score, then by reach.
+List<ComparedSpot> rankSpots(List<ComparedSpot> spots) =>
+    [...spots]..sort((a, b) {
+      final byScore = b.score.compareTo(a.score);
+      return byScore != 0 ? byScore : b.reachMeters.compareTo(a.reachMeters);
+    });
+
+/// The first of A, B, C… not used by [spots].
+String nextSpotLabel(List<ComparedSpot> spots) {
+  final used = {for (final s in spots) s.label};
+  for (var i = 0; i < 26; i++) {
+    final label = String.fromCharCode(65 + i);
+    if (!used.contains(label)) return label;
+  }
+  return '?';
+}
+
 /// Sample points along [bearings] evenly spaced rays from [origin], each with
 /// [samples] points out to [radiusMeters].
 List<List<LatLng>> sweepPoints(

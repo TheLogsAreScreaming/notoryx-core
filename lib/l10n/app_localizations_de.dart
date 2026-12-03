@@ -16120,4 +16120,21 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get gettingStarted_teamCode =>
       'Team-Setup-Code erhalten? Jetzt scannen';
+
+  @override
+  String get ant_keep => 'Diesen Standort zum Vergleichen merken';
+
+  @override
+  String get ant_compareTitle => 'Standorte im Vergleich, bester zuerst';
+
+  @override
+  String get ant_compareClear => 'Leeren';
+
+  @override
+  String get ant_best => 'Bester';
+
+  @override
+  String ant_spotLine(String label, int percent, String km) {
+    return 'Standort $label: nutzbar für $percent% der Fläche, bis $km km';
+  }
 }
