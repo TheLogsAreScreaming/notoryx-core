@@ -5799,5 +5799,7 @@
   "gettingStarted_title": "Aan de slag: {done} van 3",
   "gettingStarted_connect": "Verbind je radio",
   "gettingStarted_channels": "Sluit je aan bij lokale kanalen",
-  "gettingStarted_test": "Stuur een testbericht"
+  "gettingStarted_test": "Stuur een testbericht",
+  "tools_showAll": "Alle hulpmiddelen tonen ({count} meer)",
+  "tools_showFewer": "Minder hulpmiddelen tonen"
 }

@@ -5933,5 +5933,7 @@
   "gettingStarted_title": "시작하기: 3개 중 {done}개",
   "gettingStarted_connect": "무전기 연결",
   "gettingStarted_channels": "지역 채널 참여",
-  "gettingStarted_test": "테스트 메시지 보내기"
+  "gettingStarted_test": "테스트 메시지 보내기",
+  "tools_showAll": "모든 도구 보기 ({count}개 더)",
+  "tools_showFewer": "도구 간략히 보기"
 }

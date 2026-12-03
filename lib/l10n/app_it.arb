@@ -5933,5 +5933,7 @@
   "gettingStarted_title": "Primi passi: {done} di 3",
   "gettingStarted_connect": "Collega la radio",
   "gettingStarted_channels": "Unisciti ai canali locali",
-  "gettingStarted_test": "Invia un messaggio di prova"
+  "gettingStarted_test": "Invia un messaggio di prova",
+  "tools_showAll": "Mostra tutti gli strumenti (altri {count})",
+  "tools_showFewer": "Mostra meno strumenti"
 }

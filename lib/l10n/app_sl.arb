@@ -5799,5 +5799,7 @@
   "gettingStarted_title": "Prvi koraki: {done} od 3",
   "gettingStarted_connect": "Povežite radio",
   "gettingStarted_channels": "Pridružite se lokalnim kanalom",
-  "gettingStarted_test": "Pošljite preskusno sporočilo"
+  "gettingStarted_test": "Pošljite preskusno sporočilo",
+  "tools_showAll": "Prikaži vsa orodja (še {count})",
+  "tools_showFewer": "Prikaži manj orodij"
 }

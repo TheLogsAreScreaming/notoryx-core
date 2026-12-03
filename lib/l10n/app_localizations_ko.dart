@@ -15384,4 +15384,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gettingStarted_test => '테스트 메시지 보내기';
+
+  @override
+  String tools_showAll(int count) {
+    return '모든 도구 보기 ($count개 더)';
+  }
+
+  @override
+  String get tools_showFewer => '도구 간략히 보기';
 }

@@ -5102,5 +5102,7 @@
   "gettingStarted_title": "Начало работы: {done} из 3",
   "gettingStarted_connect": "Подключите радио",
   "gettingStarted_channels": "Присоединитесь к местным каналам",
-  "gettingStarted_test": "Отправьте тестовое сообщение"
+  "gettingStarted_test": "Отправьте тестовое сообщение",
+  "tools_showAll": "Показать все инструменты (ещё {count})",
+  "tools_showFewer": "Показать меньше инструментов"
 }

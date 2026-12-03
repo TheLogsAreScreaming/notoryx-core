@@ -65,6 +65,27 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
   final _searchController = TextEditingController();
   String _query = '';
 
+  /// Remembers the choice to list the specialist tools too.
+  static const showAllKey = 'tools_show_all';
+  late bool _showAll = _readFlag(showAllKey);
+
+  static bool _readFlag(String key) {
+    try {
+      return PrefsManager.instance.getBool(key) ?? false;
+    } on StateError {
+      return false;
+    }
+  }
+
+  void _setShowAll(bool value) {
+    setState(() => _showAll = value);
+    try {
+      unawaited(PrefsManager.instance.setBool(showAllKey, value));
+    } on StateError {
+      // Nothing to remember it in; it lasts for this visit.
+    }
+  }
+
   /// Remembers that the note about moved tools was read.
   static const movedNoteKey = 'tools_moved_note_coverage_v1';
   late bool _showMoved = _readShowMoved();
@@ -189,12 +210,14 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
           _ToolAction(
             icon: Icons.view_timeline_outlined,
             title: l10n.timeline_title,
+            advanced: true,
             subtitle: l10n.timeline_toolSubtitle,
             builder: (_) => const TimelineScreen(),
           ),
           _ToolAction(
             icon: Icons.timeline,
             title: l10n.trackLog_title,
+            advanced: true,
             subtitle: l10n.trackLog_subtitle,
             builder: (_) => const TrackLogScreen(),
           ),
@@ -207,6 +230,7 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
           _ToolAction(
             icon: Icons.receipt_long_outlined,
             title: l10n.rxLog_title,
+            advanced: true,
             subtitle: l10n.rxLog_hint,
             builder: (_) => const RxLogScreen(),
           ),
@@ -230,6 +254,7 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
           _ToolAction(
             icon: Icons.radar,
             title: l10n.zones_title,
+            advanced: true,
             subtitle: l10n.zones_toolSubtitle,
             builder: (_) => const ZoneAlertsScreen(),
           ),
@@ -250,6 +275,7 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
           _ToolAction(
             icon: Icons.pin_outlined,
             title: l10n.sarneg_title,
+            advanced: true,
             subtitle: l10n.sarneg_toolSubtitle,
             builder: (_) => const SarnegScreen(),
           ),
@@ -275,6 +301,7 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
           _ToolAction(
             icon: Icons.account_tree_outlined,
             title: l10n.tools_pathGraph,
+            advanced: true,
             subtitle: l10n.tools_pathGraphHint,
             builder: (_) => const PathGraphScreen(),
           ),
@@ -287,24 +314,28 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
           _ToolAction(
             icon: Icons.hub,
             title: l10n.fleet_title,
+            advanced: true,
             subtitle: l10n.fleet_toolSubtitle,
             builder: (_) => const FleetScreen(),
           ),
           _ToolAction(
             icon: Icons.share_location,
             title: l10n.tak_title,
+            advanced: true,
             subtitle: l10n.tak_toolHint,
             builder: (_) => const TakFeedScreen(),
           ),
           _ToolAction(
             icon: Icons.auto_stories_outlined,
             title: l10n.journal_title,
+            advanced: true,
             subtitle: l10n.journal_toolSubtitle,
             builder: (_) => const NodeJournalScreen(),
           ),
           _ToolAction(
             icon: Icons.notifications_active_outlined,
             title: l10n.netChange_title,
+            advanced: true,
             subtitle: l10n.netChange_toolSubtitle,
             builder: (_) => const NetworkChangesScreen(),
           ),
@@ -351,6 +382,7 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
             _ToolAction(
               icon: Icons.groups_outlined,
               title: l10n.teamSetup_title,
+              advanced: true,
               subtitle: l10n.teamSetup_toolSub,
               builder: (_) => const TeamConfigScreen(),
             ),
@@ -390,11 +422,16 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
               .where(
                 (action) =>
                     action.matches(_query) &&
-                    (_query.isNotEmpty || !action.searchOnly),
+                    (_query.isNotEmpty ||
+                        (!action.searchOnly && (_showAll || !action.advanced))),
               )
               .toList(),
         ),
     ].where((group) => group.actions.isNotEmpty).toList();
+    final advancedCount = [
+      for (final group in groups)
+        ...group.actions.where((a) => a.advanced && !a.searchOnly),
+    ].length;
     return EmberBackdrop(
       scene: EmberScene.more,
       child: Scaffold(
@@ -470,6 +507,29 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
                                 ),
                               ),
                           ],
+                          if (_query.isEmpty && advancedCount > 0)
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(
+                                MeshSpace.lg,
+                                MeshSpace.md,
+                                MeshSpace.lg,
+                                0,
+                              ),
+                              child: OutlinedButton.icon(
+                                key: const ValueKey('tools-show-all'),
+                                onPressed: () => _setShowAll(!_showAll),
+                                icon: Icon(
+                                  _showAll
+                                      ? Icons.unfold_less_rounded
+                                      : Icons.unfold_more_rounded,
+                                ),
+                                label: Text(
+                                  _showAll
+                                      ? l10n.tools_showFewer
+                                      : l10n.tools_showAll(advancedCount),
+                                ),
+                              ),
+                            ),
                         ],
                       ),
               ),
@@ -488,7 +548,12 @@ class _ToolAction {
     this.subtitle,
     required this.builder,
     this.searchOnly = false,
+    this.advanced = false,
   });
+
+  /// A specialist tool: listed after "Show all tools", and always found
+  /// by search.
+  final bool advanced;
 
   /// Listed only while searching: it lives in a hub now, and search still
   /// finds it here.

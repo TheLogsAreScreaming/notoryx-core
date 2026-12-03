@@ -16065,4 +16065,12 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'Изпратете тестово съобщение';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Показване на всички инструменти (още $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Показване на по-малко инструменти';
 }

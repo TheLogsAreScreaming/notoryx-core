@@ -26564,6 +26564,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send a test message'**
   String get gettingStarted_test;
+
+  /// No description provided for @tools_showAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all tools ({count} more)'**
+  String tools_showAll(int count);
+
+  /// No description provided for @tools_showFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer tools'**
+  String get tools_showFewer;
 }
 
 class _AppLocalizationsDelegate

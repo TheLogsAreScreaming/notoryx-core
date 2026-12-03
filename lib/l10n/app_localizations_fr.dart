@@ -16142,4 +16142,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'Envoyez un message de test';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Afficher tous les outils ($count de plus)';
+  }
+
+  @override
+  String get tools_showFewer => 'Afficher moins d\'outils';
 }

@@ -16049,4 +16049,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'Küldj tesztüzenetet';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Összes eszköz megjelenítése (még $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Kevesebb eszköz megjelenítése';
 }

@@ -16026,4 +16026,12 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'Pošlite testovaciu správu';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Zobraziť všetky nástroje (ďalších $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Zobraziť menej nástrojov';
 }

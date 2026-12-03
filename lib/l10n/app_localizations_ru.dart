@@ -16111,4 +16111,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'Отправьте тестовое сообщение';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Показать все инструменты (ещё $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Показать меньше инструментов';
 }

@@ -5799,5 +5799,7 @@
   "gettingStarted_title": "Kom igång: {done} av 3",
   "gettingStarted_connect": "Anslut din radio",
   "gettingStarted_channels": "Gå med i lokala kanaler",
-  "gettingStarted_test": "Skicka ett testmeddelande"
+  "gettingStarted_test": "Skicka ett testmeddelande",
+  "tools_showAll": "Visa alla verktyg ({count} till)",
+  "tools_showFewer": "Visa färre verktyg"
 }

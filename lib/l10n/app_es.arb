@@ -5933,5 +5933,7 @@
   "gettingStarted_title": "Primeros pasos: {done} de 3",
   "gettingStarted_connect": "Conecta tu radio",
   "gettingStarted_channels": "Únete a los canales locales",
-  "gettingStarted_test": "Envía un mensaje de prueba"
+  "gettingStarted_test": "Envía un mensaje de prueba",
+  "tools_showAll": "Mostrar todas las herramientas ({count} más)",
+  "tools_showFewer": "Mostrar menos herramientas"
 }

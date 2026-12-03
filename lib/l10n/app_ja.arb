@@ -5933,5 +5933,7 @@
   "gettingStarted_title": "はじめに：3件中{done}件完了",
   "gettingStarted_connect": "無線機を接続",
   "gettingStarted_channels": "地域のチャンネルに参加",
-  "gettingStarted_test": "テストメッセージを送信"
+  "gettingStarted_test": "テストメッセージを送信",
+  "tools_showAll": "すべてのツールを表示（あと{count}件）",
+  "tools_showFewer": "ツールの表示を減らす"
 }

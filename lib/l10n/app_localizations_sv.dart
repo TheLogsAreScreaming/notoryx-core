@@ -15972,4 +15972,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'Skicka ett testmeddelande';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Visa alla verktyg ($count till)';
+  }
+
+  @override
+  String get tools_showFewer => 'Visa färre verktyg';
 }

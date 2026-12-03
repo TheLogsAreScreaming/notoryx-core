@@ -5804,5 +5804,7 @@
   "gettingStarted_title": "入门：已完成 {done}/3",
   "gettingStarted_connect": "连接电台",
   "gettingStarted_channels": "加入本地频道",
-  "gettingStarted_test": "发送测试消息"
+  "gettingStarted_test": "发送测试消息",
+  "tools_showAll": "显示全部工具（还有 {count} 个）",
+  "tools_showFewer": "显示较少工具"
 }

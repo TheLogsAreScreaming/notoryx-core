@@ -16098,4 +16098,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'Invia un messaggio di prova';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Mostra tutti gli strumenti (altri $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Mostra meno strumenti';
 }

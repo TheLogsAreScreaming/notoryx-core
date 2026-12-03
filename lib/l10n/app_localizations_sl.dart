@@ -16055,4 +16055,12 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'Pošljite preskusno sporočilo';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Prikaži vsa orodja (še $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Prikaži manj orodij';
 }

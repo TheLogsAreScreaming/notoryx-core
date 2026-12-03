@@ -15371,4 +15371,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'テストメッセージを送信';
+
+  @override
+  String tools_showAll(int count) {
+    return 'すべてのツールを表示（あと$count件）';
+  }
+
+  @override
+  String get tools_showFewer => 'ツールの表示を減らす';
 }

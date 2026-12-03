@@ -16105,4 +16105,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'Wyślij wiadomość testową';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Pokaż wszystkie narzędzia (jeszcze $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Pokaż mniej narzędzi';
 }

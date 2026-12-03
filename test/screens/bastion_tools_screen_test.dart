@@ -22,6 +22,34 @@ Future<void> _pump(WidgetTester tester, {double textScale = 1}) async {
 }
 
 void main() {
+  testWidgets('specialist tools wait behind Show all', (tester) async {
+    await _pump(tester);
+    final list = find.byType(Scrollable).last;
+    final button = find.byKey(const ValueKey('tools-show-all'));
+    await tester.scrollUntilVisible(button, 300, scrollable: list);
+    expect(find.textContaining('Show all tools ('), findsOneWidget);
+
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Show fewer tools'),
+      300,
+      scrollable: list,
+    );
+    expect(find.textContaining('Show all tools ('), findsNothing);
+  });
+
+  testWidgets('search finds a specialist tool without Show all', (
+    tester,
+  ) async {
+    await _pump(tester);
+    await tester.enterText(find.byType(TextField), 'path graph');
+    await tester.pumpAndSettle();
+    expect(find.text('Path graph'), findsOneWidget);
+  });
+
   testWidgets('search finds the message filter and App Settings', (
     tester,
   ) async {

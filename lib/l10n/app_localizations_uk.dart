@@ -16114,4 +16114,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'Надішліть тестове повідомлення';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Показати всі інструменти (ще $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Показати менше інструментів';
 }

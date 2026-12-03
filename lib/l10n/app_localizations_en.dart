@@ -15917,4 +15917,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'Send a test message';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Show all tools ($count more)';
+  }
+
+  @override
+  String get tools_showFewer => 'Show fewer tools';
 }

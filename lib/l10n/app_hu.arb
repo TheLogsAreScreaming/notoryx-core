@@ -5837,5 +5837,7 @@
   "gettingStarted_title": "Első lépések: {done} / 3",
   "gettingStarted_connect": "Csatlakoztasd a rádiót",
   "gettingStarted_channels": "Csatlakozz a helyi csatornákhoz",
-  "gettingStarted_test": "Küldj tesztüzenetet"
+  "gettingStarted_test": "Küldj tesztüzenetet",
+  "tools_showAll": "Összes eszköz megjelenítése (még {count})",
+  "tools_showFewer": "Kevesebb eszköz megjelenítése"
 }

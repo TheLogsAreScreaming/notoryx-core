@@ -5779,5 +5779,7 @@
   "gettingStarted_title": "Початок роботи: {done} з 3",
   "gettingStarted_connect": "Підключіть радіо",
   "gettingStarted_channels": "Приєднайтеся до місцевих каналів",
-  "gettingStarted_test": "Надішліть тестове повідомлення"
+  "gettingStarted_test": "Надішліть тестове повідомлення",
+  "tools_showAll": "Показати всі інструменти (ще {count})",
+  "tools_showFewer": "Показати менше інструментів"
 }

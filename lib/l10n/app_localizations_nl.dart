@@ -16031,4 +16031,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get gettingStarted_test => 'Stuur een testbericht';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Alle hulpmiddelen tonen ($count meer)';
+  }
+
+  @override
+  String get tools_showFewer => 'Minder hulpmiddelen tonen';
 }

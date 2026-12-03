@@ -5933,5 +5933,7 @@
   "gettingStarted_title": "Erste Schritte: {done} von 3",
   "gettingStarted_connect": "Funkgerät verbinden",
   "gettingStarted_channels": "Lokalen Kanälen beitreten",
-  "gettingStarted_test": "Testnachricht senden"
+  "gettingStarted_test": "Testnachricht senden",
+  "tools_showAll": "Alle Werkzeuge zeigen ({count} weitere)",
+  "tools_showFewer": "Weniger Werkzeuge zeigen"
 }

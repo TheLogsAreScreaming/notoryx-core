@@ -5837,5 +5837,7 @@
   "gettingStarted_title": "Pierwsze kroki: {done} z 3",
   "gettingStarted_connect": "Połącz radio",
   "gettingStarted_channels": "Dołącz do lokalnych kanałów",
-  "gettingStarted_test": "Wyślij wiadomość testową"
+  "gettingStarted_test": "Wyślij wiadomość testową",
+  "tools_showAll": "Pokaż wszystkie narzędzia (jeszcze {count})",
+  "tools_showFewer": "Pokaż mniej narzędzi"
 }
