@@ -5104,5 +5104,6 @@
   "gettingStarted_channels": "Присоединитесь к местным каналам",
   "gettingStarted_test": "Отправьте тестовое сообщение",
   "tools_showAll": "Показать все инструменты (ещё {count})",
-  "tools_showFewer": "Показать меньше инструментов"
+  "tools_showFewer": "Показать меньше инструментов",
+  "gettingStarted_teamCode": "Есть код настройки команды? Отсканируйте его"
 }

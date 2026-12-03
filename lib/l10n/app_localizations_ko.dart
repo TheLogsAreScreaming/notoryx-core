@@ -15392,4 +15392,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tools_showFewer => '도구 간략히 보기';
+
+  @override
+  String get gettingStarted_teamCode => '팀 설정 코드가 있나요? 스캔하세요';
 }

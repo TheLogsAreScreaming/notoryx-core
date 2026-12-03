@@ -16116,4 +16116,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Weniger Werkzeuge zeigen';
+
+  @override
+  String get gettingStarted_teamCode =>
+      'Team-Setup-Code erhalten? Jetzt scannen';
 }

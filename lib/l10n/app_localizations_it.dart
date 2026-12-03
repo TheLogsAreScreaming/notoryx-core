@@ -16106,4 +16106,8 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Mostra meno strumenti';
+
+  @override
+  String get gettingStarted_teamCode =>
+      'Hai un codice di configurazione del team? Scansionalo';
 }

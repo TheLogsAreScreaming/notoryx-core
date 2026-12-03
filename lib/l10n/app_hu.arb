@@ -5839,5 +5839,6 @@
   "gettingStarted_channels": "Csatlakozz a helyi csatornákhoz",
   "gettingStarted_test": "Küldj tesztüzenetet",
   "tools_showAll": "Összes eszköz megjelenítése (még {count})",
-  "tools_showFewer": "Kevesebb eszköz megjelenítése"
+  "tools_showFewer": "Kevesebb eszköz megjelenítése",
+  "gettingStarted_teamCode": "Van csapatbeállító kódod? Olvasd be"
 }

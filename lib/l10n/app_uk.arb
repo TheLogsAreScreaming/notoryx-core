@@ -5781,5 +5781,6 @@
   "gettingStarted_channels": "Приєднайтеся до місцевих каналів",
   "gettingStarted_test": "Надішліть тестове повідомлення",
   "tools_showAll": "Показати всі інструменти (ще {count})",
-  "tools_showFewer": "Показати менше інструментів"
+  "tools_showFewer": "Показати менше інструментів",
+  "gettingStarted_teamCode": "Маєте код налаштування команди? Скануйте його"
 }

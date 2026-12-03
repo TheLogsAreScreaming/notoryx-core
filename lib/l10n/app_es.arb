@@ -5935,5 +5935,6 @@
   "gettingStarted_channels": "Únete a los canales locales",
   "gettingStarted_test": "Envía un mensaje de prueba",
   "tools_showAll": "Mostrar todas las herramientas ({count} más)",
-  "tools_showFewer": "Mostrar menos herramientas"
+  "tools_showFewer": "Mostrar menos herramientas",
+  "gettingStarted_teamCode": "¿Tienes un código de configuración de equipo? Escanéalo"
 }

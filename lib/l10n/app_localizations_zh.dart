@@ -15099,4 +15099,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tools_showFewer => '显示较少工具';
+
+  @override
+  String get gettingStarted_teamCode => '有团队设置码？扫描它';
 }

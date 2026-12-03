@@ -16119,4 +16119,8 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Показать меньше инструментов';
+
+  @override
+  String get gettingStarted_teamCode =>
+      'Есть код настройки команды? Отсканируйте его';
 }

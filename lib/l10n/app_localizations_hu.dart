@@ -16057,4 +16057,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Kevesebb eszköz megjelenítése';
+
+  @override
+  String get gettingStarted_teamCode => 'Van csapatbeállító kódod? Olvasd be';
 }

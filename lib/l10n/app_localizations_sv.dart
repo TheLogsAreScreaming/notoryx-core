@@ -15980,4 +15980,8 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Visa färre verktyg';
+
+  @override
+  String get gettingStarted_teamCode =>
+      'Har du en kod för laginställning? Skanna den';
 }

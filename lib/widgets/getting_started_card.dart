@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../screens/bastion_setup_screen.dart';
 import '../screens/channel_directory_screen.dart';
 import '../screens/connection_setup_screen.dart';
+import '../screens/team_config_screen.dart';
 import '../storage/prefs_manager.dart';
 import '../theme/mesh_theme.dart';
 import 'tactical_glass_panel.dart';
@@ -147,6 +148,16 @@ class _GettingStartedCardState extends State<GettingStartedCard> {
               _set(GettingStartedCard.testedKey);
               open(const BastionSetupScreen());
             }),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const ValueKey('getting-started-team-code'),
+                icon: const Icon(Icons.qr_code_scanner, size: 18),
+                label: Text(l10n.gettingStarted_teamCode),
+                onPressed: () =>
+                    open(const TeamConfigScreen(startOnReceive: true)),
+              ),
+            ),
           ],
         ),
       ),

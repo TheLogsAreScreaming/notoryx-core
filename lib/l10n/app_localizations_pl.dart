@@ -16113,4 +16113,8 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Pokaż mniej narzędzi';
+
+  @override
+  String get gettingStarted_teamCode =>
+      'Masz kod konfiguracji zespołu? Zeskanuj go';
 }

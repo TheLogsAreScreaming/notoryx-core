@@ -16063,4 +16063,8 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Prikaži manj orodij';
+
+  @override
+  String get gettingStarted_teamCode =>
+      'Imate kodo za nastavitev ekipe? Skenirajte jo';
 }

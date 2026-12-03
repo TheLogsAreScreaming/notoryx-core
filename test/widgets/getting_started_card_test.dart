@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/channel.dart';
+import 'package:meshcore_open/screens/team_config_screen.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/widgets/getting_started_card.dart';
 import 'package:provider/provider.dart';
@@ -101,5 +102,15 @@ void main() {
       PrefsManager.instance.getBool(GettingStartedCard.dismissedKey),
       isTrue,
     );
+  });
+
+  testWidgets('the team code shortcut opens Team setup on Receive', (
+    tester,
+  ) async {
+    await _pump(tester, _FakeConnector());
+    await tester.tap(find.byKey(const ValueKey('getting-started-team-code')));
+    await tester.pumpAndSettle();
+    expect(find.byType(TeamConfigScreen), findsOneWidget);
+    expect(find.byIcon(Icons.file_open_outlined), findsOneWidget);
   });
 }

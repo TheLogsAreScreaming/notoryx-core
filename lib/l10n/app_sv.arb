@@ -5801,5 +5801,6 @@
   "gettingStarted_channels": "Gå med i lokala kanaler",
   "gettingStarted_test": "Skicka ett testmeddelande",
   "tools_showAll": "Visa alla verktyg ({count} till)",
-  "tools_showFewer": "Visa färre verktyg"
+  "tools_showFewer": "Visa färre verktyg",
+  "gettingStarted_teamCode": "Har du en kod för laginställning? Skanna den"
 }

@@ -5801,5 +5801,6 @@
   "gettingStarted_channels": "Pridajte sa k miestnym kanálom",
   "gettingStarted_test": "Pošlite testovaciu správu",
   "tools_showAll": "Zobraziť všetky nástroje (ďalších {count})",
-  "tools_showFewer": "Zobraziť menej nástrojov"
+  "tools_showFewer": "Zobraziť menej nástrojov",
+  "gettingStarted_teamCode": "Máte kód tímového nastavenia? Naskenujte ho"
 }

@@ -15379,4 +15379,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'ツールの表示を減らす';
+
+  @override
+  String get gettingStarted_teamCode => 'チーム設定コードをお持ちですか？スキャンしてください';
 }

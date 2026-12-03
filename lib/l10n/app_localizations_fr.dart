@@ -16150,4 +16150,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Afficher moins d\'outils';
+
+  @override
+  String get gettingStarted_teamCode =>
+      'Vous avez un code de configuration d\'équipe ? Scannez-le';
 }
