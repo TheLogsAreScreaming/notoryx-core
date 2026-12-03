@@ -16034,4 +16034,8 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Zobraziť menej nástrojov';
+
+  @override
+  String get gettingStarted_teamCode =>
+      'Máte kód tímového nastavenia? Naskenujte ho';
 }

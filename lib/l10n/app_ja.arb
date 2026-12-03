@@ -5935,5 +5935,6 @@
   "gettingStarted_channels": "地域のチャンネルに参加",
   "gettingStarted_test": "テストメッセージを送信",
   "tools_showAll": "すべてのツールを表示（あと{count}件）",
-  "tools_showFewer": "ツールの表示を減らす"
+  "tools_showFewer": "ツールの表示を減らす",
+  "gettingStarted_teamCode": "チーム設定コードをお持ちですか？スキャンしてください"
 }

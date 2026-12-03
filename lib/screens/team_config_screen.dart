@@ -21,12 +21,16 @@ const _maxQrLength = 1800;
 
 /// Shares radio settings, channels, waypoints and routes with a team.
 class TeamConfigScreen extends StatelessWidget {
-  const TeamConfigScreen({super.key});
+  const TeamConfigScreen({super.key, this.startOnReceive = false});
+
+  /// Opens on the Receive tab, for someone handed a code to scan.
+  final bool startOnReceive;
 
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: 2,
+      initialIndex: startOnReceive ? 1 : 0,
       child: Scaffold(
         appBar: AppBar(
           title: Text(context.l10n.teamSetup_title),

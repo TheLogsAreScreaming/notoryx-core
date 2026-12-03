@@ -16122,4 +16122,8 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Показати менше інструментів';
+
+  @override
+  String get gettingStarted_teamCode =>
+      'Маєте код налаштування команди? Скануйте його';
 }

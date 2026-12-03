@@ -26576,6 +26576,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show fewer tools'**
   String get tools_showFewer;
+
+  /// No description provided for @gettingStarted_teamCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a team setup code? Scan it'**
+  String get gettingStarted_teamCode;
 }
 
 class _AppLocalizationsDelegate

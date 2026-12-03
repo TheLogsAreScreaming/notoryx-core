@@ -8571,5 +8571,6 @@
   "gettingStarted_test": "Send a test message",
   "tools_showAll": "Show all tools ({count} more)",
   "@tools_showAll": {"placeholders": {"count": {"type": "int"}}},
-  "tools_showFewer": "Show fewer tools"
+  "tools_showFewer": "Show fewer tools",
+  "gettingStarted_teamCode": "Have a team setup code? Scan it"
 }

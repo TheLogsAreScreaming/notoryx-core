@@ -15925,4 +15925,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Show fewer tools';
+
+  @override
+  String get gettingStarted_teamCode => 'Have a team setup code? Scan it';
 }

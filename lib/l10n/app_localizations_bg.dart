@@ -16073,4 +16073,8 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Показване на по-малко инструменти';
+
+  @override
+  String get gettingStarted_teamCode =>
+      'Имате код за настройка на екипа? Сканирайте го';
 }

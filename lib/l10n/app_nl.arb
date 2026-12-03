@@ -5801,5 +5801,6 @@
   "gettingStarted_channels": "Sluit je aan bij lokale kanalen",
   "gettingStarted_test": "Stuur een testbericht",
   "tools_showAll": "Alle hulpmiddelen tonen ({count} meer)",
-  "tools_showFewer": "Minder hulpmiddelen tonen"
+  "tools_showFewer": "Minder hulpmiddelen tonen",
+  "gettingStarted_teamCode": "Heb je een teamcode? Scan hem"
 }

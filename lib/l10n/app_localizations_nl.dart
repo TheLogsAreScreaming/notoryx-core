@@ -16039,4 +16039,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tools_showFewer => 'Minder hulpmiddelen tonen';
+
+  @override
+  String get gettingStarted_teamCode => 'Heb je een teamcode? Scan hem';
 }

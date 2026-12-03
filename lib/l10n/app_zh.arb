@@ -5806,5 +5806,6 @@
   "gettingStarted_channels": "加入本地频道",
   "gettingStarted_test": "发送测试消息",
   "tools_showAll": "显示全部工具（还有 {count} 个）",
-  "tools_showFewer": "显示较少工具"
+  "tools_showFewer": "显示较少工具",
+  "gettingStarted_teamCode": "有团队设置码？扫描它"
 }
