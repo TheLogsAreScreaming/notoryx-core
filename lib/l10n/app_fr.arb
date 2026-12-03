@@ -5928,5 +5928,6 @@
   "update_available": "La version {version} est disponible.",
   "update_open": "Ouvrir la page de téléchargement",
   "update_failed": "Vérification impossible. Réessayez une fois en ligne.",
-  "privacy_netUpdates": "Mises à jour : quand vous touchez Rechercher des mises à jour, la liste des versions du dépôt de versions GitLab de cette app."
+  "privacy_netUpdates": "Mises à jour : quand vous touchez Rechercher des mises à jour, la liste des versions du dépôt de versions GitLab de cette app.",
+  "homeQuick_announce": "Annoncer"
 }

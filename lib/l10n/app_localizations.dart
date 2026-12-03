@@ -26534,6 +26534,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Updates: when you tap Check for updates, the release list from this app\'s GitLab releases repository.'**
   String get privacy_netUpdates;
+
+  /// No description provided for @homeQuick_announce.
+  ///
+  /// In en, this message translates to:
+  /// **'Announce'**
+  String get homeQuick_announce;
 }
 
 class _AppLocalizationsDelegate

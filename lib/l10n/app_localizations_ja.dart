@@ -15354,4 +15354,7 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'アップデート：「アップデートを確認」をタップしたときに、このアプリのGitLabリリースリポジトリからリリース一覧を取得します。';
+
+  @override
+  String get homeQuick_announce => '通知';
 }

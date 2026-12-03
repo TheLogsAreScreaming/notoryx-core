@@ -16097,4 +16097,7 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Оновлення: коли ви натискаєте «Перевірити оновлення», список версій зі сховища випусків цього застосунку на GitLab.';
+
+  @override
+  String get homeQuick_announce => 'Оголосити';
 }

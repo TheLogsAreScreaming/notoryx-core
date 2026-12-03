@@ -16048,4 +16048,7 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Актуализации: когато докоснете „Проверка за актуализации“, списъкът с версии от хранилището за издания на приложението в GitLab.';
+
+  @override
+  String get homeQuick_announce => 'Обяви';
 }

@@ -5794,5 +5794,6 @@
   "update_available": "K dispozícii je verzia {version}.",
   "update_open": "Otvoriť stránku na stiahnutie",
   "update_failed": "Kontrola zlyhala. Skúste to znova, keď budete online.",
-  "privacy_netUpdates": "Aktualizácie: po ťuknutí na Skontrolovať aktualizácie zoznam vydaní z repozitára vydaní tejto aplikácie na GitLabe."
+  "privacy_netUpdates": "Aktualizácie: po ťuknutí na Skontrolovať aktualizácie zoznam vydaní z repozitára vydaní tejto aplikácie na GitLabe.",
+  "homeQuick_announce": "Oznámiť"
 }

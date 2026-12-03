@@ -15955,4 +15955,7 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Uppdateringar: när du trycker på Sök efter uppdateringar, versionslistan från appens GitLab-förråd för versioner.';
+
+  @override
+  String get homeQuick_announce => 'Annonsera';
 }

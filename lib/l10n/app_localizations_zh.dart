@@ -15074,4 +15074,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacy_netUpdates => '更新：当你点按“检查更新”时，从本应用的 GitLab 发布仓库获取版本列表。';
+
+  @override
+  String get homeQuick_announce => '广播';
 }

@@ -16081,4 +16081,7 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Aggiornamenti: quando tocchi Cerca aggiornamenti, l\'elenco delle versioni dal repository delle versioni GitLab di questa app.';
+
+  @override
+  String get homeQuick_announce => 'Annuncia';
 }

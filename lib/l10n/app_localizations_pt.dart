@@ -16045,4 +16045,7 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Atualizações: quando toca em Procurar atualizações, a lista de versões do repositório de versões desta app no GitLab.';
+
+  @override
+  String get homeQuick_announce => 'Anunciar';
 }

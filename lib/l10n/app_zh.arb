@@ -5799,5 +5799,6 @@
   "update_available": "版本 {version} 已发布。",
   "update_open": "打开下载页面",
   "update_failed": "无法检查。请联网后重试。",
-  "privacy_netUpdates": "更新：当你点按“检查更新”时，从本应用的 GitLab 发布仓库获取版本列表。"
+  "privacy_netUpdates": "更新：当你点按“检查更新”时，从本应用的 GitLab 发布仓库获取版本列表。",
+  "homeQuick_announce": "广播"
 }

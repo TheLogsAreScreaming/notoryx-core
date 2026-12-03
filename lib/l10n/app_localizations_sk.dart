@@ -16009,4 +16009,7 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Aktualizácie: po ťuknutí na Skontrolovať aktualizácie zoznam vydaní z repozitára vydaní tejto aplikácie na GitLabe.';
+
+  @override
+  String get homeQuick_announce => 'Oznámiť';
 }

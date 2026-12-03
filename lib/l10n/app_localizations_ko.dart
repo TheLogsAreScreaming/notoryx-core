@@ -15367,4 +15367,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       '업데이트: 업데이트 확인을 누르면 이 앱의 GitLab 릴리스 저장소에서 릴리스 목록을 가져옵니다.';
+
+  @override
+  String get homeQuick_announce => '알리기';
 }

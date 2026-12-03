@@ -8562,5 +8562,6 @@
   "@update_available": {"placeholders": {"version": {"type": "String"}}},
   "update_open": "Open download page",
   "update_failed": "Couldn't check. Try again when you're online.",
-  "privacy_netUpdates": "Updates: when you tap Check for updates, the release list from this app's GitLab releases repository."
+  "privacy_netUpdates": "Updates: when you tap Check for updates, the release list from this app's GitLab releases repository.",
+  "homeQuick_announce": "Announce"
 }

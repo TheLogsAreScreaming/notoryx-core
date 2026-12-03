@@ -16038,4 +16038,7 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Posodobitve: ko tapnete Preveri posodobitve, seznam izdaj iz repozitorija izdaj te aplikacije na GitLabu.';
+
+  @override
+  String get homeQuick_announce => 'Objavi';
 }

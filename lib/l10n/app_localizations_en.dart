@@ -15900,4 +15900,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Updates: when you tap Check for updates, the release list from this app\'s GitLab releases repository.';
+
+  @override
+  String get homeQuick_announce => 'Announce';
 }

@@ -5928,5 +5928,6 @@
   "update_available": "バージョン {version} が利用できます。",
   "update_open": "ダウンロードページを開く",
   "update_failed": "確認できませんでした。オンラインのときにもう一度お試しください。",
-  "privacy_netUpdates": "アップデート：「アップデートを確認」をタップしたときに、このアプリのGitLabリリースリポジトリからリリース一覧を取得します。"
+  "privacy_netUpdates": "アップデート：「アップデートを確認」をタップしたときに、このアプリのGitLabリリースリポジトリからリリース一覧を取得します。",
+  "homeQuick_announce": "通知"
 }

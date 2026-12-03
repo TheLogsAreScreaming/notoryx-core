@@ -16032,4 +16032,7 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Frissítések: a Frissítések keresése gomb megnyomásakor a verziólista az app GitLab kiadási tárolójából.';
+
+  @override
+  String get homeQuick_announce => 'Hirdetés';
 }

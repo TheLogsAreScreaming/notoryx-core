@@ -5794,5 +5794,6 @@
   "update_available": "Version {version} finns.",
   "update_open": "Öppna nedladdningssidan",
   "update_failed": "Kunde inte söka. Försök igen när du är uppkopplad.",
-  "privacy_netUpdates": "Uppdateringar: när du trycker på Sök efter uppdateringar, versionslistan från appens GitLab-förråd för versioner."
+  "privacy_netUpdates": "Uppdateringar: när du trycker på Sök efter uppdateringar, versionslistan från appens GitLab-förråd för versioner.",
+  "homeQuick_announce": "Annonsera"
 }

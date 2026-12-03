@@ -16094,4 +16094,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Обновления: при нажатии «Проверить обновления» — список версий из репозитория выпусков этого приложения на GitLab.';
+
+  @override
+  String get homeQuick_announce => 'Объявить';
 }
