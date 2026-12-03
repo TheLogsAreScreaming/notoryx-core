@@ -8702,7 +8702,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Hiányzik egy csatorna? Bárki javasolhat egyet a közös lista GitHubon való szerkesztésével.';
+      'Hiányzik egy csatorna? Bárki javasolhat egyet a közös lista GitLabon való szerkesztésével.';
 
   @override
   String get prefixTool_title => 'Átjátszó-azonosítók';
@@ -11243,7 +11243,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Listák: regionális beállítások és csatornajegyzék az alkalmazás GitHub kiadási tárolójából.';
+      'Listák: regionális beállítások és csatornajegyzék az alkalmazás GitLab kiadási tárolójából.';
 
   @override
   String get privacy_netMqtt =>
@@ -12960,7 +12960,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'A mentett listát használja. Online frissül a GitHubról.';
+      'A mentett listát használja. Online frissül a GitLabról.';
 
   @override
   String rp_checked(String time) {
@@ -15982,4 +15982,54 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'A where elküldi a rádió hirdetett koordinátáit; a dist megmondja a küldőnek, milyen messze és merre van. Csak közvetlen üzenetben, csatornában soha. A pozíció elavult lehet. Alapból ki van kapcsolva.';
+
+  @override
+  String get appSettings_notificationPreview => 'Üzenetelőnézet';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Feladó és üzenet megjelenítése';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Ne jelenjen meg a zárolási képernyőn';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Feladó és üzenet elrejtése';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Az SOS-, bejelentkezési és vészriasztások mindig teljes egészében megjelennek. iPhone-on és Macen a zárolási képernyő a rendszer értesítési beállításait követi.';
+
+  @override
+  String get notification_hiddenTitle => 'Új üzenet';
+
+  @override
+  String get notification_hiddenBody => 'Nyisd meg az appot az elolvasáshoz.';
+
+  @override
+  String get update_check => 'Frissítések keresése';
+
+  @override
+  String get update_checking => 'Ellenőrzés…';
+
+  @override
+  String get update_upToDate => 'A legújabb verzió van telepítve.';
+
+  @override
+  String update_available(String version) {
+    return 'Elérhető a(z) $version verzió.';
+  }
+
+  @override
+  String get update_open => 'Letöltési oldal megnyitása';
+
+  @override
+  String get update_failed =>
+      'Nem sikerült ellenőrizni. Próbáld újra, ha van internet.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Frissítések: a Frissítések keresése gomb megnyomásakor a verziólista az app GitLab kiadási tárolójából.';
 }

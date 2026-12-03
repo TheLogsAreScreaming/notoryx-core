@@ -8600,7 +8600,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Missing a channel? Anyone can suggest one by editing the shared list on GitHub.';
+      'Missing a channel? Anyone can suggest one by editing the shared list on GitLab.';
 
   @override
   String get prefixTool_title => 'Repeater IDs';
@@ -11130,7 +11130,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Lists: regional presets and the channel directory from this app\'s GitHub releases repository.';
+      'Lists: regional presets and the channel directory from this app\'s GitLab releases repository.';
 
   @override
   String get privacy_netMqtt =>
@@ -12837,7 +12837,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Using the saved list. It updates from GitHub when online.';
+      'Using the saved list. It updates from GitLab when online.';
 
   @override
   String rp_checked(String time) {
@@ -15853,4 +15853,51 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where sends the radio’s advertised coordinates; dist tells the sender how far away and which way they are. Direct messages only, never in channels. The position may be stale. Off by default.';
+
+  @override
+  String get appSettings_notificationPreview => 'Message previews';
+
+  @override
+  String get appSettings_notificationPreviewFull => 'Show sender and message';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Keep off the lock screen';
+
+  @override
+  String get appSettings_notificationPreviewHidden => 'Hide sender and message';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS, check-in and emergency alerts always show in full. On iPhone and Mac, the lock screen follows the system notification settings.';
+
+  @override
+  String get notification_hiddenTitle => 'New message';
+
+  @override
+  String get notification_hiddenBody => 'Open the app to read it.';
+
+  @override
+  String get update_check => 'Check for updates';
+
+  @override
+  String get update_checking => 'Checking…';
+
+  @override
+  String get update_upToDate => 'You have the latest version.';
+
+  @override
+  String update_available(String version) {
+    return 'Version $version is available.';
+  }
+
+  @override
+  String get update_open => 'Open download page';
+
+  @override
+  String get update_failed => 'Couldn\'t check. Try again when you\'re online.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Updates: when you tap Check for updates, the release list from this app\'s GitLab releases repository.';
 }

@@ -8647,7 +8647,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Saknas en kanal? Vem som helst kan föreslå en genom att redigera den delade listan på GitHub.';
+      'Saknas en kanal? Vem som helst kan föreslå en genom att redigera den delade listan på GitLab.';
 
   @override
   String get prefixTool_title => 'Repeater-ID:n';
@@ -11180,7 +11180,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Listor: regionala förval och kanalkatalogen från appens release-arkiv på GitHub.';
+      'Listor: regionala förval och kanalkatalogen från appens release-arkiv på GitLab.';
 
   @override
   String get privacy_netMqtt =>
@@ -12885,7 +12885,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Använder den sparade listan. Den uppdateras från GitHub när du är online.';
+      'Använder den sparade listan. Den uppdateras från GitLab när du är online.';
 
   @override
   String rp_checked(String time) {
@@ -15904,4 +15904,55 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where skickar radions annonserade koordinater; dist berättar för avsändaren hur långt bort och åt vilket håll de är. Bara i direktmeddelanden, aldrig i kanaler. Positionen kan vara gammal. Av som standard.';
+
+  @override
+  String get appSettings_notificationPreview =>
+      'Förhandsvisning av meddelanden';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Visa avsändare och meddelande';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Visa inte på låsskärmen';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Dölj avsändare och meddelande';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS-, incheckning- och nödlarm visas alltid i sin helhet. På iPhone och Mac följer låsskärmen systemets aviseringsinställningar.';
+
+  @override
+  String get notification_hiddenTitle => 'Nytt meddelande';
+
+  @override
+  String get notification_hiddenBody => 'Öppna appen för att läsa det.';
+
+  @override
+  String get update_check => 'Sök efter uppdateringar';
+
+  @override
+  String get update_checking => 'Söker…';
+
+  @override
+  String get update_upToDate => 'Du har den senaste versionen.';
+
+  @override
+  String update_available(String version) {
+    return 'Version $version finns.';
+  }
+
+  @override
+  String get update_open => 'Öppna nedladdningssidan';
+
+  @override
+  String get update_failed =>
+      'Kunde inte söka. Försök igen när du är uppkopplad.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Uppdateringar: när du trycker på Sök efter uppdateringar, versionslistan från appens GitLab-förråd för versioner.';
 }

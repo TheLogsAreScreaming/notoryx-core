@@ -8748,7 +8748,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Brakuje kanału? Każdy może go zaproponować, edytując wspólną listę na GitHubie.';
+      'Brakuje kanału? Każdy może go zaproponować, edytując wspólną listę na GitLabie.';
 
   @override
   String get prefixTool_title => 'ID przemienników';
@@ -11299,7 +11299,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Listy: ustawienia regionalne i katalog kanałów z repozytorium wydań aplikacji na GitHubie.';
+      'Listy: ustawienia regionalne i katalog kanałów z repozytorium wydań aplikacji na GitLabie.';
 
   @override
   String get privacy_netMqtt =>
@@ -13008,7 +13008,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Używana jest zapisana lista. Aktualizuje się z GitHuba online.';
+      'Używana jest zapisana lista. Aktualizuje się z GitLaba online.';
 
   @override
   String rp_checked(String time) {
@@ -16040,4 +16040,52 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where wysyła ogłaszane współrzędne radia; dist mówi nadawcy, jak daleko i w jakim kierunku jest. Tylko w wiadomościach bezpośrednich, nigdy na kanałach. Pozycja może być nieaktualna. Domyślnie wyłączone.';
+
+  @override
+  String get appSettings_notificationPreview => 'Podgląd wiadomości';
+
+  @override
+  String get appSettings_notificationPreviewFull => 'Pokazuj nadawcę i treść';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Nie pokazuj na ekranie blokady';
+
+  @override
+  String get appSettings_notificationPreviewHidden => 'Ukrywaj nadawcę i treść';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Alarmy SOS, meldunki i alarmy awaryjne zawsze są pokazywane w całości. Na iPhonie i Macu ekran blokady działa według systemowych ustawień powiadomień.';
+
+  @override
+  String get notification_hiddenTitle => 'Nowa wiadomość';
+
+  @override
+  String get notification_hiddenBody => 'Otwórz aplikację, aby przeczytać.';
+
+  @override
+  String get update_check => 'Sprawdź aktualizacje';
+
+  @override
+  String get update_checking => 'Sprawdzanie…';
+
+  @override
+  String get update_upToDate => 'Masz najnowszą wersję.';
+
+  @override
+  String update_available(String version) {
+    return 'Dostępna jest wersja $version.';
+  }
+
+  @override
+  String get update_open => 'Otwórz stronę pobierania';
+
+  @override
+  String get update_failed =>
+      'Nie udało się sprawdzić. Spróbuj ponownie po połączeniu.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Aktualizacje: po dotknięciu Sprawdź aktualizacje lista wydań z repozytorium wydań tej aplikacji w GitLab.';
 }

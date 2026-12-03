@@ -8730,7 +8730,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Fehlt ein Kanal? Jeder kann einen vorschlagen, indem er die gemeinsame Liste auf GitHub bearbeitet.';
+      'Fehlt ein Kanal? Jeder kann einen vorschlagen, indem er die gemeinsame Liste auf GitLab bearbeitet.';
 
   @override
   String get prefixTool_title => 'Repeater-IDs';
@@ -11276,7 +11276,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Listen: regionale Voreinstellungen und das Kanalverzeichnis aus dem GitHub-Release-Repository dieser App.';
+      'Listen: regionale Voreinstellungen und das Kanalverzeichnis aus dem GitLab-Release-Repository dieser App.';
 
   @override
   String get privacy_netMqtt =>
@@ -12996,7 +12996,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Gespeicherte Liste in Verwendung. Sie wird online von GitHub aktualisiert.';
+      'Gespeicherte Liste in Verwendung. Sie wird online von GitLab aktualisiert.';
 
   @override
   String rp_checked(String time) {
@@ -16041,4 +16041,54 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where sendet die gemeldeten Koordinaten des Funkgeräts; dist sagt dem Absender, wie weit entfernt und in welcher Richtung er ist. Nur in Direktnachrichten, nie in Kanälen. Die Position kann veraltet sein. Standardmäßig aus.';
+
+  @override
+  String get appSettings_notificationPreview => 'Nachrichtenvorschau';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Absender und Nachricht anzeigen';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Nicht auf dem Sperrbildschirm';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Absender und Nachricht ausblenden';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS-, Check-in- und Notfallmeldungen werden immer vollständig angezeigt. Auf iPhone und Mac gilt für den Sperrbildschirm die Mitteilungseinstellung des Systems.';
+
+  @override
+  String get notification_hiddenTitle => 'Neue Nachricht';
+
+  @override
+  String get notification_hiddenBody => 'Öffne die App, um sie zu lesen.';
+
+  @override
+  String get update_check => 'Nach Updates suchen';
+
+  @override
+  String get update_checking => 'Wird geprüft…';
+
+  @override
+  String get update_upToDate => 'Du hast die neueste Version.';
+
+  @override
+  String update_available(String version) {
+    return 'Version $version ist verfügbar.';
+  }
+
+  @override
+  String get update_open => 'Downloadseite öffnen';
+
+  @override
+  String get update_failed =>
+      'Prüfung nicht möglich. Versuche es online erneut.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Updates: wenn du auf Nach Updates suchen tippst, die Versionsliste aus dem GitLab-Release-Repository dieser App.';
 }

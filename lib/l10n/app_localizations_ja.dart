@@ -8298,7 +8298,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'チャンネルが見つかりませんか？GitHub の共有リストを編集すれば誰でも提案できます。';
+      'チャンネルが見つかりませんか？GitLab の共有リストを編集すれば誰でも提案できます。';
 
   @override
   String get prefixTool_title => 'リピーターID';
@@ -10733,7 +10733,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'リスト: 地域プリセットとチャンネル一覧をこのアプリのGitHubリリースリポジトリから取得。';
+      'リスト: 地域プリセットとチャンネル一覧をこのアプリのGitLabリリースリポジトリから取得。';
 
   @override
   String get privacy_netMqtt =>
@@ -12391,7 +12391,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rp_mapSuffix => 'MeshCoreマップ';
 
   @override
-  String get rp_savedList => '保存済みの一覧を使用中。オンライン時にGitHubから更新されます。';
+  String get rp_savedList => '保存済みの一覧を使用中。オンライン時にGitLabから更新されます。';
 
   @override
   String rp_checked(String time) {
@@ -15308,4 +15308,50 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where は無線機が広告した座標を送り、dist は送信者に距離と方角を伝えます。ダイレクトメッセージのみで、チャンネルでは使えません。位置が古い場合があります。既定でオフ。';
+
+  @override
+  String get appSettings_notificationPreview => 'メッセージのプレビュー';
+
+  @override
+  String get appSettings_notificationPreviewFull => '送信者とメッセージを表示';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen => 'ロック画面に表示しない';
+
+  @override
+  String get appSettings_notificationPreviewHidden => '送信者とメッセージを隠す';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS、チェックイン、緊急アラートは常にすべて表示されます。iPhoneとMacでは、ロック画面の表示はシステムの通知設定に従います。';
+
+  @override
+  String get notification_hiddenTitle => '新しいメッセージ';
+
+  @override
+  String get notification_hiddenBody => 'アプリを開いて読んでください。';
+
+  @override
+  String get update_check => 'アップデートを確認';
+
+  @override
+  String get update_checking => '確認中…';
+
+  @override
+  String get update_upToDate => '最新バージョンです。';
+
+  @override
+  String update_available(String version) {
+    return 'バージョン $version が利用できます。';
+  }
+
+  @override
+  String get update_open => 'ダウンロードページを開く';
+
+  @override
+  String get update_failed => '確認できませんでした。オンラインのときにもう一度お試しください。';
+
+  @override
+  String get privacy_netUpdates =>
+      'アップデート：「アップデートを確認」をタップしたときに、このアプリのGitLabリリースリポジトリからリリース一覧を取得します。';
 }

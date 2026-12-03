@@ -8705,7 +8705,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Falta um canal? Qualquer pessoa pode sugerir um editando a lista compartilhada no GitHub.';
+      'Falta um canal? Qualquer pessoa pode sugerir um editando a lista compartilhada no GitLab.';
 
   @override
   String get prefixTool_title => 'IDs dos repetidores';
@@ -11246,7 +11246,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Listas: predefinições regionais e o diretório de canais do repositório de versões desta app no GitHub.';
+      'Listas: predefinições regionais e o diretório de canais do repositório de versões desta app no GitLab.';
 
   @override
   String get privacy_netMqtt =>
@@ -12965,7 +12965,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'A usar a lista guardada. Atualiza-se a partir do GitHub quando online.';
+      'A usar a lista guardada. Atualiza-se a partir do GitLab quando online.';
 
   @override
   String rp_checked(String time) {
@@ -15995,4 +15995,54 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where envia as coordenadas anunciadas do rádio; dist diz ao remetente a que distância e em que direção está. Só em mensagens diretas, nunca em canais. A posição pode estar desatualizada. Desligado por padrão.';
+
+  @override
+  String get appSettings_notificationPreview => 'Pré-visualização de mensagens';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Mostrar remetente e mensagem';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Ocultar no ecrã de bloqueio';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Ocultar remetente e mensagem';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Os alertas de SOS, check-in e emergência aparecem sempre completos. No iPhone e no Mac, o ecrã de bloqueio segue as definições de notificações do sistema.';
+
+  @override
+  String get notification_hiddenTitle => 'Nova mensagem';
+
+  @override
+  String get notification_hiddenBody => 'Abra a app para a ler.';
+
+  @override
+  String get update_check => 'Procurar atualizações';
+
+  @override
+  String get update_checking => 'A verificar…';
+
+  @override
+  String get update_upToDate => 'Tem a versão mais recente.';
+
+  @override
+  String update_available(String version) {
+    return 'A versão $version está disponível.';
+  }
+
+  @override
+  String get update_open => 'Abrir página de transferência';
+
+  @override
+  String get update_failed =>
+      'Não foi possível verificar. Tente de novo com ligação.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Atualizações: quando toca em Procurar atualizações, a lista de versões do repositório de versões desta app no GitLab.';
 }

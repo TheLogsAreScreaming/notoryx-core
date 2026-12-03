@@ -8751,7 +8751,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Un canal manque ? Tout le monde peut en proposer un en modifiant la liste partagée sur GitHub.';
+      'Un canal manque ? Tout le monde peut en proposer un en modifiant la liste partagée sur GitLab.';
 
   @override
   String get prefixTool_title => 'ID des répéteurs';
@@ -11298,7 +11298,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Listes : préréglages régionaux et annuaire des canaux depuis le dépôt GitHub des versions de l\'app.';
+      'Listes : préréglages régionaux et annuaire des canaux depuis le dépôt GitLab des versions de l\'app.';
 
   @override
   String get privacy_netMqtt =>
@@ -13029,7 +13029,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Liste enregistrée utilisée. Elle se met à jour depuis GitHub en ligne.';
+      'Liste enregistrée utilisée. Elle se met à jour depuis GitLab en ligne.';
 
   @override
   String rp_checked(String time) {
@@ -16075,4 +16075,54 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where envoie les coordonnées annoncées de la radio ; dist indique à l\'expéditeur à quelle distance et dans quelle direction il se trouve. Messages directs seulement, jamais dans les canaux. La position peut être ancienne. Désactivé par défaut.';
+
+  @override
+  String get appSettings_notificationPreview => 'Aperçu des messages';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Afficher l\'expéditeur et le message';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Masquer sur l\'écran verrouillé';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Masquer l\'expéditeur et le message';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Les alertes SOS, de pointage et d\'urgence s\'affichent toujours en entier. Sur iPhone et Mac, l\'écran verrouillé suit les réglages de notifications du système.';
+
+  @override
+  String get notification_hiddenTitle => 'Nouveau message';
+
+  @override
+  String get notification_hiddenBody => 'Ouvrez l\'app pour le lire.';
+
+  @override
+  String get update_check => 'Rechercher des mises à jour';
+
+  @override
+  String get update_checking => 'Vérification…';
+
+  @override
+  String get update_upToDate => 'Vous avez la dernière version.';
+
+  @override
+  String update_available(String version) {
+    return 'La version $version est disponible.';
+  }
+
+  @override
+  String get update_open => 'Ouvrir la page de téléchargement';
+
+  @override
+  String get update_failed =>
+      'Vérification impossible. Réessayez une fois en ligne.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Mises à jour : quand vous touchez Rechercher des mises à jour, la liste des versions du dépôt de versions GitLab de cette app.';
 }

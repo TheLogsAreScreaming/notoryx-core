@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../l10n/l10n.dart';
 import '../widgets/ember_backdrop.dart';
+import '../services/update_check_service.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class BastionAboutScreen extends StatelessWidget {
   const BastionAboutScreen({super.key});
@@ -67,6 +69,8 @@ class BastionAboutScreen extends StatelessWidget {
                     : l10n.common_loading,
               ),
             ),
+            const SizedBox(height: 12),
+            const UpdateCheckPanel(),
             const SizedBox(height: 12),
             _infoPanel(
               Icons.code_rounded,
@@ -136,4 +140,93 @@ class BastionAboutScreen extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// "Check for updates": asks the public releases list only when tapped.
+class UpdateCheckPanel extends StatefulWidget {
+  const UpdateCheckPanel({super.key, this.service, this.installedVersion});
+
+  /// For tests; the real one is made on first use.
+  final UpdateCheckService? service;
+
+  /// For tests; read from the platform otherwise.
+  final String? installedVersion;
+
+  @override
+  State<UpdateCheckPanel> createState() => _UpdateCheckPanelState();
+}
+
+class _UpdateCheckPanelState extends State<UpdateCheckPanel> {
+  bool _checking = false;
+  UpdateCheckResult? _result;
+
+  Future<void> _check() async {
+    setState(() => _checking = true);
+    final installed =
+        widget.installedVersion ?? (await PackageInfo.fromPlatform()).version;
+    final result = await (widget.service ?? UpdateCheckService()).check(
+      installed,
+    );
+    if (!mounted) return;
+    setState(() {
+      _checking = false;
+      _result = result;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final result = _result;
+    final message = switch (result) {
+      null => null,
+      UpToDate() => l10n.update_upToDate,
+      UpdateAvailable(:final version) => l10n.update_available(
+        version.toString(),
+      ),
+      UpdateCheckFailed() => l10n.update_failed,
+    };
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border.all(color: MeshPalette.line),
+        borderRadius: BorderRadius.circular(MeshRadii.xs),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (message != null) ...[
+            Text(
+              message,
+              key: const ValueKey('update-check-message'),
+              style: TextStyle(color: MeshPalette.ink, height: 1.4),
+            ),
+            const SizedBox(height: 10),
+          ],
+          if (result is UpdateAvailable)
+            FilledButton.icon(
+              key: const ValueKey('update-open-page'),
+              onPressed: () => launchUrl(
+                result.pageUrl,
+                mode: LaunchMode.externalApplication,
+              ),
+              icon: const Icon(Icons.download_rounded),
+              label: Text(l10n.update_open),
+            )
+          else
+            OutlinedButton.icon(
+              key: const ValueKey('update-check'),
+              onPressed: _checking ? null : _check,
+              icon: _checking
+                  ? const SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.system_update_rounded),
+              label: Text(_checking ? l10n.update_checking : l10n.update_check),
+            ),
+        ],
+      ),
+    );
+  }
 }

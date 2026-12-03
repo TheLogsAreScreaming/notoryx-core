@@ -8697,7 +8697,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Chýba kanál? Ktokoľvek ho môže navrhnúť úpravou zdieľaného zoznamu na GitHube.';
+      'Chýba kanál? Ktokoľvek ho môže navrhnúť úpravou zdieľaného zoznamu na GitLabe.';
 
   @override
   String get prefixTool_title => 'ID opakovačov';
@@ -11235,7 +11235,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Zoznamy: regionálne predvoľby a adresár kanálov z GitHub repozitára vydaní aplikácie.';
+      'Zoznamy: regionálne predvoľby a adresár kanálov z GitLab repozitára vydaní aplikácie.';
 
   @override
   String get privacy_netMqtt =>
@@ -12940,7 +12940,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Používa sa uložený zoznam. Online sa aktualizuje z GitHubu.';
+      'Používa sa uložený zoznam. Online sa aktualizuje z GitLabu.';
 
   @override
   String rp_checked(String time) {
@@ -15959,4 +15959,54 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where pošle ohlásené súradnice rádia; dist povie odosielateľovi, ako ďaleko a ktorým smerom je. Len v priamych správach, nikdy v kanáloch. Poloha môže byť zastaraná. Predvolene vypnuté.';
+
+  @override
+  String get appSettings_notificationPreview => 'Náhľad správ';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Zobraziť odosielateľa a správu';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Nezobrazovať na uzamknutej obrazovke';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Skryť odosielateľa a správu';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Upozornenia SOS, hlásenia a núdzové upozornenia sa vždy zobrazia celé. Na iPhone a Macu sa uzamknutá obrazovka riadi systémovými nastaveniami upozornení.';
+
+  @override
+  String get notification_hiddenTitle => 'Nová správa';
+
+  @override
+  String get notification_hiddenBody => 'Otvorte aplikáciu a prečítajte si ju.';
+
+  @override
+  String get update_check => 'Skontrolovať aktualizácie';
+
+  @override
+  String get update_checking => 'Kontroluje sa…';
+
+  @override
+  String get update_upToDate => 'Máte najnovšiu verziu.';
+
+  @override
+  String update_available(String version) {
+    return 'K dispozícii je verzia $version.';
+  }
+
+  @override
+  String get update_open => 'Otvoriť stránku na stiahnutie';
+
+  @override
+  String get update_failed =>
+      'Kontrola zlyhala. Skúste to znova, keď budete online.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Aktualizácie: po ťuknutí na Skontrolovať aktualizácie zoznam vydaní z repozitára vydaní tejto aplikácie na GitLabe.';
 }

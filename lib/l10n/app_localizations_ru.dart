@@ -8748,7 +8748,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Нет нужного канала? Любой может предложить его, отредактировав общий список на GitHub.';
+      'Нет нужного канала? Любой может предложить его, отредактировав общий список на GitLab.';
 
   @override
   String get prefixTool_title => 'ID ретрансляторов';
@@ -11301,7 +11301,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Списки: региональные настройки и каталог каналов из GitHub-репозитория релизов приложения.';
+      'Списки: региональные настройки и каталог каналов из GitLab-репозитория релизов приложения.';
 
   @override
   String get privacy_netMqtt =>
@@ -13013,7 +13013,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Используется сохранённый список. Он обновляется с GitHub при подключении.';
+      'Используется сохранённый список. Он обновляется с GitLab при подключении.';
 
   @override
   String rp_checked(String time) {
@@ -16044,4 +16044,54 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where отправляет объявленные координаты радио; dist сообщает отправителю расстояние и направление. Только в личных сообщениях, никогда в каналах. Позиция может быть устаревшей. По умолчанию выключено.';
+
+  @override
+  String get appSettings_notificationPreview => 'Предпросмотр сообщений';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Показывать отправителя и текст';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Не показывать на экране блокировки';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Скрывать отправителя и текст';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Сигналы SOS, отметки и экстренные оповещения всегда показываются полностью. На iPhone и Mac экран блокировки следует системным настройкам уведомлений.';
+
+  @override
+  String get notification_hiddenTitle => 'Новое сообщение';
+
+  @override
+  String get notification_hiddenBody => 'Откройте приложение, чтобы прочитать.';
+
+  @override
+  String get update_check => 'Проверить обновления';
+
+  @override
+  String get update_checking => 'Проверка…';
+
+  @override
+  String get update_upToDate => 'У вас последняя версия.';
+
+  @override
+  String update_available(String version) {
+    return 'Доступна версия $version.';
+  }
+
+  @override
+  String get update_open => 'Открыть страницу загрузки';
+
+  @override
+  String get update_failed =>
+      'Не удалось проверить. Повторите при подключении к сети.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Обновления: при нажатии «Проверить обновления» — список версий из репозитория выпусков этого приложения на GitLab.';
 }

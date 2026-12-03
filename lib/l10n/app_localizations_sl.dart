@@ -8703,7 +8703,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Manjka kanal? Vsak ga lahko predlaga z urejanjem skupnega seznama na GitHubu.';
+      'Manjka kanal? Vsak ga lahko predlaga z urejanjem skupnega seznama na GitLabu.';
 
   @override
   String get prefixTool_title => 'ID-ji repetitorjev';
@@ -11253,7 +11253,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Seznami: regionalne nastavitve in imenik kanalov iz repozitorija izdaj aplikacije na GitHubu.';
+      'Seznami: regionalne nastavitve in imenik kanalov iz repozitorija izdaj aplikacije na GitLabu.';
 
   @override
   String get privacy_netMqtt =>
@@ -12962,7 +12962,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Uporablja se shranjeni seznam. Ob povezavi se posodobi z GitHuba.';
+      'Uporablja se shranjeni seznam. Ob povezavi se posodobi z GitLaba.';
 
   @override
   String rp_checked(String time) {
@@ -15988,4 +15988,54 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where pošlje oglašene koordinate radia; dist pošiljatelju pove, kako daleč in v kateri smeri je. Samo v neposrednih sporočilih, nikoli v kanalih. Položaj je lahko zastarel. Privzeto izklopljeno.';
+
+  @override
+  String get appSettings_notificationPreview => 'Predogled sporočil';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Prikaži pošiljatelja in sporočilo';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Ne prikazuj na zaklenjenem zaslonu';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Skrij pošiljatelja in sporočilo';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Opozorila SOS, prijave in nujna opozorila so vedno prikazana v celoti. Na iPhonu in Macu zaklenjeni zaslon sledi sistemskim nastavitvam obvestil.';
+
+  @override
+  String get notification_hiddenTitle => 'Novo sporočilo';
+
+  @override
+  String get notification_hiddenBody => 'Odprite aplikacijo, da ga preberete.';
+
+  @override
+  String get update_check => 'Preveri posodobitve';
+
+  @override
+  String get update_checking => 'Preverjanje…';
+
+  @override
+  String get update_upToDate => 'Imate najnovejšo različico.';
+
+  @override
+  String update_available(String version) {
+    return 'Na voljo je različica $version.';
+  }
+
+  @override
+  String get update_open => 'Odpri stran za prenos';
+
+  @override
+  String get update_failed =>
+      'Preverjanje ni uspelo. Poskusite znova, ko boste povezani.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Posodobitve: ko tapnete Preveri posodobitve, seznam izdaj iz repozitorija izdaj te aplikacije na GitLabu.';
 }

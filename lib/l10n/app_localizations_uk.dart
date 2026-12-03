@@ -8745,7 +8745,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Бракує каналу? Будь-хто може запропонувати його, відредагувавши спільний список на GitHub.';
+      'Бракує каналу? Будь-хто може запропонувати його, відредагувавши спільний список на GitLab.';
 
   @override
   String get prefixTool_title => 'ID ретрансляторів';
@@ -11297,7 +11297,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Списки: регіональні налаштування й каталог каналів з GitHub-репозиторію релізів застосунку.';
+      'Списки: регіональні налаштування й каталог каналів з GitLab-репозиторію релізів застосунку.';
 
   @override
   String get privacy_netMqtt =>
@@ -13008,7 +13008,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Використовується збережений список. Він оновлюється з GitHub онлайн.';
+      'Використовується збережений список. Він оновлюється з GitLab онлайн.';
 
   @override
   String rp_checked(String time) {
@@ -16046,4 +16046,55 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where надсилає оголошені координати радіо; dist повідомляє відправнику відстань і напрямок. Лише в особистих повідомленнях, ніколи в каналах. Позиція може бути застарілою. Типово вимкнено.';
+
+  @override
+  String get appSettings_notificationPreview =>
+      'Попередній перегляд повідомлень';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Показувати відправника й текст';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Не показувати на екрані блокування';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Приховувати відправника й текст';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Сигнали SOS, відмітки та екстрені сповіщення завжди показуються повністю. На iPhone і Mac екран блокування відповідає системним налаштуванням сповіщень.';
+
+  @override
+  String get notification_hiddenTitle => 'Нове повідомлення';
+
+  @override
+  String get notification_hiddenBody => 'Відкрийте застосунок, щоб прочитати.';
+
+  @override
+  String get update_check => 'Перевірити оновлення';
+
+  @override
+  String get update_checking => 'Перевірка…';
+
+  @override
+  String get update_upToDate => 'У вас остання версія.';
+
+  @override
+  String update_available(String version) {
+    return 'Доступна версія $version.';
+  }
+
+  @override
+  String get update_open => 'Відкрити сторінку завантаження';
+
+  @override
+  String get update_failed =>
+      'Не вдалося перевірити. Спробуйте знову, коли будете онлайн.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Оновлення: коли ви натискаєте «Перевірити оновлення», список версій зі сховища випусків цього застосунку на GitLab.';
 }

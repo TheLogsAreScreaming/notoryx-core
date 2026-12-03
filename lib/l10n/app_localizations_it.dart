@@ -8736,7 +8736,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Manca un canale? Chiunque può suggerirlo modificando l’elenco condiviso su GitHub.';
+      'Manca un canale? Chiunque può suggerirlo modificando l’elenco condiviso su GitLab.';
 
   @override
   String get prefixTool_title => 'ID dei ripetitori';
@@ -11277,7 +11277,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Elenchi: preset regionali ed elenco canali dal repository GitHub delle release dell\'app.';
+      'Elenchi: preset regionali ed elenco canali dal repository GitLab delle release dell\'app.';
 
   @override
   String get privacy_netMqtt =>
@@ -12997,7 +12997,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Uso l\'elenco salvato. Si aggiorna da GitHub quando sei online.';
+      'Uso l\'elenco salvato. Si aggiorna da GitLab quando sei online.';
 
   @override
   String rp_checked(String time) {
@@ -16031,4 +16031,54 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where invia le coordinate annunciate della radio; dist dice al mittente quanto è lontano e in che direzione. Solo messaggi diretti, mai nei canali. La posizione può essere vecchia. Disattivato per impostazione predefinita.';
+
+  @override
+  String get appSettings_notificationPreview => 'Anteprima dei messaggi';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Mostra mittente e messaggio';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Nascondi dalla schermata di blocco';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Nascondi mittente e messaggio';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'Gli avvisi SOS, di check-in e di emergenza vengono sempre mostrati per intero. Su iPhone e Mac, la schermata di blocco segue le impostazioni di notifica del sistema.';
+
+  @override
+  String get notification_hiddenTitle => 'Nuovo messaggio';
+
+  @override
+  String get notification_hiddenBody => 'Apri l\'app per leggerlo.';
+
+  @override
+  String get update_check => 'Cerca aggiornamenti';
+
+  @override
+  String get update_checking => 'Verifica in corso…';
+
+  @override
+  String get update_upToDate => 'Hai la versione più recente.';
+
+  @override
+  String update_available(String version) {
+    return 'È disponibile la versione $version.';
+  }
+
+  @override
+  String get update_open => 'Apri la pagina di download';
+
+  @override
+  String get update_failed =>
+      'Impossibile verificare. Riprova quando sei online.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Aggiornamenti: quando tocchi Cerca aggiornamenti, l\'elenco delle versioni dal repository delle versioni GitLab di questa app.';
 }

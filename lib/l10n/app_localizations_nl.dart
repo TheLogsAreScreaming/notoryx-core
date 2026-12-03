@@ -8684,7 +8684,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Mist er een kanaal? Iedereen kan er een voorstellen door de gedeelde lijst op GitHub te bewerken.';
+      'Mist er een kanaal? Iedereen kan er een voorstellen door de gedeelde lijst op GitLab te bewerken.';
 
   @override
   String get prefixTool_title => 'Repeater-ID’s';
@@ -11221,7 +11221,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Lijsten: regionale presets en de kanaalgids uit de GitHub-releaserepository van deze app.';
+      'Lijsten: regionale presets en de kanaalgids uit de GitLab-releaserepository van deze app.';
 
   @override
   String get privacy_netMqtt =>
@@ -12939,7 +12939,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Opgeslagen lijst in gebruik. Wordt online bijgewerkt via GitHub.';
+      'Opgeslagen lijst in gebruik. Wordt online bijgewerkt via GitLab.';
 
   @override
   String rp_checked(String time) {
@@ -15965,4 +15965,53 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where stuurt de geadverteerde coördinaten van de radio; dist vertelt de afzender hoe ver weg en welke kant op die is. Alleen in directe berichten, nooit in kanalen. De positie kan verouderd zijn. Standaard uit.';
+
+  @override
+  String get appSettings_notificationPreview => 'Berichtvoorbeeld';
+
+  @override
+  String get appSettings_notificationPreviewFull => 'Afzender en bericht tonen';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Niet op het vergrendelscherm';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Afzender en bericht verbergen';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS-, check-in- en noodmeldingen worden altijd volledig getoond. Op iPhone en Mac volgt het vergrendelscherm de meldingsinstellingen van het systeem.';
+
+  @override
+  String get notification_hiddenTitle => 'Nieuw bericht';
+
+  @override
+  String get notification_hiddenBody => 'Open de app om het te lezen.';
+
+  @override
+  String get update_check => 'Controleren op updates';
+
+  @override
+  String get update_checking => 'Controleren…';
+
+  @override
+  String get update_upToDate => 'Je hebt de nieuwste versie.';
+
+  @override
+  String update_available(String version) {
+    return 'Versie $version is beschikbaar.';
+  }
+
+  @override
+  String get update_open => 'Downloadpagina openen';
+
+  @override
+  String get update_failed =>
+      'Controleren lukte niet. Probeer het opnieuw als je online bent.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Updates: als je op Controleren op updates tikt, de versielijst uit de GitLab-releaserepository van deze app.';
 }

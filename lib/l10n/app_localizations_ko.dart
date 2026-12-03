@@ -8306,7 +8306,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      '찾는 채널이 없나요? GitHub의 공유 목록을 수정해 누구나 제안할 수 있습니다.';
+      '찾는 채널이 없나요? GitLab의 공유 목록을 수정해 누구나 제안할 수 있습니다.';
 
   @override
   String get prefixTool_title => '리피터 ID';
@@ -10746,7 +10746,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      '목록: 지역 프리셋과 채널 목록을 이 앱의 GitHub 릴리스 저장소에서 가져옵니다.';
+      '목록: 지역 프리셋과 채널 목록을 이 앱의 GitLab 릴리스 저장소에서 가져옵니다.';
 
   @override
   String get privacy_netMqtt =>
@@ -12405,7 +12405,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rp_mapSuffix => 'MeshCore 지도';
 
   @override
-  String get rp_savedList => '저장된 목록을 사용 중입니다. 온라인일 때 GitHub에서 업데이트됩니다.';
+  String get rp_savedList => '저장된 목록을 사용 중입니다. 온라인일 때 GitLab에서 업데이트됩니다.';
 
   @override
   String rp_checked(String time) {
@@ -15321,4 +15321,50 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where는 무전기가 알린 좌표를 보내고, dist는 보낸 사람에게 거리와 방향을 알려줍니다. 다이렉트 메시지에서만, 채널에서는 안 됩니다. 위치가 오래되었을 수 있습니다. 기본값은 꺼짐.';
+
+  @override
+  String get appSettings_notificationPreview => '메시지 미리보기';
+
+  @override
+  String get appSettings_notificationPreviewFull => '보낸 사람과 메시지 표시';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen => '잠금 화면에 표시 안 함';
+
+  @override
+  String get appSettings_notificationPreviewHidden => '보낸 사람과 메시지 숨기기';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS, 체크인, 긴급 알림은 항상 전체가 표시됩니다. iPhone과 Mac에서는 잠금 화면이 시스템 알림 설정을 따릅니다.';
+
+  @override
+  String get notification_hiddenTitle => '새 메시지';
+
+  @override
+  String get notification_hiddenBody => '앱을 열어 확인하세요.';
+
+  @override
+  String get update_check => '업데이트 확인';
+
+  @override
+  String get update_checking => '확인 중…';
+
+  @override
+  String get update_upToDate => '최신 버전입니다.';
+
+  @override
+  String update_available(String version) {
+    return '$version 버전을 사용할 수 있습니다.';
+  }
+
+  @override
+  String get update_open => '다운로드 페이지 열기';
+
+  @override
+  String get update_failed => '확인하지 못했습니다. 온라인 상태에서 다시 시도하세요.';
+
+  @override
+  String get privacy_netUpdates =>
+      '업데이트: 업데이트 확인을 누르면 이 앱의 GitLab 릴리스 저장소에서 릴리스 목록을 가져옵니다.';
 }

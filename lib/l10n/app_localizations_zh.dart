@@ -8130,7 +8130,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get channelDirectory_joinFailed => '无法添加频道，请重试。';
 
   @override
-  String get channelDirectory_addHint => '缺少频道？任何人都可以在 GitHub 上编辑共享列表来推荐。';
+  String get channelDirectory_addHint => '缺少频道？任何人都可以在 GitLab 上编辑共享列表来推荐。';
 
   @override
   String get prefixTool_title => '中继器 ID';
@@ -10522,7 +10522,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacy_netImages => '图片：在 Giphy 搜索 GIF，以及消息中 pyx.li 链接的图片。';
 
   @override
-  String get privacy_netLists => '列表：从本应用的 GitHub 发布仓库获取地区预设和频道目录。';
+  String get privacy_netLists => '列表：从本应用的 GitLab 发布仓库获取地区预设和频道目录。';
 
   @override
   String get privacy_netMqtt =>
@@ -12156,7 +12156,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rp_mapSuffix => 'MeshCore 地图';
 
   @override
-  String get rp_savedList => '正在使用已保存的列表。联网时会从 GitHub 更新。';
+  String get rp_savedList => '正在使用已保存的列表。联网时会从 GitLab 更新。';
 
   @override
   String rp_checked(String time) {
@@ -15029,4 +15029,49 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where 发送电台广播的坐标；dist 告诉发送者距离和方向。仅限私信，从不在频道中。位置可能过时。默认关闭。';
+
+  @override
+  String get appSettings_notificationPreview => '消息预览';
+
+  @override
+  String get appSettings_notificationPreviewFull => '显示发送者和消息';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen => '不在锁屏上显示';
+
+  @override
+  String get appSettings_notificationPreviewHidden => '隐藏发送者和消息';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS、签到和紧急警报始终完整显示。在 iPhone 和 Mac 上，锁屏显示遵循系统通知设置。';
+
+  @override
+  String get notification_hiddenTitle => '新消息';
+
+  @override
+  String get notification_hiddenBody => '打开应用查看。';
+
+  @override
+  String get update_check => '检查更新';
+
+  @override
+  String get update_checking => '正在检查…';
+
+  @override
+  String get update_upToDate => '已是最新版本。';
+
+  @override
+  String update_available(String version) {
+    return '版本 $version 已发布。';
+  }
+
+  @override
+  String get update_open => '打开下载页面';
+
+  @override
+  String get update_failed => '无法检查。请联网后重试。';
+
+  @override
+  String get privacy_netUpdates => '更新：当你点按“检查更新”时，从本应用的 GitLab 发布仓库获取版本列表。';
 }

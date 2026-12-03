@@ -14524,7 +14524,7 @@ abstract class AppLocalizations {
   /// No description provided for @channelDirectory_addHint.
   ///
   /// In en, this message translates to:
-  /// **'Missing a channel? Anyone can suggest one by editing the shared list on GitHub.'**
+  /// **'Missing a channel? Anyone can suggest one by editing the shared list on GitLab.'**
   String get channelDirectory_addHint;
 
   /// No description provided for @prefixTool_title.
@@ -18616,7 +18616,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacy_netLists.
   ///
   /// In en, this message translates to:
-  /// **'Lists: regional presets and the channel directory from this app\'s GitHub releases repository.'**
+  /// **'Lists: regional presets and the channel directory from this app\'s GitLab releases repository.'**
   String get privacy_netLists;
 
   /// No description provided for @privacy_netMqtt.
@@ -21520,7 +21520,7 @@ abstract class AppLocalizations {
   /// No description provided for @rp_savedList.
   ///
   /// In en, this message translates to:
-  /// **'Using the saved list. It updates from GitHub when online.'**
+  /// **'Using the saved list. It updates from GitLab when online.'**
   String get rp_savedList;
 
   /// No description provided for @rp_checked.
@@ -26450,6 +26450,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'where sends the radio’s advertised coordinates; dist tells the sender how far away and which way they are. Direct messages only, never in channels. The position may be stale. Off by default.'**
   String get botUi_locationHint;
+
+  /// No description provided for @appSettings_notificationPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Message previews'**
+  String get appSettings_notificationPreview;
+
+  /// No description provided for @appSettings_notificationPreviewFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Show sender and message'**
+  String get appSettings_notificationPreviewFull;
+
+  /// No description provided for @appSettings_notificationPreviewLockScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep off the lock screen'**
+  String get appSettings_notificationPreviewLockScreen;
+
+  /// No description provided for @appSettings_notificationPreviewHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide sender and message'**
+  String get appSettings_notificationPreviewHidden;
+
+  /// No description provided for @appSettings_notificationPreviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS, check-in and emergency alerts always show in full. On iPhone and Mac, the lock screen follows the system notification settings.'**
+  String get appSettings_notificationPreviewNote;
+
+  /// No description provided for @notification_hiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New message'**
+  String get notification_hiddenTitle;
+
+  /// No description provided for @notification_hiddenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app to read it.'**
+  String get notification_hiddenBody;
+
+  /// No description provided for @update_check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get update_check;
+
+  /// No description provided for @update_checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get update_checking;
+
+  /// No description provided for @update_upToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the latest version.'**
+  String get update_upToDate;
+
+  /// No description provided for @update_available.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} is available.'**
+  String update_available(String version);
+
+  /// No description provided for @update_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open download page'**
+  String get update_open;
+
+  /// No description provided for @update_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check. Try again when you\'re online.'**
+  String get update_failed;
+
+  /// No description provided for @privacy_netUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates: when you tap Check for updates, the release list from this app\'s GitLab releases repository.'**
+  String get privacy_netUpdates;
 }
 
 class _AppLocalizationsDelegate

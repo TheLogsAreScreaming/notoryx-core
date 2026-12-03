@@ -8704,7 +8704,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get channelDirectory_addHint =>
-      'Липсва канал? Всеки може да предложи такъв, като редактира общия списък в GitHub.';
+      'Липсва канал? Всеки може да предложи такъв, като редактира общия списък в GitLab.';
 
   @override
   String get prefixTool_title => 'ID на ретранслатори';
@@ -11241,7 +11241,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get privacy_netLists =>
-      'Списъци: регионални настройки и каталог на канали от GitHub хранилището за версии на приложението.';
+      'Списъци: регионални настройки и каталог на канали от GitLab хранилището за версии на приложението.';
 
   @override
   String get privacy_netMqtt =>
@@ -12963,7 +12963,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get rp_savedList =>
-      'Използва се запазеният списък. Обновява се от GitHub при връзка.';
+      'Използва се запазеният списък. Обновява се от GitLab при връзка.';
 
   @override
   String rp_checked(String time) {
@@ -15997,4 +15997,55 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get botUi_locationHint =>
       'where изпраща обявените координати на радиото; dist казва на подателя колко далеч и в каква посока е. Само в лични съобщения, никога в канали. Позицията може да е стара. Изключено по подразбиране.';
+
+  @override
+  String get appSettings_notificationPreview => 'Преглед на съобщенията';
+
+  @override
+  String get appSettings_notificationPreviewFull =>
+      'Показване на подателя и съобщението';
+
+  @override
+  String get appSettings_notificationPreviewLockScreen =>
+      'Без показване на заключения екран';
+
+  @override
+  String get appSettings_notificationPreviewHidden =>
+      'Скриване на подателя и съобщението';
+
+  @override
+  String get appSettings_notificationPreviewNote =>
+      'SOS, отметките и спешните сигнали винаги се показват изцяло. На iPhone и Mac заключеният екран следва системните настройки за известия.';
+
+  @override
+  String get notification_hiddenTitle => 'Ново съобщение';
+
+  @override
+  String get notification_hiddenBody =>
+      'Отворете приложението, за да го прочетете.';
+
+  @override
+  String get update_check => 'Проверка за актуализации';
+
+  @override
+  String get update_checking => 'Проверка…';
+
+  @override
+  String get update_upToDate => 'Имате най-новата версия.';
+
+  @override
+  String update_available(String version) {
+    return 'Налична е версия $version.';
+  }
+
+  @override
+  String get update_open => 'Отваряне на страницата за изтегляне';
+
+  @override
+  String get update_failed =>
+      'Проверката не успя. Опитайте отново, когато сте онлайн.';
+
+  @override
+  String get privacy_netUpdates =>
+      'Актуализации: когато докоснете „Проверка за актуализации“, списъкът с версии от хранилището за издания на приложението в GitLab.';
 }

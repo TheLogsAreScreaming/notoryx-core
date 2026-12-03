@@ -8,7 +8,7 @@ import 'package:uuid/uuid.dart';
 import '../storage/prefs_manager.dart';
 
 /// The NOTORYX Sentinel relay. It holds the moderation service's keys, so
-/// this app never does. Source: TheLogsAreScreaming/notoryx-sentinel-relay.
+/// this app never does. Source: the notoryx-sentinel-relay project.
 const sentinelRelayUrl = 'https://sentinel-relay.meshmayhem.org';
 
 /// This app's network on the relay.
