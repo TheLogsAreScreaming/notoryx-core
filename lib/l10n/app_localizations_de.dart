@@ -16091,4 +16091,29 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Updates: wenn du auf Nach Updates suchen tippst, die Versionsliste aus dem GitLab-Release-Repository dieser App.';
+
+  @override
+  String get homeQuick_announce => 'Melden';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Erste Schritte: $done von 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Funkgerät verbinden';
+
+  @override
+  String get gettingStarted_channels => 'Lokalen Kanälen beitreten';
+
+  @override
+  String get gettingStarted_test => 'Testnachricht senden';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Alle Werkzeuge zeigen ($count weitere)';
+  }
+
+  @override
+  String get tools_showFewer => 'Weniger Werkzeuge zeigen';
 }

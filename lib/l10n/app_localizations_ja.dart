@@ -15354,4 +15354,29 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'アップデート：「アップデートを確認」をタップしたときに、このアプリのGitLabリリースリポジトリからリリース一覧を取得します。';
+
+  @override
+  String get homeQuick_announce => '通知';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'はじめに：3件中$done件完了';
+  }
+
+  @override
+  String get gettingStarted_connect => '無線機を接続';
+
+  @override
+  String get gettingStarted_channels => '地域のチャンネルに参加';
+
+  @override
+  String get gettingStarted_test => 'テストメッセージを送信';
+
+  @override
+  String tools_showAll(int count) {
+    return 'すべてのツールを表示（あと$count件）';
+  }
+
+  @override
+  String get tools_showFewer => 'ツールの表示を減らす';
 }

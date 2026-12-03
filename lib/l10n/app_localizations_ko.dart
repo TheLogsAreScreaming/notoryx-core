@@ -15367,4 +15367,29 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       '업데이트: 업데이트 확인을 누르면 이 앱의 GitLab 릴리스 저장소에서 릴리스 목록을 가져옵니다.';
+
+  @override
+  String get homeQuick_announce => '알리기';
+
+  @override
+  String gettingStarted_title(int done) {
+    return '시작하기: 3개 중 $done개';
+  }
+
+  @override
+  String get gettingStarted_connect => '무전기 연결';
+
+  @override
+  String get gettingStarted_channels => '지역 채널 참여';
+
+  @override
+  String get gettingStarted_test => '테스트 메시지 보내기';
+
+  @override
+  String tools_showAll(int count) {
+    return '모든 도구 보기 ($count개 더)';
+  }
+
+  @override
+  String get tools_showFewer => '도구 간략히 보기';
 }

@@ -16125,4 +16125,29 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Mises à jour : quand vous touchez Rechercher des mises à jour, la liste des versions du dépôt de versions GitLab de cette app.';
+
+  @override
+  String get homeQuick_announce => 'Annoncer';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Premiers pas : $done sur 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Connectez votre radio';
+
+  @override
+  String get gettingStarted_channels => 'Rejoignez les canaux locaux';
+
+  @override
+  String get gettingStarted_test => 'Envoyez un message de test';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Afficher tous les outils ($count de plus)';
+  }
+
+  @override
+  String get tools_showFewer => 'Afficher moins d\'outils';
 }

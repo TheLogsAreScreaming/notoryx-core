@@ -16081,4 +16081,29 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Aggiornamenti: quando tocchi Cerca aggiornamenti, l\'elenco delle versioni dal repository delle versioni GitLab di questa app.';
+
+  @override
+  String get homeQuick_announce => 'Annuncia';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Primi passi: $done di 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Collega la radio';
+
+  @override
+  String get gettingStarted_channels => 'Unisciti ai canali locali';
+
+  @override
+  String get gettingStarted_test => 'Invia un messaggio di prova';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Mostra tutti gli strumenti (altri $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Mostra meno strumenti';
 }

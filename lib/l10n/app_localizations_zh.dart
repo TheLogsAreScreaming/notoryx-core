@@ -15074,4 +15074,29 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacy_netUpdates => '更新：当你点按“检查更新”时，从本应用的 GitLab 发布仓库获取版本列表。';
+
+  @override
+  String get homeQuick_announce => '广播';
+
+  @override
+  String gettingStarted_title(int done) {
+    return '入门：已完成 $done/3';
+  }
+
+  @override
+  String get gettingStarted_connect => '连接电台';
+
+  @override
+  String get gettingStarted_channels => '加入本地频道';
+
+  @override
+  String get gettingStarted_test => '发送测试消息';
+
+  @override
+  String tools_showAll(int count) {
+    return '显示全部工具（还有 $count 个）';
+  }
+
+  @override
+  String get tools_showFewer => '显示较少工具';
 }

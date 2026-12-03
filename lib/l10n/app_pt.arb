@@ -5794,5 +5794,12 @@
   "update_available": "A versão {version} está disponível.",
   "update_open": "Abrir página de transferência",
   "update_failed": "Não foi possível verificar. Tente de novo com ligação.",
-  "privacy_netUpdates": "Atualizações: quando toca em Procurar atualizações, a lista de versões do repositório de versões desta app no GitLab."
+  "privacy_netUpdates": "Atualizações: quando toca em Procurar atualizações, a lista de versões do repositório de versões desta app no GitLab.",
+  "homeQuick_announce": "Anunciar",
+  "gettingStarted_title": "Primeiros passos: {done} de 3",
+  "gettingStarted_connect": "Ligue o seu rádio",
+  "gettingStarted_channels": "Junte-se aos canais locais",
+  "gettingStarted_test": "Envie uma mensagem de teste",
+  "tools_showAll": "Mostrar todas as ferramentas (mais {count})",
+  "tools_showFewer": "Mostrar menos ferramentas"
 }

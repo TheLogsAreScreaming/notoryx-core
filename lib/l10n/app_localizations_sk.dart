@@ -16009,4 +16009,29 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Aktualizácie: po ťuknutí na Skontrolovať aktualizácie zoznam vydaní z repozitára vydaní tejto aplikácie na GitLabe.';
+
+  @override
+  String get homeQuick_announce => 'Oznámiť';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Začíname: $done z 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Pripojte rádio';
+
+  @override
+  String get gettingStarted_channels => 'Pridajte sa k miestnym kanálom';
+
+  @override
+  String get gettingStarted_test => 'Pošlite testovaciu správu';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Zobraziť všetky nástroje (ďalších $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Zobraziť menej nástrojov';
 }

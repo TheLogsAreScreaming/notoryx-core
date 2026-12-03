@@ -5928,5 +5928,12 @@
   "update_available": "È disponibile la versione {version}.",
   "update_open": "Apri la pagina di download",
   "update_failed": "Impossibile verificare. Riprova quando sei online.",
-  "privacy_netUpdates": "Aggiornamenti: quando tocchi Cerca aggiornamenti, l'elenco delle versioni dal repository delle versioni GitLab di questa app."
+  "privacy_netUpdates": "Aggiornamenti: quando tocchi Cerca aggiornamenti, l'elenco delle versioni dal repository delle versioni GitLab di questa app.",
+  "homeQuick_announce": "Annuncia",
+  "gettingStarted_title": "Primi passi: {done} di 3",
+  "gettingStarted_connect": "Collega la radio",
+  "gettingStarted_channels": "Unisciti ai canali locali",
+  "gettingStarted_test": "Invia un messaggio di prova",
+  "tools_showAll": "Mostra tutti gli strumenti (altri {count})",
+  "tools_showFewer": "Mostra meno strumenti"
 }

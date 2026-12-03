@@ -16048,4 +16048,29 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Актуализации: когато докоснете „Проверка за актуализации“, списъкът с версии от хранилището за издания на приложението в GitLab.';
+
+  @override
+  String get homeQuick_announce => 'Обяви';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Първи стъпки: $done от 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Свържете радиото';
+
+  @override
+  String get gettingStarted_channels => 'Присъединете се към местните канали';
+
+  @override
+  String get gettingStarted_test => 'Изпратете тестово съобщение';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Показване на всички инструменти (още $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Показване на по-малко инструменти';
 }

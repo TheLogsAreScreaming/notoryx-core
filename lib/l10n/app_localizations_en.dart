@@ -15900,4 +15900,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Updates: when you tap Check for updates, the release list from this app\'s GitLab releases repository.';
+
+  @override
+  String get homeQuick_announce => 'Announce';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Getting started: $done of 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Connect your radio';
+
+  @override
+  String get gettingStarted_channels => 'Join your local channels';
+
+  @override
+  String get gettingStarted_test => 'Send a test message';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Show all tools ($count more)';
+  }
+
+  @override
+  String get tools_showFewer => 'Show fewer tools';
 }

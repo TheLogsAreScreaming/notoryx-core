@@ -15955,4 +15955,29 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Uppdateringar: när du trycker på Sök efter uppdateringar, versionslistan från appens GitLab-förråd för versioner.';
+
+  @override
+  String get homeQuick_announce => 'Annonsera';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Kom igång: $done av 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Anslut din radio';
+
+  @override
+  String get gettingStarted_channels => 'Gå med i lokala kanaler';
+
+  @override
+  String get gettingStarted_test => 'Skicka ett testmeddelande';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Visa alla verktyg ($count till)';
+  }
+
+  @override
+  String get tools_showFewer => 'Visa färre verktyg';
 }

@@ -16045,4 +16045,29 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Atualizações: quando toca em Procurar atualizações, a lista de versões do repositório de versões desta app no GitLab.';
+
+  @override
+  String get homeQuick_announce => 'Anunciar';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Primeiros passos: $done de 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Ligue o seu rádio';
+
+  @override
+  String get gettingStarted_channels => 'Junte-se aos canais locais';
+
+  @override
+  String get gettingStarted_test => 'Envie uma mensagem de teste';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Mostrar todas as ferramentas (mais $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Mostrar menos ferramentas';
 }

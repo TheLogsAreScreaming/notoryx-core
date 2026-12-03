@@ -5794,5 +5794,12 @@
   "update_available": "K dispozícii je verzia {version}.",
   "update_open": "Otvoriť stránku na stiahnutie",
   "update_failed": "Kontrola zlyhala. Skúste to znova, keď budete online.",
-  "privacy_netUpdates": "Aktualizácie: po ťuknutí na Skontrolovať aktualizácie zoznam vydaní z repozitára vydaní tejto aplikácie na GitLabe."
+  "privacy_netUpdates": "Aktualizácie: po ťuknutí na Skontrolovať aktualizácie zoznam vydaní z repozitára vydaní tejto aplikácie na GitLabe.",
+  "homeQuick_announce": "Oznámiť",
+  "gettingStarted_title": "Začíname: {done} z 3",
+  "gettingStarted_connect": "Pripojte rádio",
+  "gettingStarted_channels": "Pridajte sa k miestnym kanálom",
+  "gettingStarted_test": "Pošlite testovaciu správu",
+  "tools_showAll": "Zobraziť všetky nástroje (ďalších {count})",
+  "tools_showFewer": "Zobraziť menej nástrojov"
 }

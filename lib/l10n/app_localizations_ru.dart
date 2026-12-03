@@ -16094,4 +16094,29 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get privacy_netUpdates =>
       'Обновления: при нажатии «Проверить обновления» — список версий из репозитория выпусков этого приложения на GitLab.';
+
+  @override
+  String get homeQuick_announce => 'Объявить';
+
+  @override
+  String gettingStarted_title(int done) {
+    return 'Начало работы: $done из 3';
+  }
+
+  @override
+  String get gettingStarted_connect => 'Подключите радио';
+
+  @override
+  String get gettingStarted_channels => 'Присоединитесь к местным каналам';
+
+  @override
+  String get gettingStarted_test => 'Отправьте тестовое сообщение';
+
+  @override
+  String tools_showAll(int count) {
+    return 'Показать все инструменты (ещё $count)';
+  }
+
+  @override
+  String get tools_showFewer => 'Показать меньше инструментов';
 }

@@ -8562,5 +8562,14 @@
   "@update_available": {"placeholders": {"version": {"type": "String"}}},
   "update_open": "Open download page",
   "update_failed": "Couldn't check. Try again when you're online.",
-  "privacy_netUpdates": "Updates: when you tap Check for updates, the release list from this app's GitLab releases repository."
+  "privacy_netUpdates": "Updates: when you tap Check for updates, the release list from this app's GitLab releases repository.",
+  "homeQuick_announce": "Announce",
+  "gettingStarted_title": "Getting started: {done} of 3",
+  "@gettingStarted_title": {"placeholders": {"done": {"type": "int"}}},
+  "gettingStarted_connect": "Connect your radio",
+  "gettingStarted_channels": "Join your local channels",
+  "gettingStarted_test": "Send a test message",
+  "tools_showAll": "Show all tools ({count} more)",
+  "@tools_showAll": {"placeholders": {"count": {"type": "int"}}},
+  "tools_showFewer": "Show fewer tools"
 }

@@ -26534,6 +26534,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Updates: when you tap Check for updates, the release list from this app\'s GitLab releases repository.'**
   String get privacy_netUpdates;
+
+  /// No description provided for @homeQuick_announce.
+  ///
+  /// In en, this message translates to:
+  /// **'Announce'**
+  String get homeQuick_announce;
+
+  /// No description provided for @gettingStarted_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started: {done} of 3'**
+  String gettingStarted_title(int done);
+
+  /// No description provided for @gettingStarted_connect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your radio'**
+  String get gettingStarted_connect;
+
+  /// No description provided for @gettingStarted_channels.
+  ///
+  /// In en, this message translates to:
+  /// **'Join your local channels'**
+  String get gettingStarted_channels;
+
+  /// No description provided for @gettingStarted_test.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test message'**
+  String get gettingStarted_test;
+
+  /// No description provided for @tools_showAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all tools ({count} more)'**
+  String tools_showAll(int count);
+
+  /// No description provided for @tools_showFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer tools'**
+  String get tools_showFewer;
 }
 
 class _AppLocalizationsDelegate

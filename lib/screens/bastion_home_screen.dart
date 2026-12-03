@@ -35,6 +35,8 @@ import 'bastion_setup_screen.dart';
 import '../widgets/sos_panel.dart';
 import '../widgets/quick_trip_setup.dart';
 import '../widgets/quick_switch_bar.dart';
+import '../widgets/home_quick_actions.dart';
+import '../widgets/getting_started_card.dart';
 import '../widgets/radio_list.dart';
 import '../utils/main_tab_navigation.dart';
 
@@ -153,6 +155,7 @@ class BastionHomeScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+                  const GettingStartedCard(),
                   const RegionalPresetBanner(),
                   Padding(
                     padding: const EdgeInsets.symmetric(
@@ -211,6 +214,7 @@ class BastionHomeScreen extends StatelessWidget {
                       titleColor: MeshPalette.accent,
                       onTap: () => openConnectionSetup(context),
                     ),
+                  if (online) const HomeQuickActions(),
                   if (online && !demo) const MySensorsPanel(),
                   InstrumentLabel(l10n.routes_nearbyTitle),
                   if (heard.isEmpty)
@@ -307,12 +311,13 @@ class BastionHomeScreen extends StatelessWidget {
                       title: l10n.bastionHome_liveDiagnostics,
                       onTap: () => open(const BastionDiagnosticsScreen()),
                     ),
-                  GlassActionRow(
-                    icon: Icons.radar_rounded,
-                    iconColor: MeshPalette.hue(1),
-                    title: l10n.bastionHome_meshDiscovery,
-                    onTap: () => open(const DiscoveryScreen()),
-                  ),
+                  if (!online)
+                    GlassActionRow(
+                      icon: Icons.radar_rounded,
+                      iconColor: MeshPalette.hue(1),
+                      title: l10n.bastionHome_meshDiscovery,
+                      onTap: () => open(const DiscoveryScreen()),
+                    ),
                   GlassActionRow(
                     icon: Icons.map_outlined,
                     iconColor: MeshPalette.hue(2),
