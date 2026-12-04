@@ -5941,5 +5941,6 @@
   "ant_compareTitle": "지점 비교, 좋은 순",
   "ant_compareClear": "지우기",
   "ant_best": "최고",
-  "ant_spotLine": "지점 {label}: 영역의 {percent}% 사용 가능, 최대 {km} km"
+  "ant_spotLine": "지점 {label}: 영역의 {percent}% 사용 가능, 최대 {km} km",
+  "messages_noneUnread": "모두 읽었습니다."
 }

@@ -5807,5 +5807,6 @@
   "ant_compareTitle": "Primerjana mesta, najboljše prvo",
   "ant_compareClear": "Počisti",
   "ant_best": "Najboljše",
-  "ant_spotLine": "Mesto {label}: uporabno na {percent}% območja, do {km} km"
+  "ant_spotLine": "Mesto {label}: uporabno na {percent}% območja, do {km} km",
+  "messages_noneUnread": "Vse je prebrano."
 }

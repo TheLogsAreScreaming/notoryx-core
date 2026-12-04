@@ -8578,5 +8578,6 @@
   "ant_compareClear": "Clear",
   "ant_best": "Best",
   "ant_spotLine": "Spot {label}: usable to {percent}% of the area, up to {km} km",
-  "@ant_spotLine": {"placeholders": {"label": {"type": "String"}, "percent": {"type": "int"}, "km": {"type": "String"}}}
+  "@ant_spotLine": {"placeholders": {"label": {"type": "String"}, "percent": {"type": "int"}, "km": {"type": "String"}}},
+  "messages_noneUnread": "You're all caught up."
 }

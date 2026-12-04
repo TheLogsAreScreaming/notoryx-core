@@ -285,7 +285,9 @@ class InstrumentButton extends StatelessWidget {
       height: 48,
       child: OutlinedButton.icon(
         onPressed: onPressed,
-        icon: icon == null ? const SizedBox.shrink() : Icon(icon, size: 18),
+        icon: icon == null
+            ? const SizedBox.shrink()
+            : Icon(icon, size: compact ? 16 : 18),
         label: Text(
           label,
           maxLines: 1,
@@ -294,7 +296,7 @@ class InstrumentButton extends StatelessWidget {
         ),
         style: OutlinedButton.styleFrom(
           foregroundColor: color,
-          padding: compact ? const EdgeInsets.symmetric(horizontal: 10) : null,
+          padding: compact ? const EdgeInsets.symmetric(horizontal: 6) : null,
           // A frosted fill, so the button reads as glass on the backdrop.
           backgroundColor: danger
               ? MeshPalette.alert.withValues(alpha: 0.14)

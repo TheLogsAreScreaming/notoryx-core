@@ -16171,4 +16171,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String ant_spotLine(String label, int percent, String km) {
     return 'Emplacement $label : utilisable sur $percent% de la zone, jusqu\'à $km km';
   }
+
+  @override
+  String get messages_noneUnread => 'Vous êtes à jour.';
 }

@@ -5941,5 +5941,6 @@
   "ant_compareTitle": "Puntos comparados, el mejor primero",
   "ant_compareClear": "Borrar",
   "ant_best": "Mejor",
-  "ant_spotLine": "Punto {label}: útil en el {percent}% del área, hasta {km} km"
+  "ant_spotLine": "Punto {label}: útil en el {percent}% del área, hasta {km} km",
+  "messages_noneUnread": "Estás al día."
 }

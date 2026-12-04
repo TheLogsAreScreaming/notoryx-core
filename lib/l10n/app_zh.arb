@@ -5812,5 +5812,6 @@
   "ant_compareTitle": "地点比较，最佳在前",
   "ant_compareClear": "清除",
   "ant_best": "最佳",
-  "ant_spotLine": "地点 {label}：可覆盖 {percent}% 的区域，最远 {km} 公里"
+  "ant_spotLine": "地点 {label}：可覆盖 {percent}% 的区域，最远 {km} 公里",
+  "messages_noneUnread": "已全部读完。"
 }

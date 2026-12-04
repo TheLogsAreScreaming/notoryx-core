@@ -5807,5 +5807,6 @@
   "ant_compareTitle": "Plekken vergeleken, beste eerst",
   "ant_compareClear": "Wissen",
   "ant_best": "Beste",
-  "ant_spotLine": "Plek {label}: bruikbaar in {percent}% van het gebied, tot {km} km"
+  "ant_spotLine": "Plek {label}: bruikbaar in {percent}% van het gebied, tot {km} km",
+  "messages_noneUnread": "Je bent helemaal bij."
 }

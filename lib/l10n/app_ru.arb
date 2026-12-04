@@ -5110,5 +5110,6 @@
   "ant_compareTitle": "Сравнение мест, лучшее первым",
   "ant_compareClear": "Очистить",
   "ant_best": "Лучшее",
-  "ant_spotLine": "Место {label}: покрывает {percent}% площади, до {km} км"
+  "ant_spotLine": "Место {label}: покрывает {percent}% площади, до {km} км",
+  "messages_noneUnread": "Всё прочитано."
 }

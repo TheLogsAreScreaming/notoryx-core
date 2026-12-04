@@ -5,7 +5,10 @@ import 'package:provider/provider.dart';
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../l10n/l10n.dart';
+import '../models/channel.dart';
+import '../models/channel_message.dart';
 import '../models/contact.dart';
+import '../models/inbox_entry.dart';
 import '../models/message.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/disconnect_navigation_mixin.dart';
@@ -17,6 +20,7 @@ import '../widgets/glass_node_card.dart';
 import '../widgets/node_avatar.dart';
 import '../widgets/quick_switch_bar.dart';
 import '../widgets/sync_progress_overlay.dart';
+import 'channel_chat_screen.dart';
 import 'channels_screen.dart';
 import 'chat_screen.dart';
 
@@ -74,6 +78,7 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
   final TextEditingController _searchController = TextEditingController();
   bool _searchOpen = false;
   String _searchText = '';
+  InboxFilter _filter = InboxFilter.all;
 
   @override
   void dispose() {
@@ -90,21 +95,36 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
           return const SizedBox.shrink();
         }
 
-        final filtered = conversationContacts(
-          contacts: connector.contacts,
-          messagesOf: connector.getMessages,
-          unreadOf: connector.getUnreadCountForContact,
-          search: _searchText,
+        final query = _searchText.trim().toLowerCase();
+        final directs = [
+          for (final contact in conversationContacts(
+            contacts: connector.contacts,
+            messagesOf: connector.getMessages,
+            unreadOf: connector.getUnreadCountForContact,
+            search: _searchText,
+          ))
+            _directEntry(connector, contact),
+        ];
+        final channels = [
+          for (final channel in connector.channels)
+            if (!channel.isEmpty &&
+                (query.isEmpty ||
+                    _channelName(
+                      context,
+                      channel,
+                    ).toLowerCase().contains(query)))
+              _channelEntry(connector, channel),
+        ];
+        final unreadTotal = [
+          ...directs,
+          ...channels,
+        ].where((e) => e.unread > 0).length;
+        final entries = sortInbox(
+          directs: directs,
+          channels: channels,
+          filter: _filter,
         );
-
-        final firstUnreadIndex = filtered.indexWhere(
-          (c) => connector.getUnreadCountForContact(c) > 0,
-        );
-
-        final totalChannelUnread = connector.channels.fold<int>(
-          0,
-          (sum, ch) => sum + connector.getUnreadCountForChannel(ch),
-        );
+        final firstUnreadIndex = entries.indexWhere((e) => e.unread > 0);
 
         final isTab = widget.hideBackButton;
         final l10n = context.l10n;
@@ -135,6 +155,18 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
                 automaticallyImplyLeading: !isTab,
                 bottom: const SyncProgressAppBarBottom(),
                 actions: [
+                  if (!_searchOpen)
+                    IconButton(
+                      key: const ValueKey('chats-manage-channels'),
+                      icon: const Icon(Icons.tune),
+                      tooltip: l10n.messages_manageChannels,
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ChannelsScreen(),
+                        ),
+                      ),
+                    ),
                   if (_searchOpen)
                     IconButton(
                       icon: const Icon(Icons.close),
@@ -155,38 +187,51 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
               ),
               body: Column(
                 children: [
+                  _FilterBar(
+                    selected: _filter,
+                    unread: unreadTotal,
+                    onSelected: (f) => setState(() => _filter = f),
+                  ),
                   Expanded(
-                    child: ListView.builder(
-                      controller: _scrollController,
-                      padding: const EdgeInsets.only(bottom: 88),
-                      itemCount: filtered.isEmpty ? 2 : filtered.length + 1,
-                      itemBuilder: (context, index) {
-                        if (index == 0) {
-                          return _ChannelsEntry(
-                            unreadCount: totalChannelUnread,
-                          );
-                        }
-                        if (filtered.isEmpty) {
-                          return _searchText.isNotEmpty
+                    child: entries.isEmpty
+                        ? (_searchText.isNotEmpty
                               ? _EmptySearch(message: l10n.messages_noMatches)
+                              : _filter == InboxFilter.unread
+                              ? _EmptySearch(message: l10n.messages_noneUnread)
                               : _EmptyState(
                                   message: l10n.messages_empty,
                                   hint: l10n.messages_emptyHint,
-                                );
-                        }
-                        final contact = filtered[index - 1];
-                        return _ConversationTile(
-                          contact: contact,
-                          unreadCount: connector.getUnreadCountForContact(
-                            contact,
+                                ))
+                        : ListView.builder(
+                            controller: _scrollController,
+                            padding: const EdgeInsets.only(top: 4, bottom: 88),
+                            itemCount: entries.length,
+                            itemBuilder: (context, index) {
+                              final entry = entries[index];
+                              return _InboxTile(
+                                key: ValueKey(
+                                  entry.isChannel
+                                      ? 'inbox-channel-${entry.channel!.index}'
+                                      : 'inbox-direct-${entry.contact!.publicKeyHex}',
+                                ),
+                                entry: entry,
+                                title: entry.isChannel
+                                    ? _channelName(context, entry.channel!)
+                                    : entry.contact!.name,
+                                onTap: () => entry.isChannel
+                                    ? _openChannel(
+                                        context,
+                                        connector,
+                                        entry.channel!,
+                                      )
+                                    : _openChat(
+                                        context,
+                                        connector,
+                                        entry.contact!,
+                                      ),
+                              );
+                            },
                           ),
-                          lastMessage: lastChatMessage(
-                            connector.getMessages(contact),
-                          ),
-                          onTap: () => _openChat(context, connector, contact),
-                        );
-                      },
-                    ),
                   ),
                   if (isTab) QuickSwitchBar(current: MainTab.chats),
                 ],
@@ -205,10 +250,56 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
     );
   }
 
-  void _scrollToFirstUnread(int contactIndex) {
-    // +1 for the channels entry at index 0; each tile is ~72px tall
+  String _channelName(BuildContext context, Channel channel) =>
+      channel.name.isEmpty
+      ? context.l10n.channels_channelIndex(channel.index)
+      : channel.name;
+
+  InboxEntry _directEntry(MeshCoreConnector connector, Contact contact) {
+    final last = lastChatMessage(connector.getMessages(contact));
+    final unread = connector.getUnreadCountForContact(contact);
+    return InboxEntry.direct(
+      contact,
+      preview: last?.text ?? '',
+      outgoing: last?.isOutgoing ?? false,
+      at: last?.timestamp ?? (unread > 0 ? contact.lastMessageAt : null),
+      unread: unread,
+    );
+  }
+
+  InboxEntry _channelEntry(MeshCoreConnector connector, Channel channel) {
+    final messages = connector.getChannelMessages(channel);
+    final ChannelMessage? last = messages.isEmpty ? null : messages.last;
+    return InboxEntry.channel(
+      channel,
+      preview: last?.text ?? '',
+      sender: last == null || last.isOutgoing ? null : last.senderName,
+      outgoing: last?.isOutgoing ?? false,
+      at: last?.timestamp,
+      unread: connector.getUnreadCountForChannel(channel),
+    );
+  }
+
+  void _openChannel(
+    BuildContext context,
+    MeshCoreConnector connector,
+    Channel channel,
+  ) {
+    final unread = connector.getUnreadCountForChannelIndex(channel.index);
+    connector.markChannelRead(channel.index);
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            ChannelChatScreen(channel: channel, initialUnreadCount: unread),
+      ),
+    );
+  }
+
+  void _scrollToFirstUnread(int index) {
+    // Each tile is about 72 px tall.
     const tileHeight = 72.0;
-    final offset = (contactIndex + 1) * tileHeight;
+    final offset = index * tileHeight;
     _scrollController.animateTo(
       offset,
       duration: const Duration(milliseconds: 300),
@@ -233,72 +324,90 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
   }
 }
 
-class _ChannelsEntry extends StatelessWidget {
-  final int unreadCount;
+/// All, Unread, Direct and Channels, as one row of chips.
+class _FilterBar extends StatelessWidget {
+  const _FilterBar({
+    required this.selected,
+    required this.unread,
+    required this.onSelected,
+  });
 
-  const _ChannelsEntry({required this.unreadCount});
+  final InboxFilter selected;
+  final int unread;
+  final ValueChanged<InboxFilter> onSelected;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-      child: GlassNodeCard(
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const ChannelsScreen()),
-          ),
-          child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 16, 14),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.forum_outlined,
-                  size: 22,
-                  color: scheme.onSurfaceVariant,
+    final labels = {
+      InboxFilter.all: l10n.messages_filterAll,
+      InboxFilter.unread: unread > 0
+          ? l10n.messages_filterWithUnread(l10n.contacts_unread, unread)
+          : l10n.contacts_unread,
+      InboxFilter.direct: l10n.messages_filterDirect,
+      InboxFilter.channels: l10n.messages_filterChannels,
+    };
+    return SizedBox(
+      height: 48,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        children: [
+          for (final filter in InboxFilter.values)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: Center(
+                child: ChoiceChip(
+                  key: ValueKey('chats-filter-${filter.name}'),
+                  label: Text(labels[filter]!),
+                  selected: filter == selected,
+                  showCheckmark: false,
+                  onSelected: (_) => onSelected(filter),
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    l10n.messages_filterChannels,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 15,
-                      color: scheme.onSurface,
-                    ),
-                  ),
-                ),
-                if (unreadCount > 0) ...[
-                  const SizedBox(width: 8),
-                  Semantics(
-                    label: l10n.messages_unreadCount(unreadCount),
-                    child: Badge(label: Text('$unreadCount')),
-                  ),
-                  const SizedBox(width: 8),
-                ],
-                Icon(Icons.chevron_right, color: scheme.onSurfaceVariant),
-              ],
+              ),
             ),
-          ),
-        ),
+        ],
       ),
     );
   }
 }
 
-class _ConversationTile extends StatelessWidget {
-  final Contact contact;
-  final int unreadCount;
-  final Message? lastMessage;
+/// A channel wears a rounded square, a person a circle, so the two are
+/// told apart by shape and not by colour alone.
+class _ChannelMark extends StatelessWidget {
+  const _ChannelMark({required this.channel});
+
+  final Channel channel;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = MeshPalette.hue(channel.index);
+    return Container(
+      width: 42,
+      height: 42,
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.55)),
+      ),
+      child: Icon(
+        channel.isPublicChannel ? Icons.public : Icons.tag,
+        size: 22,
+        color: color,
+      ),
+    );
+  }
+}
+
+class _InboxTile extends StatelessWidget {
+  final InboxEntry entry;
+  final String title;
   final VoidCallback onTap;
 
-  const _ConversationTile({
-    required this.contact,
-    required this.unreadCount,
-    this.lastMessage,
+  const _InboxTile({
+    super.key,
+    required this.entry,
+    required this.title,
     required this.onTap,
   });
 
@@ -306,22 +415,26 @@ class _ConversationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
+    final unreadCount = entry.unread;
     final hasUnread = unreadCount > 0;
+    final contact = entry.contact;
 
-    final timeLabel = lastMessage != null
-        ? _formatTime(context, lastMessage!.timestamp)
+    final timeLabel = entry.at != null && entry.preview.isNotEmpty
+        ? _formatTime(context, entry.at!)
         : '';
 
     final String previewText;
-    if (lastMessage == null) {
+    if (entry.preview.isEmpty) {
       previewText = '';
-    } else if (lastMessage!.isOutgoing) {
-      previewText = l10n.messages_you(lastMessage!.text);
+    } else if (entry.outgoing) {
+      previewText = l10n.messages_you(entry.preview);
+    } else if (entry.sender case final sender? when sender.isNotEmpty) {
+      previewText = '$sender: ${entry.preview}';
     } else {
-      previewText = lastMessage!.text;
+      previewText = entry.preview;
     }
 
-    final emoji = firstEmoji(contact.name);
+    final emoji = contact == null ? null : firstEmoji(contact.name);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -330,25 +443,40 @@ class _ConversationTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 12, 10),
+            padding: const EdgeInsetsDirectional.fromSTEB(8, 10, 12, 10),
             child: Row(
               children: [
+                // An unread row carries a lit edge as well as bold text.
+                Container(
+                  width: 3,
+                  height: 34,
+                  margin: const EdgeInsetsDirectional.only(end: 8),
+                  decoration: BoxDecoration(
+                    color: hasUnread ? MeshPalette.signal : Colors.transparent,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
                 SizedBox(
                   width: 42,
                   height: 42,
-                  child: NodeAvatar(
-                    nodeKey: contact.publicKeyHex,
-                    name: contact.name,
-                    size: 42,
-                    icon: Icons.person_outline_rounded,
-                    fallback: emoji != null
-                        ? Text(emoji, style: const TextStyle(fontSize: 20))
-                        : Icon(
-                            Icons.person_outline_rounded,
-                            size: 22,
-                            color: MeshPalette.ink3,
-                          ),
-                  ),
+                  child: contact == null
+                      ? _ChannelMark(channel: entry.channel!)
+                      : NodeAvatar(
+                          nodeKey: contact.publicKeyHex,
+                          name: contact.name,
+                          size: 42,
+                          icon: Icons.person_outline_rounded,
+                          fallback: emoji != null
+                              ? Text(
+                                  emoji,
+                                  style: const TextStyle(fontSize: 20),
+                                )
+                              : Icon(
+                                  Icons.person_outline_rounded,
+                                  size: 22,
+                                  color: MeshPalette.ink3,
+                                ),
+                        ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -357,7 +485,7 @@ class _ConversationTile extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        contact.name,
+                        title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -396,13 +524,40 @@ class _ConversationTile extends StatelessWidget {
                     if (timeLabel.isNotEmpty)
                       Text(
                         timeLabel,
-                        style: TextStyle(fontSize: 12, color: MeshPalette.ink3),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: hasUnread
+                              ? MeshPalette.signal
+                              : MeshPalette.ink3,
+                          fontWeight: hasUnread
+                              ? FontWeight.w600
+                              : FontWeight.normal,
+                        ),
                       ),
                     if (hasUnread) ...[
                       const SizedBox(height: 4),
                       Semantics(
                         label: l10n.messages_unreadCount(unreadCount),
-                        child: Badge(label: Text('$unreadCount')),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 7,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: MeshPalette.signal,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: ExcludeSemantics(
+                            child: Text(
+                              unreadCount > 999 ? '999+' : '$unreadCount',
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     ],
                   ],

@@ -16143,4 +16143,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String ant_spotLine(String label, int percent, String km) {
     return 'Місце $label: покриває $percent% площі, до $km км';
   }
+
+  @override
+  String get messages_noneUnread => 'Усе прочитано.';
 }

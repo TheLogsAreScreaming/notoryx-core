@@ -16077,4 +16077,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String ant_spotLine(String label, int percent, String km) {
     return '$label hely: a terület $percent%-án használható, legfeljebb $km km';
   }
+
+  @override
+  String get messages_noneUnread => 'Mindent elolvastál.';
 }

@@ -5941,5 +5941,6 @@
   "ant_compareTitle": "地点の比較（良い順）",
   "ant_compareClear": "クリア",
   "ant_best": "最良",
-  "ant_spotLine": "地点 {label}：エリアの {percent}% で利用可能、最大 {km} km"
+  "ant_spotLine": "地点 {label}：エリアの {percent}% で利用可能、最大 {km} km",
+  "messages_noneUnread": "すべて既読です。"
 }

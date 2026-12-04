@@ -1,0 +1,62 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:meshcore_open/connector/meshcore_connector.dart';
+import 'package:meshcore_open/l10n/app_localizations.dart';
+import 'package:meshcore_open/models/channel.dart';
+import 'package:meshcore_open/models/channel_message.dart';
+import 'package:meshcore_open/screens/conversations_tab_screen.dart';
+import 'package:meshcore_open/storage/prefs_manager.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class _Radio extends MeshCoreConnector {
+  _Radio(this.joined);
+  final List<Channel> joined;
+  @override
+  bool get isConnected => true;
+  @override
+  List<Channel> get channels => joined;
+  @override
+  List<ChannelMessage> getChannelMessages(Channel channel) => channel.index == 1
+      ? [ChannelMessage.outgoing('net at eight', 'Me', 1)]
+      : const [];
+  @override
+  int getUnreadCountForChannel(Channel channel) => channel.index == 2 ? 3 : 0;
+}
+
+Channel _channel(int i, String tag) =>
+    Channel(index: i, name: '#$tag', psk: Channel.derivePskFromHashtag(tag));
+
+void main() {
+  testWidgets('channels sit in the Chats list and Unread narrows it', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    PrefsManager.reset();
+    await PrefsManager.initialize();
+    final radio = _Radio([_channel(1, 'local'), _channel(2, 'weather')]);
+    addTearDown(radio.dispose);
+    await tester.pumpWidget(
+      ChangeNotifierProvider<MeshCoreConnector>.value(
+        value: radio,
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ConversationsTabScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('#local'), findsOneWidget);
+    expect(find.text('You: net at eight'), findsOneWidget);
+    expect(find.text('#weather'), findsOneWidget);
+    expect(find.text('Unread · 1'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('chats-filter-unread')));
+    await tester.pump();
+    expect(find.text('#local'), findsNothing);
+    expect(find.text('#weather'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

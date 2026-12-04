@@ -5845,5 +5845,6 @@
   "ant_compareTitle": "Összehasonlított helyek, a legjobb elöl",
   "ant_compareClear": "Törlés",
   "ant_best": "Legjobb",
-  "ant_spotLine": "{label} hely: a terület {percent}%-án használható, legfeljebb {km} km"
+  "ant_spotLine": "{label} hely: a terület {percent}%-án használható, legfeljebb {km} km",
+  "messages_noneUnread": "Mindent elolvastál."
 }

@@ -5941,5 +5941,6 @@
   "ant_compareTitle": "Emplacements comparés, le meilleur d'abord",
   "ant_compareClear": "Effacer",
   "ant_best": "Meilleur",
-  "ant_spotLine": "Emplacement {label} : utilisable sur {percent}% de la zone, jusqu'à {km} km"
+  "ant_spotLine": "Emplacement {label} : utilisable sur {percent}% de la zone, jusqu'à {km} km",
+  "messages_noneUnread": "Vous êtes à jour."
 }

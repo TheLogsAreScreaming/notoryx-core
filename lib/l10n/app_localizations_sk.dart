@@ -16055,4 +16055,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String ant_spotLine(String label, int percent, String km) {
     return 'Miesto $label: použiteľné na $percent% oblasti, do $km km';
   }
+
+  @override
+  String get messages_noneUnread => 'Všetko je prečítané.';
 }
