@@ -127,6 +127,7 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _guestPasswordController =
       TextEditingController();
+  final TextEditingController _roPasswordController = TextEditingController();
 
   // Radio settings
   final TextEditingController _freqController = TextEditingController();
@@ -213,6 +214,7 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
     _nameController.dispose();
     _passwordController.dispose();
     _guestPasswordController.dispose();
+    _roPasswordController.dispose();
     _freqController.dispose();
     _txPowerController.dispose();
     _latController.dispose();
@@ -784,6 +786,12 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
           command: 'set guest.password ${_guestPasswordController.text}',
         ));
       }
+      if (_roPasswordController.text.isNotEmpty) {
+        pending.add((
+          field: null,
+          command: 'set ro.password ${_roPasswordController.text}',
+        ));
+      }
 
       // Radio parameters are bundled in a single command.
       if (_dirtyFields.contains(_SettingField.radio) &&
@@ -1002,6 +1010,7 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
       if (!passwordsFailed) {
         _passwordController.clear();
         _guestPasswordController.clear();
+        _roPasswordController.clear();
       }
       setState(() {
         _isLoading = false;
@@ -1230,6 +1239,16 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
                 decoration: InputDecoration(
                   labelText: l10n.repeater_guestPassword,
                   helperText: l10n.repeater_guestPasswordHelper,
+                ),
+                obscureText: true,
+                onChanged: (_) => _flagHasChanges(),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _roPasswordController,
+                decoration: const InputDecoration(
+                  labelText: 'Read-only password',
+                  helperText: 'Leave blank to disable',
                 ),
                 obscureText: true,
                 onChanged: (_) => _flagHasChanges(),
