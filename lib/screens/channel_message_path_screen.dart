@@ -1003,7 +1003,9 @@ class _ChannelMessagePathMapScreenState
 
         if ((widget.message.isOutgoing && !widget.channelMessage) ||
             (widget.message.isOutgoing && widget.channelMessage)) {
-          points.add(LatLng(connector.selfLatitude!, connector.selfLongitude!));
+          if (connector.selfLatitude != null && connector.selfLongitude != null) {
+            points.add(LatLng(connector.selfLatitude!, connector.selfLongitude!));
+          }
         }
 
         for (final hop in hops) {
@@ -1014,7 +1016,9 @@ class _ChannelMessagePathMapScreenState
 
         if ((!widget.message.isOutgoing && !widget.channelMessage) ||
             (!widget.message.isOutgoing && widget.channelMessage)) {
-          points.add(LatLng(connector.selfLatitude!, connector.selfLongitude!));
+          if (connector.selfLatitude != null && connector.selfLongitude != null) {
+            points.add(LatLng(connector.selfLatitude!, connector.selfLongitude!));
+          }
         }
 
         final polylines = points.length > 1
