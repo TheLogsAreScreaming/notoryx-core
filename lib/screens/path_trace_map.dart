@@ -734,7 +734,9 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
         _targetContactIsGuessed = targetGuessed;
 
         _points = <LatLng>[];
-        _points.add(LatLng(connector.selfLatitude!, connector.selfLongitude!));
+        if (connector.selfLatitude != null && connector.selfLongitude != null) {
+          _points.add(LatLng(connector.selfLatitude!, connector.selfLongitude!));
+        }
         // SNR of the leg into each plotted point after the first; a leg
         // that skips unplotted hops takes the weakest of them.
         final legSnrs = <double?>[];
