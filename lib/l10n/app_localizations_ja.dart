@@ -15399,4 +15399,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String ant_spotLine(String label, int percent, String km) {
     return '地点 $label：エリアの $percent% で利用可能、最大 $km km';
   }
+
+  @override
+  String get messages_noneUnread => 'すべて既読です。';
 }

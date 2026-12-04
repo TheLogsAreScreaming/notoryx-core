@@ -16094,4 +16094,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String ant_spotLine(String label, int percent, String km) {
     return 'Място $label: използваемо за $percent% от района, до $km км';
   }
+
+  @override
+  String get messages_noneUnread => 'Всичко е прочетено.';
 }

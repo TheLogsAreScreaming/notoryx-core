@@ -26612,6 +26612,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spot {label}: usable to {percent}% of the area, up to {km} km'**
   String ant_spotLine(String label, int percent, String km);
+
+  /// No description provided for @messages_noneUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all caught up.'**
+  String get messages_noneUnread;
 }
 
 class _AppLocalizationsDelegate

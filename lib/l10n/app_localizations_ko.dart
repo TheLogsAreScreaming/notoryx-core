@@ -15412,4 +15412,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String ant_spotLine(String label, int percent, String km) {
     return '지점 $label: 영역의 $percent% 사용 가능, 최대 $km km';
   }
+
+  @override
+  String get messages_noneUnread => '모두 읽었습니다.';
 }

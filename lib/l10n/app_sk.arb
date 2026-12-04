@@ -5807,5 +5807,6 @@
   "ant_compareTitle": "Porovnané miesta, najlepšie prvé",
   "ant_compareClear": "Vymazať",
   "ant_best": "Najlepšie",
-  "ant_spotLine": "Miesto {label}: použiteľné na {percent}% oblasti, do {km} km"
+  "ant_spotLine": "Miesto {label}: použiteľné na {percent}% oblasti, do {km} km",
+  "messages_noneUnread": "Všetko je prečítané."
 }

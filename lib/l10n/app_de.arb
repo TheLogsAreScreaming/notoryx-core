@@ -5941,5 +5941,6 @@
   "ant_compareTitle": "Standorte im Vergleich, bester zuerst",
   "ant_compareClear": "Leeren",
   "ant_best": "Bester",
-  "ant_spotLine": "Standort {label}: nutzbar für {percent}% der Fläche, bis {km} km"
+  "ant_spotLine": "Standort {label}: nutzbar für {percent}% der Fläche, bis {km} km",
+  "messages_noneUnread": "Alles gelesen."
 }

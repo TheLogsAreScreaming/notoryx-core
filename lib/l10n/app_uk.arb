@@ -5787,5 +5787,6 @@
   "ant_compareTitle": "Порівняння місць, найкраще першим",
   "ant_compareClear": "Очистити",
   "ant_best": "Найкраще",
-  "ant_spotLine": "Місце {label}: покриває {percent}% площі, до {km} км"
+  "ant_spotLine": "Місце {label}: покриває {percent}% площі, до {km} км",
+  "messages_noneUnread": "Усе прочитано."
 }

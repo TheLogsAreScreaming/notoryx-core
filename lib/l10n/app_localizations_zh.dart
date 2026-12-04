@@ -15119,4 +15119,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String ant_spotLine(String label, int percent, String km) {
     return '地点 $label：可覆盖 $percent% 的区域，最远 $km 公里';
   }
+
+  @override
+  String get messages_noneUnread => '已全部读完。';
 }

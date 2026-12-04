@@ -5807,5 +5807,6 @@
   "ant_compareTitle": "Locais comparados, o melhor primeiro",
   "ant_compareClear": "Limpar",
   "ant_best": "Melhor",
-  "ant_spotLine": "Local {label}: utilizável em {percent}% da área, até {km} km"
+  "ant_spotLine": "Local {label}: utilizável em {percent}% da área, até {km} km",
+  "messages_noneUnread": "Está tudo lido."
 }

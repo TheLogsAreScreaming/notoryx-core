@@ -16001,4 +16001,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String ant_spotLine(String label, int percent, String km) {
     return 'Plats $label: användbar i $percent% av området, upp till $km km';
   }
+
+  @override
+  String get messages_noneUnread => 'Du har läst allt.';
 }

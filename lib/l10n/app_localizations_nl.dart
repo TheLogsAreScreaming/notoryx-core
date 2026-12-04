@@ -16059,4 +16059,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String ant_spotLine(String label, int percent, String km) {
     return 'Plek $label: bruikbaar in $percent% van het gebied, tot $km km';
   }
+
+  @override
+  String get messages_noneUnread => 'Je bent helemaal bij.';
 }
