@@ -49,6 +49,7 @@ class HomeQuickActions extends StatelessWidget {
         children: [
           Expanded(
             child: InstrumentButton(
+              compact: true,
               key: const ValueKey('home-quick-announce'),
               label: l10n.homeQuick_announce,
               icon: Icons.campaign_outlined,
@@ -61,6 +62,7 @@ class HomeQuickActions extends StatelessWidget {
           const SizedBox(width: MeshSpace.sm),
           Expanded(
             child: InstrumentButton(
+              compact: true,
               key: const ValueKey('home-quick-public'),
               label: public == null
                   ? l10n.channels_title
@@ -87,6 +89,7 @@ class HomeQuickActions extends StatelessWidget {
           const SizedBox(width: MeshSpace.sm),
           Expanded(
             child: InstrumentButton(
+              compact: true,
               key: const ValueKey('home-quick-nodes'),
               label: l10n.bastion_nodes,
               icon: Icons.radar_rounded,

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/channel.dart';
+import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/screens/team_config_screen.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/widgets/getting_started_card.dart';
@@ -12,9 +13,16 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeConnector extends MeshCoreConnector {
-  _FakeConnector({this.connected = false, this.joined = const []});
+  _FakeConnector({
+    this.connected = false,
+    this.joined = const [],
+    this.sent = const [],
+  });
   final bool connected;
   final List<Channel> joined;
+  final List<ChannelMessage> sent;
+  @override
+  List<ChannelMessage> getChannelMessages(Channel channel) => sent;
   @override
   bool get isConnected => connected;
   @override
@@ -112,5 +120,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(TeamConfigScreen), findsOneWidget);
     expect(find.byIcon(Icons.file_open_outlined), findsOneWidget);
+  });
+
+  testWidgets('a message already sent on a channel counts as the test', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      _FakeConnector(
+        connected: true,
+        joined: [_channel(1, 'a')],
+        sent: [ChannelMessage.outgoing('test', 'Me', 1)],
+      ),
+    );
+    expect(find.text('Getting started: 2 of 3'), findsOneWidget);
+    expect(PrefsManager.instance.getBool(GettingStartedCard.testedKey), isTrue);
   });
 }

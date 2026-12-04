@@ -264,12 +264,16 @@ class InstrumentButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool danger;
 
+  /// Less side padding, for a button that shares a row with others.
+  final bool compact;
+
   const InstrumentButton({
     super.key,
     required this.label,
     this.icon,
     this.onPressed,
     this.danger = false,
+    this.compact = false,
   });
 
   @override
@@ -290,6 +294,7 @@ class InstrumentButton extends StatelessWidget {
         ),
         style: OutlinedButton.styleFrom(
           foregroundColor: color,
+          padding: compact ? const EdgeInsets.symmetric(horizontal: 10) : null,
           // A frosted fill, so the button reads as glass on the backdrop.
           backgroundColor: danger
               ? MeshPalette.alert.withValues(alpha: 0.14)

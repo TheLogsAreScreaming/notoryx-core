@@ -127,7 +127,12 @@ class _ChannelsScreenState extends State<ChannelsScreen>
             backgroundColor: Colors.transparent,
             surfaceTintColor: Colors.transparent,
             scrolledUnderElevation: 0,
-            title: AppBarTitle(context.l10n.channels_title),
+            // No battery here: with it the title is cut to "Chan…" on a
+            // phone, and the Chats screen one step back already shows it.
+            title: AppBarTitle(
+              context.l10n.channels_title,
+              showBatteryIndicator: false,
+            ),
             centerTitle: true,
             automaticallyImplyLeading: !isTab,
             bottom: const SyncProgressAppBarBottom(),
