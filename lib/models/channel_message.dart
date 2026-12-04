@@ -148,6 +148,7 @@ class ChannelMessage {
       senderKey != null ? pubKeyToHex(senderKey!) : null;
 
   ChannelMessage copyWith({
+    String? text,
     ChannelMessageStatus? status,
     List<Repeat>? repeats,
     int? repeatCount,
@@ -178,7 +179,7 @@ class ChannelMessage {
     return ChannelMessage(
       senderKey: senderKey,
       senderName: senderName,
-      text: text,
+      text: text ?? this.text,
       originalText: originalText == _unset
           ? this.originalText
           : originalText as String?,

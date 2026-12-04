@@ -62,6 +62,7 @@ import '../services/image_chunk_transport.dart'
         respCodeChannelDataRecv,
         senderPrefixFromKey;
 import '../services/signed_posts.dart';
+import '../services/open_check_in.dart';
 import '../services/image_codec_service.dart';
 import '../services/message_retry_service.dart';
 import '../services/path_history_service.dart';
