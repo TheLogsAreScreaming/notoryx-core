@@ -50,6 +50,13 @@ void main() {
     expect(find.text('Path graph'), findsOneWidget);
   });
 
+  testWidgets('search finds the channel directory', (tester) async {
+    await _pump(tester);
+    await tester.enterText(find.byType(TextField), 'channel dir');
+    await tester.pumpAndSettle();
+    expect(find.text('Channel directory'), findsOneWidget);
+  });
+
   testWidgets('search finds the message filter and App Settings', (
     tester,
   ) async {

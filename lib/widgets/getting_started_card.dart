@@ -70,11 +70,25 @@ class _GettingStartedCardState extends State<GettingStartedCard> {
         (_) => _set(GettingStartedCard.connectedKey),
       );
     }
+    // Someone who has already sent a message has nothing left to test.
+    final tested =
+        _flag(GettingStartedCard.testedKey) ||
+        connector
+            .recentlyMessagedContacts(within: const Duration(days: 3650))
+            .isNotEmpty ||
+        connector.channels.any(
+          (c) => connector.getChannelMessages(c).any((m) => m.isOutgoing),
+        );
+    if (tested && !_flag(GettingStartedCard.testedKey)) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _set(GettingStartedCard.testedKey),
+      );
+    }
     final progress = GettingStartedProgress(
       connected:
           connector.isConnected || _flag(GettingStartedCard.connectedKey),
       joinedChannels: connector.channels.where((c) => !c.isEmpty).length >= 2,
-      tested: _flag(GettingStartedCard.testedKey),
+      tested: tested,
     );
     if (progress.complete) return const SizedBox.shrink();
 

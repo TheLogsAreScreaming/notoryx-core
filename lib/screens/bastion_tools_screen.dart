@@ -1,3 +1,4 @@
+import 'channel_directory_screen.dart';
 import 'tak_feed_screen.dart';
 import 'zone_alerts_screen.dart';
 import '../theme/mesh_theme.dart';
@@ -257,6 +258,13 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
             advanced: true,
             subtitle: l10n.zones_toolSubtitle,
             builder: (_) => const ZoneAlertsScreen(),
+          ),
+          _ToolAction(
+            icon: Icons.travel_explore,
+            title: l10n.channelDirectory_title,
+            subtitle: l10n.channelDirectory_subtitle,
+            builder: (_) => const ChannelDirectoryScreen(),
+            searchOnly: true,
           ),
           _ToolAction(
             icon: Icons.cell_tower,

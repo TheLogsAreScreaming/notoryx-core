@@ -68,6 +68,17 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('labels get most of each button on a phone', (tester) async {
+    tester.view.physicalSize = const Size(411, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await _pump(tester, [_public]);
+
+    // "Announce" needs about 68 px in the app font; wide side padding used
+    // to leave it under 50 and cut it to "Annou".
+    expect(tester.getSize(find.text('Announce')).width, greaterThan(70));
+  });
+
   testWidgets('offers Channels when the radio has no Public channel', (
     tester,
   ) async {
