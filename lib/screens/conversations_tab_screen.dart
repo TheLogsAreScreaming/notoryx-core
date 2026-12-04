@@ -73,16 +73,22 @@ class ConversationsTabScreen extends StatefulWidget {
 }
 
 class _ConversationsTabScreenState extends State<ConversationsTabScreen>
-    with DisconnectNavigationMixin {
-  final ScrollController _scrollController = ScrollController();
+    with DisconnectNavigationMixin, ChannelActionsMixin {
   final TextEditingController _searchController = TextEditingController();
   bool _searchOpen = false;
   String _searchText = '';
   InboxFilter _filter = InboxFilter.all;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) loadChannelCommunities();
+    });
+  }
+
+  @override
   void dispose() {
-    _scrollController.dispose();
     _searchController.dispose();
     super.dispose();
   }
@@ -124,7 +130,6 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
           channels: channels,
           filter: _filter,
         );
-        final firstUnreadIndex = entries.indexWhere((e) => e.unread > 0);
 
         final isTab = widget.hideBackButton;
         final l10n = context.l10n;
@@ -157,15 +162,10 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
                 actions: [
                   if (!_searchOpen)
                     IconButton(
-                      key: const ValueKey('chats-manage-channels'),
-                      icon: const Icon(Icons.tune),
-                      tooltip: l10n.messages_manageChannels,
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ChannelsScreen(),
-                        ),
-                      ),
+                      key: const ValueKey('chats-add-channel'),
+                      icon: const Icon(Icons.add),
+                      tooltip: l10n.channels_addChannel,
+                      onPressed: showAddChannel,
                     ),
                   if (_searchOpen)
                     IconButton(
@@ -203,7 +203,6 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
                                   hint: l10n.messages_emptyHint,
                                 ))
                         : ListView.builder(
-                            controller: _scrollController,
                             padding: const EdgeInsets.only(top: 4, bottom: 88),
                             itemCount: entries.length,
                             itemBuilder: (context, index) {
@@ -218,6 +217,9 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
                                 title: entry.isChannel
                                     ? _channelName(context, entry.channel!)
                                     : entry.contact!.name,
+                                onLongPress: entry.isChannel
+                                    ? () => showChannelOptions(entry.channel!)
+                                    : null,
                                 onTap: () => entry.isChannel
                                     ? _openChannel(
                                         context,
@@ -236,13 +238,6 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
                   if (isTab) QuickSwitchBar(current: MainTab.chats),
                 ],
               ),
-              floatingActionButton: firstUnreadIndex >= 0
-                  ? FloatingActionButton.small(
-                      tooltip: l10n.chats_jumpToUnread,
-                      onPressed: () => _scrollToFirstUnread(firstUnreadIndex),
-                      child: const Icon(Icons.mark_chat_unread_outlined),
-                    )
-                  : null,
             ),
           ),
         );
@@ -293,17 +288,6 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
         builder: (_) =>
             ChannelChatScreen(channel: channel, initialUnreadCount: unread),
       ),
-    );
-  }
-
-  void _scrollToFirstUnread(int index) {
-    // Each tile is about 72 px tall.
-    const tileHeight = 72.0;
-    final offset = index * tileHeight;
-    _scrollController.animateTo(
-      offset,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeOut,
     );
   }
 
@@ -403,12 +387,14 @@ class _InboxTile extends StatelessWidget {
   final InboxEntry entry;
   final String title;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
 
   const _InboxTile({
     super.key,
     required this.entry,
     required this.title,
     required this.onTap,
+    this.onLongPress,
   });
 
   @override
@@ -442,6 +428,7 @@ class _InboxTile extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: onTap,
+          onLongPress: onLongPress,
           child: Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(8, 10, 12, 10),
             child: Row(

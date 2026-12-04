@@ -5,6 +5,7 @@ import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/channel.dart';
 import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/screens/conversations_tab_screen.dart';
+import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -37,8 +38,13 @@ void main() {
     final radio = _Radio([_channel(1, 'local'), _channel(2, 'weather')]);
     addTearDown(radio.dispose);
     await tester.pumpWidget(
-      ChangeNotifierProvider<MeshCoreConnector>.value(
-        value: radio,
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<MeshCoreConnector>.value(value: radio),
+          ChangeNotifierProvider<AppSettingsService>(
+            create: (_) => AppSettingsService(),
+          ),
+        ],
         child: const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -57,6 +63,20 @@ void main() {
     await tester.pump();
     expect(find.text('#local'), findsNothing);
     expect(find.text('#weather'), findsOneWidget);
+
+    // A long press on a channel offers edit, notifications and delete.
+    await tester.longPress(find.text('#weather'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit channel'), findsOneWidget);
+    expect(find.text('Delete channel'), findsOneWidget);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+
+    // The title bar + opens Add Channel without leaving Chats.
+    await tester.tap(find.byKey(const ValueKey('chats-add-channel')));
+    await tester.pumpAndSettle();
+    expect(find.text('Add Channel'), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

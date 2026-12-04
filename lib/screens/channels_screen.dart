@@ -53,14 +53,9 @@ class ChannelsScreen extends StatefulWidget {
 }
 
 class _ChannelsScreenState extends State<ChannelsScreen>
-    with DisconnectNavigationMixin {
+    with DisconnectNavigationMixin, ChannelActionsMixin {
   final TextEditingController _searchController = TextEditingController();
-  final CommunityStore _communityStore = CommunityStore();
-  final CommunityPskIndex _communityIndex = CommunityPskIndex();
-  List<Community> _communities = [];
   Timer? _searchDebounce;
-
-  ChannelMessageStore get _channelMessageStore => ChannelMessageStore();
 
   @override
   void initState() {
@@ -72,18 +67,6 @@ class _ChannelsScreenState extends State<ChannelsScreen>
       context.read<MeshCoreConnector>().getChannels();
       _loadCommunities();
     });
-  }
-
-  Future<void> _loadCommunities() async {
-    final connector = context.read<MeshCoreConnector>();
-    _communityStore.setPublicKeyHex = connector.selfPublicKeyHex;
-    final communities = await _communityStore.loadCommunities();
-    if (mounted) {
-      setState(() {
-        _communities = communities;
-        _communityIndex.initialize(communities);
-      });
-    }
   }
 
   @override
@@ -664,98 +647,6 @@ class _ChannelsScreenState extends State<ChannelsScreen>
     );
   }
 
-  void _showChannelActions(
-    BuildContext context,
-    MeshCoreConnector connector,
-    ChannelMessageStore channelMessageStore,
-    Channel channel,
-  ) {
-    final parentContext = context;
-    final settingsService = context.read<AppSettingsService>();
-    final notifyMode = settingsService.channelNotifyMode(channel.name);
-
-    showModalBottomSheet(
-      context: parentContext,
-      builder: (sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.edit_outlined),
-              title: Text(sheetContext.l10n.channels_editChannel),
-              onTap: () async {
-                Navigator.pop(sheetContext);
-                await Future.delayed(const Duration(milliseconds: 100));
-                if (parentContext.mounted) {
-                  _showEditChannelDialog(parentContext, connector, channel);
-                }
-              },
-            ),
-            ListTile(
-              leading: Icon(_notifyModeIcon(notifyMode)),
-              title: Text(sheetContext.l10n.channels_notifyMode),
-              subtitle: Text(_notifyModeLabel(sheetContext, notifyMode)),
-              onTap: () async {
-                Navigator.pop(sheetContext);
-                await Future.delayed(const Duration(milliseconds: 100));
-                if (!parentContext.mounted) return;
-                final picked = await showDialog<ChannelNotifyMode>(
-                  context: parentContext,
-                  builder: (dialogContext) => SimpleDialog(
-                    title: Text(dialogContext.l10n.channels_notifyMode),
-                    children: [
-                      for (final mode in ChannelNotifyMode.values)
-                        ListTile(
-                          leading: Icon(
-                            mode == notifyMode
-                                ? Icons.radio_button_checked
-                                : Icons.radio_button_unchecked,
-                          ),
-                          title: Text(_notifyModeLabel(dialogContext, mode)),
-                          selected: mode == notifyMode,
-                          onTap: () => Navigator.pop(dialogContext, mode),
-                        ),
-                    ],
-                  ),
-                );
-                if (picked != null && picked != notifyMode) {
-                  await settingsService.setChannelNotifyMode(
-                    channel.name,
-                    picked,
-                  );
-                }
-              },
-            ),
-            ListTile(
-              leading: Icon(
-                Icons.delete_outline,
-                color: Theme.of(sheetContext).colorScheme.error,
-              ),
-              title: Text(
-                sheetContext.l10n.channels_deleteChannel,
-                style: TextStyle(
-                  color: Theme.of(sheetContext).colorScheme.error,
-                ),
-              ),
-              onTap: () async {
-                Navigator.pop(sheetContext);
-                await Future.delayed(const Duration(milliseconds: 100));
-                if (parentContext.mounted) {
-                  _confirmDeleteChannel(
-                    parentContext,
-                    connector,
-                    channelMessageStore,
-                    channel,
-                  );
-                }
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Future<void> _disconnect(BuildContext context) async {
     final connector = context.read<MeshCoreConnector>();
     await showDisconnectDialog(context, connector);
@@ -862,6 +753,135 @@ class _ChannelsScreenState extends State<ChannelsScreen>
       return trimmed.substring(1);
     }
     return trimmed;
+  }
+}
+
+/// Adding, editing, muting and deleting channels, for any screen that
+/// lists them.
+mixin ChannelActionsMixin<T extends StatefulWidget> on State<T> {
+  final CommunityStore _communityStore = CommunityStore();
+  final CommunityPskIndex _communityIndex = CommunityPskIndex();
+  List<Community> _communities = [];
+
+  ChannelMessageStore get _channelMessageStore => ChannelMessageStore();
+
+  /// Loads the communities the add and edit sheets offer. Call once after
+  /// the first frame.
+  Future<void> loadChannelCommunities() => _loadCommunities();
+
+  /// Opens the Add Channel sheet.
+  void showAddChannel() => _showAddChannelDialog(context);
+
+  /// Opens edit, notifications and delete for [channel].
+  void showChannelOptions(Channel channel) => _showChannelActions(
+    context,
+    context.read<MeshCoreConnector>(),
+    _channelMessageStore,
+    channel,
+  );
+
+  Future<void> _loadCommunities() async {
+    final connector = context.read<MeshCoreConnector>();
+    _communityStore.setPublicKeyHex = connector.selfPublicKeyHex;
+    final communities = await _communityStore.loadCommunities();
+    if (mounted) {
+      setState(() {
+        _communities = communities;
+        _communityIndex.initialize(communities);
+      });
+    }
+  }
+
+  void _showChannelActions(
+    BuildContext context,
+    MeshCoreConnector connector,
+    ChannelMessageStore channelMessageStore,
+    Channel channel,
+  ) {
+    final parentContext = context;
+    final settingsService = context.read<AppSettingsService>();
+    final notifyMode = settingsService.channelNotifyMode(channel.name);
+
+    showModalBottomSheet(
+      context: parentContext,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.edit_outlined),
+              title: Text(sheetContext.l10n.channels_editChannel),
+              onTap: () async {
+                Navigator.pop(sheetContext);
+                await Future.delayed(const Duration(milliseconds: 100));
+                if (parentContext.mounted) {
+                  _showEditChannelDialog(parentContext, connector, channel);
+                }
+              },
+            ),
+            ListTile(
+              leading: Icon(_notifyModeIcon(notifyMode)),
+              title: Text(sheetContext.l10n.channels_notifyMode),
+              subtitle: Text(_notifyModeLabel(sheetContext, notifyMode)),
+              onTap: () async {
+                Navigator.pop(sheetContext);
+                await Future.delayed(const Duration(milliseconds: 100));
+                if (!parentContext.mounted) return;
+                final picked = await showDialog<ChannelNotifyMode>(
+                  context: parentContext,
+                  builder: (dialogContext) => SimpleDialog(
+                    title: Text(dialogContext.l10n.channels_notifyMode),
+                    children: [
+                      for (final mode in ChannelNotifyMode.values)
+                        ListTile(
+                          leading: Icon(
+                            mode == notifyMode
+                                ? Icons.radio_button_checked
+                                : Icons.radio_button_unchecked,
+                          ),
+                          title: Text(_notifyModeLabel(dialogContext, mode)),
+                          selected: mode == notifyMode,
+                          onTap: () => Navigator.pop(dialogContext, mode),
+                        ),
+                    ],
+                  ),
+                );
+                if (picked != null && picked != notifyMode) {
+                  await settingsService.setChannelNotifyMode(
+                    channel.name,
+                    picked,
+                  );
+                }
+              },
+            ),
+            ListTile(
+              leading: Icon(
+                Icons.delete_outline,
+                color: Theme.of(sheetContext).colorScheme.error,
+              ),
+              title: Text(
+                sheetContext.l10n.channels_deleteChannel,
+                style: TextStyle(
+                  color: Theme.of(sheetContext).colorScheme.error,
+                ),
+              ),
+              onTap: () async {
+                Navigator.pop(sheetContext);
+                await Future.delayed(const Duration(milliseconds: 100));
+                if (parentContext.mounted) {
+                  _confirmDeleteChannel(
+                    parentContext,
+                    connector,
+                    channelMessageStore,
+                    channel,
+                  );
+                }
+              },
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   void _showAddChannelDialog(BuildContext context) {
