@@ -93,6 +93,11 @@ extension _ConnectorFrameHandlers on MeshCoreConnector {
           unawaited(_handlePostSignature(channelData!));
           break;
         }
+        if (channelData?.dataType == dataTypeOpenCheckIn) {
+          _lastChannelMsgRxTime = DateTime.now();
+          _handleOpenCheckIn(channelData!);
+          break;
+        }
         // Advance the sync state machine ALWAYS (above), but only reassemble
         // when the feature is actually on. Without this the "disabled" feature
         // still reassembles, persists and displays received images: the store
@@ -890,42 +895,103 @@ extension _ConnectorFrameHandlers on MeshCoreConnector {
         return;
       }
       _lastChannelMsgRxTime = DateTime.now();
-      final contentHash = _computeContentHash(
-        parsed.channelIndex!,
-        parsed.timestamp.millisecondsSinceEpoch ~/ 1000,
-        '${parsed.senderName}: ${parsed.text}',
-      );
-      final message = parsed.copyWith(packetHash: contentHash);
-      _updateContactLastMessageAtByName(
-        message.senderName,
-        message.timestamp,
-        pathBytes: message.pathBytes,
-        pathHashWidth: message.pathHashWidth,
-      );
-      final isNew = _addChannelMessage(message.channelIndex!, message);
-      _maybeIncrementChannelUnread(message, isNew: isNew);
-      _notifyFromPart();
-      final hidden = isNew && _isHiddenByFilter(message);
-      if (isNew && !message.isOutgoing) {
-        unawaited(_claimHeldSignature(message));
-        if (!hidden && !_radioChannelMessagesController.isClosed) {
-          _radioChannelMessagesController.add(message);
-        }
+      // The text twin of a check-in already shown from its datagram.
+      final twinId = checkInTwinId(parsed.text);
+      if (twinId != null &&
+          findCheckInTwin(
+                _channelMessages[parsed.channelIndex!] ?? const [],
+                twinId,
+                parsed.timestamp,
+              ) !=
+              null) {
+        _handleQueuedMessageReceived();
+        return;
       }
-      if (isNew && !message.isOutgoing && !hidden) {
-        final msg = message; // capture for closure
-        unawaited(() async {
-          final translationResult = await translateChannelMessage(
-            msg.channelIndex!,
-            msg,
-          );
-          _maybeNotifyChannelMessage(msg, translationResult: translationResult);
-        }());
-      }
+      _acceptIncomingChannelMessage(parsed);
       _handleQueuedMessageReceived();
     } else if (_isSyncingQueuedMessages) {
       _handleQueuedMessageReceived();
     }
+  }
+
+  /// Stores, counts and announces a channel post heard by the radio.
+  void _acceptIncomingChannelMessage(ChannelMessage parsed) {
+    final contentHash = _computeContentHash(
+      parsed.channelIndex!,
+      parsed.timestamp.millisecondsSinceEpoch ~/ 1000,
+      '${parsed.senderName}: ${parsed.text}',
+    );
+    final message = parsed.copyWith(packetHash: contentHash);
+    _updateContactLastMessageAtByName(
+      message.senderName,
+      message.timestamp,
+      pathBytes: message.pathBytes,
+      pathHashWidth: message.pathHashWidth,
+    );
+    final isNew = _addChannelMessage(message.channelIndex!, message);
+    _maybeIncrementChannelUnread(message, isNew: isNew);
+    _notifyFromPart();
+    final hidden = isNew && _isHiddenByFilter(message);
+    if (isNew && !message.isOutgoing) {
+      unawaited(_claimHeldSignature(message));
+      if (!hidden && !_radioChannelMessagesController.isClosed) {
+        _radioChannelMessagesController.add(message);
+      }
+    }
+    if (isNew && !message.isOutgoing && !hidden) {
+      final msg = message; // capture for closure
+      unawaited(() async {
+        final translationResult = await translateChannelMessage(
+          msg.channelIndex!,
+          msg,
+        );
+        _maybeNotifyChannelMessage(msg, translationResult: translationResult);
+      }());
+    }
+  }
+
+  /// Shows an open check-in datagram as a post in its channel. When its
+  /// text twin is already there the check-in is not shown twice; the twin
+  /// only gains the position, which the text never carries.
+  void _handleOpenCheckIn(ParsedChannelData data) {
+    final checkIn = OpenCheckIn.decode(data.payload);
+    if (checkIn == null) return;
+    final selfKey = _selfPublicKey;
+    if (selfKey != null &&
+        selfKey.length >= 6 &&
+        listEquals(selfKey.sublist(0, 6), checkIn.senderPrefix)) {
+      return;
+    }
+    final channel = data.channelIndex;
+    final at = checkIn.timestamp(DateTime.now());
+    final twin = findCheckInTwin(
+      _channelMessages[channel] ?? const [],
+      checkIn.id,
+      at,
+    );
+    if (twin != null) {
+      if (checkIn.hasLocation && twin.text != checkIn.text) {
+        _updateChannelMessage(
+          channel,
+          twin.messageId,
+          (m) => m.copyWith(text: checkIn.text),
+        );
+      }
+      return;
+    }
+    _acceptIncomingChannelMessage(
+      ChannelMessage(
+        senderName: checkIn.displayName,
+        text: checkIn.text,
+        timestamp: at,
+        isOutgoing: false,
+        status: ChannelMessageStatus.sent,
+        pathLength: data.hopCount,
+        pathHashWidth: data.pathHashWidth,
+        channelIndex: channel,
+        snr: data.snrDb,
+      ),
+    );
   }
 
   /// Matches a signature packet to its text, or holds it until the text
