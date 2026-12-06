@@ -14,7 +14,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "de": [
@@ -32,7 +37,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "es": [
@@ -50,7 +60,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "fr": [
@@ -68,7 +83,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "hu": [
@@ -86,7 +106,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "it": [
@@ -104,7 +129,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "ja": [
@@ -122,7 +152,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "ko": [
@@ -140,7 +175,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "nl": [
@@ -158,7 +198,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "pl": [
@@ -176,7 +221,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "pt": [
@@ -194,7 +244,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "ru": [
@@ -212,7 +267,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "sk": [
@@ -230,7 +290,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "sl": [
@@ -248,7 +313,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "sv": [
@@ -266,7 +336,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "uk": [
@@ -284,7 +359,12 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "zh": [
@@ -302,6 +382,11 @@
     "whoRepeat_emptyTitle",
     "whoRepeat_empty",
     "settings_shareNetworkStats",
-    "settings_shareNetworkStatsHint"
+    "settings_shareNetworkStatsHint",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ]
 }
