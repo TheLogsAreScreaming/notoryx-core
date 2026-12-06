@@ -8579,5 +8579,11 @@
   "ant_best": "Best",
   "ant_spotLine": "Spot {label}: usable to {percent}% of the area, up to {km} km",
   "@ant_spotLine": {"placeholders": {"label": {"type": "String"}, "percent": {"type": "int"}, "km": {"type": "String"}}},
-  "messages_noneUnread": "You're all caught up."
+  "messages_noneUnread": "You're all caught up.",
+  "pathTrace_nameHopTitle": "Name repeater {id}",
+  "@pathTrace_nameHopTitle": {"placeholders": {"id": {"type": "String"}}},
+  "pathTrace_nameHopHint": "This app hasn't heard this repeater's advert, so it only knows its short ID. Give it a name you'll recognise. The name stays on this device and is only used when the ID can't be matched to a known node.",
+  "pathTrace_nameHopLabel": "Name",
+  "pathTrace_nameHopClear": "Remove name",
+  "pathTrace_tapToName": "Tap to name"
 }

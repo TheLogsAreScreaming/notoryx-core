@@ -16140,4 +16140,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get messages_noneUnread => 'Alles gelesen.';
+
+  @override
+  String pathTrace_nameHopTitle(String id) {
+    return 'Name repeater $id';
+  }
+
+  @override
+  String get pathTrace_nameHopHint =>
+      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+
+  @override
+  String get pathTrace_nameHopLabel => 'Name';
+
+  @override
+  String get pathTrace_nameHopClear => 'Remove name';
+
+  @override
+  String get pathTrace_tapToName => 'Tap to name';
 }
