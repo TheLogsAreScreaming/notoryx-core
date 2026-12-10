@@ -1587,8 +1587,9 @@ class _ChatScreenState extends State<ChatScreen> {
               onTap: () {
                 Navigator.pop(sheetContext);
                 _copyMessageText(
-                  ChannelMessage.parseReplyMention(message.text)
-                          ?.actualMessage ??
+                  ChannelMessage.parseReplyMention(
+                        message.text,
+                      )?.actualMessage ??
                       message.text,
                 );
               },
