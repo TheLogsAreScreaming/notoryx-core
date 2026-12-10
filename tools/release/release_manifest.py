@@ -28,7 +28,7 @@ import sys
 import zipfile
 from datetime import datetime, timezone
 
-REPO = 'TheLogsAreScreaming/notoryx-core'
+REPO = 'notoryxappdev/notoryx-core'
 TEST_WORKFLOW = 'Flutter and Dart'
 # SHA-256 of the release certificate (bastion-release.jks, alias bastion).
 EXPECTED_CERT_PREFIX = '01834f7d'

@@ -1,6 +1,6 @@
 # Release provenance
 
-Every file published to [notoryx-core-releases](https://github.com/TheLogsAreScreaming/notoryx-core-releases/releases) should be traceable to one commit, a passing test run of that same commit, and the release signing certificate.
+Every file published to [notoryx-core-releases](https://github.com/notoryxappdev/notoryx-core-releases/releases) should be traceable to one commit, a passing test run of that same commit, and the release signing certificate.
 
 ## What each workflow proves
 

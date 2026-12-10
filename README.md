@@ -19,13 +19,13 @@ NOTORYX Core turns your phone or computer and a [MeshCore](https://meshcore.io/)
   <img src="docs/screenshots/traffic_map.png" width="200" alt="Live traffic map: a packet's route drawn hop by hop">
 </p>
 
-> **Latest stable: [10.0.0](https://github.com/TheLogsAreScreaming/notoryx-core-releases/releases/tag/v10.0.0)** (14 November 2026). **Latest pre-release: [10.1.0-rc.28](https://github.com/TheLogsAreScreaming/notoryx-core-releases/releases/tag/v10.1.0-rc.28)** (28 November 2026) with RSSI and SNR on every node, a reachability label, an RF-neighbours panel, a hop count badge, recency, plus the BLACKOUT look and app icon, SARNEG code words, the rebuilt wardrive, up to 5,000 remembered nodes, the live traffic map, stale-node badges, range rings, the on-device spam filter, and coverage mapping.
+> **Latest stable: [10.0.0](https://github.com/notoryxappdev/notoryx-core-releases/releases/tag/v10.0.0)** (14 November 2026). **Latest pre-release: [10.1.0-rc.28](https://github.com/notoryxappdev/notoryx-core-releases/releases/tag/v10.1.0-rc.28)** (28 November 2026) with RSSI and SNR on every node, a reachability label, an RF-neighbours panel, a hop count badge, recency, plus the BLACKOUT look and app icon, SARNEG code words, the rebuilt wardrive, up to 5,000 remembered nodes, the live traffic map, stale-node badges, range rings, the on-device spam filter, and coverage mapping.
 >
-> NOTORYX Core is checked by automated tests and a mesh simulator but not yet on a wide range of phones and radios: see [Known limitations](docs/KNOWN_LIMITATIONS.md). It is not a replacement for an emergency service or a satellite messenger. Please [report problems in notoryx-core-releases](https://github.com/TheLogsAreScreaming/notoryx-core-releases/issues/new/choose) (issues are off in this source repository).
+> NOTORYX Core is checked by automated tests and a mesh simulator but not yet on a wide range of phones and radios: see [Known limitations](docs/KNOWN_LIMITATIONS.md). It is not a replacement for an emergency service or a satellite messenger. Please [report problems in notoryx-core-releases](https://github.com/notoryxappdev/notoryx-core-releases/issues/new/choose) (issues are off in this source repository).
 
 ## Download
 
-Get the latest build from **[NOTORYX Core releases](https://github.com/TheLogsAreScreaming/notoryx-core-releases/releases)**. Each release lists what changed. Pre-releases (10.1.0-rc.*) get new features first; 10.0.0 is the latest stable build.
+Get the latest build from **[NOTORYX Core releases](https://github.com/notoryxappdev/notoryx-core-releases/releases)**. Each release lists what changed. Pre-releases (10.1.0-rc.*) get new features first; 10.0.0 is the latest stable build.
 
 | Platform | File | Notes |
 |---|---|---|
@@ -39,7 +39,7 @@ iOS, Windows, Linux and web builds compile in CI but aren't released yet.
 
 **Easiest: get updates automatically with [Obtainium](https://obtainium.imranr.dev/).** On your phone, install Obtainium, then tap the badge below. It adds NOTORYX Core with pre-releases included and the Android APK picked out, and tells you when a new build is out.
 
-<p><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.bastionmesh.bastion%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FTheLogsAreScreaming%2Fnotoryx-core-releases%22%2C%22author%22%3A%22TheLogsAreScreaming%22%2C%22name%22%3A%22NOTORYX%20Core%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22arm64-v8a%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Atrue%7D%22%7D"><img src="branding/badge_obtainium.png" width="161" alt="Get it on Obtainium"></a></p>
+<p><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.bastionmesh.bastion%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fnotoryxappdev%2Fnotoryx-core-releases%22%2C%22author%22%3A%22notoryxappdev%22%2C%22name%22%3A%22NOTORYX%20Core%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22arm64-v8a%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Atrue%7D%22%7D"><img src="branding/badge_obtainium.png" width="161" alt="Get it on Obtainium"></a></p>
 
 Or install the APK yourself:
 
@@ -220,9 +220,9 @@ The tabs at the bottom are **Home**, **Chats**, **Nodes**, **Map** and **More**.
 
 ## Add your area's mesh settings
 
-When a local mesh agrees on new radio settings, NOTORYX Core can offer them to everyone nearby. The live list is [`regional_presets.json` in notoryx-core-releases](https://github.com/TheLogsAreScreaming/notoryx-core-releases/blob/main/regional_presets.json), which NOTORYX Core checks every 12 hours. The app also bundles a copy, [`assets/regional_presets.json`](assets/regional_presets.json), for first launch and offline use; update it to match the live list before each release.
+When a local mesh agrees on new radio settings, NOTORYX Core can offer them to everyone nearby. The live list is [`regional_presets.json` in notoryx-core-releases](https://github.com/notoryxappdev/notoryx-core-releases/blob/main/regional_presets.json), which NOTORYX Core checks every 12 hours. The app also bundles a copy, [`assets/regional_presets.json`](assets/regional_presets.json), for first launch and offline use; update it to match the live list before each release.
 
-To add or update an area, [open an issue in notoryx-core-releases](https://github.com/TheLogsAreScreaming/notoryx-core-releases/issues/new). Each entry has:
+To add or update an area, [open an issue in notoryx-core-releases](https://github.com/notoryxappdev/notoryx-core-releases/issues/new). Each entry has:
 
 ```json
 {
@@ -282,7 +282,7 @@ flutter test
 
 ## Contributing
 
-Bug reports and feature requests go to **[notoryx-core-releases issues](https://github.com/TheLogsAreScreaming/notoryx-core-releases/issues/new/choose)**, because issues are off in this repository. Pull requests are welcome here; see [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request.
+Bug reports and feature requests go to **[notoryx-core-releases issues](https://github.com/notoryxappdev/notoryx-core-releases/issues/new/choose)**, because issues are off in this repository. Pull requests are welcome here; see [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request.
 
 ## Independence and attribution
 

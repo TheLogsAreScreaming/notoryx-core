@@ -1,6 +1,6 @@
 # Known limitations
 
-What NOTORYX Core can't do, or hasn't been shown to do yet. Read this before relying on it in the field. Report anything missing here at [notoryx-core-releases issues](https://github.com/TheLogsAreScreaming/notoryx-core-releases/issues/new/choose).
+What NOTORYX Core can't do, or hasn't been shown to do yet. Read this before relying on it in the field. Report anything missing here at [notoryx-core-releases issues](https://github.com/notoryxappdev/notoryx-core-releases/issues/new/choose).
 
 ## Testing
 
