@@ -406,8 +406,16 @@ class _SeasonalControls extends StatelessWidget {
                   ? l10n.seasonal_autoHint
                   : seasonName(l10n, active),
             ),
-            trailing: DropdownButton<String>(
+          ),
+          // On its own full-width row: as a ListTile trailing widget the
+          // longest choice ("Automatic (… now)") could take the whole tile
+          // width on a phone, which breaks the tile's layout.
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
+            child: DropdownButton<String>(
+              key: const ValueKey('seasonal-season-choice'),
               value: value,
+              isExpanded: true,
               underline: const SizedBox.shrink(),
               onChanged: (v) {
                 if (v != null) service.setSeasonalOverride(v);
@@ -415,7 +423,10 @@ class _SeasonalControls extends StatelessWidget {
               items: [
                 DropdownMenuItem(
                   value: 'auto',
-                  child: Text(l10n.seasonal_auto(seasonName(l10n, auto))),
+                  child: Text(
+                    l10n.seasonal_auto(seasonName(l10n, auto)),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 for (final s in Season.values)
                   DropdownMenuItem(

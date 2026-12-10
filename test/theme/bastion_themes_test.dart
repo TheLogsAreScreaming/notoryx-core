@@ -504,6 +504,26 @@ void main() {
       expect(restored.settings.seasonalHolidays, isFalse);
     });
 
+    testWidgets('seasonal controls lay out on a narrow phone with large text', (
+      tester,
+    ) async {
+      final settings = await freshSettings();
+      await settings.setAppTheme(BastionTheme.seasonal.id);
+      await tester.binding.setSurfaceSize(const Size(320, 2400));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(pickerApp(settings, textScale: 2));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final choice = find.byKey(const ValueKey('seasonal-season-choice'));
+      await tester.ensureVisible(choice);
+      expect(tester.getSize(choice).width, greaterThan(200));
+      await tester.tap(choice);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Winter').last);
+      await tester.pumpAndSettle();
+      expect(settings.settings.seasonalOverride, 'winter');
+    });
+
     testWidgets('cards tell screen readers the name, description and state', (
       tester,
     ) async {

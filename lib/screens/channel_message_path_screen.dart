@@ -1003,8 +1003,11 @@ class _ChannelMessagePathMapScreenState
 
         if ((widget.message.isOutgoing && !widget.channelMessage) ||
             (widget.message.isOutgoing && widget.channelMessage)) {
-          if (connector.selfLatitude != null && connector.selfLongitude != null) {
-            points.add(LatLng(connector.selfLatitude!, connector.selfLongitude!));
+          if (connector.selfLatitude != null &&
+              connector.selfLongitude != null) {
+            points.add(
+              LatLng(connector.selfLatitude!, connector.selfLongitude!),
+            );
           }
         }
 
@@ -1016,8 +1019,11 @@ class _ChannelMessagePathMapScreenState
 
         if ((!widget.message.isOutgoing && !widget.channelMessage) ||
             (!widget.message.isOutgoing && widget.channelMessage)) {
-          if (connector.selfLatitude != null && connector.selfLongitude != null) {
-            points.add(LatLng(connector.selfLatitude!, connector.selfLongitude!));
+          if (connector.selfLatitude != null &&
+              connector.selfLongitude != null) {
+            points.add(
+              LatLng(connector.selfLatitude!, connector.selfLongitude!),
+            );
           }
         }
 

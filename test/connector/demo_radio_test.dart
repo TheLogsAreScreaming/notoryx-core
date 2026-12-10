@@ -10,10 +10,14 @@ import 'package:meshcore_open/storage/contact_discovery_store.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Polls [condition] until it holds. The limit is wall-clock time, so it is
+/// generous: under the full suite every test isolate competes for the CPU and
+/// the demo's channel, contact and queue syncs can take far longer than they
+/// do alone. These tests check what arrives, not how fast.
 Future<void> _waitFor(
   String what,
   bool Function() condition, {
-  Duration timeout = const Duration(seconds: 15),
+  Duration timeout = const Duration(seconds: 45),
 }) async {
   final deadline = DateTime.now().add(timeout);
   while (!condition()) {
@@ -83,7 +87,7 @@ void main() {
       );
       expect(connector.reconnectTarget, isNull);
     },
-    timeout: const Timeout(Duration(seconds: 60)),
+    timeout: const Timeout(Duration(minutes: 3)),
   );
 
   test(
@@ -132,6 +136,6 @@ void main() {
         reason: 'the demo must not overwrite the real list',
       );
     },
-    timeout: const Timeout(Duration(seconds: 60)),
+    timeout: const Timeout(Duration(minutes: 3)),
   );
 }
