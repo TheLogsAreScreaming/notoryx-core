@@ -5942,5 +5942,11 @@
   "ant_compareClear": "지우기",
   "ant_best": "최고",
   "ant_spotLine": "지점 {label}: 영역의 {percent}% 사용 가능, 최대 {km} km",
-  "messages_noneUnread": "모두 읽었습니다."
+  "messages_noneUnread": "모두 읽었습니다.",
+  "messages_pin": "고정",
+  "messages_unpin": "고정 해제",
+  "messages_pinned": "고정됨",
+  "messages_markRead": "읽음으로 표시",
+  "messages_draft": "임시 저장: {text}",
+  "messages_inMessages": "메시지에서"
 }

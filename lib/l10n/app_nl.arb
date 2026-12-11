@@ -5808,5 +5808,11 @@
   "ant_compareClear": "Wissen",
   "ant_best": "Beste",
   "ant_spotLine": "Plek {label}: bruikbaar in {percent}% van het gebied, tot {km} km",
-  "messages_noneUnread": "Je bent helemaal bij."
+  "messages_noneUnread": "Je bent helemaal bij.",
+  "messages_pin": "Vastmaken",
+  "messages_unpin": "Losmaken",
+  "messages_pinned": "Vastgemaakt",
+  "messages_markRead": "Markeren als gelezen",
+  "messages_draft": "Concept: {text}",
+  "messages_inMessages": "In berichten"
 }

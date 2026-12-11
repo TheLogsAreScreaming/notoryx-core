@@ -5111,5 +5111,11 @@
   "ant_compareClear": "Очистить",
   "ant_best": "Лучшее",
   "ant_spotLine": "Место {label}: покрывает {percent}% площади, до {km} км",
-  "messages_noneUnread": "Всё прочитано."
+  "messages_noneUnread": "Всё прочитано.",
+  "messages_pin": "Закрепить",
+  "messages_unpin": "Открепить",
+  "messages_pinned": "Закреплено",
+  "messages_markRead": "Отметить прочитанным",
+  "messages_draft": "Черновик: {text}",
+  "messages_inMessages": "В сообщениях"
 }

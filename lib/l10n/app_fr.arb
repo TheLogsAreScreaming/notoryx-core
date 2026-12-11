@@ -5942,5 +5942,11 @@
   "ant_compareClear": "Effacer",
   "ant_best": "Meilleur",
   "ant_spotLine": "Emplacement {label} : utilisable sur {percent}% de la zone, jusqu'à {km} km",
-  "messages_noneUnread": "Vous êtes à jour."
+  "messages_noneUnread": "Vous êtes à jour.",
+  "messages_pin": "Épingler",
+  "messages_unpin": "Désépingler",
+  "messages_pinned": "Épinglé",
+  "messages_markRead": "Marquer comme lu",
+  "messages_draft": "Brouillon : {text}",
+  "messages_inMessages": "Dans les messages"
 }

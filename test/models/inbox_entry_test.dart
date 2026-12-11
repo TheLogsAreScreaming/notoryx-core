@@ -86,4 +86,27 @@ void main() {
       'Alex',
     ]);
   });
+
+  test('pinned conversations lead the list, each group newest first', () {
+    final pinnedOld = InboxEntry.channel(
+      _channel(5, 'net'),
+      preview: 'old',
+      at: _at(1),
+      pinned: true,
+    );
+    final order = sortInbox(directs: [alex], channels: [local, pinnedOld]);
+    expect(order.first.channel!.name, '#net');
+    expect(order.first.pinId, 'ch_5');
+    expect(order.length, 3);
+  });
+
+  test('message hits come newest first and stop at the limit', () {
+    final hits = [
+      for (var i = 0; i < 40; i++)
+        InboxMessageHit(channel: _channel(1, 'local'), text: 'm$i', at: _at(i)),
+    ];
+    final newest = newestHits(hits);
+    expect(newest.length, 30);
+    expect(newest.first.text, 'm39');
+  });
 }

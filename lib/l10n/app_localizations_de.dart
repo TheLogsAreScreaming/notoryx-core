@@ -16158,4 +16158,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get messages_pin => 'Anheften';
+
+  @override
+  String get messages_unpin => 'Lösen';
+
+  @override
+  String get messages_pinned => 'Angeheftet';
+
+  @override
+  String get messages_markRead => 'Als gelesen markieren';
+
+  @override
+  String messages_draft(String text) {
+    return 'Entwurf: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'In Nachrichten';
 }

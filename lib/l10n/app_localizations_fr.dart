@@ -16192,4 +16192,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get messages_pin => 'Épingler';
+
+  @override
+  String get messages_unpin => 'Désépingler';
+
+  @override
+  String get messages_pinned => 'Épinglé';
+
+  @override
+  String get messages_markRead => 'Marquer comme lu';
+
+  @override
+  String messages_draft(String text) {
+    return 'Brouillon : $text';
+  }
+
+  @override
+  String get messages_inMessages => 'Dans les messages';
 }

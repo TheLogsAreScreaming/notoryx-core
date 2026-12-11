@@ -154,6 +154,13 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
             searchOnly: true,
           ),
           _ToolAction(
+            icon: Icons.travel_explore,
+            title: l10n.channelDirectory_title,
+            subtitle: l10n.channelDirectory_subtitle,
+            builder: (_) => const ChannelDirectoryScreen(),
+            searchOnly: true,
+          ),
+          _ToolAction(
             icon: Icons.smart_toy_outlined,
             title: l10n.tools_bot,
             subtitle: l10n.tools_botHint,
@@ -258,13 +265,6 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
             advanced: true,
             subtitle: l10n.zones_toolSubtitle,
             builder: (_) => const ZoneAlertsScreen(),
-          ),
-          _ToolAction(
-            icon: Icons.travel_explore,
-            title: l10n.channelDirectory_title,
-            subtitle: l10n.channelDirectory_subtitle,
-            builder: (_) => const ChannelDirectoryScreen(),
-            searchOnly: true,
           ),
           _ToolAction(
             icon: Icons.cell_tower,

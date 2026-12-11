@@ -15140,4 +15140,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get messages_pin => '置顶';
+
+  @override
+  String get messages_unpin => '取消置顶';
+
+  @override
+  String get messages_pinned => '已置顶';
+
+  @override
+  String get messages_markRead => '标为已读';
+
+  @override
+  String messages_draft(String text) {
+    return '草稿：$text';
+  }
+
+  @override
+  String get messages_inMessages => '消息中';
 }

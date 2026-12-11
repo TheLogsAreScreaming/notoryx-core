@@ -5808,5 +5808,11 @@
   "ant_compareClear": "Limpar",
   "ant_best": "Melhor",
   "ant_spotLine": "Local {label}: utilizável em {percent}% da área, até {km} km",
-  "messages_noneUnread": "Está tudo lido."
+  "messages_noneUnread": "Está tudo lido.",
+  "messages_pin": "Fixar",
+  "messages_unpin": "Desafixar",
+  "messages_pinned": "Fixado",
+  "messages_markRead": "Marcar como lido",
+  "messages_draft": "Rascunho: {text}",
+  "messages_inMessages": "Nas mensagens"
 }

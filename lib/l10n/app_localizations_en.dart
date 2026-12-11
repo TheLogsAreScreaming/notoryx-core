@@ -15966,4 +15966,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get messages_pin => 'Pin';
+
+  @override
+  String get messages_unpin => 'Unpin';
+
+  @override
+  String get messages_pinned => 'Pinned';
+
+  @override
+  String get messages_markRead => 'Mark as read';
+
+  @override
+  String messages_draft(String text) {
+    return 'Draft: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'In messages';
 }

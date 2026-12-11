@@ -5846,5 +5846,11 @@
   "ant_compareClear": "Wyczyść",
   "ant_best": "Najlepsze",
   "ant_spotLine": "Miejsce {label}: użyteczne na {percent}% obszaru, do {km} km",
-  "messages_noneUnread": "Wszystko przeczytane."
+  "messages_noneUnread": "Wszystko przeczytane.",
+  "messages_pin": "Przypnij",
+  "messages_unpin": "Odepnij",
+  "messages_pinned": "Przypięte",
+  "messages_markRead": "Oznacz jako przeczytane",
+  "messages_draft": "Szkic: {text}",
+  "messages_inMessages": "W wiadomościach"
 }

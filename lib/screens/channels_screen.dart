@@ -777,11 +777,17 @@ mixin ChannelActionsMixin<T extends StatefulWidget> on State<T> {
   void showAddChannel() => _showAddChannelDialog(context);
 
   /// Opens edit, notifications and delete for [channel].
-  void showChannelOptions(Channel channel) => _showChannelActions(
+  /// [extra] adds rows above the channel's own actions; each closes the
+  /// sheet itself.
+  void showChannelOptions(
+    Channel channel, {
+    List<Widget> Function(BuildContext sheetContext)? extra,
+  }) => _showChannelActions(
     context,
     context.read<MeshCoreConnector>(),
     _channelMessageStore,
     channel,
+    extra: extra,
   );
 
   Future<void> _loadCommunities() async {
@@ -800,8 +806,9 @@ mixin ChannelActionsMixin<T extends StatefulWidget> on State<T> {
     BuildContext context,
     MeshCoreConnector connector,
     ChannelMessageStore channelMessageStore,
-    Channel channel,
-  ) {
+    Channel channel, {
+    List<Widget> Function(BuildContext sheetContext)? extra,
+  }) {
     final parentContext = context;
     final settingsService = context.read<AppSettingsService>();
     final notifyMode = settingsService.channelNotifyMode(channel.name);
@@ -812,6 +819,7 @@ mixin ChannelActionsMixin<T extends StatefulWidget> on State<T> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            ...?extra?.call(sheetContext),
             ListTile(
               leading: const Icon(Icons.edit_outlined),
               title: Text(sheetContext.l10n.channels_editChannel),

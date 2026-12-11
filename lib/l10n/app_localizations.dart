@@ -26648,6 +26648,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to name'**
   String get pathTrace_tapToName;
+
+  /// No description provided for @messages_pin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get messages_pin;
+
+  /// No description provided for @messages_unpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get messages_unpin;
+
+  /// No description provided for @messages_pinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get messages_pinned;
+
+  /// No description provided for @messages_markRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get messages_markRead;
+
+  /// No description provided for @messages_draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft: {text}'**
+  String messages_draft(String text);
+
+  /// No description provided for @messages_inMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'In messages'**
+  String get messages_inMessages;
 }
 
 class _AppLocalizationsDelegate

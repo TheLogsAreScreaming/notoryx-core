@@ -10,6 +10,8 @@ import '../models/channel_message.dart';
 import '../models/contact.dart';
 import '../models/inbox_entry.dart';
 import '../models/message.dart';
+import '../storage/draft_store.dart';
+import '../storage/pinned_chats_store.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/disconnect_navigation_mixin.dart';
 import '../utils/emoji_utils.dart';
@@ -78,6 +80,8 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
   bool _searchOpen = false;
   String _searchText = '';
   InboxFilter _filter = InboxFilter.all;
+  Set<String> _pinned = {};
+  String? _pinnedFor;
 
   @override
   void initState() {
@@ -102,6 +106,11 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
         }
 
         final query = _searchText.trim().toLowerCase();
+        final self = connector.selfPublicKeyHex;
+        if (_pinnedFor != self) {
+          _pinnedFor = self;
+          _pinned = PinnedChatsStore.load(self);
+        }
         final directs = [
           for (final contact in conversationContacts(
             contacts: connector.contacts,
@@ -130,6 +139,7 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
           channels: channels,
           filter: _filter,
         );
+        final hits = _messageHits(connector, query);
 
         final isTab = widget.hideBackButton;
         final l10n = context.l10n;
@@ -193,7 +203,7 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
                     onSelected: (f) => setState(() => _filter = f),
                   ),
                   Expanded(
-                    child: entries.isEmpty
+                    child: entries.isEmpty && hits.isEmpty
                         ? (_searchText.isNotEmpty
                               ? _EmptySearch(message: l10n.messages_noMatches)
                               : _filter == InboxFilter.unread
@@ -204,33 +214,61 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
                                 ))
                         : ListView.builder(
                             padding: const EdgeInsets.only(top: 4, bottom: 88),
-                            itemCount: entries.length,
+                            itemCount:
+                                entries.length +
+                                (hits.isEmpty ? 0 : hits.length + 1),
                             itemBuilder: (context, index) {
+                              if (index == entries.length) {
+                                return _SectionLabel(l10n.messages_inMessages);
+                              }
+                              if (index > entries.length) {
+                                final hit = hits[index - entries.length - 1];
+                                return _HitTile(
+                                  hit: hit,
+                                  title: hit.channel != null
+                                      ? _channelName(context, hit.channel!)
+                                      : hit.contact!.name,
+                                  onTap: () => hit.channel != null
+                                      ? _openChannel(
+                                          context,
+                                          connector,
+                                          hit.channel!,
+                                        )
+                                      : _openChat(
+                                          context,
+                                          connector,
+                                          hit.contact!,
+                                        ),
+                                );
+                              }
                               final entry = entries[index];
-                              return _InboxTile(
-                                key: ValueKey(
-                                  entry.isChannel
-                                      ? 'inbox-channel-${entry.channel!.index}'
-                                      : 'inbox-direct-${entry.contact!.publicKeyHex}',
+                              return _swipeable(
+                                connector,
+                                entry,
+                                _InboxTile(
+                                  key: ValueKey(
+                                    entry.isChannel
+                                        ? 'inbox-channel-${entry.channel!.index}'
+                                        : 'inbox-direct-${entry.contact!.publicKeyHex}',
+                                  ),
+                                  entry: entry,
+                                  title: entry.isChannel
+                                      ? _channelName(context, entry.channel!)
+                                      : entry.contact!.name,
+                                  onLongPress: () =>
+                                      _showRowActions(connector, entry),
+                                  onTap: () => entry.isChannel
+                                      ? _openChannel(
+                                          context,
+                                          connector,
+                                          entry.channel!,
+                                        )
+                                      : _openChat(
+                                          context,
+                                          connector,
+                                          entry.contact!,
+                                        ),
                                 ),
-                                entry: entry,
-                                title: entry.isChannel
-                                    ? _channelName(context, entry.channel!)
-                                    : entry.contact!.name,
-                                onLongPress: entry.isChannel
-                                    ? () => showChannelOptions(entry.channel!)
-                                    : null,
-                                onTap: () => entry.isChannel
-                                    ? _openChannel(
-                                        context,
-                                        connector,
-                                        entry.channel!,
-                                      )
-                                    : _openChat(
-                                        context,
-                                        connector,
-                                        entry.contact!,
-                                      ),
                               );
                             },
                           ),
@@ -250,6 +288,146 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
       ? context.l10n.channels_channelIndex(channel.index)
       : channel.name;
 
+  /// Messages in any conversation whose text holds [query], newest first.
+  List<InboxMessageHit> _messageHits(
+    MeshCoreConnector connector,
+    String query,
+  ) {
+    if (query.length < 2) return const [];
+    final hits = <InboxMessageHit>[];
+    for (final contact in connector.contacts) {
+      for (final m in connector.getMessages(contact)) {
+        if (!m.isCli && m.text.toLowerCase().contains(query)) {
+          hits.add(
+            InboxMessageHit(
+              contact: contact,
+              text: m.text,
+              at: m.timestamp,
+              outgoing: m.isOutgoing,
+            ),
+          );
+        }
+      }
+    }
+    for (final channel in connector.channels) {
+      if (channel.isEmpty) continue;
+      for (final m in connector.getChannelMessages(channel)) {
+        if (m.text.toLowerCase().contains(query)) {
+          hits.add(
+            InboxMessageHit(
+              channel: channel,
+              text: m.text,
+              at: m.timestamp,
+              sender: m.isOutgoing ? null : m.senderName,
+              outgoing: m.isOutgoing,
+            ),
+          );
+        }
+      }
+    }
+    return newestHits(hits);
+  }
+
+  void _togglePin(MeshCoreConnector connector, InboxEntry entry) {
+    setState(() {
+      if (!_pinned.remove(entry.pinId)) _pinned.add(entry.pinId);
+    });
+    PinnedChatsStore.save(connector.selfPublicKeyHex, _pinned);
+  }
+
+  void _markRead(MeshCoreConnector connector, InboxEntry entry) {
+    if (entry.isChannel) {
+      connector.markChannelRead(entry.channel!.index);
+    } else {
+      connector.markContactRead(entry.contact!.publicKeyHex);
+    }
+  }
+
+  /// Swipe toward the end to mark a row read, toward the start to pin it.
+  /// The same two actions are on the long press sheet for anyone who can't
+  /// swipe.
+  Widget _swipeable(
+    MeshCoreConnector connector,
+    InboxEntry entry,
+    Widget child,
+  ) {
+    final l10n = context.l10n;
+    return Dismissible(
+      key: ValueKey('swipe-${entry.pinId}'),
+      direction: entry.unread > 0
+          ? DismissDirection.horizontal
+          : DismissDirection.endToStart,
+      confirmDismiss: (direction) async {
+        if (direction == DismissDirection.startToEnd) {
+          _markRead(connector, entry);
+        } else {
+          _togglePin(connector, entry);
+        }
+        return false;
+      },
+      background: _SwipeHint(
+        icon: Icons.done_all,
+        label: l10n.messages_markRead,
+        atStart: true,
+      ),
+      secondaryBackground: _SwipeHint(
+        icon: entry.pinned ? Icons.push_pin_outlined : Icons.push_pin,
+        label: entry.pinned ? l10n.messages_unpin : l10n.messages_pin,
+        atStart: false,
+      ),
+      child: child,
+    );
+  }
+
+  List<Widget> _rowActions(
+    BuildContext sheetContext,
+    MeshCoreConnector connector,
+    InboxEntry entry,
+  ) => [
+    ListTile(
+      key: const ValueKey('chat-action-pin'),
+      leading: Icon(entry.pinned ? Icons.push_pin_outlined : Icons.push_pin),
+      title: Text(
+        entry.pinned
+            ? sheetContext.l10n.messages_unpin
+            : sheetContext.l10n.messages_pin,
+      ),
+      onTap: () {
+        Navigator.pop(sheetContext);
+        _togglePin(connector, entry);
+      },
+    ),
+    if (entry.unread > 0)
+      ListTile(
+        key: const ValueKey('chat-action-read'),
+        leading: const Icon(Icons.done_all),
+        title: Text(sheetContext.l10n.messages_markRead),
+        onTap: () {
+          Navigator.pop(sheetContext);
+          _markRead(connector, entry);
+        },
+      ),
+  ];
+
+  void _showRowActions(MeshCoreConnector connector, InboxEntry entry) {
+    if (entry.isChannel) {
+      showChannelOptions(
+        entry.channel!,
+        extra: (sheetContext) => _rowActions(sheetContext, connector, entry),
+      );
+      return;
+    }
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: _rowActions(sheetContext, connector, entry),
+        ),
+      ),
+    );
+  }
+
   InboxEntry _directEntry(MeshCoreConnector connector, Contact contact) {
     final last = lastChatMessage(connector.getMessages(contact));
     final unread = connector.getUnreadCountForContact(contact);
@@ -259,6 +437,10 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
       outgoing: last?.isOutgoing ?? false,
       at: last?.timestamp ?? (unread > 0 ? contact.lastMessageAt : null),
       unread: unread,
+      pinned: _pinned.contains(inboxPinId(contact: contact)),
+      draft: DraftStore.load(
+        DraftStore.contactKey(connector.selfPublicKeyHex, contact.publicKeyHex),
+      ),
     );
   }
 
@@ -273,6 +455,10 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
       at: last?.timestamp,
       unread: connector.getUnreadCountForChannel(channel),
       muted: connector.isChannelMuted(channel),
+      pinned: _pinned.contains(inboxPinId(channel: channel)),
+      draft: DraftStore.load(
+        DraftStore.channelKey(connector.selfPublicKeyHex, channel.index),
+      ),
     );
   }
 
@@ -289,7 +475,9 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
         builder: (_) =>
             ChannelChatScreen(channel: channel, initialUnreadCount: unread),
       ),
-    );
+    ).then((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   void _openChat(
@@ -305,7 +493,9 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
         builder: (_) =>
             ChatScreen(contact: contact, initialUnreadCount: unread),
       ),
-    );
+    ).then((_) {
+      if (mounted) setState(() {});
+    });
   }
 }
 
@@ -409,11 +599,14 @@ class _InboxTile extends StatelessWidget {
     final contact = entry.contact;
 
     final timeLabel = entry.at != null && entry.preview.isNotEmpty
-        ? _formatTime(context, entry.at!)
+        ? _inboxTime(context, entry.at!)
         : '';
 
+    final draft = entry.draft;
     final String previewText;
-    if (entry.preview.isEmpty) {
+    if (draft != null) {
+      previewText = l10n.messages_draft(draft);
+    } else if (entry.preview.isEmpty) {
       previewText = '';
     } else if (entry.outgoing) {
       previewText = l10n.messages_you(entry.preview);
@@ -474,17 +667,33 @@ class _InboxTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontWeight: hasUnread
-                              ? FontWeight.w700
-                              : FontWeight.w500,
-                          fontSize: 15,
-                          color: scheme.onSurface,
-                        ),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontWeight: hasUnread
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                fontSize: 15,
+                                color: scheme.onSurface,
+                              ),
+                            ),
+                          ),
+                          if (entry.pinned) ...[
+                            const SizedBox(width: 6),
+                            Icon(
+                              Icons.push_pin,
+                              key: const ValueKey('inbox-pinned'),
+                              size: 14,
+                              color: MeshPalette.ink3,
+                              semanticLabel: l10n.messages_pinned,
+                            ),
+                          ],
+                        ],
                       ),
                       if (previewText.isNotEmpty) ...[
                         const SizedBox(height: 2),
@@ -494,9 +703,12 @@ class _InboxTile extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 13,
-                            color: hasUnread
+                            color: draft != null
+                                ? MeshPalette.warn
+                                : hasUnread
                                 ? scheme.onSurface
                                 : MeshPalette.ink3,
+                            fontStyle: draft != null ? FontStyle.italic : null,
                             fontWeight: hasUnread
                                 ? FontWeight.w500
                                 : FontWeight.normal,
@@ -585,21 +797,154 @@ class _InboxTile extends StatelessWidget {
       ),
     );
   }
+}
 
-  String _formatTime(BuildContext context, DateTime time) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final msgDay = DateTime(time.year, time.month, time.day);
-    final diffDays = today.difference(msgDay).inDays;
-    final locale = Localizations.localeOf(context).toString();
+String _inboxTime(BuildContext context, DateTime time) {
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final msgDay = DateTime(time.year, time.month, time.day);
+  final diffDays = today.difference(msgDay).inDays;
+  final locale = Localizations.localeOf(context).toString();
 
-    if (diffDays == 0) {
-      return DateFormat.Hm(locale).format(time);
+  if (diffDays == 0) {
+    return DateFormat.Hm(locale).format(time);
+  }
+  if (diffDays == 1) {
+    return context.l10n.messages_yesterday;
+  }
+  return DateFormat.Md(locale).format(time);
+}
+
+/// What a swipe will do, shown behind the row as it slides.
+class _SwipeHint extends StatelessWidget {
+  const _SwipeHint({
+    required this.icon,
+    required this.label,
+    required this.atStart,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool atStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = MeshPalette.signal;
+    return Container(
+      alignment: atStart
+          ? AlignmentDirectional.centerStart
+          : AlignmentDirectional.centerEnd,
+      padding: const EdgeInsets.symmetric(horizontal: 28),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 20, color: color),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: TextStyle(color: color, fontWeight: FontWeight.w600),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 20, 4),
+      child: Semantics(
+        header: true,
+        child: Text(
+          text.toUpperCase(),
+          style: TextStyle(
+            fontSize: 11.5,
+            letterSpacing: 1.2,
+            fontWeight: FontWeight.w700,
+            color: MeshPalette.ink3,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A message found by searching, under the conversation it belongs to.
+class _HitTile extends StatelessWidget {
+  const _HitTile({required this.hit, required this.title, required this.onTap});
+
+  final InboxMessageHit hit;
+  final String title;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final String text;
+    if (hit.outgoing) {
+      text = l10n.messages_you(hit.text);
+    } else if (hit.sender case final sender? when sender.isNotEmpty) {
+      text = '$sender: ${hit.text}';
+    } else {
+      text = hit.text;
     }
-    if (diffDays == 1) {
-      return context.l10n.messages_yesterday;
-    }
-    return DateFormat.Md(locale).format(time);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+      child: GlassNodeCard(
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 9, 12, 9),
+            child: Row(
+              children: [
+                Icon(
+                  hit.channel != null
+                      ? Icons.tag
+                      : Icons.person_outline_rounded,
+                  size: 18,
+                  color: MeshPalette.ink3,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 12, color: MeshPalette.ink3),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        text,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 14, color: scheme.onSurface),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  _inboxTime(context, hit.at),
+                  style: TextStyle(fontSize: 12, color: MeshPalette.ink3),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

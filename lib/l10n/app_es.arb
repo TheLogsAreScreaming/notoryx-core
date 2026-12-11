@@ -5942,5 +5942,11 @@
   "ant_compareClear": "Borrar",
   "ant_best": "Mejor",
   "ant_spotLine": "Punto {label}: útil en el {percent}% del área, hasta {km} km",
-  "messages_noneUnread": "Estás al día."
+  "messages_noneUnread": "Estás al día.",
+  "messages_pin": "Fijar",
+  "messages_unpin": "Desfijar",
+  "messages_pinned": "Fijado",
+  "messages_markRead": "Marcar como leído",
+  "messages_draft": "Borrador: {text}",
+  "messages_inMessages": "En mensajes"
 }

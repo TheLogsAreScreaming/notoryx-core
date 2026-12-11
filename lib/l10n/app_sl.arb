@@ -5808,5 +5808,11 @@
   "ant_compareClear": "Počisti",
   "ant_best": "Najboljše",
   "ant_spotLine": "Mesto {label}: uporabno na {percent}% območja, do {km} km",
-  "messages_noneUnread": "Vse je prebrano."
+  "messages_noneUnread": "Vse je prebrano.",
+  "messages_pin": "Pripni",
+  "messages_unpin": "Odpni",
+  "messages_pinned": "Pripeto",
+  "messages_markRead": "Označi kot prebrano",
+  "messages_draft": "Osnutek: {text}",
+  "messages_inMessages": "V sporočilih"
 }

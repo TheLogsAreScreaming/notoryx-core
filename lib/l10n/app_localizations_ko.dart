@@ -15433,4 +15433,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get messages_pin => '고정';
+
+  @override
+  String get messages_unpin => '고정 해제';
+
+  @override
+  String get messages_pinned => '고정됨';
+
+  @override
+  String get messages_markRead => '읽음으로 표시';
+
+  @override
+  String messages_draft(String text) {
+    return '임시 저장: $text';
+  }
+
+  @override
+  String get messages_inMessages => '메시지에서';
 }

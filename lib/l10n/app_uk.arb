@@ -5788,5 +5788,11 @@
   "ant_compareClear": "Очистити",
   "ant_best": "Найкраще",
   "ant_spotLine": "Місце {label}: покриває {percent}% площі, до {km} км",
-  "messages_noneUnread": "Усе прочитано."
+  "messages_noneUnread": "Усе прочитано.",
+  "messages_pin": "Закріпити",
+  "messages_unpin": "Відкріпити",
+  "messages_pinned": "Закріплено",
+  "messages_markRead": "Позначити прочитаним",
+  "messages_draft": "Чернетка: {text}",
+  "messages_inMessages": "У повідомленнях"
 }

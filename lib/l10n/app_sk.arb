@@ -5808,5 +5808,11 @@
   "ant_compareClear": "Vymazať",
   "ant_best": "Najlepšie",
   "ant_spotLine": "Miesto {label}: použiteľné na {percent}% oblasti, do {km} km",
-  "messages_noneUnread": "Všetko je prečítané."
+  "messages_noneUnread": "Všetko je prečítané.",
+  "messages_pin": "Pripnúť",
+  "messages_unpin": "Odopnúť",
+  "messages_pinned": "Pripnuté",
+  "messages_markRead": "Označiť ako prečítané",
+  "messages_draft": "Koncept: {text}",
+  "messages_inMessages": "V správach"
 }

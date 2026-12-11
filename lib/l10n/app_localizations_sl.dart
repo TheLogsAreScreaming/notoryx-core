@@ -16105,4 +16105,24 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get messages_pin => 'Pripni';
+
+  @override
+  String get messages_unpin => 'Odpni';
+
+  @override
+  String get messages_pinned => 'Pripeto';
+
+  @override
+  String get messages_markRead => 'Označi kot prebrano';
+
+  @override
+  String messages_draft(String text) {
+    return 'Osnutek: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'V sporočilih';
 }

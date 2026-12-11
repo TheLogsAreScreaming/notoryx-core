@@ -16112,4 +16112,24 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get messages_pin => 'Fixar';
+
+  @override
+  String get messages_unpin => 'Desafixar';
+
+  @override
+  String get messages_pinned => 'Fixado';
+
+  @override
+  String get messages_markRead => 'Marcar como lido';
+
+  @override
+  String messages_draft(String text) {
+    return 'Rascunho: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'Nas mensagens';
 }

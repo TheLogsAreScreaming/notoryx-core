@@ -5846,5 +5846,11 @@
   "ant_compareClear": "Törlés",
   "ant_best": "Legjobb",
   "ant_spotLine": "{label} hely: a terület {percent}%-án használható, legfeljebb {km} km",
-  "messages_noneUnread": "Mindent elolvastál."
+  "messages_noneUnread": "Mindent elolvastál.",
+  "messages_pin": "Kitűzés",
+  "messages_unpin": "Kitűzés törlése",
+  "messages_pinned": "Kitűzve",
+  "messages_markRead": "Megjelölés olvasottként",
+  "messages_draft": "Piszkozat: {text}",
+  "messages_inMessages": "Üzenetekben"
 }

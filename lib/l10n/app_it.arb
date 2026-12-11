@@ -5942,5 +5942,11 @@
   "ant_compareClear": "Cancella",
   "ant_best": "Migliore",
   "ant_spotLine": "Punto {label}: utilizzabile sul {percent}% dell'area, fino a {km} km",
-  "messages_noneUnread": "Hai letto tutto."
+  "messages_noneUnread": "Hai letto tutto.",
+  "messages_pin": "Fissa",
+  "messages_unpin": "Rimuovi",
+  "messages_pinned": "Fissato",
+  "messages_markRead": "Segna come letto",
+  "messages_draft": "Bozza: {text}",
+  "messages_inMessages": "Nei messaggi"
 }

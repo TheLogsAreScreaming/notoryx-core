@@ -15420,4 +15420,24 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get messages_pin => 'ピン留め';
+
+  @override
+  String get messages_unpin => 'ピン留めを外す';
+
+  @override
+  String get messages_pinned => 'ピン留め済み';
+
+  @override
+  String get messages_markRead => '既読にする';
+
+  @override
+  String messages_draft(String text) {
+    return '下書き: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'メッセージ内';
 }

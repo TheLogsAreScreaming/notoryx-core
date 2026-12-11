@@ -5942,5 +5942,11 @@
   "ant_compareClear": "クリア",
   "ant_best": "最良",
   "ant_spotLine": "地点 {label}：エリアの {percent}% で利用可能、最大 {km} km",
-  "messages_noneUnread": "すべて既読です。"
+  "messages_noneUnread": "すべて既読です。",
+  "messages_pin": "ピン留め",
+  "messages_unpin": "ピン留めを外す",
+  "messages_pinned": "ピン留め済み",
+  "messages_markRead": "既読にする",
+  "messages_draft": "下書き: {text}",
+  "messages_inMessages": "メッセージ内"
 }

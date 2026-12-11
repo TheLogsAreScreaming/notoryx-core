@@ -16076,4 +16076,24 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get messages_pin => 'Pripnúť';
+
+  @override
+  String get messages_unpin => 'Odopnúť';
+
+  @override
+  String get messages_pinned => 'Pripnuté';
+
+  @override
+  String get messages_markRead => 'Označiť ako prečítané';
+
+  @override
+  String messages_draft(String text) {
+    return 'Koncept: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'V správach';
 }
