@@ -1,3 +1,5 @@
+> **Superseded.** The current plan is [`docs/ROADMAP.md`](docs/ROADMAP.md). This file is kept for its module list and integration principles.
+
 # Bastion
 
 Bastion is an independent, all-in-one MeshCore companion client.
