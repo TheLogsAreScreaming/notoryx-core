@@ -25,7 +25,7 @@ as in progress. Everything else is still a proposal.
 | 10 | Power-off and quick radio controls on Home | Proposed |
 
 **Reliability fixes from the same batch (not in the ranking):**
-- Direct messages that arrived before their sender's contact had loaded were dropped for good. Fixed in merge request `fix/dm-dropped-during-contact-load`.
+- Direct messages that arrived before their sender's contact had loaded were dropped for good. Fixed in !22.
 - Seasonal theme settings broke their layout on phones, and two checks failed (formatting, a flaky demo test). Fixed in !21.
 
 ## Release gates
