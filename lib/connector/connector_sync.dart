@@ -68,6 +68,10 @@ extension _ConnectorSync on MeshCoreConnector {
     unawaited(updateKnownDiscovered());
     _notifyFromPart();
     if (!stalled) unawaited(_persistContacts());
+    // Messages whose sender we hadn't loaded can be matched now. After a
+    // stalled sync the sender may still be missing, so they wait for the
+    // next one instead of being dropped.
+    if (!stalled) unawaited(_replayUnresolvedContactMessages());
     if (PlatformInfo.isWeb &&
         _activeTransport == MeshCoreTransportType.bluetooth &&
         _isSyncingChannels &&
