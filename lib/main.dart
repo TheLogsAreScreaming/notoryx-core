@@ -117,6 +117,12 @@ void main() async {
   if (kReleaseMode) {
     debugPrint = (String? message, {int? wrapWidth}) {};
   }
+  runApp(await buildApp());
+}
+
+/// Sets up the app's services and returns its root widget, as a cold start
+/// does. Split from [main] so the whole-app smoke test runs the same wiring.
+Future<Widget> buildApp() async {
   await PrefsManager.initialize();
   await SecurePrefs.initialize();
   // A settings restore the app didn't finish is undone, not left half-way.
@@ -257,35 +263,33 @@ void main() async {
   await connector.loadCachedChannels();
   await connector.loadAllChannelMessages();
   await connector.loadUnreadState();
-  runApp(
-    // The app's services follow the active radio: switching radios rebuilds
-    // them for the new one, while the others stay connected.
-    ListenableBuilder(
-      listenable: radios,
-      builder: (context, _) => MeshCoreApp(
-        key: ValueKey(radios.active.slot),
-        connector: radios.active,
-        radios: radios,
-        appLock: appLock,
-        outbox: outboxFor(radios.active),
-        retryService: radios.active.retryService ?? retryService,
-        pathHistoryService: pathHistoryService,
-        storage: storage,
-        appSettingsService: appSettingsService,
-        bleDebugLogService: bleDebugLogService,
-        appDebugLogService: appDebugLogService,
-        mapTileCacheService: mapTileCacheService,
-        chatTextScaleService: chatTextScaleService,
-        translationService: translationService,
-        uiViewStateService: uiViewStateService,
-        timeoutPredictionService: timeoutPredictionService,
-        imageCodecService: imageCodecService,
-        receivedImageStore: receivedImageStore,
-        imageReassembler: imageReassembler,
-        messageFilterService: messageFilterService,
-        bookmarkService: bookmarkService,
-        takFeed: takFeed,
-      ),
+  // The app's services follow the active radio: switching radios rebuilds
+  // them for the new one, while the others stay connected.
+  return ListenableBuilder(
+    listenable: radios,
+    builder: (context, _) => MeshCoreApp(
+      key: ValueKey(radios.active.slot),
+      connector: radios.active,
+      radios: radios,
+      appLock: appLock,
+      outbox: outboxFor(radios.active),
+      retryService: radios.active.retryService ?? retryService,
+      pathHistoryService: pathHistoryService,
+      storage: storage,
+      appSettingsService: appSettingsService,
+      bleDebugLogService: bleDebugLogService,
+      appDebugLogService: appDebugLogService,
+      mapTileCacheService: mapTileCacheService,
+      chatTextScaleService: chatTextScaleService,
+      translationService: translationService,
+      uiViewStateService: uiViewStateService,
+      timeoutPredictionService: timeoutPredictionService,
+      imageCodecService: imageCodecService,
+      receivedImageStore: receivedImageStore,
+      imageReassembler: imageReassembler,
+      messageFilterService: messageFilterService,
+      bookmarkService: bookmarkService,
+      takFeed: takFeed,
     ),
   );
 }
