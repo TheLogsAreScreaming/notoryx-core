@@ -614,7 +614,11 @@ class _ChannelsScreenState extends State<ChannelsScreen>
                               style: MeshTheme.mono(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
-                                color: MeshPalette.accent,
+                                // Muted: still visible, but doesn't call
+                                // for attention (the icon says why).
+                                color: notifyMode == ChannelNotifyMode.muted
+                                    ? scheme.onSurfaceVariant
+                                    : MeshPalette.accent,
                               ),
                             ),
                         ],

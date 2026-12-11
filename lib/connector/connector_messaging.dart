@@ -563,7 +563,11 @@ extension _ConnectorMessaging on MeshCoreConnector {
     if (channelIndex == null) return;
 
     final label = channelName ?? _channelDisplayName(channelIndex);
-    if (_appSettingsService!.isChannelMuted(label)) return;
+    final channel = _findChannelByIndex(channelIndex);
+    if (_appSettingsService!.isChannelMuted(label) ||
+        (channel != null && isChannelMuted(channel))) {
+      return;
+    }
     if (_isBlockedChannelSender(message)) return;
     if (_isHiddenByFilter(message)) return;
     if (!_receivedChannelMessagesController.isClosed) {

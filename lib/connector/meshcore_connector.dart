@@ -1160,9 +1160,33 @@ class MeshCoreConnector extends ChangeNotifier {
     return _cachedContactsUnreadTotal;
   }
 
+  /// Unread channel messages, not counting channels the user muted: a muted
+  /// channel's row still shows its count, but it doesn't add to the Chats
+  /// total, the home badge or the app icon badge.
   int getTotalChannelsUnreadCount() {
     if (!_unreadStateLoaded) return 0;
-    return _cachedChannelsUnreadTotal;
+    final settings = _appSettingsService;
+    if (settings == null || settings.settings.mutedChannels.isEmpty) {
+      return _cachedChannelsUnreadTotal;
+    }
+    var total = 0;
+    for (final channel in _channels.isNotEmpty ? _channels : _cachedChannels) {
+      if (channel.unreadCount > 0 && !isChannelMuted(channel)) {
+        total += channel.unreadCount;
+      }
+    }
+    return total;
+  }
+
+  /// Whether the user muted [channel]. Settings store the name the channel
+  /// list shows, and an unnamed channel is shown as "Channel N", so both are
+  /// checked.
+  bool isChannelMuted(Channel channel) {
+    final settings = _appSettingsService;
+    if (settings == null) return false;
+    return settings.isChannelMuted(channel.name) ||
+        (channel.name.isEmpty &&
+            settings.isChannelMuted('Channel ${channel.index}'));
   }
 
   bool isChannelSmazEnabled(int channelIndex) {
@@ -1427,7 +1451,26 @@ class MeshCoreConnector extends ChangeNotifier {
   @visibleForTesting
   void debugUseChannelStore(String selfKeyHex, AppSettingsService settings) {
     _channelMessageStore.setPublicKeyHex = selfKeyHex;
+    _useAppSettings(settings);
+  }
+
+  /// Muted channels as of the last settings change, to tell when they move.
+  Set<String> _lastMutedChannels = const {};
+
+  void _useAppSettings(AppSettingsService? settings) {
+    _appSettingsService?.removeListener(_onAppSettingsChanged);
     _appSettingsService = settings;
+    _lastMutedChannels = {...?settings?.settings.mutedChannels};
+    settings?.addListener(_onAppSettingsChanged);
+  }
+
+  /// Muting or unmuting a channel changes the unread totals, so screens
+  /// that show them (which listen to the connector) must rebuild.
+  void _onAppSettingsChanged() {
+    final muted = _appSettingsService?.settings.mutedChannels ?? const {};
+    if (setEquals(muted, _lastMutedChannels)) return;
+    _lastMutedChannels = {...muted};
+    notifyListeners();
   }
 
   /// The auto-delete cutoff from settings, or null to keep everything.
@@ -1515,7 +1558,7 @@ class MeshCoreConnector extends ChangeNotifier {
   }) {
     _retryService = retryService;
     _pathHistoryService = pathHistoryService;
-    _appSettingsService = appSettingsService;
+    _useAppSettings(appSettingsService);
     _translationService = translationService;
     _messageFilterService?.removeListener(_onMessageFilterChanged);
     _messageFilterService = messageFilterService;
@@ -5160,6 +5203,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
   @override
   void dispose() {
+    _appSettingsService?.removeListener(_onAppSettingsChanged);
     _channelDigestTimer?.cancel();
     unawaited(_sendOutcomes.close());
     _adapterStateSubscription?.cancel();
