@@ -62,4 +62,28 @@ void main() {
     expect(names(InboxFilter.direct), ['Alex', 'Sam', 'Found']);
     expect(names(InboxFilter.channels), ['#local', '#alpha', '#beta']);
   });
+
+  test('a muted channel keeps its count but is not unread', () {
+    final muted = InboxEntry.channel(
+      _channel(4, 'noisy'),
+      preview: 'spam',
+      at: _at(50),
+      unread: 9,
+      muted: true,
+    );
+    expect(muted.unread, 9);
+    expect(muted.countsAsUnread, isFalse);
+    expect(local.countsAsUnread, isTrue);
+    final unread = sortInbox(
+      directs: [sam, alex],
+      channels: [local, muted],
+      filter: InboxFilter.unread,
+    ).map(_name);
+    expect(unread, ['Alex', '#local']);
+    // It still shows in the full list, in its place by time.
+    expect(sortInbox(directs: [alex], channels: [muted]).map(_name), [
+      '#noisy',
+      'Alex',
+    ]);
+  });
 }

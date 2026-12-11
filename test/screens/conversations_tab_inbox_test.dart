@@ -11,7 +11,8 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Radio extends MeshCoreConnector {
-  _Radio(this.joined);
+  _Radio(this.joined, {this.mutedIndex});
+  final int? mutedIndex;
   final List<Channel> joined;
   @override
   bool get isConnected => true;
@@ -23,6 +24,8 @@ class _Radio extends MeshCoreConnector {
       : const [];
   @override
   int getUnreadCountForChannel(Channel channel) => channel.index == 2 ? 3 : 0;
+  @override
+  bool isChannelMuted(Channel channel) => channel.index == mutedIndex;
 }
 
 Channel _channel(int i, String tag) =>
@@ -77,6 +80,46 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Add Channel'), findsOneWidget);
     expect(find.byType(FloatingActionButton), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a muted channel shows a dimmed count and is not unread', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    PrefsManager.reset();
+    await PrefsManager.initialize();
+    final radio = _Radio([
+      _channel(1, 'local'),
+      _channel(2, 'weather'),
+    ], mutedIndex: 2);
+    addTearDown(radio.dispose);
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<MeshCoreConnector>.value(value: radio),
+          ChangeNotifierProvider<AppSettingsService>(
+            create: (_) => AppSettingsService(),
+          ),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ConversationsTabScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    // Its count stays on the row, marked muted, but nothing is unread.
+    expect(find.text('#weather'), findsOneWidget);
+    expect(find.byKey(const ValueKey('inbox-muted-count')), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
+    expect(find.text('Unread · 1'), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('chats-filter-unread')));
+    await tester.pump();
+    expect(find.text('#weather'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

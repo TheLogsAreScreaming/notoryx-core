@@ -124,7 +124,7 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
         final unreadTotal = [
           ...directs,
           ...channels,
-        ].where((e) => e.unread > 0).length;
+        ].where((e) => e.countsAsUnread).length;
         final entries = sortInbox(
           directs: directs,
           channels: channels,
@@ -272,6 +272,7 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
       outgoing: last?.isOutgoing ?? false,
       at: last?.timestamp,
       unread: connector.getUnreadCountForChannel(channel),
+      muted: connector.isChannelMuted(channel),
     );
   }
 
@@ -402,7 +403,9 @@ class _InboxTile extends StatelessWidget {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final unreadCount = entry.unread;
-    final hasUnread = unreadCount > 0;
+    // A muted channel keeps a dimmed count but none of the unread emphasis.
+    final hasUnread = entry.countsAsUnread;
+    final showCount = unreadCount > 0;
     final contact = entry.contact;
 
     final timeLabel = entry.at != null && entry.preview.isNotEmpty
@@ -521,27 +524,53 @@ class _InboxTile extends StatelessWidget {
                               : FontWeight.normal,
                         ),
                       ),
-                    if (hasUnread) ...[
+                    if (showCount) ...[
                       const SizedBox(height: 4),
                       Semantics(
-                        label: l10n.messages_unreadCount(unreadCount),
+                        key: entry.muted
+                            ? const ValueKey('inbox-muted-count')
+                            : null,
+                        label: entry.muted
+                            ? '${l10n.messages_unreadCount(unreadCount)}, '
+                                  '${l10n.channels_notifyMuted}'
+                            : l10n.messages_unreadCount(unreadCount),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 7,
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: MeshPalette.signal,
+                            color: hasUnread ? MeshPalette.signal : null,
+                            border: hasUnread
+                                ? null
+                                : Border.all(color: scheme.outlineVariant),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: ExcludeSemantics(
-                            child: Text(
-                              unreadCount > 999 ? '999+' : '$unreadCount',
-                              style: const TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.black,
-                              ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // Not colour alone: a muted count also
+                                // carries the muted icon.
+                                if (!hasUnread) ...[
+                                  Icon(
+                                    Icons.notifications_off,
+                                    size: 11,
+                                    color: scheme.onSurfaceVariant,
+                                  ),
+                                  const SizedBox(width: 3),
+                                ],
+                                Text(
+                                  unreadCount > 999 ? '999+' : '$unreadCount',
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w800,
+                                    color: hasUnread
+                                        ? Colors.black
+                                        : scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),

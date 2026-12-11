@@ -13,7 +13,8 @@ class InboxEntry {
     this.at,
     this.unread = 0,
   }) : channel = null,
-       sender = null;
+       sender = null,
+       muted = false;
 
   const InboxEntry.channel(
     Channel this.channel, {
@@ -22,6 +23,7 @@ class InboxEntry {
     this.outgoing = false,
     this.at,
     this.unread = 0,
+    this.muted = false,
   }) : contact = null;
 
   final Contact? contact;
@@ -38,6 +40,13 @@ class InboxEntry {
   final DateTime? at;
   final int unread;
 
+  /// Whether this is a channel the user muted. Its new messages still show
+  /// as a dimmed count on its row, but don't count as unread anywhere else.
+  final bool muted;
+
+  /// Whether the row counts toward unread totals and the Unread filter.
+  bool get countsAsUnread => unread > 0 && !muted;
+
   bool get isChannel => channel != null;
 }
 
@@ -51,7 +60,7 @@ List<InboxEntry> sortInbox({
 }) {
   bool keep(InboxEntry e) => switch (filter) {
     InboxFilter.all => true,
-    InboxFilter.unread => e.unread > 0,
+    InboxFilter.unread => e.countsAsUnread,
     InboxFilter.direct => !e.isChannel,
     InboxFilter.channels => e.isChannel,
   };
