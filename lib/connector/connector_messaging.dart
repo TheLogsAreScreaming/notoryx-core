@@ -545,6 +545,45 @@ extension _ConnectorMessaging on MeshCoreConnector {
     return frame.sublist(prefixOffset, prefixOffset + prefixLen);
   }
 
+  /// Keeps a contact message whose sender isn't loaded yet, to be replayed
+  /// by [_replayUnresolvedContactMessages] after the next contact sync.
+  /// Refused remote commands are not kept: the parser already recorded them,
+  /// and a replay would record them twice.
+  void _holdUnresolvedContactMessage(Uint8List frame) {
+    final code = frame[0];
+    final txtTypeOffset = (code == respCodeContactMsgRecvV3 ? 4 : 1) + 6 + 1;
+    if (frame.length > txtTypeOffset) {
+      final txtType = frame[txtTypeOffset];
+      if (txtType == txtTypeCliCommand || txtType >> 2 == txtTypeCliCommand) {
+        return;
+      }
+    }
+    if (_unresolvedContactMessageFrames.length >=
+        MeshCoreConnector.maxUnresolvedContactMessages) {
+      _unresolvedContactMessageFrames.removeAt(0);
+      appLogger.warn(
+        'Too many messages from unknown senders held; dropped the oldest',
+        tag: 'Connector',
+      );
+    }
+    _unresolvedContactMessageFrames.add(Uint8List.fromList(frame));
+    appLogger.info(
+      'Holding a message from a sender not loaded yet '
+      '(${_unresolvedContactMessageFrames.length} held)',
+      tag: 'Connector',
+    );
+  }
+
+  /// Replays held messages, in arrival order, now that contacts have synced.
+  Future<void> _replayUnresolvedContactMessages() async {
+    if (_unresolvedContactMessageFrames.isEmpty) return;
+    final frames = List<Uint8List>.of(_unresolvedContactMessageFrames);
+    _unresolvedContactMessageFrames.clear();
+    for (final frame in frames) {
+      await _handleIncomingMessage(frame, isReplay: true);
+    }
+  }
+
   String _channelDisplayName(int channelIndex) {
     for (final channel in _channels) {
       if (channel.index != channelIndex) continue;

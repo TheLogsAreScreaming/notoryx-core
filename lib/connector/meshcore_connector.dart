@@ -360,6 +360,19 @@ class MeshCoreConnector extends ChangeNotifier {
   bool _isProcessingDeferredQueuedContactMessages = false;
   bool _queuedMessageSyncInFlight = false;
   final List<Uint8List> _deferredQueuedContactMessageFrames = [];
+
+  /// Contact messages whose sender wasn't in our list yet. The radio has
+  /// already handed them over, so they are held and replayed after the next
+  /// contact sync instead of being dropped.
+  final List<Uint8List> _unresolvedContactMessageFrames = [];
+
+  /// The most messages from not-yet-loaded senders kept at once.
+  static const int maxUnresolvedContactMessages = 200;
+
+  /// How many messages are waiting for their sender to load.
+  @visibleForTesting
+  int get heldUnresolvedContactMessageCount =>
+      _unresolvedContactMessageFrames.length;
   bool _pendingQueueSync = false;
   Timer? _queueSyncTimeout;
   int _queueSyncRetries = 0;

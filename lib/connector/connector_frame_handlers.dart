@@ -716,7 +716,14 @@ extension _ConnectorFrameHandlers on MeshCoreConnector {
     }
   }
 
-  Future<void> _handleIncomingMessage(Uint8List frame) async {
+  /// Handles a contact message frame. [isReplay] is true when the frame was
+  /// held back because its sender wasn't loaded yet and is now being tried
+  /// again after a contact sync; such a frame doesn't advance the radio's
+  /// message queue and isn't held back a second time.
+  Future<void> _handleIncomingMessage(
+    Uint8List frame, {
+    bool isReplay = false,
+  }) async {
     if (_selfPublicKey == null) return;
     final fromBacklog =
         _pendingInitialQueuedMessageSync ||
@@ -726,20 +733,32 @@ extension _ConnectorFrameHandlers on MeshCoreConnector {
 
     // If we're syncing the queued messages, advance the queue immediately
     // before any potentially long async work (like translation/notifications).
-    if (_isSyncingQueuedMessages) {
+    if (_isSyncingQueuedMessages && !isReplay) {
       _handleQueuedMessageReceived();
     }
 
     var message = _parseContactMessage(frame);
 
-    // If message parsing failed due to unknown contact, refresh contacts and retry
-    if (message == null && !_isLoadingContacts) {
+    // The radio only passes on messages from contacts it knows, so a sender
+    // we can't match is one our list hasn't caught up with yet (a new
+    // contact, or a sync still running). The radio has already handed the
+    // message over, so it must not be dropped: refresh contacts, and if the
+    // sender still isn't known, hold the frame until the sync finishes.
+    if (message == null) {
       final senderPrefix = _extractSenderPrefix(frame);
-      if (senderPrefix != null) {
-        final hasContact = _contacts.any(
-          (c) => _matchesPrefix(c.publicKey, senderPrefix),
-        );
-        if (!hasContact) {
+      final unknownSender =
+          senderPrefix != null &&
+          !_contacts.any((c) => _matchesPrefix(c.publicKey, senderPrefix));
+      if (unknownSender) {
+        if (isReplay) {
+          appLogger.warn(
+            'Dropping a held message: its sender is still unknown after a '
+            'contact sync',
+            tag: 'Connector',
+          );
+          return;
+        }
+        if (!_isLoadingContacts) {
           debugPrint(
             'Received message from unknown contact, refreshing contacts...',
           );
@@ -749,6 +768,10 @@ extension _ConnectorFrameHandlers on MeshCoreConnector {
           if (message != null) {
             debugPrint('Successfully parsed message after contact refresh');
           }
+        }
+        if (message == null) {
+          _holdUnresolvedContactMessage(frame);
+          return;
         }
       }
     }
