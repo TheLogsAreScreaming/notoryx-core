@@ -26648,6 +26648,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to name'**
   String get pathTrace_tapToName;
+
+  /// No description provided for @gdfu_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio firmware update'**
+  String get gdfu_title;
+
+  /// No description provided for @gdfu_toolSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update a repeater over LoRa through a GDFU proxy'**
+  String get gdfu_toolSubtitle;
+
+  /// No description provided for @gdfu_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends new firmware to an nRF52840 repeater over the air. You need a GDFU proxy (a Heltec V3 running GDFU proxy firmware) near the repeater, and the repeater needs the GDFU bootloader for the same band.'**
+  String get gdfu_intro;
+
+  /// No description provided for @gdfu_proxyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy'**
+  String get gdfu_proxyTitle;
+
+  /// No description provided for @gdfu_findProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Find proxy'**
+  String get gdfu_findProxy;
+
+  /// No description provided for @gdfu_searching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching…'**
+  String get gdfu_searching;
+
+  /// No description provided for @gdfu_proxyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the proxy on and keep it within Bluetooth range of this phone.'**
+  String get gdfu_proxyHint;
+
+  /// No description provided for @gdfu_proxyFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy firmware {version}'**
+  String gdfu_proxyFirmware(String version);
+
+  /// No description provided for @gdfu_band.
+  ///
+  /// In en, this message translates to:
+  /// **'Band'**
+  String get gdfu_band;
+
+  /// No description provided for @gdfu_txPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Transmit power: {dbm} dBm'**
+  String gdfu_txPower(int dbm);
+
+  /// No description provided for @gdfu_txPowerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeater uses the same power during the update. Stay within the limits for your band and licence.'**
+  String get gdfu_txPowerHint;
+
+  /// No description provided for @gdfu_settingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The proxy didn\'t accept the change: {reason}'**
+  String gdfu_settingFailed(String reason);
+
+  /// No description provided for @gdfu_firmwareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware'**
+  String get gdfu_firmwareTitle;
+
+  /// No description provided for @gdfu_chooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a firmware file (.zip)'**
+  String get gdfu_chooseFile;
+
+  /// No description provided for @gdfu_packageApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Application, {size} KB'**
+  String gdfu_packageApp(String size);
+
+  /// No description provided for @gdfu_packageBootloader.
+  ///
+  /// In en, this message translates to:
+  /// **'Bootloader, {size} KB'**
+  String gdfu_packageBootloader(String size);
+
+  /// No description provided for @gdfu_badFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file can\'t be sent: {reason}'**
+  String gdfu_badFile(String reason);
+
+  /// No description provided for @gdfu_removesRadioDfu.
+  ///
+  /// In en, this message translates to:
+  /// **'This bootloader would remove over-the-air updates from the repeater, so the app won\'t send it.'**
+  String get gdfu_removesRadioDfu;
+
+  /// No description provided for @gdfu_repeatersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters ready for an update'**
+  String get gdfu_repeatersTitle;
+
+  /// No description provided for @gdfu_bootloaderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the repeater in update mode: log in to it and send start ota from its command line. It shows up here within about 10 seconds.'**
+  String get gdfu_bootloaderHint;
+
+  /// No description provided for @gdfu_noRepeaters.
+  ///
+  /// In en, this message translates to:
+  /// **'No repeater in update mode yet.'**
+  String get gdfu_noRepeaters;
+
+  /// No description provided for @gdfu_unknownBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown board'**
+  String get gdfu_unknownBoard;
+
+  /// No description provided for @gdfu_otherBand.
+  ///
+  /// In en, this message translates to:
+  /// **'on another band'**
+  String get gdfu_otherBand;
+
+  /// No description provided for @gdfu_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start update'**
+  String get gdfu_start;
+
+  /// No description provided for @gdfu_confirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update this repeater?'**
+  String get gdfu_confirmTitle;
+
+  /// No description provided for @gdfu_confirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this screen open and the phone near the proxy until it finishes. It can take several minutes.'**
+  String get gdfu_confirmBody;
+
+  /// No description provided for @gdfu_phaseChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the proxy'**
+  String get gdfu_phaseChecking;
+
+  /// No description provided for @gdfu_phaseSelecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacting the repeater'**
+  String get gdfu_phaseSelecting;
+
+  /// No description provided for @gdfu_phaseStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the repeater to erase its old firmware'**
+  String get gdfu_phaseStarting;
+
+  /// No description provided for @gdfu_phaseSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending firmware'**
+  String get gdfu_phaseSending;
+
+  /// No description provided for @gdfu_phaseFinishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing'**
+  String get gdfu_phaseFinishing;
+
+  /// No description provided for @gdfu_phaseVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking that the repeater restarted'**
+  String get gdfu_phaseVerifying;
+
+  /// No description provided for @gdfu_progressBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} KB'**
+  String gdfu_progressBytes(String done, String total);
+
+  /// No description provided for @gdfu_keepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this screen open until the update finishes.'**
+  String get gdfu_keepOpen;
+
+  /// No description provided for @gdfu_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Update complete. The repeater restarted with the new firmware.'**
+  String get gdfu_success;
+
+  /// No description provided for @gdfu_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Update failed: {reason}'**
+  String gdfu_failed(String reason);
+
+  /// No description provided for @gdfu_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Update cancelled.'**
+  String get gdfu_cancelled;
 }
 
 class _AppLocalizationsDelegate

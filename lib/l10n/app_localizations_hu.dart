@@ -16098,4 +16098,141 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get gdfu_title => 'Rádiós firmware-frissítés';
+
+  @override
+  String get gdfu_toolSubtitle =>
+      'Átjátszó frissítése LoRa-n keresztül GDFU proxyval';
+
+  @override
+  String get gdfu_intro =>
+      'Új firmware-t küld egy nRF52840 átjátszóra rádión keresztül. Szükséged van egy GDFU proxyra (egy GDFU proxy firmware-t futtató Heltec V3-ra) az átjátszó közelében, az átjátszón pedig ugyanarra a sávra szóló GDFU bootloadernek kell lennie.';
+
+  @override
+  String get gdfu_proxyTitle => 'Proxy';
+
+  @override
+  String get gdfu_findProxy => 'Proxy keresése';
+
+  @override
+  String get gdfu_searching => 'Keresés…';
+
+  @override
+  String get gdfu_proxyHint =>
+      'Kapcsold be a proxyt, és tartsd a telefon Bluetooth-hatótávolságán belül.';
+
+  @override
+  String gdfu_proxyFirmware(String version) {
+    return 'Proxy firmware $version';
+  }
+
+  @override
+  String get gdfu_band => 'Sáv';
+
+  @override
+  String gdfu_txPower(int dbm) {
+    return 'Adóteljesítmény: $dbm dBm';
+  }
+
+  @override
+  String get gdfu_txPowerHint =>
+      'Az átjátszó a frissítés alatt ugyanezt a teljesítményt használja. Tartsd be a sávodra és engedélyedre vonatkozó korlátokat.';
+
+  @override
+  String gdfu_settingFailed(String reason) {
+    return 'A proxy nem fogadta el a módosítást: $reason';
+  }
+
+  @override
+  String get gdfu_firmwareTitle => 'Firmware';
+
+  @override
+  String get gdfu_chooseFile => 'Firmware-fájl kiválasztása (.zip)';
+
+  @override
+  String gdfu_packageApp(String size) {
+    return 'Alkalmazás, $size KB';
+  }
+
+  @override
+  String gdfu_packageBootloader(String size) {
+    return 'Bootloader, $size KB';
+  }
+
+  @override
+  String gdfu_badFile(String reason) {
+    return 'Ez a fájl nem küldhető el: $reason';
+  }
+
+  @override
+  String get gdfu_removesRadioDfu =>
+      'Ez a bootloader eltávolítaná a rádiós frissítést az átjátszóról, ezért az alkalmazás nem küldi el.';
+
+  @override
+  String get gdfu_repeatersTitle => 'Frissítésre kész átjátszók';
+
+  @override
+  String get gdfu_bootloaderHint =>
+      'Állítsd az átjátszót frissítési módba: jelentkezz be rá, és küldd el a start ota parancsot a parancssorából. Körülbelül 10 másodpercen belül megjelenik itt.';
+
+  @override
+  String get gdfu_noRepeaters => 'Még nincs frissítési módban lévő átjátszó.';
+
+  @override
+  String get gdfu_unknownBoard => 'Ismeretlen panel';
+
+  @override
+  String get gdfu_otherBand => 'másik sávon';
+
+  @override
+  String get gdfu_start => 'Frissítés indítása';
+
+  @override
+  String get gdfu_confirmTitle => 'Frissíted ezt az átjátszót?';
+
+  @override
+  String get gdfu_confirmBody =>
+      'Tartsd nyitva ezt a képernyőt, és a telefont a proxy közelében, amíg be nem fejeződik. Több percig is tarthat.';
+
+  @override
+  String get gdfu_phaseChecking => 'Proxy ellenőrzése';
+
+  @override
+  String get gdfu_phaseSelecting => 'Kapcsolódás az átjátszóhoz';
+
+  @override
+  String get gdfu_phaseStarting =>
+      'Várakozás, amíg az átjátszó törli a régi firmware-t';
+
+  @override
+  String get gdfu_phaseSending => 'Firmware küldése';
+
+  @override
+  String get gdfu_phaseFinishing => 'Befejezés';
+
+  @override
+  String get gdfu_phaseVerifying => 'Az átjátszó újraindulásának ellenőrzése';
+
+  @override
+  String gdfu_progressBytes(String done, String total) {
+    return '$done / $total KB';
+  }
+
+  @override
+  String get gdfu_keepOpen =>
+      'Tartsd nyitva ezt a képernyőt, amíg a frissítés be nem fejeződik.';
+
+  @override
+  String get gdfu_success =>
+      'A frissítés kész. Az átjátszó újraindult az új firmware-rel.';
+
+  @override
+  String gdfu_failed(String reason) {
+    return 'A frissítés sikertelen: $reason';
+  }
+
+  @override
+  String get gdfu_cancelled => 'Frissítés megszakítva.';
 }

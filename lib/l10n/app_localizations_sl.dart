@@ -16105,4 +16105,144 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get gdfu_title => 'Posodobitev strojne programske opreme po radiu';
+
+  @override
+  String get gdfu_toolSubtitle =>
+      'Posodobite repetitor prek LoRa z GDFU proxyjem';
+
+  @override
+  String get gdfu_intro =>
+      'Pošlje novo strojno programsko opremo na repetitor nRF52840 brezžično. Potrebujete GDFU proxy (Heltec V3 s strojno programsko opremo GDFU proxy) v bližini repetitorja, repetitor pa mora imeti GDFU zagonski nalagalnik za isti pas.';
+
+  @override
+  String get gdfu_proxyTitle => 'Proxy';
+
+  @override
+  String get gdfu_findProxy => 'Poišči proxy';
+
+  @override
+  String get gdfu_searching => 'Iskanje…';
+
+  @override
+  String get gdfu_proxyHint =>
+      'Vklopite proxy in ga imejte v dosegu Bluetooth tega telefona.';
+
+  @override
+  String gdfu_proxyFirmware(String version) {
+    return 'Strojna programska oprema proxyja $version';
+  }
+
+  @override
+  String get gdfu_band => 'Pas';
+
+  @override
+  String gdfu_txPower(int dbm) {
+    return 'Oddajna moč: $dbm dBm';
+  }
+
+  @override
+  String get gdfu_txPowerHint =>
+      'Repetitor med posodobitvijo uporablja enako moč. Upoštevajte omejitve za svoj pas in licenco.';
+
+  @override
+  String gdfu_settingFailed(String reason) {
+    return 'Proxy ni sprejel spremembe: $reason';
+  }
+
+  @override
+  String get gdfu_firmwareTitle => 'Strojna programska oprema';
+
+  @override
+  String get gdfu_chooseFile =>
+      'Izberite datoteko s strojno programsko opremo (.zip)';
+
+  @override
+  String gdfu_packageApp(String size) {
+    return 'Aplikacija, $size KB';
+  }
+
+  @override
+  String gdfu_packageBootloader(String size) {
+    return 'Zagonski nalagalnik, $size KB';
+  }
+
+  @override
+  String gdfu_badFile(String reason) {
+    return 'Te datoteke ni mogoče poslati: $reason';
+  }
+
+  @override
+  String get gdfu_removesRadioDfu =>
+      'Ta zagonski nalagalnik bi z repetitorja odstranil brezžične posodobitve, zato ga aplikacija ne bo poslala.';
+
+  @override
+  String get gdfu_repeatersTitle => 'Repetitorji, pripravljeni na posodobitev';
+
+  @override
+  String get gdfu_bootloaderHint =>
+      'Preklopite repetitor v način posodabljanja: prijavite se vanj in v njegovi ukazni vrstici pošljite start ota. Tukaj se prikaže v približno 10 sekundah.';
+
+  @override
+  String get gdfu_noRepeaters =>
+      'Še noben repetitor ni v načinu posodabljanja.';
+
+  @override
+  String get gdfu_unknownBoard => 'Neznana plošča';
+
+  @override
+  String get gdfu_otherBand => 'na drugem pasu';
+
+  @override
+  String get gdfu_start => 'Začni posodobitev';
+
+  @override
+  String get gdfu_confirmTitle => 'Želite posodobiti ta repetitor?';
+
+  @override
+  String get gdfu_confirmBody =>
+      'Ta zaslon pustite odprt in telefon blizu proxyja, dokler se ne konča. To lahko traja nekaj minut.';
+
+  @override
+  String get gdfu_phaseChecking => 'Preverjanje proxyja';
+
+  @override
+  String get gdfu_phaseSelecting => 'Vzpostavljanje stika z repetitorjem';
+
+  @override
+  String get gdfu_phaseStarting =>
+      'Čakanje, da repetitor izbriše staro strojno programsko opremo';
+
+  @override
+  String get gdfu_phaseSending => 'Pošiljanje strojne programske opreme';
+
+  @override
+  String get gdfu_phaseFinishing => 'Zaključevanje';
+
+  @override
+  String get gdfu_phaseVerifying =>
+      'Preverjanje, ali se je repetitor znova zagnal';
+
+  @override
+  String gdfu_progressBytes(String done, String total) {
+    return '$done od $total KB';
+  }
+
+  @override
+  String get gdfu_keepOpen =>
+      'Ta zaslon pustite odprt, dokler se posodobitev ne konča.';
+
+  @override
+  String get gdfu_success =>
+      'Posodobitev je končana. Repetitor se je znova zagnal z novo strojno programsko opremo.';
+
+  @override
+  String gdfu_failed(String reason) {
+    return 'Posodobitev ni uspela: $reason';
+  }
+
+  @override
+  String get gdfu_cancelled => 'Posodobitev je preklicana.';
 }

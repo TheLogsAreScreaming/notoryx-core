@@ -43,6 +43,7 @@ const _bastionPrefixes = [
   'traceCard_',
   'zones_',
   'fleet_',
+  'gdfu_',
 ];
 
 Map<String, dynamic> _arb(String locale) =>

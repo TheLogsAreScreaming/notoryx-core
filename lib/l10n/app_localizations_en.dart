@@ -15966,4 +15966,141 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get gdfu_title => 'Radio firmware update';
+
+  @override
+  String get gdfu_toolSubtitle =>
+      'Update a repeater over LoRa through a GDFU proxy';
+
+  @override
+  String get gdfu_intro =>
+      'Sends new firmware to an nRF52840 repeater over the air. You need a GDFU proxy (a Heltec V3 running GDFU proxy firmware) near the repeater, and the repeater needs the GDFU bootloader for the same band.';
+
+  @override
+  String get gdfu_proxyTitle => 'Proxy';
+
+  @override
+  String get gdfu_findProxy => 'Find proxy';
+
+  @override
+  String get gdfu_searching => 'Searching…';
+
+  @override
+  String get gdfu_proxyHint =>
+      'Turn the proxy on and keep it within Bluetooth range of this phone.';
+
+  @override
+  String gdfu_proxyFirmware(String version) {
+    return 'Proxy firmware $version';
+  }
+
+  @override
+  String get gdfu_band => 'Band';
+
+  @override
+  String gdfu_txPower(int dbm) {
+    return 'Transmit power: $dbm dBm';
+  }
+
+  @override
+  String get gdfu_txPowerHint =>
+      'The repeater uses the same power during the update. Stay within the limits for your band and licence.';
+
+  @override
+  String gdfu_settingFailed(String reason) {
+    return 'The proxy didn\'t accept the change: $reason';
+  }
+
+  @override
+  String get gdfu_firmwareTitle => 'Firmware';
+
+  @override
+  String get gdfu_chooseFile => 'Choose a firmware file (.zip)';
+
+  @override
+  String gdfu_packageApp(String size) {
+    return 'Application, $size KB';
+  }
+
+  @override
+  String gdfu_packageBootloader(String size) {
+    return 'Bootloader, $size KB';
+  }
+
+  @override
+  String gdfu_badFile(String reason) {
+    return 'This file can\'t be sent: $reason';
+  }
+
+  @override
+  String get gdfu_removesRadioDfu =>
+      'This bootloader would remove over-the-air updates from the repeater, so the app won\'t send it.';
+
+  @override
+  String get gdfu_repeatersTitle => 'Repeaters ready for an update';
+
+  @override
+  String get gdfu_bootloaderHint =>
+      'Put the repeater in update mode: log in to it and send start ota from its command line. It shows up here within about 10 seconds.';
+
+  @override
+  String get gdfu_noRepeaters => 'No repeater in update mode yet.';
+
+  @override
+  String get gdfu_unknownBoard => 'Unknown board';
+
+  @override
+  String get gdfu_otherBand => 'on another band';
+
+  @override
+  String get gdfu_start => 'Start update';
+
+  @override
+  String get gdfu_confirmTitle => 'Update this repeater?';
+
+  @override
+  String get gdfu_confirmBody =>
+      'Keep this screen open and the phone near the proxy until it finishes. It can take several minutes.';
+
+  @override
+  String get gdfu_phaseChecking => 'Checking the proxy';
+
+  @override
+  String get gdfu_phaseSelecting => 'Contacting the repeater';
+
+  @override
+  String get gdfu_phaseStarting =>
+      'Waiting for the repeater to erase its old firmware';
+
+  @override
+  String get gdfu_phaseSending => 'Sending firmware';
+
+  @override
+  String get gdfu_phaseFinishing => 'Finishing';
+
+  @override
+  String get gdfu_phaseVerifying => 'Checking that the repeater restarted';
+
+  @override
+  String gdfu_progressBytes(String done, String total) {
+    return '$done of $total KB';
+  }
+
+  @override
+  String get gdfu_keepOpen =>
+      'Keep this screen open until the update finishes.';
+
+  @override
+  String get gdfu_success =>
+      'Update complete. The repeater restarted with the new firmware.';
+
+  @override
+  String gdfu_failed(String reason) {
+    return 'Update failed: $reason';
+  }
+
+  @override
+  String get gdfu_cancelled => 'Update cancelled.';
 }
