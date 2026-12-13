@@ -16163,6 +16163,26 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pathTrace_tapToName => 'Tap to name';
 
   @override
+  String get messages_pin => 'Закрепить';
+
+  @override
+  String get messages_unpin => 'Открепить';
+
+  @override
+  String get messages_pinned => 'Закреплено';
+
+  @override
+  String get messages_markRead => 'Отметить прочитанным';
+
+  @override
+  String messages_draft(String text) {
+    return 'Черновик: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'В сообщениях';
+
+  @override
   String get gdfu_title => 'Обновление прошивки по радио';
 
   @override

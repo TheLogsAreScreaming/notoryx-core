@@ -16166,6 +16166,26 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pathTrace_tapToName => 'Tap to name';
 
   @override
+  String get messages_pin => 'Закріпити';
+
+  @override
+  String get messages_unpin => 'Відкріпити';
+
+  @override
+  String get messages_pinned => 'Закріплено';
+
+  @override
+  String get messages_markRead => 'Позначити прочитаним';
+
+  @override
+  String messages_draft(String text) {
+    return 'Чернетка: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'У повідомленнях';
+
+  @override
   String get gdfu_title => 'Оновлення прошивки по радіо';
 
   @override

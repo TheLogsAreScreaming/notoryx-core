@@ -16157,6 +16157,26 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pathTrace_tapToName => 'Tap to name';
 
   @override
+  String get messages_pin => 'Przypnij';
+
+  @override
+  String get messages_unpin => 'Odepnij';
+
+  @override
+  String get messages_pinned => 'Przypięte';
+
+  @override
+  String get messages_markRead => 'Oznacz jako przeczytane';
+
+  @override
+  String messages_draft(String text) {
+    return 'Szkic: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'W wiadomościach';
+
+  @override
   String get gdfu_title => 'Aktualizacja firmware drogą radiową';
 
   @override

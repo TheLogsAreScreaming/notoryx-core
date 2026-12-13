@@ -16117,6 +16117,26 @@ class AppLocalizationsBg extends AppLocalizations {
   String get pathTrace_tapToName => 'Tap to name';
 
   @override
+  String get messages_pin => 'Закачи';
+
+  @override
+  String get messages_unpin => 'Откачи';
+
+  @override
+  String get messages_pinned => 'Закачено';
+
+  @override
+  String get messages_markRead => 'Маркирай като прочетено';
+
+  @override
+  String messages_draft(String text) {
+    return 'Чернова: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'В съобщенията';
+
+  @override
   String get gdfu_title => 'Обновяване на фърмуера по радио';
 
   @override

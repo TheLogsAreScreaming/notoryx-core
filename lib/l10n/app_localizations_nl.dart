@@ -16082,6 +16082,26 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pathTrace_tapToName => 'Tap to name';
 
   @override
+  String get messages_pin => 'Vastmaken';
+
+  @override
+  String get messages_unpin => 'Losmaken';
+
+  @override
+  String get messages_pinned => 'Vastgemaakt';
+
+  @override
+  String get messages_markRead => 'Markeren als gelezen';
+
+  @override
+  String messages_draft(String text) {
+    return 'Concept: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'In berichten';
+
+  @override
   String get gdfu_title => 'Firmware-update via radio';
 
   @override

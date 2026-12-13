@@ -16100,6 +16100,26 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pathTrace_tapToName => 'Tap to name';
 
   @override
+  String get messages_pin => 'Kitűzés';
+
+  @override
+  String get messages_unpin => 'Kitűzés törlése';
+
+  @override
+  String get messages_pinned => 'Kitűzve';
+
+  @override
+  String get messages_markRead => 'Megjelölés olvasottként';
+
+  @override
+  String messages_draft(String text) {
+    return 'Piszkozat: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'Üzenetekben';
+
+  @override
   String get gdfu_title => 'Rádiós firmware-frissítés';
 
   @override

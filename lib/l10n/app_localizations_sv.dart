@@ -16024,6 +16024,26 @@ class AppLocalizationsSv extends AppLocalizations {
   String get pathTrace_tapToName => 'Tap to name';
 
   @override
+  String get messages_pin => 'Fäst';
+
+  @override
+  String get messages_unpin => 'Lossa';
+
+  @override
+  String get messages_pinned => 'Fäst';
+
+  @override
+  String get messages_markRead => 'Markera som läst';
+
+  @override
+  String messages_draft(String text) {
+    return 'Utkast: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'I meddelanden';
+
+  @override
   String get gdfu_title => 'Firmwareuppdatering via radio';
 
   @override

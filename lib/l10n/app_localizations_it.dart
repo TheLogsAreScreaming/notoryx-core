@@ -16150,6 +16150,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pathTrace_tapToName => 'Tap to name';
 
   @override
+  String get messages_pin => 'Fissa';
+
+  @override
+  String get messages_unpin => 'Rimuovi';
+
+  @override
+  String get messages_pinned => 'Fissato';
+
+  @override
+  String get messages_markRead => 'Segna come letto';
+
+  @override
+  String messages_draft(String text) {
+    return 'Bozza: $text';
+  }
+
+  @override
+  String get messages_inMessages => 'Nei messaggi';
+
+  @override
   String get gdfu_title => 'Aggiornamento firmware via radio';
 
   @override
