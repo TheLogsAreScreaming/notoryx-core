@@ -16,6 +16,7 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    - packages/**
   errors:
     # flutter_map 8.x deprecates Material-based attribution widgets in favour
     # of the new layer-based API; suppress these known hints until the

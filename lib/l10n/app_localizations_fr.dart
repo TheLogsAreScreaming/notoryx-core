@@ -16192,4 +16192,142 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get gdfu_title => 'Mise à jour du firmware par radio';
+
+  @override
+  String get gdfu_toolSubtitle =>
+      'Mettre à jour un relais via LoRa avec un proxy GDFU';
+
+  @override
+  String get gdfu_intro =>
+      'Envoie un nouveau firmware à un relais nRF52840 par voie radio. Il vous faut un proxy GDFU (un Heltec V3 avec le firmware proxy GDFU) près du relais, et le relais doit avoir le bootloader GDFU pour la même bande.';
+
+  @override
+  String get gdfu_proxyTitle => 'Proxy';
+
+  @override
+  String get gdfu_findProxy => 'Rechercher le proxy';
+
+  @override
+  String get gdfu_searching => 'Recherche…';
+
+  @override
+  String get gdfu_proxyHint =>
+      'Allumez le proxy et gardez-le à portée Bluetooth de ce téléphone.';
+
+  @override
+  String gdfu_proxyFirmware(String version) {
+    return 'Firmware du proxy $version';
+  }
+
+  @override
+  String get gdfu_band => 'Bande';
+
+  @override
+  String gdfu_txPower(int dbm) {
+    return 'Puissance d\'émission : $dbm dBm';
+  }
+
+  @override
+  String get gdfu_txPowerHint =>
+      'Le relais utilise la même puissance pendant la mise à jour. Respectez les limites de votre bande et de votre licence.';
+
+  @override
+  String gdfu_settingFailed(String reason) {
+    return 'Le proxy n\'a pas accepté la modification : $reason';
+  }
+
+  @override
+  String get gdfu_firmwareTitle => 'Firmware';
+
+  @override
+  String get gdfu_chooseFile => 'Choisir un fichier de firmware (.zip)';
+
+  @override
+  String gdfu_packageApp(String size) {
+    return 'Application, $size KB';
+  }
+
+  @override
+  String gdfu_packageBootloader(String size) {
+    return 'Bootloader, $size KB';
+  }
+
+  @override
+  String gdfu_badFile(String reason) {
+    return 'Ce fichier ne peut pas être envoyé : $reason';
+  }
+
+  @override
+  String get gdfu_removesRadioDfu =>
+      'Ce bootloader supprimerait les mises à jour par radio du relais, l\'app ne l\'enverra donc pas.';
+
+  @override
+  String get gdfu_repeatersTitle => 'Relais prêts pour une mise à jour';
+
+  @override
+  String get gdfu_bootloaderHint =>
+      'Mettez le relais en mode mise à jour : connectez-vous-y et envoyez start ota depuis sa ligne de commande. Il apparaît ici en 10 secondes environ.';
+
+  @override
+  String get gdfu_noRepeaters =>
+      'Aucun relais en mode mise à jour pour l\'instant.';
+
+  @override
+  String get gdfu_unknownBoard => 'Carte inconnue';
+
+  @override
+  String get gdfu_otherBand => 'sur une autre bande';
+
+  @override
+  String get gdfu_start => 'Lancer la mise à jour';
+
+  @override
+  String get gdfu_confirmTitle => 'Mettre à jour ce relais ?';
+
+  @override
+  String get gdfu_confirmBody =>
+      'Gardez cet écran ouvert et le téléphone près du proxy jusqu\'à la fin. Cela peut prendre plusieurs minutes.';
+
+  @override
+  String get gdfu_phaseChecking => 'Vérification du proxy';
+
+  @override
+  String get gdfu_phaseSelecting => 'Contact avec le relais';
+
+  @override
+  String get gdfu_phaseStarting =>
+      'Attente de l\'effacement de l\'ancien firmware du relais';
+
+  @override
+  String get gdfu_phaseSending => 'Envoi du firmware';
+
+  @override
+  String get gdfu_phaseFinishing => 'Finalisation';
+
+  @override
+  String get gdfu_phaseVerifying => 'Vérification du redémarrage du relais';
+
+  @override
+  String gdfu_progressBytes(String done, String total) {
+    return '$done sur $total KB';
+  }
+
+  @override
+  String get gdfu_keepOpen =>
+      'Gardez cet écran ouvert jusqu\'à la fin de la mise à jour.';
+
+  @override
+  String get gdfu_success =>
+      'Mise à jour terminée. Le relais a redémarré avec le nouveau firmware.';
+
+  @override
+  String gdfu_failed(String reason) {
+    return 'Échec de la mise à jour : $reason';
+  }
+
+  @override
+  String get gdfu_cancelled => 'Mise à jour annulée.';
 }

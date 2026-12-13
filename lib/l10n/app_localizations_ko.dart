@@ -15433,4 +15433,136 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get gdfu_title => '무선 펌웨어 업데이트';
+
+  @override
+  String get gdfu_toolSubtitle => 'GDFU 프록시를 통해 LoRa로 리피터 업데이트';
+
+  @override
+  String get gdfu_intro =>
+      'nRF52840 리피터에 새 펌웨어를 무선으로 전송합니다. 리피터 근처에 GDFU 프록시(GDFU 프록시 펌웨어를 실행하는 Heltec V3)가 있어야 하며, 리피터에는 같은 대역용 GDFU 부트로더가 있어야 합니다.';
+
+  @override
+  String get gdfu_proxyTitle => '프록시';
+
+  @override
+  String get gdfu_findProxy => '프록시 찾기';
+
+  @override
+  String get gdfu_searching => '검색 중…';
+
+  @override
+  String get gdfu_proxyHint => '프록시를 켜고 이 휴대폰의 Bluetooth 범위 안에 두세요.';
+
+  @override
+  String gdfu_proxyFirmware(String version) {
+    return '프록시 펌웨어 $version';
+  }
+
+  @override
+  String get gdfu_band => '대역';
+
+  @override
+  String gdfu_txPower(int dbm) {
+    return '송신 출력: $dbm dBm';
+  }
+
+  @override
+  String get gdfu_txPowerHint =>
+      '업데이트 중에는 리피터도 같은 출력을 사용합니다. 사용하는 대역과 면허의 제한을 지키세요.';
+
+  @override
+  String gdfu_settingFailed(String reason) {
+    return '프록시가 변경을 받아들이지 않았습니다: $reason';
+  }
+
+  @override
+  String get gdfu_firmwareTitle => '펌웨어';
+
+  @override
+  String get gdfu_chooseFile => '펌웨어 파일 선택 (.zip)';
+
+  @override
+  String gdfu_packageApp(String size) {
+    return '애플리케이션, $size KB';
+  }
+
+  @override
+  String gdfu_packageBootloader(String size) {
+    return '부트로더, $size KB';
+  }
+
+  @override
+  String gdfu_badFile(String reason) {
+    return '이 파일은 전송할 수 없습니다: $reason';
+  }
+
+  @override
+  String get gdfu_removesRadioDfu =>
+      '이 부트로더는 리피터의 무선 업데이트 기능을 제거하므로 앱에서 전송하지 않습니다.';
+
+  @override
+  String get gdfu_repeatersTitle => '업데이트 준비된 리피터';
+
+  @override
+  String get gdfu_bootloaderHint =>
+      '리피터를 업데이트 모드로 전환하세요. 리피터에 로그인한 뒤 명령줄에서 start ota를 보내세요. 약 10초 안에 여기에 표시됩니다.';
+
+  @override
+  String get gdfu_noRepeaters => '아직 업데이트 모드인 리피터가 없습니다.';
+
+  @override
+  String get gdfu_unknownBoard => '알 수 없는 보드';
+
+  @override
+  String get gdfu_otherBand => '다른 대역';
+
+  @override
+  String get gdfu_start => '업데이트 시작';
+
+  @override
+  String get gdfu_confirmTitle => '이 리피터를 업데이트할까요?';
+
+  @override
+  String get gdfu_confirmBody =>
+      '완료될 때까지 이 화면을 열어 두고 휴대폰을 프록시 가까이에 두세요. 몇 분 정도 걸릴 수 있습니다.';
+
+  @override
+  String get gdfu_phaseChecking => '프록시 확인 중';
+
+  @override
+  String get gdfu_phaseSelecting => '리피터에 연결 중';
+
+  @override
+  String get gdfu_phaseStarting => '리피터가 이전 펌웨어를 지우기를 기다리는 중';
+
+  @override
+  String get gdfu_phaseSending => '펌웨어 전송 중';
+
+  @override
+  String get gdfu_phaseFinishing => '마무리 중';
+
+  @override
+  String get gdfu_phaseVerifying => '리피터 재시작 확인 중';
+
+  @override
+  String gdfu_progressBytes(String done, String total) {
+    return '$done / $total KB';
+  }
+
+  @override
+  String get gdfu_keepOpen => '업데이트가 끝날 때까지 이 화면을 열어 두세요.';
+
+  @override
+  String get gdfu_success => '업데이트가 완료되었습니다. 리피터가 새 펌웨어로 재시작되었습니다.';
+
+  @override
+  String gdfu_failed(String reason) {
+    return '업데이트 실패: $reason';
+  }
+
+  @override
+  String get gdfu_cancelled => '업데이트가 취소되었습니다.';
 }

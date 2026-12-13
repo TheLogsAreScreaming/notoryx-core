@@ -15140,4 +15140,133 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get gdfu_title => '无线固件更新';
+
+  @override
+  String get gdfu_toolSubtitle => '通过 GDFU 代理经 LoRa 更新中继';
+
+  @override
+  String get gdfu_intro =>
+      '以无线方式向 nRF52840 中继发送新固件。你需要在中继附近放置一个 GDFU 代理（运行 GDFU 代理固件的 Heltec V3），且中继需要安装同一频段的 GDFU bootloader。';
+
+  @override
+  String get gdfu_proxyTitle => '代理';
+
+  @override
+  String get gdfu_findProxy => '查找代理';
+
+  @override
+  String get gdfu_searching => '正在搜索…';
+
+  @override
+  String get gdfu_proxyHint => '打开代理，并让它保持在此手机的蓝牙范围内。';
+
+  @override
+  String gdfu_proxyFirmware(String version) {
+    return '代理固件 $version';
+  }
+
+  @override
+  String get gdfu_band => '频段';
+
+  @override
+  String gdfu_txPower(int dbm) {
+    return '发射功率：$dbm dBm';
+  }
+
+  @override
+  String get gdfu_txPowerHint => '更新期间中继使用相同的功率。请遵守你所在频段和执照的限制。';
+
+  @override
+  String gdfu_settingFailed(String reason) {
+    return '代理未接受更改：$reason';
+  }
+
+  @override
+  String get gdfu_firmwareTitle => '固件';
+
+  @override
+  String get gdfu_chooseFile => '选择固件文件 (.zip)';
+
+  @override
+  String gdfu_packageApp(String size) {
+    return '应用程序，$size KB';
+  }
+
+  @override
+  String gdfu_packageBootloader(String size) {
+    return 'Bootloader，$size KB';
+  }
+
+  @override
+  String gdfu_badFile(String reason) {
+    return '无法发送此文件：$reason';
+  }
+
+  @override
+  String get gdfu_removesRadioDfu => '此 bootloader 会移除中继的无线更新功能，因此应用不会发送它。';
+
+  @override
+  String get gdfu_repeatersTitle => '可更新的中继';
+
+  @override
+  String get gdfu_bootloaderHint =>
+      '让中继进入更新模式：登录中继，并在其命令行中发送 start ota。它会在大约 10 秒内出现在这里。';
+
+  @override
+  String get gdfu_noRepeaters => '暂无处于更新模式的中继。';
+
+  @override
+  String get gdfu_unknownBoard => '未知板卡';
+
+  @override
+  String get gdfu_otherBand => '在其他频段';
+
+  @override
+  String get gdfu_start => '开始更新';
+
+  @override
+  String get gdfu_confirmTitle => '更新此中继？';
+
+  @override
+  String get gdfu_confirmBody => '在完成之前，请保持此屏幕打开，并让手机靠近代理。这可能需要几分钟。';
+
+  @override
+  String get gdfu_phaseChecking => '正在检查代理';
+
+  @override
+  String get gdfu_phaseSelecting => '正在联系中继';
+
+  @override
+  String get gdfu_phaseStarting => '正在等待中继擦除旧固件';
+
+  @override
+  String get gdfu_phaseSending => '正在发送固件';
+
+  @override
+  String get gdfu_phaseFinishing => '正在收尾';
+
+  @override
+  String get gdfu_phaseVerifying => '正在确认中继已重启';
+
+  @override
+  String gdfu_progressBytes(String done, String total) {
+    return '$done / $total KB';
+  }
+
+  @override
+  String get gdfu_keepOpen => '请保持此屏幕打开，直到更新完成。';
+
+  @override
+  String get gdfu_success => '更新完成。中继已使用新固件重启。';
+
+  @override
+  String gdfu_failed(String reason) {
+    return '更新失败：$reason';
+  }
+
+  @override
+  String get gdfu_cancelled => '更新已取消。';
 }

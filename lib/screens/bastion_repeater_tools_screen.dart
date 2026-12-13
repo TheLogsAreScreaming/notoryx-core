@@ -12,6 +12,7 @@ import '../widgets/instrument.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/node_sheet.dart';
 import 'antenna_hunt_screen.dart';
+import 'gdfu_update_screen.dart';
 import 'nearby_repeater_test_screen.dart';
 import 'prefix_tool_screen.dart';
 import 'region_setup_screen.dart';
@@ -202,6 +203,12 @@ class _BastionRepeaterToolsScreenState
                 l10n.regionSetup_title,
                 l10n.repeaterTools_regionSetupHint,
                 const RegionSetupScreen(),
+              ),
+              (
+                Icons.system_update_alt,
+                l10n.gdfu_title,
+                l10n.gdfu_toolSubtitle,
+                const GdfuUpdateScreen(),
               ),
             ])
               MeshCard(

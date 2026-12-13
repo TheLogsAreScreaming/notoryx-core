@@ -16164,4 +16164,142 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get gdfu_title => 'Оновлення прошивки по радіо';
+
+  @override
+  String get gdfu_toolSubtitle =>
+      'Оновлення ретранслятора через LoRa за допомогою проксі GDFU';
+
+  @override
+  String get gdfu_intro =>
+      'Надсилає нову прошивку на ретранслятор nRF52840 по радіо. Потрібен проксі GDFU (Heltec V3 із прошивкою проксі GDFU) поруч із ретранслятором, а на ретрансляторі має бути завантажувач GDFU для того самого діапазону.';
+
+  @override
+  String get gdfu_proxyTitle => 'Проксі';
+
+  @override
+  String get gdfu_findProxy => 'Знайти проксі';
+
+  @override
+  String get gdfu_searching => 'Пошук…';
+
+  @override
+  String get gdfu_proxyHint =>
+      'Увімкніть проксі й тримайте його в зоні дії Bluetooth цього телефона.';
+
+  @override
+  String gdfu_proxyFirmware(String version) {
+    return 'Прошивка проксі $version';
+  }
+
+  @override
+  String get gdfu_band => 'Діапазон';
+
+  @override
+  String gdfu_txPower(int dbm) {
+    return 'Потужність передавання: $dbm dBm';
+  }
+
+  @override
+  String get gdfu_txPowerHint =>
+      'Ретранслятор використовує ту саму потужність під час оновлення. Дотримуйтеся обмежень для вашого діапазону й ліцензії.';
+
+  @override
+  String gdfu_settingFailed(String reason) {
+    return 'Проксі не прийняв зміну: $reason';
+  }
+
+  @override
+  String get gdfu_firmwareTitle => 'Прошивка';
+
+  @override
+  String get gdfu_chooseFile => 'Вибрати файл прошивки (.zip)';
+
+  @override
+  String gdfu_packageApp(String size) {
+    return 'Застосунок, $size KB';
+  }
+
+  @override
+  String gdfu_packageBootloader(String size) {
+    return 'Завантажувач, $size KB';
+  }
+
+  @override
+  String gdfu_badFile(String reason) {
+    return 'Цей файл не можна надіслати: $reason';
+  }
+
+  @override
+  String get gdfu_removesRadioDfu =>
+      'Цей завантажувач вимкне на ретрансляторі оновлення по радіо, тому застосунок не надсилатиме його.';
+
+  @override
+  String get gdfu_repeatersTitle => 'Ретранслятори, готові до оновлення';
+
+  @override
+  String get gdfu_bootloaderHint =>
+      'Переведіть ретранслятор у режим оновлення: увійдіть у нього й надішліть start ota з його командного рядка. Він з\'явиться тут приблизно за 10 секунд.';
+
+  @override
+  String get gdfu_noRepeaters =>
+      'Поки немає ретрансляторів у режимі оновлення.';
+
+  @override
+  String get gdfu_unknownBoard => 'Невідома плата';
+
+  @override
+  String get gdfu_otherBand => 'в іншому діапазоні';
+
+  @override
+  String get gdfu_start => 'Почати оновлення';
+
+  @override
+  String get gdfu_confirmTitle => 'Оновити цей ретранслятор?';
+
+  @override
+  String get gdfu_confirmBody =>
+      'Не закривайте цей екран і тримайте телефон поруч із проксі до завершення. Це може тривати кілька хвилин.';
+
+  @override
+  String get gdfu_phaseChecking => 'Перевірка проксі';
+
+  @override
+  String get gdfu_phaseSelecting => 'Зв\'язок із ретранслятором';
+
+  @override
+  String get gdfu_phaseStarting =>
+      'Очікування, поки ретранслятор зітре стару прошивку';
+
+  @override
+  String get gdfu_phaseSending => 'Надсилання прошивки';
+
+  @override
+  String get gdfu_phaseFinishing => 'Завершення';
+
+  @override
+  String get gdfu_phaseVerifying => 'Перевірка перезапуску ретранслятора';
+
+  @override
+  String gdfu_progressBytes(String done, String total) {
+    return '$done з $total KB';
+  }
+
+  @override
+  String get gdfu_keepOpen =>
+      'Не закривайте цей екран до завершення оновлення.';
+
+  @override
+  String get gdfu_success =>
+      'Оновлення завершено. Ретранслятор перезапустився з новою прошивкою.';
+
+  @override
+  String gdfu_failed(String reason) {
+    return 'Помилка оновлення: $reason';
+  }
+
+  @override
+  String get gdfu_cancelled => 'Оновлення скасовано.';
 }
