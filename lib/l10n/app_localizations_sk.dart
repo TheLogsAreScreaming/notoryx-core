@@ -16096,4 +16096,141 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get messages_inMessages => 'V správach';
+
+  @override
+  String get gdfu_title => 'Aktualizácia firmvéru cez rádio';
+
+  @override
+  String get gdfu_toolSubtitle =>
+      'Aktualizujte opakovač cez LoRa pomocou proxy GDFU';
+
+  @override
+  String get gdfu_intro =>
+      'Odošle nový firmvér do opakovača nRF52840 bezdrôtovo. Potrebujete proxy GDFU (Heltec V3 s firmvérom proxy GDFU) v blízkosti opakovača a opakovač musí mať bootloader GDFU pre rovnaké pásmo.';
+
+  @override
+  String get gdfu_proxyTitle => 'Proxy';
+
+  @override
+  String get gdfu_findProxy => 'Nájsť proxy';
+
+  @override
+  String get gdfu_searching => 'Hľadá sa…';
+
+  @override
+  String get gdfu_proxyHint =>
+      'Zapnite proxy a udržujte ho v dosahu Bluetooth tohto telefónu.';
+
+  @override
+  String gdfu_proxyFirmware(String version) {
+    return 'Firmvér proxy $version';
+  }
+
+  @override
+  String get gdfu_band => 'Pásmo';
+
+  @override
+  String gdfu_txPower(int dbm) {
+    return 'Vysielací výkon: $dbm dBm';
+  }
+
+  @override
+  String get gdfu_txPowerHint =>
+      'Opakovač počas aktualizácie používa rovnaký výkon. Dodržiavajte limity pre vaše pásmo a licenciu.';
+
+  @override
+  String gdfu_settingFailed(String reason) {
+    return 'Proxy neprijalo zmenu: $reason';
+  }
+
+  @override
+  String get gdfu_firmwareTitle => 'Firmvér';
+
+  @override
+  String get gdfu_chooseFile => 'Vybrať súbor firmvéru (.zip)';
+
+  @override
+  String gdfu_packageApp(String size) {
+    return 'Aplikácia, $size KB';
+  }
+
+  @override
+  String gdfu_packageBootloader(String size) {
+    return 'Bootloader, $size KB';
+  }
+
+  @override
+  String gdfu_badFile(String reason) {
+    return 'Tento súbor nie je možné odoslať: $reason';
+  }
+
+  @override
+  String get gdfu_removesRadioDfu =>
+      'Tento bootloader by z opakovača odstránil bezdrôtové aktualizácie, preto ho aplikácia neodošle.';
+
+  @override
+  String get gdfu_repeatersTitle => 'Opakovače pripravené na aktualizáciu';
+
+  @override
+  String get gdfu_bootloaderHint =>
+      'Prepnite opakovač do režimu aktualizácie: prihláste sa doň a odošlite start ota z jeho príkazového riadka. Zobrazí sa tu približne do 10 sekúnd.';
+
+  @override
+  String get gdfu_noRepeaters =>
+      'Zatiaľ žiadny opakovač v režime aktualizácie.';
+
+  @override
+  String get gdfu_unknownBoard => 'Neznáma doska';
+
+  @override
+  String get gdfu_otherBand => 'v inom pásme';
+
+  @override
+  String get gdfu_start => 'Spustiť aktualizáciu';
+
+  @override
+  String get gdfu_confirmTitle => 'Aktualizovať tento opakovač?';
+
+  @override
+  String get gdfu_confirmBody =>
+      'Nechajte túto obrazovku otvorenú a telefón pri proxy, kým sa to nedokončí. Môže to trvať niekoľko minút.';
+
+  @override
+  String get gdfu_phaseChecking => 'Kontroluje sa proxy';
+
+  @override
+  String get gdfu_phaseSelecting => 'Nadväzuje sa spojenie s opakovačom';
+
+  @override
+  String get gdfu_phaseStarting => 'Čaká sa, kým opakovač vymaže starý firmvér';
+
+  @override
+  String get gdfu_phaseSending => 'Odosiela sa firmvér';
+
+  @override
+  String get gdfu_phaseFinishing => 'Dokončuje sa';
+
+  @override
+  String get gdfu_phaseVerifying => 'Kontroluje sa reštart opakovača';
+
+  @override
+  String gdfu_progressBytes(String done, String total) {
+    return '$done z $total KB';
+  }
+
+  @override
+  String get gdfu_keepOpen =>
+      'Nechajte túto obrazovku otvorenú, kým sa aktualizácia nedokončí.';
+
+  @override
+  String get gdfu_success =>
+      'Aktualizácia dokončená. Opakovač sa reštartoval s novým firmvérom.';
+
+  @override
+  String gdfu_failed(String reason) {
+    return 'Aktualizácia zlyhala: $reason';
+  }
+
+  @override
+  String get gdfu_cancelled => 'Aktualizácia zrušená.';
 }

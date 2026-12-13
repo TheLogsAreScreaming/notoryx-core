@@ -16178,4 +16178,141 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get messages_inMessages => 'In Nachrichten';
+
+  @override
+  String get gdfu_title => 'Funk-Firmware-Update';
+
+  @override
+  String get gdfu_toolSubtitle =>
+      'Repeater über LoRa mit einem GDFU-Proxy aktualisieren';
+
+  @override
+  String get gdfu_intro =>
+      'Überträgt neue Firmware drahtlos auf einen nRF52840-Repeater. Du brauchst einen GDFU-Proxy (ein Heltec V3 mit GDFU-Proxy-Firmware) in der Nähe des Repeaters, und der Repeater braucht den GDFU-Bootloader für dasselbe Band.';
+
+  @override
+  String get gdfu_proxyTitle => 'Proxy';
+
+  @override
+  String get gdfu_findProxy => 'Proxy suchen';
+
+  @override
+  String get gdfu_searching => 'Suche läuft…';
+
+  @override
+  String get gdfu_proxyHint =>
+      'Schalte den Proxy ein und halte ihn in Bluetooth-Reichweite dieses Telefons.';
+
+  @override
+  String gdfu_proxyFirmware(String version) {
+    return 'Proxy-Firmware $version';
+  }
+
+  @override
+  String get gdfu_band => 'Band';
+
+  @override
+  String gdfu_txPower(int dbm) {
+    return 'Sendeleistung: $dbm dBm';
+  }
+
+  @override
+  String get gdfu_txPowerHint =>
+      'Der Repeater nutzt während des Updates dieselbe Leistung. Halte die Grenzwerte für dein Band und deine Lizenz ein.';
+
+  @override
+  String gdfu_settingFailed(String reason) {
+    return 'Der Proxy hat die Änderung nicht übernommen: $reason';
+  }
+
+  @override
+  String get gdfu_firmwareTitle => 'Firmware';
+
+  @override
+  String get gdfu_chooseFile => 'Firmware-Datei wählen (.zip)';
+
+  @override
+  String gdfu_packageApp(String size) {
+    return 'Anwendung, $size KB';
+  }
+
+  @override
+  String gdfu_packageBootloader(String size) {
+    return 'Bootloader, $size KB';
+  }
+
+  @override
+  String gdfu_badFile(String reason) {
+    return 'Diese Datei kann nicht gesendet werden: $reason';
+  }
+
+  @override
+  String get gdfu_removesRadioDfu =>
+      'Dieser Bootloader würde drahtlose Updates vom Repeater entfernen, daher sendet die App ihn nicht.';
+
+  @override
+  String get gdfu_repeatersTitle => 'Repeater bereit zum Update';
+
+  @override
+  String get gdfu_bootloaderHint =>
+      'Versetze den Repeater in den Update-Modus: Melde dich an ihm an und sende start ota über seine Befehlszeile. Er erscheint hier innerhalb von etwa 10 Sekunden.';
+
+  @override
+  String get gdfu_noRepeaters => 'Noch kein Repeater im Update-Modus.';
+
+  @override
+  String get gdfu_unknownBoard => 'Unbekanntes Board';
+
+  @override
+  String get gdfu_otherBand => 'auf einem anderen Band';
+
+  @override
+  String get gdfu_start => 'Update starten';
+
+  @override
+  String get gdfu_confirmTitle => 'Diesen Repeater aktualisieren?';
+
+  @override
+  String get gdfu_confirmBody =>
+      'Lass diesen Bildschirm geöffnet und das Telefon in der Nähe des Proxys, bis der Vorgang abgeschlossen ist. Das kann einige Minuten dauern.';
+
+  @override
+  String get gdfu_phaseChecking => 'Proxy wird geprüft';
+
+  @override
+  String get gdfu_phaseSelecting => 'Repeater wird kontaktiert';
+
+  @override
+  String get gdfu_phaseStarting =>
+      'Warten, bis der Repeater seine alte Firmware gelöscht hat';
+
+  @override
+  String get gdfu_phaseSending => 'Firmware wird gesendet';
+
+  @override
+  String get gdfu_phaseFinishing => 'Wird abgeschlossen';
+
+  @override
+  String get gdfu_phaseVerifying => 'Prüfen, ob der Repeater neu gestartet ist';
+
+  @override
+  String gdfu_progressBytes(String done, String total) {
+    return '$done von $total KB';
+  }
+
+  @override
+  String get gdfu_keepOpen =>
+      'Lass diesen Bildschirm geöffnet, bis das Update abgeschlossen ist.';
+
+  @override
+  String get gdfu_success =>
+      'Update abgeschlossen. Der Repeater wurde mit der neuen Firmware neu gestartet.';
+
+  @override
+  String gdfu_failed(String reason) {
+    return 'Update fehlgeschlagen: $reason';
+  }
+
+  @override
+  String get gdfu_cancelled => 'Update abgebrochen.';
 }

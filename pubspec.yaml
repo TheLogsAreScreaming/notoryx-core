@@ -14,6 +14,8 @@ dependencies:
   intl: any
   cupertino_icons: ^1.0.8
   flutter_blue_plus: ^2.1.0
+  gdfu_client:
+    path: packages/gdfu_client
   # Bundled copy of MeshEnvy/flserial (MIT) with two fixes: idle USB
   # serial no longer keeps a CPU core busy on macOS and Linux, and Linux
   # waits for the read callback before delivering data. Same API.

@@ -16175,4 +16175,142 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get messages_inMessages => 'W wiadomościach';
+
+  @override
+  String get gdfu_title => 'Aktualizacja firmware drogą radiową';
+
+  @override
+  String get gdfu_toolSubtitle =>
+      'Aktualizuj przemiennik przez LoRa za pomocą proxy GDFU';
+
+  @override
+  String get gdfu_intro =>
+      'Wysyła nowy firmware do przemiennika nRF52840 drogą radiową. Potrzebujesz proxy GDFU (Heltec V3 z firmware proxy GDFU) w pobliżu przemiennika, a przemiennik musi mieć bootloader GDFU dla tego samego pasma.';
+
+  @override
+  String get gdfu_proxyTitle => 'Proxy';
+
+  @override
+  String get gdfu_findProxy => 'Znajdź proxy';
+
+  @override
+  String get gdfu_searching => 'Wyszukiwanie…';
+
+  @override
+  String get gdfu_proxyHint =>
+      'Włącz proxy i trzymaj je w zasięgu Bluetooth tego telefonu.';
+
+  @override
+  String gdfu_proxyFirmware(String version) {
+    return 'Firmware proxy $version';
+  }
+
+  @override
+  String get gdfu_band => 'Pasmo';
+
+  @override
+  String gdfu_txPower(int dbm) {
+    return 'Moc nadawania: $dbm dBm';
+  }
+
+  @override
+  String get gdfu_txPowerHint =>
+      'Przemiennik używa tej samej mocy podczas aktualizacji. Przestrzegaj limitów dla swojego pasma i licencji.';
+
+  @override
+  String gdfu_settingFailed(String reason) {
+    return 'Proxy nie przyjęło zmiany: $reason';
+  }
+
+  @override
+  String get gdfu_firmwareTitle => 'Firmware';
+
+  @override
+  String get gdfu_chooseFile => 'Wybierz plik firmware (.zip)';
+
+  @override
+  String gdfu_packageApp(String size) {
+    return 'Aplikacja, $size KB';
+  }
+
+  @override
+  String gdfu_packageBootloader(String size) {
+    return 'Bootloader, $size KB';
+  }
+
+  @override
+  String gdfu_badFile(String reason) {
+    return 'Nie można wysłać tego pliku: $reason';
+  }
+
+  @override
+  String get gdfu_removesRadioDfu =>
+      'Ten bootloader usunąłby z przemiennika aktualizacje drogą radiową, więc aplikacja go nie wyśle.';
+
+  @override
+  String get gdfu_repeatersTitle => 'Przemienniki gotowe do aktualizacji';
+
+  @override
+  String get gdfu_bootloaderHint =>
+      'Przełącz przemiennik w tryb aktualizacji: zaloguj się do niego i wyślij start ota z jego wiersza poleceń. Pojawi się tutaj w ciągu około 10 sekund.';
+
+  @override
+  String get gdfu_noRepeaters => 'Brak przemienników w trybie aktualizacji.';
+
+  @override
+  String get gdfu_unknownBoard => 'Nieznana płytka';
+
+  @override
+  String get gdfu_otherBand => 'w innym paśmie';
+
+  @override
+  String get gdfu_start => 'Rozpocznij aktualizację';
+
+  @override
+  String get gdfu_confirmTitle => 'Zaktualizować ten przemiennik?';
+
+  @override
+  String get gdfu_confirmBody =>
+      'Nie zamykaj tego ekranu i trzymaj telefon blisko proxy do zakończenia. Może to potrwać kilka minut.';
+
+  @override
+  String get gdfu_phaseChecking => 'Sprawdzanie proxy';
+
+  @override
+  String get gdfu_phaseSelecting => 'Łączenie z przemiennikiem';
+
+  @override
+  String get gdfu_phaseStarting =>
+      'Oczekiwanie, aż przemiennik wymaże stary firmware';
+
+  @override
+  String get gdfu_phaseSending => 'Wysyłanie firmware';
+
+  @override
+  String get gdfu_phaseFinishing => 'Kończenie';
+
+  @override
+  String get gdfu_phaseVerifying =>
+      'Sprawdzanie, czy przemiennik się uruchomił ponownie';
+
+  @override
+  String gdfu_progressBytes(String done, String total) {
+    return '$done z $total KB';
+  }
+
+  @override
+  String get gdfu_keepOpen =>
+      'Nie zamykaj tego ekranu do zakończenia aktualizacji.';
+
+  @override
+  String get gdfu_success =>
+      'Aktualizacja zakończona. Przemiennik uruchomił się ponownie z nowym firmware.';
+
+  @override
+  String gdfu_failed(String reason) {
+    return 'Aktualizacja nie powiodła się: $reason';
+  }
+
+  @override
+  String get gdfu_cancelled => 'Aktualizacja anulowana.';
 }

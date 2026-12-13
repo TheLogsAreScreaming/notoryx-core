@@ -1,0 +1,14 @@
+name: gdfu_client
+description: >-
+  Pure-Dart client for GDFU (GFSK Device Firmware Update) proxies: codec,
+  Nordic DFU package validation and the update session that drives a MeshCore
+  repeater update over a GDFU proxy. Bring your own BLE stack.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

@@ -15440,4 +15440,135 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get messages_inMessages => 'メッセージ内';
+
+  @override
+  String get gdfu_title => '無線ファームウェア更新';
+
+  @override
+  String get gdfu_toolSubtitle => 'GDFU プロキシ経由で LoRa でリピーターを更新';
+
+  @override
+  String get gdfu_intro =>
+      'nRF52840 リピーターに新しいファームウェアを無線で送信します。リピーターの近くに GDFU プロキシ（GDFU プロキシファームウェアを搭載した Heltec V3）が必要です。また、リピーターには同じバンド用の GDFU ブートローダーが必要です。';
+
+  @override
+  String get gdfu_proxyTitle => 'プロキシ';
+
+  @override
+  String get gdfu_findProxy => 'プロキシを探す';
+
+  @override
+  String get gdfu_searching => '検索中…';
+
+  @override
+  String get gdfu_proxyHint => 'プロキシの電源を入れ、このスマートフォンの Bluetooth 範囲内に置いてください。';
+
+  @override
+  String gdfu_proxyFirmware(String version) {
+    return 'プロキシファームウェア $version';
+  }
+
+  @override
+  String get gdfu_band => 'バンド';
+
+  @override
+  String gdfu_txPower(int dbm) {
+    return '送信出力: $dbm dBm';
+  }
+
+  @override
+  String get gdfu_txPowerHint => '更新中はリピーターも同じ出力を使用します。お使いのバンドと免許の制限を守ってください。';
+
+  @override
+  String gdfu_settingFailed(String reason) {
+    return 'プロキシが変更を受け付けませんでした: $reason';
+  }
+
+  @override
+  String get gdfu_firmwareTitle => 'ファームウェア';
+
+  @override
+  String get gdfu_chooseFile => 'ファームウェアファイルを選択 (.zip)';
+
+  @override
+  String gdfu_packageApp(String size) {
+    return 'アプリケーション、$size KB';
+  }
+
+  @override
+  String gdfu_packageBootloader(String size) {
+    return 'ブートローダー、$size KB';
+  }
+
+  @override
+  String gdfu_badFile(String reason) {
+    return 'このファイルは送信できません: $reason';
+  }
+
+  @override
+  String get gdfu_removesRadioDfu =>
+      'このブートローダーはリピーターの無線更新機能を削除してしまうため、アプリは送信しません。';
+
+  @override
+  String get gdfu_repeatersTitle => '更新可能なリピーター';
+
+  @override
+  String get gdfu_bootloaderHint =>
+      'リピーターを更新モードにしてください。リピーターにログインし、コマンドラインから start ota を送信します。約 10 秒以内にここに表示されます。';
+
+  @override
+  String get gdfu_noRepeaters => '更新モードのリピーターはまだありません。';
+
+  @override
+  String get gdfu_unknownBoard => '不明なボード';
+
+  @override
+  String get gdfu_otherBand => '別のバンド';
+
+  @override
+  String get gdfu_start => '更新を開始';
+
+  @override
+  String get gdfu_confirmTitle => 'このリピーターを更新しますか？';
+
+  @override
+  String get gdfu_confirmBody =>
+      '完了するまでこの画面を開いたまま、スマートフォンをプロキシの近くに置いてください。数分かかる場合があります。';
+
+  @override
+  String get gdfu_phaseChecking => 'プロキシを確認中';
+
+  @override
+  String get gdfu_phaseSelecting => 'リピーターに接続中';
+
+  @override
+  String get gdfu_phaseStarting => 'リピーターが古いファームウェアを消去するのを待っています';
+
+  @override
+  String get gdfu_phaseSending => 'ファームウェアを送信中';
+
+  @override
+  String get gdfu_phaseFinishing => '仕上げ中';
+
+  @override
+  String get gdfu_phaseVerifying => 'リピーターの再起動を確認中';
+
+  @override
+  String gdfu_progressBytes(String done, String total) {
+    return '$done / $total KB';
+  }
+
+  @override
+  String get gdfu_keepOpen => '更新が完了するまでこの画面を開いたままにしてください。';
+
+  @override
+  String get gdfu_success => '更新が完了しました。リピーターは新しいファームウェアで再起動しました。';
+
+  @override
+  String gdfu_failed(String reason) {
+    return '更新に失敗しました: $reason';
+  }
+
+  @override
+  String get gdfu_cancelled => '更新をキャンセルしました。';
 }
