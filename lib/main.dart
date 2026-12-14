@@ -11,6 +11,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 
 import 'l10n/app_localizations.dart';
 
@@ -122,7 +123,9 @@ void main() async {
 
 /// Sets up the app's services and returns its root widget, as a cold start
 /// does. Split from [main] so the whole-app smoke test runs the same wiring.
-Future<Widget> buildApp() async {
+/// [tileCacheManager] replaces the map tile cache, which needs a database
+/// that only exists on a device.
+Future<Widget> buildApp({BaseCacheManager? tileCacheManager}) async {
   await PrefsManager.initialize();
   await SecurePrefs.initialize();
   // A settings restore the app didn't finish is undone, not left half-way.
@@ -139,6 +142,7 @@ Future<Widget> buildApp() async {
   final backgroundService = BackgroundService();
   final mapTileCacheService = MapTileCacheService(
     appSettingsService: appSettingsService,
+    cacheManager: tileCacheManager,
   );
   final chatTextScaleService = ChatTextScaleService();
   final translationService = TranslationService(appSettingsService);

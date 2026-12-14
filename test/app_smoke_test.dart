@@ -11,6 +11,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/connector/demo_companion.dart';
 import 'package:meshcore_open/main.dart';
@@ -77,7 +78,14 @@ void main() {
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
 
-      final app = (await tester.runAsync(buildApp))!;
+      // The real tile cache keeps its index in a database only a device
+      // has; this one keeps nothing.
+      final tiles = CacheManager(
+        Config('app_smoke_tiles', repo: NonStoringObjectProvider()),
+      );
+      final app = (await tester.runAsync(
+        () => buildApp(tileCacheManager: tiles),
+      ))!;
       await tester.pumpWidget(app);
       await tester.pump();
 
