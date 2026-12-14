@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4683,6 +4684,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get listFilter_az => 'A-Z';
 
   @override
+  String get listFilter_fewestHops => 'Meno salti';
+
+  @override
+  String get contacts_sectionLive => 'Attivi (meno di 15 min)';
+
+  @override
+  String get contacts_sectionToday => 'Oggi';
+
+  @override
+  String get contacts_sectionThisWeek => 'Questa settimana';
+
+  @override
+  String get contacts_sectionOlder => 'Meno recenti';
+
+  @override
   String get listFilter_filters => 'Filtri';
 
   @override
@@ -5769,8 +5785,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           '$count salti non hanno una posizione specifica — il percorso mostrato è parziale',
-      one:
-          '1 salto non ha una posizione specifica — il percorso mostrato è parziale',
+      one: '1 salto non ha una posizione specifica — il percorso mostrato è parziale',
     );
     return '$_temp0';
   }

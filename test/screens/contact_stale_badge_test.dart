@@ -15,6 +15,7 @@ import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/utils/contact_filter_types.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -121,6 +122,29 @@ void main() {
     await settings.setStaleAfterHours(1);
     await pumpList(tester);
     expect(staleIcon, findsNWidgets(2));
+  });
+
+  testWidgets('heard order groups the list under time headers', (tester) async {
+    radio.known.add(_node('Now', 3, const Duration(minutes: 2)));
+    await pumpList(tester);
+    expect(find.text('LIVE (UNDER 15 MIN)'), findsOneWidget);
+    expect(find.text('TODAY'), findsOneWidget);
+    expect(find.text('THIS WEEK'), findsOneWidget);
+    expect(find.text('OLDER'), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('contact-section-today')));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Fresh'), findsNothing);
+    expect(find.text('TODAY'), findsOneWidget);
+    expect(find.text('Now'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('other sort orders show no time headers', (tester) async {
+    viewState.setContactsSortOption(ContactSortOption.name);
+    await pumpList(tester);
+    expect(find.text('TODAY'), findsNothing);
+    expect(find.text('Fresh'), findsOneWidget);
   });
 
   testWidgets('the list meets the tap-target and label guidelines', (

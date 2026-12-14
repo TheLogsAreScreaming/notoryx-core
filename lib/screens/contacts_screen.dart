@@ -22,6 +22,7 @@ import '../services/ui_view_state_service.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/contact_reachability.dart';
 import '../utils/contact_search.dart';
+import '../utils/contact_sections.dart';
 import '../storage/contact_group_store.dart';
 import '../utils/dialog_utils.dart';
 import '../utils/disconnect_navigation_mixin.dart';
@@ -75,6 +76,7 @@ class _ContactsScreenState extends State<ContactsScreen>
   List<ContactGroup> _groups = [];
   String _loadedGroupScopeKeyHex = '';
   Timer? _searchDebounce;
+  final Set<ContactSection> _collapsedSections = {};
 
   final List<ContactOperationType> _pendingOperations = [];
 
@@ -621,6 +623,7 @@ class _ContactsScreenState extends State<ContactsScreen>
       sortOption: viewState.contactsSortOption,
       typeFilter: viewState.contactsTypeFilter,
       showUnreadOnly: viewState.contactsShowUnreadOnly,
+      counts: _typeFilterCounts(context.read<MeshCoreConnector>()),
       onSortChanged: (value) {
         viewState.setContactsSortOption(value);
       },
@@ -631,6 +634,18 @@ class _ContactsScreenState extends State<ContactsScreen>
         viewState.setContactsShowUnreadOnly(value);
       },
     );
+  }
+
+  Map<ContactTypeFilter, int> _typeFilterCounts(MeshCoreConnector connector) {
+    final selfKey = connector.selfPublicKey;
+    final selfHex = selfKey == null ? null : pubKeyToHex(selfKey);
+    final others = connector.contacts
+        .where((contact) => contact.publicKeyHex != selfHex)
+        .toList();
+    return {
+      for (final filter in ContactTypeFilter.values)
+        filter: others.where((c) => _matchesTypeFilter(c, filter)).length,
+    };
   }
 
   Widget _buildGroupButton(
@@ -796,6 +811,21 @@ class _ContactsScreenState extends State<ContactsScreen>
       viewState,
     );
 
+    // Time sections only make sense when the list is in heard order.
+    final now = DateTime.now();
+    final sectionRows =
+        viewState.contactsSortOption == ContactSortOption.lastSeen
+        ? buildContactSectionRows<Contact>(
+            filteredAndSorted,
+            sectionOf: (contact) => contactSectionFor(
+              isFavorite: contact.isFavorite,
+              lastSeen: _resolveLastSeen(contact),
+              now: now,
+            ),
+            collapsed: _collapsedSections,
+          )
+        : null;
+
     String hintText = "";
 
     switch (viewState.contactsTypeFilter) {
@@ -825,6 +855,14 @@ class _ContactsScreenState extends State<ContactsScreen>
         break;
       case ContactTypeFilter.rooms:
         hintText = context.l10n.contacts_searchRoomServers(
+          filteredAndSorted.length,
+          viewState.contactsShowUnreadOnly
+              ? " ${context.l10n.contacts_unread}"
+              : "",
+        );
+        break;
+      case ContactTypeFilter.sensors:
+        hintText = context.l10n.contacts_searchContacts(
           filteredAndSorted.length,
           viewState.contactsShowUnreadOnly
               ? " ${context.l10n.contacts_unread}"
@@ -981,9 +1019,22 @@ class _ContactsScreenState extends State<ContactsScreen>
                   )
                 : ListView.builder(
                     padding: const EdgeInsets.only(bottom: 88),
-                    itemCount: filteredAndSorted.length,
+                    itemCount: sectionRows?.length ?? filteredAndSorted.length,
                     itemBuilder: (context, index) {
-                      final contact = filteredAndSorted[index];
+                      final row = sectionRows?[index];
+                      if (row != null && row.isHeader) {
+                        return _ContactSectionHeader(
+                          section: row.section,
+                          count: row.count,
+                          collapsed: _collapsedSections.contains(row.section),
+                          onTap: () => setState(() {
+                            if (!_collapsedSections.remove(row.section)) {
+                              _collapsedSections.add(row.section);
+                            }
+                          }),
+                        );
+                      }
+                      final contact = row?.item ?? filteredAndSorted[index];
                       final unreadCount = connector.getUnreadCountForContact(
                         contact,
                       );
@@ -1108,6 +1159,15 @@ class _ContactsScreenState extends State<ContactsScreen>
           (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
         );
         break;
+      case ContactSortOption.hops:
+        filtered.sort((a, b) {
+          final byHops = hopSortKey(
+            a.pathLength,
+          ).compareTo(hopSortKey(b.pathLength));
+          if (byHops != 0) return byHops;
+          return _resolveLastSeen(b).compareTo(_resolveLastSeen(a));
+        });
+        break;
     }
 
     return filtered;
@@ -1125,6 +1185,8 @@ class _ContactsScreenState extends State<ContactsScreen>
         return contact.type == advTypeRepeater;
       case ContactTypeFilter.rooms:
         return contact.type == advTypeRoom;
+      case ContactTypeFilter.sensors:
+        return contact.type == advTypeSensor;
     }
   }
 
@@ -2022,6 +2084,84 @@ class _ReachabilityLabel extends StatelessWidget {
     return Text(
       label,
       style: TextStyle(fontSize: 11, color: color, fontWeight: FontWeight.w500),
+    );
+  }
+}
+
+class _ContactSectionHeader extends StatelessWidget {
+  final ContactSection section;
+  final int count;
+  final bool collapsed;
+  final VoidCallback onTap;
+
+  const _ContactSectionHeader({
+    required this.section,
+    required this.count,
+    required this.collapsed,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final label = switch (section) {
+      ContactSection.favorites => l10n.listFilter_favorites,
+      ContactSection.live => l10n.contacts_sectionLive,
+      ContactSection.today => l10n.contacts_sectionToday,
+      ContactSection.thisWeek => l10n.contacts_sectionThisWeek,
+      ContactSection.older => l10n.contacts_sectionOlder,
+    };
+    return Semantics(
+      button: true,
+      expanded: !collapsed,
+      label: '$label, $count',
+      excludeSemantics: true,
+      child: InkWell(
+        key: ValueKey('contact-section-${section.name}'),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
+              children: [
+                if (section == ContactSection.live) ...[
+                  Icon(Icons.circle, size: 10, color: MeshPalette.signal),
+                  const SizedBox(width: 8),
+                ] else if (section == ContactSection.favorites) ...[
+                  Icon(Icons.star, size: 14, color: scheme.onSurfaceVariant),
+                  const SizedBox(width: 6),
+                ],
+                Flexible(
+                  child: Text(
+                    label.toUpperCase(),
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.6,
+                    ),
+                  ),
+                ),
+                Text(
+                  '  ·  $count',
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Divider(height: 1, color: scheme.outlineVariant),
+                ),
+                const SizedBox(width: 8),
+                Icon(
+                  collapsed ? Icons.expand_more : Icons.expand_less,
+                  color: scheme.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

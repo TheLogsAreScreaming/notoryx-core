@@ -8024,6 +8024,36 @@ abstract class AppLocalizations {
   /// **'A-Z'**
   String get listFilter_az;
 
+  /// No description provided for @listFilter_fewestHops.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewest hops'**
+  String get listFilter_fewestHops;
+
+  /// No description provided for @contacts_sectionLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live (under 15 min)'**
+  String get contacts_sectionLive;
+
+  /// No description provided for @contacts_sectionToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get contacts_sectionToday;
+
+  /// No description provided for @contacts_sectionThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get contacts_sectionThisWeek;
+
+  /// No description provided for @contacts_sectionOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Older'**
+  String get contacts_sectionOlder;
+
   /// No description provided for @listFilter_filters.
   ///
   /// In en, this message translates to:

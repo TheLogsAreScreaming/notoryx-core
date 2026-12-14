@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../l10n/l10n.dart';
 import '../utils/contact_search.dart';
 
@@ -113,6 +114,9 @@ class ContactsFilterMenu extends StatelessWidget {
   final ValueChanged<ContactTypeFilter> onTypeFilterChanged;
   final ValueChanged<bool> onUnreadOnlyChanged;
 
+  /// How many contacts each type filter would show.
+  final Map<ContactTypeFilter, int> counts;
+
   const ContactsFilterMenu({
     super.key,
     required this.sortOption,
@@ -121,11 +125,17 @@ class ContactsFilterMenu extends StatelessWidget {
     required this.onSortChanged,
     required this.onTypeFilterChanged,
     required this.onUnreadOnlyChanged,
+    this.counts = const {},
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    String counted(String label, ContactTypeFilter filter) {
+      final count = counts[filter];
+      return count == null ? label : '$label ($count)';
+    }
+
     return SortFilterMenu<_ContactsFilterAction>(
       tooltip: l10n.listFilter_tooltip,
       sections: [
@@ -147,6 +157,11 @@ class ContactsFilterMenu extends StatelessWidget {
               label: l10n.listFilter_az,
               checked: sortOption == ContactSortOption.name,
             ),
+            SortFilterMenuOption(
+              value: _SortAction(ContactSortOption.hops),
+              label: l10n.listFilter_fewestHops,
+              checked: sortOption == ContactSortOption.hops,
+            ),
           ],
         ),
         SortFilterMenuSection(
@@ -154,28 +169,45 @@ class ContactsFilterMenu extends StatelessWidget {
           options: [
             SortFilterMenuOption(
               value: _TypeFilterAction(ContactTypeFilter.all),
-              label: l10n.listFilter_all,
+              label: counted(l10n.listFilter_all, ContactTypeFilter.all),
               checked: typeFilter == ContactTypeFilter.all,
             ),
             SortFilterMenuOption(
               value: _TypeFilterAction(ContactTypeFilter.favorites),
-              label: l10n.listFilter_favorites,
+              label: counted(
+                l10n.listFilter_favorites,
+                ContactTypeFilter.favorites,
+              ),
               checked: typeFilter == ContactTypeFilter.favorites,
             ),
             SortFilterMenuOption(
               value: _TypeFilterAction(ContactTypeFilter.users),
-              label: l10n.listFilter_users,
+              label: counted(l10n.listFilter_users, ContactTypeFilter.users),
               checked: typeFilter == ContactTypeFilter.users,
             ),
             SortFilterMenuOption(
               value: _TypeFilterAction(ContactTypeFilter.repeaters),
-              label: l10n.listFilter_repeaters,
+              label: counted(
+                l10n.listFilter_repeaters,
+                ContactTypeFilter.repeaters,
+              ),
               checked: typeFilter == ContactTypeFilter.repeaters,
             ),
             SortFilterMenuOption(
               value: _TypeFilterAction(ContactTypeFilter.rooms),
-              label: l10n.listFilter_roomServers,
+              label: counted(
+                l10n.listFilter_roomServers,
+                ContactTypeFilter.rooms,
+              ),
               checked: typeFilter == ContactTypeFilter.rooms,
+            ),
+            SortFilterMenuOption(
+              value: _TypeFilterAction(ContactTypeFilter.sensors),
+              label: counted(
+                l10n.fieldStats_sensors,
+                ContactTypeFilter.sensors,
+              ),
+              checked: typeFilter == ContactTypeFilter.sensors,
             ),
             SortFilterMenuOption(
               value: const _ToggleUnreadAction(),
