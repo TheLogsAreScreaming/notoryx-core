@@ -6726,6 +6726,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bastionAbout_licenses => '오픈 소스 라이선스';
 
   @override
+  String get whatsNew_title => '새로운 기능';
+
+  @override
+  String get whatsNew_new => '신규';
+
+  @override
+  String get whatsNew_fixed => '수정됨';
+
+  @override
+  String get whatsNew_installed => '설치됨';
+
+  @override
+  String get whatsNew_englishOnly => '릴리스 노트는 영어로 제공됩니다.';
+
+  @override
+  String get whatsNew_unavailable => '릴리스 노트를 불러올 수 없습니다.';
+
+  @override
   String get bastionSetup_title => 'NOTORYX Core 시작하기';
 
   @override

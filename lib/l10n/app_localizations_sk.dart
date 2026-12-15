@@ -7059,6 +7059,25 @@ class AppLocalizationsSk extends AppLocalizations {
   String get bastionAbout_licenses => 'Licencie open source';
 
   @override
+  String get whatsNew_title => 'Čo je nové';
+
+  @override
+  String get whatsNew_new => 'Nové';
+
+  @override
+  String get whatsNew_fixed => 'Opravené';
+
+  @override
+  String get whatsNew_installed => 'Nainštalovaná';
+
+  @override
+  String get whatsNew_englishOnly => 'Poznámky k vydaniu sú v angličtine.';
+
+  @override
+  String get whatsNew_unavailable =>
+      'Poznámky k vydaniu sa nepodarilo načítať.';
+
+  @override
   String get bastionSetup_title => 'Začíname s NOTORYX Core';
 
   @override

@@ -6716,6 +6716,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bastionAbout_licenses => 'オープンソースライセンス';
 
   @override
+  String get whatsNew_title => '新機能';
+
+  @override
+  String get whatsNew_new => '新規';
+
+  @override
+  String get whatsNew_fixed => '修正';
+
+  @override
+  String get whatsNew_installed => 'インストール済み';
+
+  @override
+  String get whatsNew_englishOnly => 'リリースノートは英語です。';
+
+  @override
+  String get whatsNew_unavailable => 'リリースノートを読み込めませんでした。';
+
+  @override
   String get bastionSetup_title => 'NOTORYX Core をはじめる';
 
   @override

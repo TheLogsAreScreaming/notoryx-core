@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../widgets/ember_backdrop.dart';
 import '../services/update_check_service.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'whats_new_screen.dart';
 
 class BastionAboutScreen extends StatelessWidget {
   const BastionAboutScreen({super.key});
@@ -71,6 +72,21 @@ class BastionAboutScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             const UpdateCheckPanel(),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              key: const ValueKey('about-whats-new'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: MeshPalette.ink,
+                side: BorderSide(color: MeshPalette.line),
+                padding: const EdgeInsets.symmetric(vertical: 14),
+              ),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const WhatsNewScreen()),
+              ),
+              icon: const Icon(Icons.new_releases_outlined),
+              label: Text(l10n.whatsNew_title),
+            ),
             const SizedBox(height: 12),
             _infoPanel(
               Icons.code_rounded,

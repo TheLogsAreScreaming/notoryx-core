@@ -6578,6 +6578,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bastionAbout_licenses => '开源许可证';
 
   @override
+  String get whatsNew_title => '新功能';
+
+  @override
+  String get whatsNew_new => '新增';
+
+  @override
+  String get whatsNew_fixed => '已修复';
+
+  @override
+  String get whatsNew_installed => '已安装';
+
+  @override
+  String get whatsNew_englishOnly => '版本说明为英文。';
+
+  @override
+  String get whatsNew_unavailable => '无法加载版本说明。';
+
+  @override
   String get bastionSetup_title => 'NOTORYX Core 入门';
 
   @override

@@ -7022,6 +7022,25 @@ class AppLocalizationsSv extends AppLocalizations {
   String get bastionAbout_licenses => 'Licenser för öppen källkod';
 
   @override
+  String get whatsNew_title => 'Nyheter';
+
+  @override
+  String get whatsNew_new => 'Nytt';
+
+  @override
+  String get whatsNew_fixed => 'Åtgärdat';
+
+  @override
+  String get whatsNew_installed => 'Installerad';
+
+  @override
+  String get whatsNew_englishOnly => 'Versionsinformationen är på engelska.';
+
+  @override
+  String get whatsNew_unavailable =>
+      'Det gick inte att läsa in versionsinformationen.';
+
+  @override
   String get bastionSetup_title => 'Kom igång med NOTORYX Core';
 
   @override

@@ -7073,6 +7073,25 @@ class AppLocalizationsBg extends AppLocalizations {
   String get bastionAbout_licenses => 'Лицензи с отворен код';
 
   @override
+  String get whatsNew_title => 'Какво е новото';
+
+  @override
+  String get whatsNew_new => 'Ново';
+
+  @override
+  String get whatsNew_fixed => 'Поправено';
+
+  @override
+  String get whatsNew_installed => 'Инсталирана';
+
+  @override
+  String get whatsNew_englishOnly => 'Бележките към изданието са на английски.';
+
+  @override
+  String get whatsNew_unavailable =>
+      'Бележките към изданието не можаха да се заредят.';
+
+  @override
   String get bastionSetup_title => 'Първи стъпки с NOTORYX Core';
 
   @override

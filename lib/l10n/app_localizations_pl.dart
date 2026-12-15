@@ -7107,6 +7107,25 @@ class AppLocalizationsPl extends AppLocalizations {
   String get bastionAbout_licenses => 'Licencje open source';
 
   @override
+  String get whatsNew_title => 'Co nowego';
+
+  @override
+  String get whatsNew_new => 'Nowe';
+
+  @override
+  String get whatsNew_fixed => 'Naprawione';
+
+  @override
+  String get whatsNew_installed => 'Zainstalowana';
+
+  @override
+  String get whatsNew_englishOnly => 'Informacje o wydaniu są po angielsku.';
+
+  @override
+  String get whatsNew_unavailable =>
+      'Nie udało się wczytać informacji o wydaniu.';
+
+  @override
   String get bastionSetup_title => 'Pierwsze kroki z NOTORYX Core';
 
   @override
