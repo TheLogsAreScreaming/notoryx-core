@@ -811,7 +811,8 @@ class _ContactsScreenState extends State<ContactsScreen>
       viewState,
     );
 
-    // Time sections only make sense when the list is in heard order.
+    // Time sections only make sense when the list is in heard order. They go
+    // by when the radio was last heard, the same time the stale label uses.
     final now = DateTime.now();
     final sectionRows =
         viewState.contactsSortOption == ContactSortOption.lastSeen
@@ -819,7 +820,7 @@ class _ContactsScreenState extends State<ContactsScreen>
             filteredAndSorted,
             sectionOf: (contact) => contactSectionFor(
               isFavorite: contact.isFavorite,
-              lastSeen: _resolveLastSeen(contact),
+              lastSeen: contact.lastHeard,
               now: now,
             ),
             collapsed: _collapsedSections,
@@ -2134,6 +2135,7 @@ class _ContactSectionHeader extends StatelessWidget {
                   const SizedBox(width: 6),
                 ],
                 Flexible(
+                  flex: 6,
                   child: Text(
                     label.toUpperCase(),
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
