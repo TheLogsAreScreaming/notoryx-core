@@ -2134,8 +2134,10 @@ class _ContactSectionHeader extends StatelessWidget {
                   Icon(Icons.star, size: 14, color: scheme.onSurfaceVariant),
                   const SizedBox(width: 6),
                 ],
-                Flexible(
-                  flex: 6,
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.sizeOf(context).width * 0.6,
+                  ),
                   child: Text(
                     label.toUpperCase(),
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
