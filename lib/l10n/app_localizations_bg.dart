@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -712,6 +713,25 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get settings_regionManagement_screenTitle => 'Регионално управление';
+
+  @override
+  String get regionsDirectory_title => 'Региони и каталог';
+
+  @override
+  String get regionsDirectory_subtitle =>
+      'Вашите региони, регионите на ретранслаторите и каталогът с канали';
+
+  @override
+  String get regionsDirectory_none => 'Няма';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return 'Запазени: $count';
+  }
+
+  @override
+  String get regionsDirectory_setupHint =>
+      'Задайте на ретранслатор регионите, които да препраща';
 
   @override
   String get settings_regionNameHint => 'Възразна название на региона';

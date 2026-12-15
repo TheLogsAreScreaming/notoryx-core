@@ -1390,6 +1390,36 @@ abstract class AppLocalizations {
   /// **'Region Management'**
   String get settings_regionManagement_screenTitle;
 
+  /// No description provided for @regionsDirectory_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Regions and directory'**
+  String get regionsDirectory_title;
+
+  /// No description provided for @regionsDirectory_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your regions, repeater regions and the channel directory'**
+  String get regionsDirectory_subtitle;
+
+  /// No description provided for @regionsDirectory_none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get regionsDirectory_none;
+
+  /// No description provided for @regionsDirectory_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved'**
+  String regionsDirectory_saved(int count);
+
+  /// No description provided for @regionsDirectory_setupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a repeater the regions it should forward'**
+  String get regionsDirectory_setupHint;
+
   /// No description provided for @settings_regionNameHint.
   ///
   /// In en, this message translates to:

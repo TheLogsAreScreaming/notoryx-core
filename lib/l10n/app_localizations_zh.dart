@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -676,6 +677,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settings_regionManagement_screenTitle => '区域管理';
+
+  @override
+  String get regionsDirectory_title => '区域和目录';
+
+  @override
+  String get regionsDirectory_subtitle => '你的区域、中继器区域和频道目录';
+
+  @override
+  String get regionsDirectory_none => '无';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return '已保存 $count 个';
+  }
+
+  @override
+  String get regionsDirectory_setupHint => '为中继器设置要转发的区域';
 
   @override
   String get settings_regionNameHint => '区域名称';

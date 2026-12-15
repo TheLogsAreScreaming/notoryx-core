@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -711,6 +712,25 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settings_regionManagement_screenTitle => 'Regionális Kezelés';
+
+  @override
+  String get regionsDirectory_title => 'Régiók és címtár';
+
+  @override
+  String get regionsDirectory_subtitle =>
+      'Saját régiók, átjátszók régiói és a csatornacímtár';
+
+  @override
+  String get regionsDirectory_none => 'Nincs';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return '$count mentve';
+  }
+
+  @override
+  String get regionsDirectory_setupHint =>
+      'Adja meg, mely régiókat továbbítsa egy átjátszó';
 
   @override
   String get settings_regionNameHint => 'Felhasználja a regioni név';

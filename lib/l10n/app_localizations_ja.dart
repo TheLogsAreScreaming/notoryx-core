@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -684,6 +685,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settings_regionManagement_screenTitle => '地域管理';
+
+  @override
+  String get regionsDirectory_title => 'リージョンとディレクトリ';
+
+  @override
+  String get regionsDirectory_subtitle => '自分のリージョン、リピーターのリージョン、チャンネルディレクトリ';
+
+  @override
+  String get regionsDirectory_none => 'なし';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return '$count 件保存済み';
+  }
+
+  @override
+  String get regionsDirectory_setupHint => 'リピーターが転送するリージョンを設定します';
 
   @override
   String get settings_regionNameHint => '地域名を入力してください';

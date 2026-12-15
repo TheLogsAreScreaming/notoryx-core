@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -707,6 +708,25 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settings_regionManagement_screenTitle => 'Regionhantering';
+
+  @override
+  String get regionsDirectory_title => 'Regioner och katalog';
+
+  @override
+  String get regionsDirectory_subtitle =>
+      'Dina regioner, repeaterregioner och kanalkatalogen';
+
+  @override
+  String get regionsDirectory_none => 'Inga';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return '$count sparade';
+  }
+
+  @override
+  String get regionsDirectory_setupHint =>
+      'Ge en repeater de regioner den ska vidarebefordra';
 
   @override
   String get settings_regionNameHint => 'Ange regionnamn';

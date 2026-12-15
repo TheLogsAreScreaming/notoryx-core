@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -709,6 +710,25 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settings_regionManagement_screenTitle => 'Regiónne vedenie';
+
+  @override
+  String get regionsDirectory_title => 'Regióny a adresár';
+
+  @override
+  String get regionsDirectory_subtitle =>
+      'Vaše regióny, regióny opakovačov a adresár kanálov';
+
+  @override
+  String get regionsDirectory_none => 'Žiadne';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return 'Uložené: $count';
+  }
+
+  @override
+  String get regionsDirectory_setupHint =>
+      'Nastavte opakovaču regióny, ktoré má preposielať';
 
   @override
   String get settings_regionNameHint => 'Vstuptejte název regionu';

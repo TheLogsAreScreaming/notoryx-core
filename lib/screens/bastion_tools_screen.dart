@@ -1,7 +1,9 @@
 import 'channel_directory_screen.dart';
+import 'regions_directory_screen.dart';
 import 'tak_feed_screen.dart';
 import 'zone_alerts_screen.dart';
 import '../theme/mesh_theme.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -152,6 +154,12 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
             subtitle: l10n.messageFilter_settingsSubtitle,
             builder: (_) => const MessageFilterSettingsScreen(),
             searchOnly: true,
+          ),
+          _ToolAction(
+            icon: Icons.landscape,
+            title: l10n.regionsDirectory_title,
+            subtitle: l10n.regionsDirectory_subtitle,
+            builder: (_) => const RegionsDirectoryScreen(),
           ),
           _ToolAction(
             icon: Icons.travel_explore,

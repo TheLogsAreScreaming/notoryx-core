@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -717,6 +718,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settings_regionManagement_screenTitle => 'Gestion de région';
+
+  @override
+  String get regionsDirectory_title => 'Régions et annuaire';
+
+  @override
+  String get regionsDirectory_subtitle =>
+      'Vos régions, les régions des répéteurs et l\'annuaire des canaux';
+
+  @override
+  String get regionsDirectory_none => 'Aucune';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return '$count enregistrées';
+  }
+
+  @override
+  String get regionsDirectory_setupHint =>
+      'Indiquer à un répéteur les régions qu\'il doit relayer';
 
   @override
   String get settings_regionNameHint => 'Entrer le nom de la région';
