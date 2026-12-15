@@ -111,4 +111,20 @@ void main() {
 
     expect(find.text('Corridor region'), findsNothing);
   });
+
+  testWidgets('About opens the full page, with What\'s new', (tester) async {
+    await tester.pumpWidget(_app(_FakeConnector(supported: false)));
+    await _settle(tester);
+    final row = find.text('NOTORYX Core v1.0.0');
+    await tester.scrollUntilVisible(
+      row,
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(row);
+    await tester.pump();
+    await tester.tap(row);
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('about-whats-new')), findsOneWidget);
+  });
 }
