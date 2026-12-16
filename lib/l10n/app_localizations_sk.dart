@@ -645,6 +645,30 @@ class AppLocalizationsSk extends AppLocalizations {
   String get settings_title => 'Nastavenia';
 
   @override
+  String get settingsHub_radio => 'Rádio a uzol';
+
+  @override
+  String get settingsHub_messaging => 'Chaty a správy';
+
+  @override
+  String get settingsHub_locationSharing => 'Poloha a zdieľanie';
+
+  @override
+  String get settingsHub_notificationsBattery => 'Upozornenia a batéria';
+
+  @override
+  String get settingsHub_appearance => 'Vzhľad a jazyk';
+
+  @override
+  String get settingsHub_backupExport => 'Záloha a export';
+
+  @override
+  String get settingsHub_diagnostics => 'Diagnostika';
+
+  @override
+  String get settingsHub_all => 'Všetky nastavenia';
+
+  @override
   String get settings_deviceInfo => 'Informácie o zariadení';
 
   @override

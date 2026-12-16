@@ -647,6 +647,30 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settings_title => 'Ustawienia';
 
   @override
+  String get settingsHub_radio => 'Radio i węzeł';
+
+  @override
+  String get settingsHub_messaging => 'Czaty i wiadomości';
+
+  @override
+  String get settingsHub_locationSharing => 'Lokalizacja i udostępnianie';
+
+  @override
+  String get settingsHub_notificationsBattery => 'Powiadomienia i bateria';
+
+  @override
+  String get settingsHub_appearance => 'Wygląd i język';
+
+  @override
+  String get settingsHub_backupExport => 'Kopia zapasowa i eksport';
+
+  @override
+  String get settingsHub_diagnostics => 'Diagnostyka';
+
+  @override
+  String get settingsHub_all => 'Wszystkie ustawienia';
+
+  @override
   String get settings_deviceInfo => 'Informacje o urządzeniu';
 
   @override

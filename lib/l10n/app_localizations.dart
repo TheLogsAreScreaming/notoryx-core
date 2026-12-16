@@ -1264,6 +1264,54 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settings_title;
 
+  /// No description provided for @settingsHub_radio.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio and node'**
+  String get settingsHub_radio;
+
+  /// No description provided for @settingsHub_messaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats and messages'**
+  String get settingsHub_messaging;
+
+  /// No description provided for @settingsHub_locationSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Location and sharing'**
+  String get settingsHub_locationSharing;
+
+  /// No description provided for @settingsHub_notificationsBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications and battery'**
+  String get settingsHub_notificationsBattery;
+
+  /// No description provided for @settingsHub_appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance and language'**
+  String get settingsHub_appearance;
+
+  /// No description provided for @settingsHub_backupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and export'**
+  String get settingsHub_backupExport;
+
+  /// No description provided for @settingsHub_diagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get settingsHub_diagnostics;
+
+  /// No description provided for @settingsHub_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All settings'**
+  String get settingsHub_all;
+
   /// No description provided for @settings_deviceInfo.
   ///
   /// In en, this message translates to:

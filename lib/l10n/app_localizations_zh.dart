@@ -615,6 +615,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_title => '设置';
 
   @override
+  String get settingsHub_radio => '电台和节点';
+
+  @override
+  String get settingsHub_messaging => '聊天和消息';
+
+  @override
+  String get settingsHub_locationSharing => '位置和共享';
+
+  @override
+  String get settingsHub_notificationsBattery => '通知和电池';
+
+  @override
+  String get settingsHub_appearance => '外观和语言';
+
+  @override
+  String get settingsHub_backupExport => '备份和导出';
+
+  @override
+  String get settingsHub_diagnostics => '诊断';
+
+  @override
+  String get settingsHub_all => '所有设置';
+
+  @override
   String get settings_deviceInfo => '设备信息';
 
   @override

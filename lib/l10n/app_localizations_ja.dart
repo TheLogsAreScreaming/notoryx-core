@@ -623,6 +623,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_title => '設定';
 
   @override
+  String get settingsHub_radio => '無線機とノード';
+
+  @override
+  String get settingsHub_messaging => 'チャットとメッセージ';
+
+  @override
+  String get settingsHub_locationSharing => '位置情報と共有';
+
+  @override
+  String get settingsHub_notificationsBattery => '通知とバッテリー';
+
+  @override
+  String get settingsHub_appearance => '外観と言語';
+
+  @override
+  String get settingsHub_backupExport => 'バックアップとエクスポート';
+
+  @override
+  String get settingsHub_diagnostics => '診断';
+
+  @override
+  String get settingsHub_all => 'すべての設定';
+
+  @override
   String get settings_deviceInfo => 'デバイス情報';
 
   @override

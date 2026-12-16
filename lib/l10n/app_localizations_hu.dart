@@ -646,6 +646,30 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settings_title => 'Beállítások elemre';
 
   @override
+  String get settingsHub_radio => 'Rádió és csomópont';
+
+  @override
+  String get settingsHub_messaging => 'Csevegések és üzenetek';
+
+  @override
+  String get settingsHub_locationSharing => 'Hely és megosztás';
+
+  @override
+  String get settingsHub_notificationsBattery => 'Értesítések és akkumulátor';
+
+  @override
+  String get settingsHub_appearance => 'Megjelenés és nyelv';
+
+  @override
+  String get settingsHub_backupExport => 'Biztonsági mentés és exportálás';
+
+  @override
+  String get settingsHub_diagnostics => 'Diagnosztika';
+
+  @override
+  String get settingsHub_all => 'Minden beállítás';
+
+  @override
   String get settings_deviceInfo => 'Készülék Info';
 
   @override

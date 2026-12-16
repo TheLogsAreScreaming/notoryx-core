@@ -47,7 +47,7 @@ import 'bastion_repeater_tools_screen.dart';
 import 'coverage_hex_screen.dart';
 import 'prefix_tool_screen.dart';
 import 'repeater_ping_screen.dart';
-import 'settings_screen.dart';
+import 'settings_hub_screen.dart';
 import 'app_settings_screen.dart';
 import 'message_filter_settings_screen.dart';
 import 'timeline_screen.dart';
@@ -127,7 +127,7 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
           _ToolAction(
             icon: Icons.tune_rounded,
             title: l10n.settings_title,
-            builder: (_) => const SettingsScreen(),
+            builder: (_) => const SettingsHubScreen(),
           ),
           // Lives in Settings; search finds it here too.
           _ToolAction(

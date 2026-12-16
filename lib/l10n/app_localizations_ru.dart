@@ -647,6 +647,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settings_title => 'Настройки';
 
   @override
+  String get settingsHub_radio => 'Радио и узел';
+
+  @override
+  String get settingsHub_messaging => 'Чаты и сообщения';
+
+  @override
+  String get settingsHub_locationSharing => 'Местоположение и обмен';
+
+  @override
+  String get settingsHub_notificationsBattery => 'Уведомления и батарея';
+
+  @override
+  String get settingsHub_appearance => 'Оформление и язык';
+
+  @override
+  String get settingsHub_backupExport => 'Резервная копия и экспорт';
+
+  @override
+  String get settingsHub_diagnostics => 'Диагностика';
+
+  @override
+  String get settingsHub_all => 'Все настройки';
+
+  @override
   String get settings_deviceInfo => 'Информация об устройстве';
 
   @override

@@ -645,6 +645,30 @@ class AppLocalizationsSl extends AppLocalizations {
   String get settings_title => 'Nastavitve';
 
   @override
+  String get settingsHub_radio => 'Radio in vozlišče';
+
+  @override
+  String get settingsHub_messaging => 'Klepeti in sporočila';
+
+  @override
+  String get settingsHub_locationSharing => 'Lokacija in deljenje';
+
+  @override
+  String get settingsHub_notificationsBattery => 'Obvestila in baterija';
+
+  @override
+  String get settingsHub_appearance => 'Videz in jezik';
+
+  @override
+  String get settingsHub_backupExport => 'Varnostna kopija in izvoz';
+
+  @override
+  String get settingsHub_diagnostics => 'Diagnostika';
+
+  @override
+  String get settingsHub_all => 'Vse nastavitve';
+
+  @override
   String get settings_deviceInfo => 'Informacije o napravei';
 
   @override

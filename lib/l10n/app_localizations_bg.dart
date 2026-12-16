@@ -646,6 +646,30 @@ class AppLocalizationsBg extends AppLocalizations {
   String get settings_title => 'Настройки';
 
   @override
+  String get settingsHub_radio => 'Радио и възел';
+
+  @override
+  String get settingsHub_messaging => 'Чатове и съобщения';
+
+  @override
+  String get settingsHub_locationSharing => 'Местоположение и споделяне';
+
+  @override
+  String get settingsHub_notificationsBattery => 'Известия и батерия';
+
+  @override
+  String get settingsHub_appearance => 'Облик и език';
+
+  @override
+  String get settingsHub_backupExport => 'Резервно копие и експорт';
+
+  @override
+  String get settingsHub_diagnostics => 'Диагностика';
+
+  @override
+  String get settingsHub_all => 'Всички настройки';
+
+  @override
   String get settings_deviceInfo => 'Информация за устройството';
 
   @override
