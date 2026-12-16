@@ -1,5 +1,20 @@
 [
   {
+    "version": "10.1.0-rc.47",
+    "date": "2026-12-16",
+    "new": [
+      "Nodes list in sections. With the Last seen sort, contacts are grouped into Favorites, Live (under 15 minutes), Today, This week and Older. Each section shows a count and can be collapsed.",
+      "More ways to filter and sort nodes. The type filter shows how many of each type you have, there is a Sensors filter, and you can sort by fewest hops.",
+      "What's new page. About now has a What's new button that lists the changes in each version.",
+      "Regions and directory page. Regions, Region setup and the Channel directory are together on one page, in More and in Settings.",
+      "Settings in groups. Settings opens a short list: Radio and node, Chats and messages, Location and sharing, Notifications and battery, Appearance and language, Backup and export, Diagnostics and About. All settings still opens the full list."
+    ],
+    "fixed": [
+      "Channel messages from a radio with a wrong clock now show at the time they arrived. Before, they could show a time in the future and sit out of order.",
+      "The About row in Settings now opens the full About page."
+    ]
+  },
+  {
     "version": "10.1.0-rc.46",
     "date": "2026-12-15",
     "new": [],
