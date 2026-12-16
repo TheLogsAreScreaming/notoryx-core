@@ -7080,6 +7080,24 @@ class AppLocalizationsSl extends AppLocalizations {
   String get bastionAbout_licenses => 'Odprtokodne licence';
 
   @override
+  String get whatsNew_title => 'Kaj je novega';
+
+  @override
+  String get whatsNew_new => 'Novo';
+
+  @override
+  String get whatsNew_fixed => 'Popravljeno';
+
+  @override
+  String get whatsNew_installed => 'Nameščena';
+
+  @override
+  String get whatsNew_englishOnly => 'Opombe ob izdaji so v angleščini.';
+
+  @override
+  String get whatsNew_unavailable => 'Opomb ob izdaji ni bilo mogoče naložiti.';
+
+  @override
   String get bastionSetup_title => 'Začetek z aplikacijo NOTORYX Core';
 
   @override

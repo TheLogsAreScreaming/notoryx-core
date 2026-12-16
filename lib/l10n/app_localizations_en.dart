@@ -6992,6 +6992,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bastionAbout_licenses => 'Open source licenses';
 
   @override
+  String get whatsNew_title => 'What\'s new';
+
+  @override
+  String get whatsNew_new => 'New';
+
+  @override
+  String get whatsNew_fixed => 'Fixed';
+
+  @override
+  String get whatsNew_installed => 'Installed';
+
+  @override
+  String get whatsNew_englishOnly => 'Release notes are in English.';
+
+  @override
+  String get whatsNew_unavailable => 'Release notes could not be loaded.';
+
+  @override
   String get bastionSetup_title => 'Get started with NOTORYX Core';
 
   @override

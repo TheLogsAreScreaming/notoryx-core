@@ -7124,6 +7124,26 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bastionAbout_licenses => 'Лицензии открытого по';
 
   @override
+  String get whatsNew_title => 'Что нового';
+
+  @override
+  String get whatsNew_new => 'Новое';
+
+  @override
+  String get whatsNew_fixed => 'Исправлено';
+
+  @override
+  String get whatsNew_installed => 'Установлена';
+
+  @override
+  String get whatsNew_englishOnly =>
+      'Примечания к выпуску на английском языке.';
+
+  @override
+  String get whatsNew_unavailable =>
+      'Не удалось загрузить примечания к выпуску.';
+
+  @override
   String get bastionSetup_title => 'Начало работы с NOTORYX Core';
 
   @override

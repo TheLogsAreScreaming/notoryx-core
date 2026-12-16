@@ -14,6 +14,7 @@ import '../widgets/auto_connect_switch.dart';
 import '../widgets/ember_backdrop.dart';
 import '../widgets/regional_preset_banner.dart';
 import '../widgets/theme_picker.dart';
+import 'bastion_about_screen.dart';
 import 'backdrop_settings_screen.dart';
 import '../widgets/us_bandwidth_notice.dart';
 import '../services/corescope.dart';
@@ -1322,18 +1323,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _showAbout(BuildContext context) {
-    final l10n = context.l10n;
-    showAboutDialog(
-      context: context,
-      applicationName: l10n.appTitle,
-      applicationVersion: _appVersion.isEmpty
-          ? l10n.common_loading
-          : _appVersion,
-      applicationLegalese: l10n.settings_aboutLegalese,
-      children: [
-        const SizedBox(height: 16),
-        Text(l10n.settings_aboutDescription),
-      ],
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(builder: (_) => const BastionAboutScreen()),
     );
   }
 

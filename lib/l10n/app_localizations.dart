@@ -11846,6 +11846,42 @@ abstract class AppLocalizations {
   /// **'Open source licenses'**
   String get bastionAbout_licenses;
 
+  /// No description provided for @whatsNew_title.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get whatsNew_title;
+
+  /// No description provided for @whatsNew_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get whatsNew_new;
+
+  /// No description provided for @whatsNew_fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed'**
+  String get whatsNew_fixed;
+
+  /// No description provided for @whatsNew_installed.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get whatsNew_installed;
+
+  /// No description provided for @whatsNew_englishOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Release notes are in English.'**
+  String get whatsNew_englishOnly;
+
+  /// No description provided for @whatsNew_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Release notes could not be loaded.'**
+  String get whatsNew_unavailable;
+
   /// No description provided for @bastionSetup_title.
   ///
   /// In en, this message translates to:

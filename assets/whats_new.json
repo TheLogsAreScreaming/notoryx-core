@@ -1,0 +1,53 @@
+[
+  {
+    "version": "10.1.0-rc.45",
+    "date": "2026-12-13",
+    "new": [
+      "Pin a chat. Long press a chat and choose Pin. Pinned chats stay at the top of the Chats list.",
+      "Swipe a chat. Swipe left to pin or unpin. Swipe right to mark a chat as read.",
+      "Search inside messages. The Chats search also finds text inside your direct and channel messages.",
+      "Draft line. A chat with an unsent message shows \"Draft:\" and the text on its row.",
+      "Update a repeater over LoRa. Repeater tools can send new firmware to an nRF52840 repeater through a GDFU proxy. Not yet tested on a radio."
+    ],
+    "fixed": [
+      "A direct message that arrived while contacts were still loading could be dropped.",
+      "Muted channels no longer count as unread.",
+      "The Channel directory entry in Tools moved to the App group."
+    ]
+  },
+  {
+    "version": "10.1.0-rc.44",
+    "date": "2026-12-06",
+    "new": [
+      "Trace shows repeater names more often, and you can name a hop the app does not know."
+    ],
+    "fixed": []
+  },
+  {
+    "version": "10.1.0-rc.43",
+    "date": "2026-12-04",
+    "new": [
+      "One Chats inbox for channels and direct chats.",
+      "Add and manage channels from the Chats list.",
+      "Channels can read open check-in messages."
+    ],
+    "fixed": [
+      "Four problems found in a radio test.",
+      "A crash when your own position was not known yet."
+    ]
+  },
+  {
+    "version": "10.1.0-rc.40",
+    "date": "2026-12-03",
+    "new": [
+      "Home has a getting started checklist for new installs, and quick actions for Announce, Public and Nodes.",
+      "Getting started can scan a team setup code.",
+      "About can check for updates.",
+      "Message previews can be shown, kept off the lock screen, or hidden.",
+      "Antenna coverage keeps your spots and compares them.",
+      "Repeaters and sensors have a read-only password field (MeshCore 1.19.0).",
+      "Specialist tools in More wait behind Show all tools."
+    ],
+    "fixed": []
+  }
+]

@@ -7080,6 +7080,24 @@ class AppLocalizationsHu extends AppLocalizations {
   String get bastionAbout_licenses => 'Nyílt forráskódú licencek';
 
   @override
+  String get whatsNew_title => 'Újdonságok';
+
+  @override
+  String get whatsNew_new => 'Új';
+
+  @override
+  String get whatsNew_fixed => 'Javítva';
+
+  @override
+  String get whatsNew_installed => 'Telepítve';
+
+  @override
+  String get whatsNew_englishOnly => 'A kiadási megjegyzések angol nyelvűek.';
+
+  @override
+  String get whatsNew_unavailable => 'A kiadási megjegyzések nem tölthetők be.';
+
+  @override
   String get bastionSetup_title => 'Első lépések a NOTORYX Core-ral';
 
   @override
