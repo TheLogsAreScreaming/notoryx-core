@@ -686,6 +686,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_regionManagement_screenTitle => '지역 관리';
 
   @override
+  String get regionsDirectory_title => '지역 및 디렉터리';
+
+  @override
+  String get regionsDirectory_subtitle => '내 지역, 리피터 지역, 채널 디렉터리';
+
+  @override
+  String get regionsDirectory_none => '없음';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return '$count개 저장됨';
+  }
+
+  @override
+  String get regionsDirectory_setupHint => '리피터가 전달할 지역을 지정합니다';
+
+  @override
   String get settings_regionNameHint => '지역 이름 입력';
 
   @override

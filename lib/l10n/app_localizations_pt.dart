@@ -713,6 +713,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settings_regionManagement_screenTitle => 'Gestão de Região';
 
   @override
+  String get regionsDirectory_title => 'Regiões e diretório';
+
+  @override
+  String get regionsDirectory_subtitle =>
+      'As suas regiões, as regiões dos repetidores e o diretório de canais';
+
+  @override
+  String get regionsDirectory_none => 'Nenhuma';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return '$count guardadas';
+  }
+
+  @override
+  String get regionsDirectory_setupHint =>
+      'Indique a um repetidor as regiões que deve reencaminhar';
+
+  @override
   String get settings_regionNameHint => 'Nome da região';
 
   @override

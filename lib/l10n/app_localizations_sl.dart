@@ -712,6 +712,25 @@ class AppLocalizationsSl extends AppLocalizations {
   String get settings_regionManagement_screenTitle => 'Regijonsko upravljanje';
 
   @override
+  String get regionsDirectory_title => 'Regije in imenik';
+
+  @override
+  String get regionsDirectory_subtitle =>
+      'Vaše regije, regije repetitorjev in imenik kanalov';
+
+  @override
+  String get regionsDirectory_none => 'Brez';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return 'Shranjeno: $count';
+  }
+
+  @override
+  String get regionsDirectory_setupHint =>
+      'Repetitorju določite regije, ki jih posreduje';
+
+  @override
   String get settings_regionNameHint => 'Naslov občine';
 
   @override

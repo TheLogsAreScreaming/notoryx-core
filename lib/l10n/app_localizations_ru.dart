@@ -715,6 +715,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settings_regionManagement_screenTitle => 'Управление регионами';
 
   @override
+  String get regionsDirectory_title => 'Регионы и каталог';
+
+  @override
+  String get regionsDirectory_subtitle =>
+      'Ваши регионы, регионы ретрансляторов и каталог каналов';
+
+  @override
+  String get regionsDirectory_none => 'Нет';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return 'Сохранено: $count';
+  }
+
+  @override
+  String get regionsDirectory_setupHint =>
+      'Задайте ретранслятору регионы для пересылки';
+
+  @override
   String get settings_regionNameHint => 'Введите название региона';
 
   @override

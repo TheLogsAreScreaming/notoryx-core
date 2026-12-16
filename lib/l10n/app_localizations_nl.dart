@@ -713,6 +713,25 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settings_regionManagement_screenTitle => 'Regionale Bestuur';
 
   @override
+  String get regionsDirectory_title => 'Regio\'s en gids';
+
+  @override
+  String get regionsDirectory_subtitle =>
+      'Je regio\'s, repeaterregio\'s en de kanaalgids';
+
+  @override
+  String get regionsDirectory_none => 'Geen';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return '$count opgeslagen';
+  }
+
+  @override
+  String get regionsDirectory_setupHint =>
+      'Geef een repeater de regio\'s die hij moet doorsturen';
+
+  @override
   String get settings_regionNameHint => 'Regio naam invoeren';
 
   @override

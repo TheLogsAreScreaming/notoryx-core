@@ -37,7 +37,7 @@ import 'hop_tie_memory_screen.dart';
 import 'identity_key_screen.dart';
 import '../widgets/radio_buzzer_switch.dart';
 import 'wifi_settings_screen.dart';
-import 'region_management_screen.dart';
+import 'regions_directory_screen.dart';
 import 'firmware_update_screen.dart';
 
 /// Convert device coding-rate value (1-4 on some firmware, 5-8 on others)
@@ -533,9 +533,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _tappableTile(
           context,
           icon: Icons.landscape,
-          title: l10n.settings_regionSettings,
-          subtitle: l10n.settings_regionSettingsSubtitle,
-          onTap: () => pushRegionManagementScreen(context),
+          title: l10n.regionsDirectory_title,
+          subtitle: l10n.regionsDirectory_subtitle,
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => const RegionsDirectoryScreen(),
+            ),
+          ),
         ),
         if (connector.floodCorridorSupported == true) ...[
           const Divider(height: 1, indent: 16),

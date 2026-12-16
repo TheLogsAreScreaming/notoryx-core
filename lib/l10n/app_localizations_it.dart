@@ -719,6 +719,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settings_regionManagement_screenTitle => 'Gestione Regionale';
 
   @override
+  String get regionsDirectory_title => 'Regioni ed elenco';
+
+  @override
+  String get regionsDirectory_subtitle =>
+      'Le tue regioni, le regioni dei ripetitori e l\'elenco dei canali';
+
+  @override
+  String get regionsDirectory_none => 'Nessuna';
+
+  @override
+  String regionsDirectory_saved(int count) {
+    return '$count salvate';
+  }
+
+  @override
+  String get regionsDirectory_setupHint =>
+      'Assegna a un ripetitore le regioni da inoltrare';
+
+  @override
   String get settings_regionNameHint => 'Inserisci il nome della regione';
 
   @override
