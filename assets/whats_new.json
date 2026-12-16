@@ -1,5 +1,13 @@
 [
   {
+    "version": "10.1.0-rc.46",
+    "date": "2026-12-15",
+    "new": [],
+    "fixed": [
+      "The EU band check read the radio's frequency in the wrong unit. It now reads it in kHz."
+    ]
+  },
+  {
     "version": "10.1.0-rc.45",
     "date": "2026-12-13",
     "new": [
