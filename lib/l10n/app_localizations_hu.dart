@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4662,6 +4663,21 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get listFilter_az => 'A-Z';
+
+  @override
+  String get listFilter_fewestHops => 'Legkevesebb ugrás';
+
+  @override
+  String get contacts_sectionLive => 'Élő (15 percen belül)';
+
+  @override
+  String get contacts_sectionToday => 'Ma';
+
+  @override
+  String get contacts_sectionThisWeek => 'Ezen a héten';
+
+  @override
+  String get contacts_sectionOlder => 'Régebbi';
 
   @override
   String get listFilter_filters => 'Szűrők';

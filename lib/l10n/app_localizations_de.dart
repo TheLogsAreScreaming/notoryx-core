@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4685,6 +4686,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get listFilter_az => 'Von A bis Z';
 
   @override
+  String get listFilter_fewestHops => 'Wenigste Hops';
+
+  @override
+  String get contacts_sectionLive => 'Live (unter 15 Min.)';
+
+  @override
+  String get contacts_sectionToday => 'Heute';
+
+  @override
+  String get contacts_sectionThisWeek => 'Diese Woche';
+
+  @override
+  String get contacts_sectionOlder => 'Älter';
+
+  @override
   String get listFilter_filters => 'Filtere';
 
   @override
@@ -5769,8 +5785,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           '$count Sprünge haben keinen Standort - der angezeigte Pfad ist unvollständig',
-      one:
-          '1 Sprung hat keinen Standort - der angezeigte Pfad ist unvollständig',
+      one: '1 Sprung hat keinen Standort - der angezeigte Pfad ist unvollständig',
     );
     return '$_temp0';
   }

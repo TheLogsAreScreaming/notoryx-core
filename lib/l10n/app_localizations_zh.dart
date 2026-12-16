@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4347,6 +4348,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get listFilter_az => 'A到Z';
+
+  @override
+  String get listFilter_fewestHops => '跳数最少';
+
+  @override
+  String get contacts_sectionLive => '在线（15 分钟内）';
+
+  @override
+  String get contacts_sectionToday => '今天';
+
+  @override
+  String get contacts_sectionThisWeek => '本周';
+
+  @override
+  String get contacts_sectionOlder => '更早';
 
   @override
   String get listFilter_filters => '筛选';

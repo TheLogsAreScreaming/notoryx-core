@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4441,6 +4442,21 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get listFilter_az => 'A부터 Z까지';
+
+  @override
+  String get listFilter_fewestHops => '홉 적은 순';
+
+  @override
+  String get contacts_sectionLive => '실시간 (15분 이내)';
+
+  @override
+  String get contacts_sectionToday => '오늘';
+
+  @override
+  String get contacts_sectionThisWeek => '이번 주';
+
+  @override
+  String get contacts_sectionOlder => '이전';
 
   @override
   String get listFilter_filters => '필터';

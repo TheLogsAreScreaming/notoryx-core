@@ -695,6 +695,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     String hintText = "";
     switch (typeFilter) {
       case ContactTypeFilter.all:
+      case ContactTypeFilter.sensors:
         hintText = context.l10n.contacts_searchContacts(
           filteredAndSorted.length,
           showUnreadOnly ? " ${context.l10n.contacts_unread}" : "",

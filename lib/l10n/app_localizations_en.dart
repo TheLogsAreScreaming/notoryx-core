@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4607,6 +4608,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listFilter_az => 'A-Z';
+
+  @override
+  String get listFilter_fewestHops => 'Fewest hops';
+
+  @override
+  String get contacts_sectionLive => 'Live (under 15 min)';
+
+  @override
+  String get contacts_sectionToday => 'Today';
+
+  @override
+  String get contacts_sectionThisWeek => 'This week';
+
+  @override
+  String get contacts_sectionOlder => 'Older';
 
   @override
   String get listFilter_filters => 'Filters';
