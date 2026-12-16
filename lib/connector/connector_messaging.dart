@@ -465,6 +465,12 @@ extension _ConnectorMessaging on MeshCoreConnector {
     }
   }
 
+  /// A sender's clock can run ahead; never record a time later than now.
+  DateTime _notInFuture(DateTime time) {
+    final now = DateTime.now();
+    return time.isAfter(now) ? now : time;
+  }
+
   void _updateContactLastMessageAtByName(
     String senderName,
     DateTime timestamp, {
@@ -1237,7 +1243,21 @@ extension _ConnectorMessaging on MeshCoreConnector {
         _pendingChannelSentQueue.remove(existing.messageId);
       }
     } else {
-      final filtered = _applyMessageFilter(channelIndex, processedMessage);
+      // A sender with a wrong clock would land hours away from where it
+      // was heard, so show it at the time this phone received it.
+      final corrected = processedMessage.isOutgoing
+          ? null
+          : ChannelMessage.clockCorrection(
+              sent: processedMessage.timestamp,
+              now: DateTime.now(),
+              newestShown: messages.isEmpty ? null : messages.last.shownAt,
+            );
+      final filtered = _applyMessageFilter(
+        channelIndex,
+        corrected == null
+            ? processedMessage
+            : processedMessage.copyWith(correctedAt: corrected),
+      );
       messages.add(filtered);
       _recordCleanChannelMessage(channelIndex, filtered);
     }

@@ -1114,7 +1114,7 @@ class MeshCoreConnector extends ChangeNotifier {
         if (message.isFiltered) result.add((channel, message));
       }
     }
-    result.sort((a, b) => b.$2.timestamp.compareTo(a.$2.timestamp));
+    result.sort((a, b) => b.$2.shownAt.compareTo(a.$2.shownAt));
     return result.length > limit ? result.sublist(0, limit) : result;
   }
 
@@ -4859,7 +4859,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
           _updateContactLastMessageAtByName(
             parsed.senderName,
-            message.timestamp,
+            _notInFuture(message.timestamp),
             pathBytes: message.pathBytes,
             pathHashWidth: message.pathHashWidth,
           );

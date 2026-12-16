@@ -317,7 +317,7 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
             InboxMessageHit(
               channel: channel,
               text: m.text,
-              at: m.timestamp,
+              at: m.shownAt,
               sender: m.isOutgoing ? null : m.senderName,
               outgoing: m.isOutgoing,
             ),
@@ -452,7 +452,7 @@ class _ConversationsTabScreenState extends State<ConversationsTabScreen>
       preview: last?.text ?? '',
       sender: last == null || last.isOutgoing ? null : last.senderName,
       outgoing: last?.isOutgoing ?? false,
-      at: last?.timestamp,
+      at: last?.shownAt,
       unread: connector.getUnreadCountForChannel(channel),
       muted: connector.isChannelMuted(channel),
       pinned: _pinned.contains(inboxPinId(channel: channel)),

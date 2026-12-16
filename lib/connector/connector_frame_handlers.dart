@@ -947,7 +947,7 @@ extension _ConnectorFrameHandlers on MeshCoreConnector {
     final message = parsed.copyWith(packetHash: contentHash);
     _updateContactLastMessageAtByName(
       message.senderName,
-      message.timestamp,
+      _notInFuture(message.timestamp),
       pathBytes: message.pathBytes,
       pathHashWidth: message.pathHashWidth,
     );

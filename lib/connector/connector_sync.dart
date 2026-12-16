@@ -194,6 +194,14 @@ extension _ConnectorSync on MeshCoreConnector {
         allMessages = kept;
       }
     }
+    final repaired = ChannelMessage.repairFutureClocks(
+      allMessages,
+      DateTime.now(),
+    );
+    if (!identical(repaired, allMessages)) {
+      await _channelMessageStore.saveChannelMessages(channelIndex, repaired);
+      allMessages = repaired;
+    }
     if (allMessages.isNotEmpty) {
       // Keep only the most recent N messages in memory to bound memory usage
       final windowedMessages =
