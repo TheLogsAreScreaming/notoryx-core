@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../storage/region_store.dart';
+import '../theme/mesh_theme.dart';
+import '../widgets/ember_backdrop.dart';
+import '../widgets/glass_action_row.dart';
 import 'channel_directory_screen.dart';
 import 'region_management_screen.dart';
 import 'region_setup_screen.dart';
@@ -30,45 +33,49 @@ class _RegionsDirectoryScreenState extends State<RegionsDirectoryScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.regionsDirectory_title),
-        centerTitle: true,
-      ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        children: [
-          ListTile(
-            key: const ValueKey('regions-directory-regions'),
-            leading: const Icon(Icons.landscape),
-            title: Text(l10n.settings_regionSettings),
-            subtitle: Text(
-              _regionCount == 0
+    return EmberBackdrop(
+      scene: EmberScene.more,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+          scrolledUnderElevation: 0,
+          foregroundColor: MeshPalette.ink,
+          title: Text(l10n.regionsDirectory_title),
+          centerTitle: true,
+        ),
+        body: ListView(
+          padding: const EdgeInsets.only(
+            top: MeshSpace.lg,
+            bottom: MeshSpace.xxl,
+          ),
+          children: [
+            GlassActionRow(
+              key: const ValueKey('regions-directory-regions'),
+              icon: Icons.landscape,
+              title: l10n.settings_regionSettings,
+              subtitle: _regionCount == 0
                   ? l10n.regionsDirectory_none
                   : l10n.regionsDirectory_saved(_regionCount),
+              onTap: () => _open(const RegionManagementScreen()),
             ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _open(const RegionManagementScreen()),
-          ),
-          const Divider(height: 1, indent: 16),
-          ListTile(
-            key: const ValueKey('regions-directory-setup'),
-            leading: const Icon(Icons.account_tree_outlined),
-            title: Text(l10n.regionSetup_title),
-            subtitle: Text(l10n.regionsDirectory_setupHint),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _open(const RegionSetupScreen()),
-          ),
-          const Divider(height: 1, indent: 16),
-          ListTile(
-            key: const ValueKey('regions-directory-channels'),
-            leading: const Icon(Icons.travel_explore),
-            title: Text(l10n.channelDirectory_title),
-            subtitle: Text(l10n.channelDirectory_subtitle),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _open(const ChannelDirectoryScreen()),
-          ),
-        ],
+            GlassActionRow(
+              key: const ValueKey('regions-directory-setup'),
+              icon: Icons.account_tree_outlined,
+              title: l10n.regionSetup_title,
+              subtitle: l10n.regionsDirectory_setupHint,
+              onTap: () => _open(const RegionSetupScreen()),
+            ),
+            GlassActionRow(
+              key: const ValueKey('regions-directory-channels'),
+              icon: Icons.travel_explore,
+              title: l10n.channelDirectory_title,
+              subtitle: l10n.channelDirectory_subtitle,
+              onTap: () => _open(const ChannelDirectoryScreen()),
+            ),
+          ],
+        ),
       ),
     );
   }
