@@ -2125,43 +2125,43 @@ class _ContactSectionHeader extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 48),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Row(
-              children: [
-                if (section == ContactSection.live) ...[
-                  Icon(Icons.circle, size: 10, color: MeshPalette.signal),
-                  const SizedBox(width: 8),
-                ] else if (section == ContactSection.favorites) ...[
-                  Icon(Icons.star, size: 14, color: scheme.onSurfaceVariant),
-                  const SizedBox(width: 6),
-                ],
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: MediaQuery.sizeOf(context).width * 0.6,
-                  ),
-                  child: Text(
-                    label.toUpperCase(),
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.6,
+            child: LayoutBuilder(
+              builder: (context, box) => Row(
+                children: [
+                  if (section == ContactSection.live) ...[
+                    Icon(Icons.circle, size: 10, color: MeshPalette.signal),
+                    const SizedBox(width: 8),
+                  ] else if (section == ContactSection.favorites) ...[
+                    Icon(Icons.star, size: 14, color: scheme.onSurfaceVariant),
+                    const SizedBox(width: 6),
+                  ],
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: box.maxWidth * 0.5),
+                    child: Text(
+                      label.toUpperCase(),
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.6,
+                      ),
                     ),
                   ),
-                ),
-                Text(
-                  '  ·  $count',
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  Text(
+                    '  ·  $count',
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Divider(height: 1, color: scheme.outlineVariant),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    collapsed ? Icons.expand_more : Icons.expand_less,
                     color: scheme.onSurfaceVariant,
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Divider(height: 1, color: scheme.outlineVariant),
-                ),
-                const SizedBox(width: 8),
-                Icon(
-                  collapsed ? Icons.expand_more : Icons.expand_less,
-                  color: scheme.onSurfaceVariant,
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
