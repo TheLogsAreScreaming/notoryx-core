@@ -39,7 +39,7 @@ import 'channel_directory_screen.dart';
 import 'bookmarks_screen.dart';
 import 'message_search_screen.dart';
 import 'community_qr_scanner_screen.dart';
-import 'settings_screen.dart';
+import 'settings_hub_screen.dart';
 import '../models/channel_notify_mode.dart';
 
 class ChannelsScreen extends StatefulWidget {
@@ -186,7 +186,7 @@ class _ChannelsScreenState extends State<ChannelsScreen>
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const SettingsScreen(),
+                        builder: (context) => const SettingsHubScreen(),
                       ),
                     ),
                   ),

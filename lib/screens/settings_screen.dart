@@ -31,7 +31,10 @@ import 'ble_debug_log_screen.dart';
 import '../widgets/radio_stats_entry.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../widgets/radio_overview_card.dart';
+import '../models/settings_group.dart';
 import 'companion_cli_screen.dart';
+import 'encrypted_backup_screen.dart';
+import 'settings_hub_screen.dart';
 import 'hop_tie_memory_screen.dart';
 import 'identity_key_screen.dart';
 import '../widgets/radio_buzzer_switch.dart';
@@ -55,7 +58,11 @@ int _toDeviceCodingRate(int uiCr, int? deviceCr) {
 }
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+  /// Shows only this group's settings, from here and from App Settings.
+  /// Null shows every setting on this screen.
+  final SettingsGroup? group;
+
+  const SettingsScreen({super.key, this.group});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -83,6 +90,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final group = widget.group;
+    bool shows(SettingsGroup g) => group == null || group == g;
     return EmberBackdrop(
       scene: EmberScene.more,
       child: Scaffold(
@@ -92,7 +101,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           surfaceTintColor: Colors.transparent,
           scrolledUnderElevation: 0,
           title: AppBarTitle(
-            l10n.settings_title,
+            group == null
+                ? l10n.settings_title
+                : settingsGroupTitle(l10n, group),
             indicators: false,
             subtitle: false,
           ),
@@ -106,122 +117,166 @@ class _SettingsScreenState extends State<SettingsScreen> {
               return ListView(
                 padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
                 children: [
-                  RadioOverviewCard(connector: connector),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 12),
-                    child: RegionalPresetBanner(),
-                  ),
-                  const MeshCard(
-                    padding: EdgeInsets.zero,
-                    child: RegionalPresetTile(),
-                  ),
-                  const BatterySaverCard(),
-                  const RefreshRateCard(),
-                  const MeshCard(
-                    padding: EdgeInsets.zero,
-                    child: AutoConnectSwitch(),
-                  ),
-                  const AnalyzerCard(),
-                  const LinkPreviewsCard(),
-                  const ShareNetworkStatsCard(),
-                  const SignPostsCard(),
-                  const SizedBox(height: MeshSpace.md),
-                  const ReactionsOverRadioCard(),
-                  const MeshCard(
-                    padding: EdgeInsets.fromLTRB(16, 12, 16, 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(bottom: 10),
-                          child: Text(
-                            'Theme',
-                            style: TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                        ),
-                        ThemePicker(),
-                        SizedBox(height: 6),
-                        BackdropSettingsTile(),
-                      ],
+                  if (shows(SettingsGroup.radio)) ...[
+                    RadioOverviewCard(connector: connector),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12),
+                      child: RegionalPresetBanner(),
                     ),
-                  ),
-                  const ChannelRetentionCard(),
+                    const MeshCard(
+                      padding: EdgeInsets.zero,
+                      child: RegionalPresetTile(),
+                    ),
+                  ],
+                  if (shows(SettingsGroup.notificationsBattery))
+                    const BatterySaverCard(),
+                  if (shows(SettingsGroup.radio)) ...[
+                    const RefreshRateCard(),
+                    const MeshCard(
+                      padding: EdgeInsets.zero,
+                      child: AutoConnectSwitch(),
+                    ),
+                  ],
+                  if (shows(SettingsGroup.locationSharing))
+                    const AnalyzerCard(),
+                  if (shows(SettingsGroup.messaging)) const LinkPreviewsCard(),
+                  if (shows(SettingsGroup.locationSharing)) ...[
+                    const ShareNetworkStatsCard(),
+                    const SignPostsCard(),
+                    const SizedBox(height: MeshSpace.md),
+                  ],
+                  if (shows(SettingsGroup.messaging))
+                    const ReactionsOverRadioCard(),
+                  if (shows(SettingsGroup.appearance))
+                    const MeshCard(
+                      padding: EdgeInsets.fromLTRB(16, 12, 16, 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 10),
+                            child: Text(
+                              'Theme',
+                              style: TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          ThemePicker(),
+                          SizedBox(height: 6),
+                          BackdropSettingsTile(),
+                        ],
+                      ),
+                    ),
+                  if (shows(SettingsGroup.messaging))
+                    const ChannelRetentionCard(),
 
-                  // IDENTITY section
-                  MeshCard(
-                    padding: EdgeInsets.zero,
-                    child: _buildIdentityCardContent(context, connector),
-                  ),
+                  if (shows(SettingsGroup.radio)) ...[
+                    // IDENTITY section
+                    MeshCard(
+                      padding: EdgeInsets.zero,
+                      child: _buildIdentityCardContent(context, connector),
+                    ),
 
-                  // NODE section
-                  SectionHeader(l10n.settings_nodeSettings),
-                  MeshCard(
-                    padding: EdgeInsets.zero,
-                    child: _buildNodeCardContent(context, connector),
-                  ),
+                    // NODE section
+                    SectionHeader(l10n.settings_nodeSettings),
+                    MeshCard(
+                      padding: EdgeInsets.zero,
+                      child: _buildNodeCardContent(context, connector),
+                    ),
+                  ],
 
                   // LOCATION section
-                  SectionHeader(l10n.settings_location),
-                  MeshCard(
-                    padding: EdgeInsets.zero,
-                    child: _buildLocationCardContent(context, connector),
-                  ),
+                  if (shows(SettingsGroup.locationSharing)) ...[
+                    SectionHeader(l10n.settings_location),
+                    MeshCard(
+                      padding: EdgeInsets.zero,
+                      child: _buildLocationCardContent(context, connector),
+                    ),
+                  ],
 
                   // READ ALOUD
-                  const ReadAloudCard(),
+                  if (shows(SettingsGroup.messaging)) const ReadAloudCard(),
 
-                  // APP SETTINGS
-                  SectionHeader(l10n.settings_appSettings),
-                  MeshCard(
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const AppSettingsScreen(),
+                  // APP SETTINGS: one link on the full page, and the matching
+                  // sections themselves on a group page.
+                  if (group == null) ...[
+                    SectionHeader(l10n.settings_appSettings),
+                    MeshCard(
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AppSettingsScreen(),
+                        ),
+                      ),
+                      child: _buildNavTileContent(
+                        context,
+                        icon: Icons.settings_outlined,
+                        title: l10n.settings_appSettings,
+                        subtitle: l10n.settings_appSettingsSubtitle,
                       ),
                     ),
-                    child: _buildNavTileContent(
-                      context,
-                      icon: Icons.settings_outlined,
-                      title: l10n.settings_appSettings,
-                      subtitle: l10n.settings_appSettingsSubtitle,
-                    ),
-                  ),
+                  ] else
+                    AppSettingsGroupSections(group: group),
 
                   // ACTIONS section
-                  SectionHeader(l10n.settings_actions),
-                  MeshCard(
-                    padding: EdgeInsets.zero,
-                    child: _buildActionsCardContent(context, connector),
-                  ),
+                  if (shows(SettingsGroup.radio)) ...[
+                    SectionHeader(l10n.settings_actions),
+                    MeshCard(
+                      padding: EdgeInsets.zero,
+                      child: _buildActionsCardContent(context, connector),
+                    ),
+                  ],
 
                   // EXPORT section
-                  SectionHeader(l10n.settings_gpxExportRepeaters),
-                  MeshCard(
-                    padding: EdgeInsets.zero,
-                    child: _buildExportCardContent(context, connector),
-                  ),
+                  if (shows(SettingsGroup.backupExport)) ...[
+                    if (group != null)
+                      MeshCard(
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const EncryptedBackupScreen(),
+                          ),
+                        ),
+                        child: _buildNavTileContent(
+                          context,
+                          icon: Icons.lock_outline,
+                          title: l10n.bastionTools_backup,
+                          subtitle: l10n.bastionTools_backupHint,
+                        ),
+                      ),
+                    SectionHeader(l10n.settings_gpxExportRepeaters),
+                    MeshCard(
+                      padding: EdgeInsets.zero,
+                      child: _buildExportCardContent(context, connector),
+                    ),
+                  ],
 
                   // DEBUG section
-                  SectionHeader(l10n.settings_debug),
-                  MeshCard(
-                    padding: EdgeInsets.zero,
-                    child: _buildDebugCardContent(context),
-                  ),
+                  if (shows(SettingsGroup.diagnostics)) ...[
+                    SectionHeader(l10n.settings_debug),
+                    MeshCard(
+                      padding: EdgeInsets.zero,
+                      child: _buildDebugCardContent(context),
+                    ),
+                  ],
 
                   // ABOUT
-                  SectionHeader(l10n.settings_about),
-                  MeshCard(
-                    onTap: () => _showAbout(context),
-                    child: _buildNavTileContent(
-                      context,
-                      icon: Icons.info_outline,
-                      title: l10n.settings_about,
-                      subtitle: l10n.settings_aboutVersion(
-                        _appVersion.isEmpty ? l10n.common_loading : _appVersion,
+                  if (group == null) ...[
+                    SectionHeader(l10n.settings_about),
+                    MeshCard(
+                      onTap: () => _showAbout(context),
+                      child: _buildNavTileContent(
+                        context,
+                        icon: Icons.info_outline,
+                        title: l10n.settings_about,
+                        subtitle: l10n.settings_aboutVersion(
+                          _appVersion.isEmpty
+                              ? l10n.common_loading
+                              : _appVersion,
+                        ),
+                        showChevron: false,
                       ),
-                      showChevron: false,
                     ),
-                  ),
+                  ],
                 ],
               );
             },

@@ -621,6 +621,30 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settings_title => '설정';
 
   @override
+  String get settingsHub_radio => '무전기 및 노드';
+
+  @override
+  String get settingsHub_messaging => '채팅 및 메시지';
+
+  @override
+  String get settingsHub_locationSharing => '위치 및 공유';
+
+  @override
+  String get settingsHub_notificationsBattery => '알림 및 배터리';
+
+  @override
+  String get settingsHub_appearance => '모양 및 언어';
+
+  @override
+  String get settingsHub_backupExport => '백업 및 내보내기';
+
+  @override
+  String get settingsHub_diagnostics => '진단';
+
+  @override
+  String get settingsHub_all => '모든 설정';
+
+  @override
   String get settings_deviceInfo => '장치 정보';
 
   @override

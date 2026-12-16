@@ -645,6 +645,30 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settings_title => 'Налаштування';
 
   @override
+  String get settingsHub_radio => 'Радіо та вузол';
+
+  @override
+  String get settingsHub_messaging => 'Чати та повідомлення';
+
+  @override
+  String get settingsHub_locationSharing => 'Місцезнаходження та обмін';
+
+  @override
+  String get settingsHub_notificationsBattery => 'Сповіщення та батарея';
+
+  @override
+  String get settingsHub_appearance => 'Вигляд і мова';
+
+  @override
+  String get settingsHub_backupExport => 'Резервна копія та експорт';
+
+  @override
+  String get settingsHub_diagnostics => 'Діагностика';
+
+  @override
+  String get settingsHub_all => 'Усі налаштування';
+
+  @override
   String get settings_deviceInfo => 'Інформація про пристрій';
 
   @override

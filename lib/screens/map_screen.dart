@@ -44,7 +44,7 @@ import '../widgets/repeater_login_dialog.dart';
 import '../widgets/room_login_dialog.dart';
 import '../helpers/snack_bar_builder.dart';
 import 'repeater_hub_screen.dart';
-import 'settings_screen.dart';
+import 'settings_hub_screen.dart';
 import 'line_of_sight_map_screen.dart';
 import 'map_list_screen.dart';
 import 'node_compass_screen.dart';
@@ -1006,7 +1006,7 @@ class _MapScreenState extends State<MapScreen> {
                       onTap: () => Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const SettingsScreen(),
+                          builder: (context) => const SettingsHubScreen(),
                         ),
                       ),
                     ),

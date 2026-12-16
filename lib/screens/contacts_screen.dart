@@ -52,7 +52,7 @@ import 'follow_contact_screen.dart';
 import 'node_compass_screen.dart';
 import 'sensor_history_screen.dart';
 import 'repeater_hub_screen.dart';
-import 'settings_screen.dart';
+import 'settings_hub_screen.dart';
 
 enum RoomLoginDestination { chat, management }
 
@@ -509,7 +509,7 @@ class _ContactsScreenState extends State<ContactsScreen>
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const SettingsScreen(),
+                        builder: (context) => const SettingsHubScreen(),
                       ),
                     ),
                   ),

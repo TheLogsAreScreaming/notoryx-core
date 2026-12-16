@@ -649,6 +649,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settings_title => 'Impostazioni';
 
   @override
+  String get settingsHub_radio => 'Radio e nodo';
+
+  @override
+  String get settingsHub_messaging => 'Chat e messaggi';
+
+  @override
+  String get settingsHub_locationSharing => 'Posizione e condivisione';
+
+  @override
+  String get settingsHub_notificationsBattery => 'Notifiche e batteria';
+
+  @override
+  String get settingsHub_appearance => 'Aspetto e lingua';
+
+  @override
+  String get settingsHub_backupExport => 'Backup ed esportazione';
+
+  @override
+  String get settingsHub_diagnostics => 'Diagnostica';
+
+  @override
+  String get settingsHub_all => 'Tutte le impostazioni';
+
+  @override
   String get settings_deviceInfo => 'Informazioni dispositivo';
 
   @override

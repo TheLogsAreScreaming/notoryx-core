@@ -1,3 +1,4 @@
+import '../models/settings_group.dart';
 import 'message_filter_settings_screen.dart';
 import 'dart:convert';
 
@@ -75,102 +76,113 @@ class AppSettingsScreen extends StatelessWidget {
                   ) {
                     return ListView(
                       padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
-                      children: [
-                        ListTile(
-                          leading: const Icon(Icons.smart_toy_outlined),
-                          title: const Text('NOTORYX Bot Mode'),
-                          subtitle: const Text(
-                            'Local auto replies, commands and keyword rules',
-                          ),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) => const BotSettingsScreen(),
-                            ),
-                          ),
-                        ),
-                        // APPEARANCE
-                        SectionHeader(context.l10n.appSettings_appearance),
-                        MeshCard(
-                          padding: EdgeInsets.zero,
-                          child: _buildAppearanceContent(
-                            context,
-                            settingsService,
-                          ),
-                        ),
-
-                        // NOTIFICATIONS
-                        SectionHeader(context.l10n.appSettings_notifications),
-                        MeshCard(
-                          padding: EdgeInsets.zero,
-                          child: _buildNotificationsContent(
-                            context,
-                            settingsService,
-                          ),
-                        ),
-
-                        // MESSAGING
-                        SectionHeader(context.l10n.appSettings_messaging),
-                        MeshCard(
-                          padding: EdgeInsets.zero,
-                          child: _buildMessagingContent(
-                            context,
-                            settingsService,
-                          ),
-                        ),
-
-                        // BATTERY
-                        SectionHeader(context.l10n.appSettings_battery),
-                        MeshCard(
-                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-                          child: _buildBatteryContent(
-                            context,
-                            settingsService,
-                            connector,
-                          ),
-                        ),
-
-                        // MAP
-                        SectionHeader(context.l10n.appSettings_mapDisplay),
-                        MeshCard(
-                          padding: EdgeInsets.zero,
-                          child: _buildMapContent(context, settingsService),
-                        ),
-
-                        // TRANSLATION (not on web or in the lite build)
-                        if (!kIsWeb && kTranslationLlmAvailable) ...[
-                          SectionHeader(context.l10n.translation_title),
-                          MeshCard(
-                            padding: EdgeInsets.zero,
-                            child: _buildTranslationContent(
-                              context,
-                              settingsService,
-                              translationService,
-                            ),
-                          ),
-                        ],
-
-                        // CYR2LAT
-                        SectionHeader(
-                          context.l10n.channels_cyr2latSettingsHeading,
-                        ),
-                        MeshCard(
-                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-                          child: _buildCyr2LatContent(context, settingsService),
-                        ),
-
-                        // DEBUG
-                        SectionHeader(context.l10n.appSettings_debugCard),
-                        MeshCard(
-                          padding: EdgeInsets.zero,
-                          child: _buildDebugContent(context, settingsService),
-                        ),
-                      ],
+                      children: sectionsFor(
+                        context,
+                        settingsService,
+                        connector,
+                        translationService,
+                      ),
                     );
                   },
             ),
       ),
     );
+  }
+
+  /// The settings sections, all of them or only one [group]'s.
+  List<Widget> sectionsFor(
+    BuildContext context,
+    AppSettingsService settingsService,
+    MeshCoreConnector connector,
+    TranslationService translationService, {
+    SettingsGroup? group,
+  }) {
+    bool shows(SettingsGroup g) => group == null || group == g;
+    return [
+      if (shows(SettingsGroup.messaging)) ...[
+        ListTile(
+          leading: const Icon(Icons.smart_toy_outlined),
+          title: const Text('NOTORYX Bot Mode'),
+          subtitle: const Text(
+            'Local auto replies, commands and keyword rules',
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const BotSettingsScreen()),
+          ),
+        ),
+      ],
+      if (shows(SettingsGroup.appearance)) ...[
+        // APPEARANCE
+        SectionHeader(context.l10n.appSettings_appearance),
+        MeshCard(
+          padding: EdgeInsets.zero,
+          child: _buildAppearanceContent(context, settingsService),
+        ),
+      ],
+      if (shows(SettingsGroup.notificationsBattery)) ...[
+        // NOTIFICATIONS
+        SectionHeader(context.l10n.appSettings_notifications),
+        MeshCard(
+          padding: EdgeInsets.zero,
+          child: _buildNotificationsContent(context, settingsService),
+        ),
+      ],
+      if (shows(SettingsGroup.messaging)) ...[
+        // MESSAGING
+        SectionHeader(context.l10n.appSettings_messaging),
+        MeshCard(
+          padding: EdgeInsets.zero,
+          child: _buildMessagingContent(context, settingsService),
+        ),
+      ],
+      if (shows(SettingsGroup.notificationsBattery)) ...[
+        // BATTERY
+        SectionHeader(context.l10n.appSettings_battery),
+        MeshCard(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+          child: _buildBatteryContent(context, settingsService, connector),
+        ),
+      ],
+      if (shows(SettingsGroup.locationSharing)) ...[
+        // MAP
+        SectionHeader(context.l10n.appSettings_mapDisplay),
+        MeshCard(
+          padding: EdgeInsets.zero,
+          child: _buildMapContent(context, settingsService),
+        ),
+      ],
+      if (shows(SettingsGroup.messaging)) ...[
+        // TRANSLATION (not on web or in the lite build)
+        if (!kIsWeb && kTranslationLlmAvailable) ...[
+          SectionHeader(context.l10n.translation_title),
+          MeshCard(
+            padding: EdgeInsets.zero,
+            child: _buildTranslationContent(
+              context,
+              settingsService,
+              translationService,
+            ),
+          ),
+        ],
+      ],
+      if (shows(SettingsGroup.messaging)) ...[
+        // CYR2LAT
+        SectionHeader(context.l10n.channels_cyr2latSettingsHeading),
+        MeshCard(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+          child: _buildCyr2LatContent(context, settingsService),
+        ),
+      ],
+      if (shows(SettingsGroup.diagnostics)) ...[
+        // DEBUG
+        SectionHeader(context.l10n.appSettings_debugCard),
+        MeshCard(
+          padding: EdgeInsets.zero,
+          child: _buildDebugContent(context, settingsService),
+        ),
+      ],
+    ];
   }
 
   Widget _buildAppearanceContent(
@@ -3070,5 +3082,29 @@ Future<void> _pickNotificationPreview(
   );
   if (picked != null && picked != current) {
     await settingsService.setNotificationPreview(picked);
+  }
+}
+
+/// One group's App Settings sections, for a page that also shows other
+/// settings from the same group.
+class AppSettingsGroupSections extends StatelessWidget {
+  final SettingsGroup group;
+
+  const AppSettingsGroupSections({super.key, required this.group});
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer3<AppSettingsService, MeshCoreConnector, TranslationService>(
+      builder: (context, settings, connector, translation, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: const AppSettingsScreen().sectionsFor(
+          context,
+          settings,
+          connector,
+          translation,
+          group: group,
+        ),
+      ),
+    );
   }
 }

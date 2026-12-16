@@ -641,6 +641,30 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settings_title => 'Inställningar';
 
   @override
+  String get settingsHub_radio => 'Radio och nod';
+
+  @override
+  String get settingsHub_messaging => 'Chattar och meddelanden';
+
+  @override
+  String get settingsHub_locationSharing => 'Plats och delning';
+
+  @override
+  String get settingsHub_notificationsBattery => 'Aviseringar och batteri';
+
+  @override
+  String get settingsHub_appearance => 'Utseende och språk';
+
+  @override
+  String get settingsHub_backupExport => 'Säkerhetskopia och export';
+
+  @override
+  String get settingsHub_diagnostics => 'Diagnostik';
+
+  @override
+  String get settingsHub_all => 'Alla inställningar';
+
+  @override
   String get settings_deviceInfo => 'Enhetsinformation';
 
   @override
