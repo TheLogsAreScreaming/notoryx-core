@@ -252,7 +252,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                   // DEBUG section
                   if (shows(SettingsGroup.diagnostics)) ...[
-                    SectionHeader(l10n.settings_debug),
+                    // On the Diagnostics page the app settings below carry
+                    // the same heading, so it is shown once.
+                    if (group == null)
+                      SectionHeader(l10n.settings_debug)
+                    else
+                      const SizedBox(height: 12),
                     MeshCard(
                       padding: EdgeInsets.zero,
                       child: _buildDebugCardContent(context),
