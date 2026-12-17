@@ -1,5 +1,19 @@
 [
   {
+    "version": "10.1.0-rc.48",
+    "date": "2026-12-17",
+    "new": [
+      "Regions card in repeater settings. It reads the repeater's regions and shows a switch for each one, plus one for messages without a region. Nothing is sent until you tap Apply.",
+      "Quiet radio alert. You get a notification when the connected radio hears nothing for 45 minutes. You can change it to 2, 6 or 12 hours, or turn it off in notification settings."
+    ],
+    "fixed": [
+      "Saved contacts show again after the app restarts.",
+      "A contact you remove no longer comes back.",
+      "With message encryption on, contacts are encrypted too, and encrypted backups include them. Contacts saved by earlier versions are moved over once, then the old unencrypted file is deleted.",
+      "Region setup's Send to repeater now waits for the repeater's replies, instead of stopping with \"No reply\"."
+    ]
+  },
+  {
     "version": "10.1.0-rc.47",
     "date": "2026-12-16",
     "new": [
