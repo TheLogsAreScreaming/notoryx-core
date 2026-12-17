@@ -215,6 +215,7 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen> {
             enableSuggestions: false,
             decoration: InputDecoration(labelText: context.l10n.bk_pass),
           ),
+          const SizedBox(height: 12),
           TextField(
             controller: _confirmation,
             obscureText: true,
@@ -251,6 +252,9 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen> {
             context.l10n.bk_restoreTitle,
             style: TextStyle(fontWeight: FontWeight.w700),
           ),
+          // The floating label rises above the field, so leave room for it
+          // under the heading.
+          const SizedBox(height: 16),
           TextField(
             key: const ValueKey('restore-passphrase'),
             controller: _restorePassphrase,
