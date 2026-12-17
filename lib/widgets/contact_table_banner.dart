@@ -3,10 +3,12 @@ import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../helpers/snack_bar_builder.dart';
+import '../l10n/contact_localization.dart';
 import '../l10n/l10n.dart';
 import '../models/contact.dart';
 import '../models/contact_table_health.dart';
 import '../theme/mesh_theme.dart';
+import 'auto_remove_old_nodes.dart';
 import 'tactical_glass_panel.dart';
 
 /// The radio's contact-table health for [connector], or null while the
@@ -142,6 +144,7 @@ class _ContactTableSheet extends StatefulWidget {
 
 class _ContactTableSheetState extends State<_ContactTableSheet> {
   final Set<String> _selected = {};
+  ContactRemovalSort _sort = ContactRemovalSort.oldest;
   bool _removing = false;
 
   @override
@@ -150,7 +153,20 @@ class _ContactTableSheetState extends State<_ContactTableSheet> {
     final theme = Theme.of(context);
     final connector = context.watch<MeshCoreConnector>();
     final health = contactTableHealthOf(connector);
-    final suggestions = contactRemovalSuggestions(connector.contacts);
+    final suggestions = contactRemovalSuggestions(
+      connector.contacts,
+      sort: _sort,
+    );
+    final now = DateTime.now();
+    final quickSelect = {
+      for (final days in contactQuickSelectDays)
+        days: contactsToAutoRemove(
+          suggestions,
+          now,
+          days,
+          hasUnread: (c) => connector.getUnreadCountForContact(c) > 0,
+        ),
+    };
     _selected.removeWhere(
       (key) => !suggestions.any((c) => c.publicKeyHex == key),
     );
@@ -178,12 +194,89 @@ class _ContactTableSheetState extends State<_ContactTableSheet> {
                   ),
                 const SizedBox(height: 4),
                 Text(
-                  l10n.contactTable_sheetBody,
+                  l10n.contactTable_sheetBodyShort,
                   style: theme.textTheme.bodySmall,
                 ),
               ],
             ),
           ),
+          ListTile(
+            key: const ValueKey('contact-table-auto-remove'),
+            dense: true,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+            leading: const Icon(Icons.auto_delete_outlined, size: 20),
+            title: Text(l10n.autoRemove_setting),
+            subtitle: Text(l10n.contactTable_autoHint),
+            trailing: const AutoRemoveOldNodesDropdown(),
+          ),
+          if (suggestions.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  DropdownButton<ContactRemovalSort>(
+                    key: const ValueKey('contact-table-sort'),
+                    value: _sort,
+                    underline: const SizedBox.shrink(),
+                    icon: const Icon(Icons.sort, size: 18),
+                    onChanged: (v) {
+                      if (v != null) setState(() => _sort = v);
+                    },
+                    items: [
+                      DropdownMenuItem(
+                        value: ContactRemovalSort.oldest,
+                        child: Text(l10n.contactTable_sortOldest),
+                      ),
+                      DropdownMenuItem(
+                        value: ContactRemovalSort.name,
+                        child: Text(l10n.contactTable_sortName),
+                      ),
+                      DropdownMenuItem(
+                        value: ContactRemovalSort.type,
+                        child: Text(l10n.contactTable_sortType),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    l10n.contactTable_selectOlder,
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  for (final entry in quickSelect.entries)
+                    Padding(
+                      padding: EdgeInsets.zero,
+                      child: ActionChip(
+                        key: ValueKey('contact-table-select-${entry.key}'),
+                        label: Text(
+                          '${l10n.stale_days(entry.key)} '
+                          '(${entry.value.length})',
+                        ),
+                        onPressed: _removing || entry.value.isEmpty
+                            ? null
+                            : () => setState(() {
+                                _selected
+                                  ..clear()
+                                  ..addAll(
+                                    entry.value.map((c) => c.publicKeyHex),
+                                  );
+                              }),
+                      ),
+                    ),
+                  if (_selected.isNotEmpty)
+                    Padding(
+                      padding: EdgeInsets.zero,
+                      child: TextButton(
+                        key: const ValueKey('contact-table-clear'),
+                        onPressed: _removing
+                            ? null
+                            : () => setState(_selected.clear),
+                        child: Text(l10n.contactTable_clearSelection),
+                      ),
+                    ),
+                ],
+              ),
+            ),
           const Divider(height: 16),
           Expanded(
             child: suggestions.isEmpty
@@ -220,9 +313,10 @@ class _ContactTableSheetState extends State<_ContactTableSheet> {
                           overflow: TextOverflow.ellipsis,
                         ),
                         subtitle: Text(
-                          l10n.contactTable_lastHeard(
-                            lastHeardText(context, contact.lastHeard),
-                          ),
+                          '${contact.typeLabel(l10n)} · '
+                          '${l10n.contactTable_lastHeard(lastHeardText(context, contact.lastHeard))}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       );
                     },
@@ -251,9 +345,9 @@ class _ContactTableSheetState extends State<_ContactTableSheet> {
                         )
                       : const Icon(Icons.delete_outline),
                   label: Text(
-                    l10n.contactTable_remove(
-                      _selected.isEmpty ? 1 : _selected.length,
-                    ),
+                    _selected.isEmpty
+                        ? l10n.contactTable_removeNone
+                        : l10n.contactTable_remove(_selected.length),
                   ),
                 ),
               ),
