@@ -13,6 +13,9 @@ class ContactStore {
   set setPublicKeyHex(String value) =>
       publicKeyHex = value.length > 10 ? value.substring(0, 10) : '';
 
+  /// Nothing to set up; matches the SQLite store.
+  static Future<void> initialize() async {}
+
   String get keyFor => '$_keyPrefix$publicKeyHex';
 
   Future<List<Contact>> loadContacts() async {
