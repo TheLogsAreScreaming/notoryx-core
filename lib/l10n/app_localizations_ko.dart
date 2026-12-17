@@ -10500,6 +10500,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get contactTable_stopHint => '가득 차면 무전기는 새로 수신한 연락처를 더 이상 추가하지 않습니다.';
 
   @override
+  String get contactTable_removeNone => 'Remove contacts';
+
+  @override
+  String get contactTable_sheetBodyShort => 'Favorites aren\'t listed.';
+
+  @override
+  String get contactTable_sortOldest => 'Oldest first';
+
+  @override
+  String get contactTable_sortName => 'Name';
+
+  @override
+  String get contactTable_sortType => 'Type';
+
+  @override
+  String get contactTable_selectOlder => 'Select not heard for:';
+
+  @override
+  String get contactTable_clearSelection => 'Clear';
+
+  @override
+  String get contactTable_autoHint =>
+      'Favorites and chats with unread messages are kept.';
+
+  @override
   String get contactTable_freeUp => '공간 확보';
 
   @override
