@@ -1672,7 +1672,7 @@
       }
     }
   },
-  "neighbors_heardUnknown": "Heard: time unknown (repeater clock was not set)",
+  "neighbors_heardUnknown": "Heard: before clock was set",
   "neighbors_heardAgo": "수신: {time} 전",
   "@neighbors_heardAgo": {
     "placeholders": {

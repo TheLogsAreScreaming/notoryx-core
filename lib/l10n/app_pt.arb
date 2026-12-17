@@ -1622,7 +1622,7 @@
       }
     }
   },
-  "neighbors_heardUnknown": "Heard: time unknown (repeater clock was not set)",
+  "neighbors_heardUnknown": "Heard: before clock was set",
   "neighbors_heardAgo": "Ouvido: {time} atrás",
   "neighbors_unknownContact": "{pubkey} Desconhecido",
   "settings_locationGPSEnable": "Ativar GPS",

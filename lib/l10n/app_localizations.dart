@@ -7613,7 +7613,7 @@ abstract class AppLocalizations {
   /// No description provided for @neighbors_heardUnknown.
   ///
   /// In en, this message translates to:
-  /// **'Heard: time unknown (repeater clock was not set)'**
+  /// **'Heard: before clock was set'**
   String get neighbors_heardUnknown;
 
   /// No description provided for @neighbors_heardAgo.
