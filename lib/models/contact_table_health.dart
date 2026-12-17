@@ -85,11 +85,11 @@ List<Contact> contactRemovalSuggestions(
 }
 
 /// The periods offered for selecting old contacts in one tap, in days.
-const List<int> contactQuickSelectDays = [1, 3, 7];
+const List<int> contactQuickSelectDays = [1, 3, 5, 7];
 
 /// The periods offered for removing old contacts automatically, in days.
 /// 0 is Off.
-const List<int> autoRemoveOldNodesChoices = [0, 1, 3, 7, 14, 30, 60, 90];
+const List<int> autoRemoveOldNodesChoices = [0, 1, 3, 5, 7, 14, 30, 60, 90];
 
 /// Contacts to remove automatically at [now]: not a favorite, with no unread
 /// messages, and neither heard nor messaged within [days].

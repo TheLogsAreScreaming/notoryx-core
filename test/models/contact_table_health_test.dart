@@ -245,6 +245,7 @@ void main() {
       await pumpSheet(tester, contacts);
       expect(find.text('1 day (3)'), findsOneWidget);
       expect(find.text('3 days (2)'), findsOneWidget);
+      expect(find.text('5 days (2)'), findsOneWidget);
       expect(find.text('7 days (1)'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('contact-table-select-3')));
@@ -289,7 +290,7 @@ void main() {
     });
   });
 
-  test('automatic removal offers 1 and 3 days', () {
-    expect(autoRemoveOldNodesChoices, [0, 1, 3, 7, 14, 30, 60, 90]);
+  test('automatic removal offers 1, 3 and 5 days', () {
+    expect(autoRemoveOldNodesChoices, [0, 1, 3, 5, 7, 14, 30, 60, 90]);
   });
 }
