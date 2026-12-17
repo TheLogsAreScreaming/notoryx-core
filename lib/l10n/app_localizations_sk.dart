@@ -12811,6 +12811,16 @@ class AppLocalizationsSk extends AppLocalizations {
       'Záloha je pripravená. Súbor a heslo uchovávaj na bezpečnom mieste.';
 
   @override
+  String get bk_share => 'Zdieľať zálohu';
+
+  @override
+  String get bk_saved =>
+      'Záloha uložená. Súbor a heslovú frázu uchovajte na bezpečnom mieste.';
+
+  @override
+  String get bk_cancelled => 'Záloha nebola uložená.';
+
+  @override
   String get bk_failed =>
       'Zálohu sa nepodarilo exportovať. Tvoje údaje sa nezmenili.';
 

@@ -12857,6 +12857,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Copia preparada. Guarda el archivo y la contraseña en un lugar seguro.';
 
   @override
+  String get bk_share => 'Compartir copia';
+
+  @override
+  String get bk_saved =>
+      'Copia guardada. Guarda el archivo y la frase de contraseña en un lugar seguro.';
+
+  @override
+  String get bk_cancelled => 'La copia no se guardó.';
+
+  @override
   String get bk_failed =>
       'No se pudo exportar la copia. Tus datos no se modificaron.';
 

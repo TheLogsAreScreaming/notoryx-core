@@ -12878,6 +12878,16 @@ class AppLocalizationsPl extends AppLocalizations {
       'Kopia gotowa. Przechowuj plik i hasło w bezpiecznym miejscu.';
 
   @override
+  String get bk_share => 'Udostępnij kopię';
+
+  @override
+  String get bk_saved =>
+      'Kopia zapisana. Przechowuj plik i hasło w bezpiecznym miejscu.';
+
+  @override
+  String get bk_cancelled => 'Kopia nie została zapisana.';
+
+  @override
   String get bk_failed =>
       'Nie udało się wyeksportować kopii. Twoje dane nie zostały zmienione.';
 

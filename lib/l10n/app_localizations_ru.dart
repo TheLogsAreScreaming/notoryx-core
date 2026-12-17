@@ -12882,6 +12882,16 @@ class AppLocalizationsRu extends AppLocalizations {
       'Копия готова. Храните файл и парольную фразу в надёжном месте.';
 
   @override
+  String get bk_share => 'Поделиться копией';
+
+  @override
+  String get bk_saved =>
+      'Резервная копия сохранена. Храните файл и парольную фразу в надёжном месте.';
+
+  @override
+  String get bk_cancelled => 'Резервная копия не сохранена.';
+
+  @override
   String get bk_failed =>
       'Не удалось экспортировать копию. Ваши данные не изменены.';
 

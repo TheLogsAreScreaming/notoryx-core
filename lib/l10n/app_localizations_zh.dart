@@ -12032,6 +12032,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bk_done => '备份已准备好。请把文件和密码短语保存在安全的地方。';
 
   @override
+  String get bk_share => '分享备份';
+
+  @override
+  String get bk_saved => '备份已保存。请妥善保管文件和密码短语。';
+
+  @override
+  String get bk_cancelled => '备份未保存。';
+
+  @override
   String get bk_failed => '无法导出备份。现有数据未改变。';
 
   @override

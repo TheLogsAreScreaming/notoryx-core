@@ -12827,6 +12827,16 @@ class AppLocalizationsHu extends AppLocalizations {
       'A mentés elkészült. Tárold biztonságos helyen a fájlt és a jelmondatot.';
 
   @override
+  String get bk_share => 'Mentés megosztása';
+
+  @override
+  String get bk_saved =>
+      'A mentés elkészült. Tartsd biztonságos helyen a fájlt és a jelmondatot.';
+
+  @override
+  String get bk_cancelled => 'A mentés nem készült el.';
+
+  @override
   String get bk_failed =>
       'A mentés exportálása nem sikerült. Az adataid nem változtak.';
 

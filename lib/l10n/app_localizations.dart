@@ -21331,6 +21331,24 @@ abstract class AppLocalizations {
   /// **'Backup prepared. Keep your saved file and passphrase somewhere safe.'**
   String get bk_done;
 
+  /// No description provided for @bk_share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share backup'**
+  String get bk_share;
+
+  /// No description provided for @bk_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved. Keep the file and passphrase somewhere safe.'**
+  String get bk_saved;
+
+  /// No description provided for @bk_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup was not saved.'**
+  String get bk_cancelled;
+
   /// No description provided for @bk_failed.
   ///
   /// In en, this message translates to:
