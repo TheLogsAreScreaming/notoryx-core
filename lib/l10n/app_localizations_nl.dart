@@ -10967,6 +10967,31 @@ class AppLocalizationsNl extends AppLocalizations {
       'Als hij vol is, voegt de radio geen nieuw gehoorde contacten meer toe.';
 
   @override
+  String get contactTable_removeNone => 'Remove contacts';
+
+  @override
+  String get contactTable_sheetBodyShort => 'Favorites aren\'t listed.';
+
+  @override
+  String get contactTable_sortOldest => 'Oldest first';
+
+  @override
+  String get contactTable_sortName => 'Name';
+
+  @override
+  String get contactTable_sortType => 'Type';
+
+  @override
+  String get contactTable_selectOlder => 'Select not heard for:';
+
+  @override
+  String get contactTable_clearSelection => 'Clear';
+
+  @override
+  String get contactTable_autoHint =>
+      'Favorites and chats with unread messages are kept.';
+
+  @override
   String get contactTable_freeUp => 'Ruimte vrijmaken';
 
   @override
@@ -12807,6 +12832,16 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get bk_done =>
       'Back-up klaar. Bewaar het bestand en de wachtwoordzin op een veilige plek.';
+
+  @override
+  String get bk_share => 'Back-up delen';
+
+  @override
+  String get bk_saved =>
+      'Back-up opgeslagen. Bewaar het bestand en de wachtwoordzin op een veilige plek.';
+
+  @override
+  String get bk_cancelled => 'De back-up is niet opgeslagen.';
 
   @override
   String get bk_failed =>

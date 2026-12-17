@@ -1,5 +1,17 @@
 [
   {
+    "version": "10.1.0-rc.49",
+    "date": "2026-12-17",
+    "new": [
+      "Free up space has more tools. Sort the list by oldest, name or type. Tap 1 day, 3 days, 5 days or 7 days to tick every contact not heard in that time. The automatic removal setting is on the same sheet.",
+      "Automatic removal of old nodes now also offers 1, 3 and 5 days."
+    ],
+    "fixed": [
+      "Save encrypted backup on Android now asks where to save the file and writes it there. A separate Share backup button sends it to another app.",
+      "The repeater Neighbors page says \"Heard: before clock was set\" for entries from before the repeater's clock was synced, instead of thousands of hours. It also shows the neighbor count in the heading."
+    ]
+  },
+  {
     "version": "10.1.0-rc.48",
     "date": "2026-12-17",
     "new": [

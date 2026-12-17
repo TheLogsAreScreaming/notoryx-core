@@ -10991,6 +10991,31 @@ class AppLocalizationsSl extends AppLocalizations {
       'Ko je poln, radio ne dodaja več novih slišanih stikov.';
 
   @override
+  String get contactTable_removeNone => 'Remove contacts';
+
+  @override
+  String get contactTable_sheetBodyShort => 'Favorites aren\'t listed.';
+
+  @override
+  String get contactTable_sortOldest => 'Oldest first';
+
+  @override
+  String get contactTable_sortName => 'Name';
+
+  @override
+  String get contactTable_sortType => 'Type';
+
+  @override
+  String get contactTable_selectOlder => 'Select not heard for:';
+
+  @override
+  String get contactTable_clearSelection => 'Clear';
+
+  @override
+  String get contactTable_autoHint =>
+      'Favorites and chats with unread messages are kept.';
+
+  @override
   String get contactTable_freeUp => 'Sprosti prostor';
 
   @override
@@ -12828,6 +12853,16 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get bk_done =>
       'Kopija je pripravljena. Datoteko in geslo hrani na varnem.';
+
+  @override
+  String get bk_share => 'Deli varnostno kopijo';
+
+  @override
+  String get bk_saved =>
+      'Varnostna kopija je shranjena. Datoteko in geslo hranite na varnem.';
+
+  @override
+  String get bk_cancelled => 'Varnostna kopija ni bila shranjena.';
 
   @override
   String get bk_failed =>

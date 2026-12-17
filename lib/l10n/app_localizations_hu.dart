@@ -10987,6 +10987,31 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ha megtelt, a rádió nem vesz fel több újonnan hallott névjegyet.';
 
   @override
+  String get contactTable_removeNone => 'Remove contacts';
+
+  @override
+  String get contactTable_sheetBodyShort => 'Favorites aren\'t listed.';
+
+  @override
+  String get contactTable_sortOldest => 'Oldest first';
+
+  @override
+  String get contactTable_sortName => 'Name';
+
+  @override
+  String get contactTable_sortType => 'Type';
+
+  @override
+  String get contactTable_selectOlder => 'Select not heard for:';
+
+  @override
+  String get contactTable_clearSelection => 'Clear';
+
+  @override
+  String get contactTable_autoHint =>
+      'Favorites and chats with unread messages are kept.';
+
+  @override
   String get contactTable_freeUp => 'Hely felszabadítása';
 
   @override
@@ -12825,6 +12850,16 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get bk_done =>
       'A mentés elkészült. Tárold biztonságos helyen a fájlt és a jelmondatot.';
+
+  @override
+  String get bk_share => 'Mentés megosztása';
+
+  @override
+  String get bk_saved =>
+      'A mentés elkészült. Tartsd biztonságos helyen a fájlt és a jelmondatot.';
+
+  @override
+  String get bk_cancelled => 'A mentés nem készült el.';
 
   @override
   String get bk_failed =>

@@ -18235,6 +18235,54 @@ abstract class AppLocalizations {
   /// **'When it\'s full, the radio stops adding new contacts it hears.'**
   String get contactTable_stopHint;
 
+  /// No description provided for @contactTable_removeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove contacts'**
+  String get contactTable_removeNone;
+
+  /// No description provided for @contactTable_sheetBodyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites aren\'t listed.'**
+  String get contactTable_sheetBodyShort;
+
+  /// No description provided for @contactTable_sortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get contactTable_sortOldest;
+
+  /// No description provided for @contactTable_sortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get contactTable_sortName;
+
+  /// No description provided for @contactTable_sortType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get contactTable_sortType;
+
+  /// No description provided for @contactTable_selectOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Select not heard for:'**
+  String get contactTable_selectOlder;
+
+  /// No description provided for @contactTable_clearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get contactTable_clearSelection;
+
+  /// No description provided for @contactTable_autoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites and chats with unread messages are kept.'**
+  String get contactTable_autoHint;
+
   /// No description provided for @contactTable_freeUp.
   ///
   /// In en, this message translates to:
@@ -21330,6 +21378,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Backup prepared. Keep your saved file and passphrase somewhere safe.'**
   String get bk_done;
+
+  /// No description provided for @bk_share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share backup'**
+  String get bk_share;
+
+  /// No description provided for @bk_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved. Keep the file and passphrase somewhere safe.'**
+  String get bk_saved;
+
+  /// No description provided for @bk_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup was not saved.'**
+  String get bk_cancelled;
 
   /// No description provided for @bk_failed.
   ///

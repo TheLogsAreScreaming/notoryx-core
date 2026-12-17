@@ -46,26 +46,50 @@ class ContactTableHealth {
   bool get needsAttention => level != ContactTableLevel.ok;
 }
 
-/// Contacts worth removing to free space, least recently heard first.
+/// How the Free up space list is ordered.
+enum ContactRemovalSort { oldest, name, type }
+
+/// Contacts worth removing to free space, in [sort] order. Oldest puts the
+/// least recently heard first; type groups by node type, oldest first
+/// within each.
 ///
 /// Favorites are never suggested. The caller decides what to remove; nothing
 /// here removes anything.
-List<Contact> contactRemovalSuggestions(Iterable<Contact> contacts) {
+List<Contact> contactRemovalSuggestions(
+  Iterable<Contact> contacts, {
+  ContactRemovalSort sort = ContactRemovalSort.oldest,
+}) {
   final candidates = [
     for (final c in contacts)
       if (!c.isFavorite) c,
   ];
-  candidates.sort((a, b) {
-    final byHeard = a.lastHeard.compareTo(b.lastHeard);
-    if (byHeard != 0) return byHeard;
-    return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+  int byName(Contact a, Contact b) =>
+      a.name.toLowerCase().compareTo(b.name.toLowerCase());
+  int byHeard(Contact a, Contact b) {
+    final heard = a.lastHeard.compareTo(b.lastHeard);
+    return heard != 0 ? heard : byName(a, b);
+  }
+
+  candidates.sort(switch (sort) {
+    ContactRemovalSort.oldest => byHeard,
+    ContactRemovalSort.name => (a, b) {
+      final name = byName(a, b);
+      return name != 0 ? name : a.lastHeard.compareTo(b.lastHeard);
+    },
+    ContactRemovalSort.type => (a, b) {
+      final type = a.type.compareTo(b.type);
+      return type != 0 ? type : byHeard(a, b);
+    },
   });
   return candidates;
 }
 
+/// The periods offered for selecting old contacts in one tap, in days.
+const List<int> contactQuickSelectDays = [1, 3, 5, 7];
+
 /// The periods offered for removing old contacts automatically, in days.
 /// 0 is Off.
-const List<int> autoRemoveOldNodesChoices = [0, 7, 14, 30, 60, 90];
+const List<int> autoRemoveOldNodesChoices = [0, 1, 3, 5, 7, 14, 30, 60, 90];
 
 /// Contacts to remove automatically at [now]: not a favorite, with no unread
 /// messages, and neither heard nor messaged within [days].

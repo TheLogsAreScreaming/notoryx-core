@@ -9,6 +9,7 @@ import '../l10n/l10n.dart';
 import '../services/backdrop_store.dart';
 import '../services/encrypted_backup_service.dart';
 import '../services/node_look_store.dart';
+import '../services/save_document.dart';
 import '../storage/db/history_backup.dart';
 import '../storage/db/message_db.dart';
 import '../widgets/ember_backdrop.dart';
@@ -35,7 +36,9 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen> {
     super.dispose();
   }
 
-  Future<void> _export() async {
+  /// Writes the encrypted backup, then either opens the system "Save as"
+  /// dialog ([share] false, Android) or the share sheet.
+  Future<void> _export({required bool share}) async {
     if (_passphrase.text.length < 12 ||
         _passphrase.text != _confirmation.text) {
       setState(() => _status = context.l10n.bk_mismatch);
@@ -53,11 +56,28 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen> {
       if (db != null) values = EncryptedBackupService.withHistory(values, db);
       final encrypted = await service.seal(values, _passphrase.text);
       final directory = await getTemporaryDirectory();
+      await clearOldBackupFiles(directory);
       file = File(
         '${directory.path}/bastion-backup-${DateTime.now().millisecondsSinceEpoch}.json',
       );
       await file.writeAsString(encrypted, flush: true);
       if (!mounted) return;
+      if (!share) {
+        final stamp = DateTime.now().toIso8601String().substring(0, 10);
+        final saved = await SaveDocument.save(
+          path: file.path,
+          name: 'bastion-backup-$stamp.json',
+        );
+        await file.delete();
+        if (!saved) {
+          if (mounted) setState(() => _status = context.l10n.bk_cancelled);
+          return;
+        }
+        _passphrase.clear();
+        _confirmation.clear();
+        if (mounted) setState(() => _status = context.l10n.bk_saved);
+        return;
+      }
       final box = context.findRenderObject() as RenderBox?;
       await SharePlus.instance.share(
         ShareParams(
@@ -81,7 +101,6 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen> {
         setState(() => _status = context.l10n.bk_failed);
       }
     } finally {
-      if (file != null && await file.exists()) await file.delete();
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -215,9 +234,18 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen> {
             subtitle: Text(context.l10n.bk_historyHint),
           ),
           FilledButton(
-            onPressed: _busy ? null : _export,
+            key: const ValueKey('backup-save'),
+            onPressed: _busy
+                ? null
+                : () => _export(share: !SaveDocument.supported),
             child: Text(_busy ? context.l10n.bk_working : context.l10n.bk_save),
           ),
+          if (SaveDocument.supported)
+            OutlinedButton(
+              key: const ValueKey('backup-share'),
+              onPressed: _busy ? null : () => _export(share: true),
+              child: Text(context.l10n.bk_share),
+            ),
           const Divider(height: 40),
           Text(
             context.l10n.bk_restoreTitle,

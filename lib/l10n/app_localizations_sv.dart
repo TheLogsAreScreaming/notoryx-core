@@ -10925,6 +10925,31 @@ class AppLocalizationsSv extends AppLocalizations {
       'När den är full slutar radion lägga till nya kontakter den hör.';
 
   @override
+  String get contactTable_removeNone => 'Remove contacts';
+
+  @override
+  String get contactTable_sheetBodyShort => 'Favorites aren\'t listed.';
+
+  @override
+  String get contactTable_sortOldest => 'Oldest first';
+
+  @override
+  String get contactTable_sortName => 'Name';
+
+  @override
+  String get contactTable_sortType => 'Type';
+
+  @override
+  String get contactTable_selectOlder => 'Select not heard for:';
+
+  @override
+  String get contactTable_clearSelection => 'Clear';
+
+  @override
+  String get contactTable_autoHint =>
+      'Favorites and chats with unread messages are kept.';
+
+  @override
   String get contactTable_freeUp => 'Frigör utrymme';
 
   @override
@@ -12752,6 +12777,16 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get bk_done =>
       'Säkerhetskopian är klar. Förvara filen och lösenfrasen säkert.';
+
+  @override
+  String get bk_share => 'Dela säkerhetskopia';
+
+  @override
+  String get bk_saved =>
+      'Säkerhetskopian sparades. Förvara filen och lösenfrasen på en säker plats.';
+
+  @override
+  String get bk_cancelled => 'Säkerhetskopian sparades inte.';
 
   @override
   String get bk_failed =>

@@ -11020,6 +11020,31 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wenn sie voll ist, fügt das Funkgerät keine neu gehörten Kontakte mehr hinzu.';
 
   @override
+  String get contactTable_removeNone => 'Remove contacts';
+
+  @override
+  String get contactTable_sheetBodyShort => 'Favorites aren\'t listed.';
+
+  @override
+  String get contactTable_sortOldest => 'Oldest first';
+
+  @override
+  String get contactTable_sortName => 'Name';
+
+  @override
+  String get contactTable_sortType => 'Type';
+
+  @override
+  String get contactTable_selectOlder => 'Select not heard for:';
+
+  @override
+  String get contactTable_clearSelection => 'Clear';
+
+  @override
+  String get contactTable_autoHint =>
+      'Favorites and chats with unread messages are kept.';
+
+  @override
   String get contactTable_freeUp => 'Platz schaffen';
 
   @override
@@ -12862,6 +12887,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bk_done =>
       'Sicherung erstellt. Bewahre die Datei und die Passphrase sicher auf.';
+
+  @override
+  String get bk_share => 'Backup teilen';
+
+  @override
+  String get bk_saved =>
+      'Backup gespeichert. Bewahre Datei und Passphrase sicher auf.';
+
+  @override
+  String get bk_cancelled => 'Das Backup wurde nicht gespeichert.';
 
   @override
   String get bk_failed =>

@@ -10991,6 +10991,31 @@ class AppLocalizationsPt extends AppLocalizations {
       'Quando está cheia, o rádio deixa de adicionar novos contatos que ouve.';
 
   @override
+  String get contactTable_removeNone => 'Remove contacts';
+
+  @override
+  String get contactTable_sheetBodyShort => 'Favorites aren\'t listed.';
+
+  @override
+  String get contactTable_sortOldest => 'Oldest first';
+
+  @override
+  String get contactTable_sortName => 'Name';
+
+  @override
+  String get contactTable_sortType => 'Type';
+
+  @override
+  String get contactTable_selectOlder => 'Select not heard for:';
+
+  @override
+  String get contactTable_clearSelection => 'Clear';
+
+  @override
+  String get contactTable_autoHint =>
+      'Favorites and chats with unread messages are kept.';
+
+  @override
   String get contactTable_freeUp => 'Liberar espaço';
 
   @override
@@ -12833,6 +12858,16 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get bk_done =>
       'Cópia preparada. Guarda o ficheiro e a frase-passe num local seguro.';
+
+  @override
+  String get bk_share => 'Partilhar cópia';
+
+  @override
+  String get bk_saved =>
+      'Cópia guardada. Guarde o ficheiro e a frase-passe num local seguro.';
+
+  @override
+  String get bk_cancelled => 'A cópia não foi guardada.';
 
   @override
   String get bk_failed =>

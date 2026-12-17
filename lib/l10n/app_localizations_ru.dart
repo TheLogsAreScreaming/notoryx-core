@@ -11040,6 +11040,31 @@ class AppLocalizationsRu extends AppLocalizations {
       'Когда он заполнен, радио перестаёт добавлять новые услышанные контакты.';
 
   @override
+  String get contactTable_removeNone => 'Remove contacts';
+
+  @override
+  String get contactTable_sheetBodyShort => 'Favorites aren\'t listed.';
+
+  @override
+  String get contactTable_sortOldest => 'Oldest first';
+
+  @override
+  String get contactTable_sortName => 'Name';
+
+  @override
+  String get contactTable_sortType => 'Type';
+
+  @override
+  String get contactTable_selectOlder => 'Select not heard for:';
+
+  @override
+  String get contactTable_clearSelection => 'Clear';
+
+  @override
+  String get contactTable_autoHint =>
+      'Favorites and chats with unread messages are kept.';
+
+  @override
   String get contactTable_freeUp => 'Освободить место';
 
   @override
@@ -12880,6 +12905,16 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get bk_done =>
       'Копия готова. Храните файл и парольную фразу в надёжном месте.';
+
+  @override
+  String get bk_share => 'Поделиться копией';
+
+  @override
+  String get bk_saved =>
+      'Резервная копия сохранена. Храните файл и парольную фразу в надёжном месте.';
+
+  @override
+  String get bk_cancelled => 'Резервная копия не сохранена.';
 
   @override
   String get bk_failed =>
