@@ -91,16 +91,16 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
-  String get reachability_twoWay => 'Two-way';
+  String get reachability_twoWay => 'V obe smeri';
 
   @override
-  String get reachability_theyHeardYou => 'They\'ve heard you';
+  String get reachability_theyHeardYou => 'Slišal vas je';
 
   @override
-  String get reachability_noAnswerYet => 'No answer yet';
+  String get reachability_noAnswerYet => 'Še ni odgovora';
 
   @override
-  String get chats_jumpToUnread => 'Jump to unread';
+  String get chats_jumpToUnread => 'Na neprebrano';
 
   @override
   String radioStatus_connectedVia(String transport) {
@@ -7323,22 +7323,22 @@ class AppLocalizationsSl extends AppLocalizations {
       'Preglejte diagnostične dogodke aplikacije';
 
   @override
-  String get rxSignalStats_title => 'Signal stats since boot';
+  String get rxSignalStats_title => 'Signal od zagona';
 
   @override
-  String get rxSignalStats_subtitle => 'RSSI and SNR from all received packets';
+  String get rxSignalStats_subtitle => 'RSSI in SNR vseh prejetih paketov';
 
   @override
   String rxSignalStats_packets(int count) {
-    return '$count packets';
+    return 'Paketi: $count';
   }
 
   @override
-  String get rxSignalStats_empty => 'No packets received yet';
+  String get rxSignalStats_empty => 'Še ni prejetih paketov';
 
   @override
   String get rxSignalStats_emptyHint =>
-      'Keep the app open and the radio on to collect stats.';
+      'Pustite aplikacijo odprto in radio vklopljen, da se zbere statistika.';
 
   @override
   String get bastionDiag_online => 'Radio povezan';
@@ -9552,18 +9552,18 @@ class AppLocalizationsSl extends AppLocalizations {
       'Velik merilnik signala, ki klika hitreje, ko je močnejši';
 
   @override
-  String get whoRepeat_title => 'RF neighbours';
+  String get whoRepeat_title => 'Radijski sosedje';
 
   @override
   String get whoRepeat_subtitle =>
-      'Every node your radio hears directly, strongest first';
+      'Vsako vozlišče, ki ga vaš radio sliši neposredno, najmočnejša najprej';
 
   @override
-  String get whoRepeat_emptyTitle => 'No RF neighbours yet';
+  String get whoRepeat_emptyTitle => 'Še ni radijskih sosedov';
 
   @override
   String get whoRepeat_empty =>
-      'Nodes your radio hears directly show up here as it receives traffic. Keep the app open while the radio is on and the list fills in.';
+      'Vozlišča, ki jih vaš radio sliši neposredno, se prikažejo tukaj, ko sprejema promet. Pustite aplikacijo odprto, dokler je radio vklopljen, in seznam se bo napolnil.';
 
   @override
   String get hunt_noSignal => 'Še ni signala';
@@ -9785,11 +9785,11 @@ class AppLocalizationsSl extends AppLocalizations {
       'Prikaže naslov povezave v sporočilu. Privzeto izklopljeno: nalaganje strani spletnemu mestu razkrije vaš IP.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Deli statistiko omrežja';
 
   @override
   String get settings_shareNetworkStatsHint =>
-      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names or locations. Off by default: sending tells that site your IP address.';
+      'Vsakih nekaj minut pošlje na meshmayhem.org število paketov, ki jih je slišal vaš radio, najboljši signal, največ skokov in kratek premešan ID vsakega slišanega vozlišča za sprotne številke omrežja na spletni strani. Nikoli sporočil, imen ali lokacij. Privzeto izklopljeno: ob pošiljanju spletna stran izve vaš naslov IP.';
 
   @override
   String get guide_title => 'Terenski vodnik';
@@ -16204,21 +16204,21 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Poimenuj repetitor $id';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Aplikacija ni slišala oglasa tega repetitorja, zato pozna le njegov kratki ID. Dajte mu ime, ki ga boste prepoznali. Ime ostane na tej napravi in se uporabi le, ko ID-ja ni mogoče povezati z znanim vozliščem.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Ime';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Odstrani ime';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Tapnite za poimenovanje';
 
   @override
   String get messages_pin => 'Pripni';

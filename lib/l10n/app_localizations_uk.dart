@@ -91,16 +91,16 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get reachability_twoWay => 'Two-way';
+  String get reachability_twoWay => 'В обидва боки';
 
   @override
-  String get reachability_theyHeardYou => 'They\'ve heard you';
+  String get reachability_theyHeardYou => 'Вас почули';
 
   @override
-  String get reachability_noAnswerYet => 'No answer yet';
+  String get reachability_noAnswerYet => 'Відповіді ще немає';
 
   @override
-  String get chats_jumpToUnread => 'Jump to unread';
+  String get chats_jumpToUnread => 'До непрочитаних';
 
   @override
   String radioStatus_connectedVia(String transport) {
@@ -7364,22 +7364,22 @@ class AppLocalizationsUk extends AppLocalizations {
       'Переглядайте діагностичні події застосунку';
 
   @override
-  String get rxSignalStats_title => 'Signal stats since boot';
+  String get rxSignalStats_title => 'Сигнал від запуску';
 
   @override
-  String get rxSignalStats_subtitle => 'RSSI and SNR from all received packets';
+  String get rxSignalStats_subtitle => 'RSSI і SNR усіх отриманих пакетів';
 
   @override
   String rxSignalStats_packets(int count) {
-    return '$count packets';
+    return 'Пакетів: $count';
   }
 
   @override
-  String get rxSignalStats_empty => 'No packets received yet';
+  String get rxSignalStats_empty => 'Пакети ще не отримано';
 
   @override
   String get rxSignalStats_emptyHint =>
-      'Keep the app open and the radio on to collect stats.';
+      'Тримайте застосунок відкритим і радіо увімкненим, щоб зібрати статистику.';
 
   @override
   String get bastionDiag_online => 'Радіо в мережі';
@@ -9593,18 +9593,18 @@ class AppLocalizationsUk extends AppLocalizations {
       'Великий вимірювач сигналу, клацає частіше, коли сигнал сильнішає';
 
   @override
-  String get whoRepeat_title => 'RF neighbours';
+  String get whoRepeat_title => 'Радіосусіди';
 
   @override
   String get whoRepeat_subtitle =>
-      'Every node your radio hears directly, strongest first';
+      'Усі вузли, які ваше радіо чує напряму, спершу найсильніші';
 
   @override
-  String get whoRepeat_emptyTitle => 'No RF neighbours yet';
+  String get whoRepeat_emptyTitle => 'Радіосусідів поки немає';
 
   @override
   String get whoRepeat_empty =>
-      'Nodes your radio hears directly show up here as it receives traffic. Keep the app open while the radio is on and the list fills in.';
+      'Вузли, які ваше радіо чує напряму, з\'являються тут, коли воно отримує трафік. Тримайте застосунок відкритим, поки радіо увімкнене, і список заповниться.';
 
   @override
   String get hunt_noSignal => 'Сигналу поки немає';
@@ -9826,11 +9826,11 @@ class AppLocalizationsUk extends AppLocalizations {
       'Показує заголовок посилання в повідомленні. Типово вимкнено: завантаження сторінки розкриває сайту вашу IP-адресу.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Ділитися статистикою мережі';
 
   @override
   String get settings_shareNetworkStatsHint =>
-      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names or locations. Off by default: sending tells that site your IP address.';
+      'Кожні кілька хвилин надсилає на meshmayhem.org кількість пакетів, які почуло ваше радіо, найкращий сигнал, найбільшу кількість стрибків і короткий зашифрований ідентифікатор кожного почутого вузла для живої статистики мережі на сайті. Ніколи не надсилає повідомлення, імена чи місця. Типово вимкнено: під час надсилання сайт дізнається вашу IP-адресу.';
 
   @override
   String get guide_title => 'Польовий посібник';
@@ -16264,21 +16264,21 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Назвати ретранслятор $id';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Застосунок не чув анонсу цього ретранслятора й знає лише його короткий ID. Дайте йому назву, яку ви впізнаєте. Назва зберігається лише на цьому пристрої й використовується, тільки коли ID не вдається зіставити з відомим вузлом.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Назва';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Видалити назву';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Торкніться, щоб назвати';
 
   @override
   String get messages_pin => 'Закріпити';

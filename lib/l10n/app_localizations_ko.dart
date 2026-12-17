@@ -90,16 +90,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get reachability_twoWay => 'Two-way';
+  String get reachability_twoWay => '양방향';
 
   @override
-  String get reachability_theyHeardYou => 'They\'ve heard you';
+  String get reachability_theyHeardYou => '상대가 수신함';
 
   @override
-  String get reachability_noAnswerYet => 'No answer yet';
+  String get reachability_noAnswerYet => '아직 응답 없음';
 
   @override
-  String get chats_jumpToUnread => 'Jump to unread';
+  String get chats_jumpToUnread => '읽지 않은 메시지로 이동';
 
   @override
   String radioStatus_connectedVia(String transport) {
@@ -6978,22 +6978,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bastionDiag_appLogHint => '앱 진단 이벤트 검토';
 
   @override
-  String get rxSignalStats_title => 'Signal stats since boot';
+  String get rxSignalStats_title => '부팅 이후 신호 통계';
 
   @override
-  String get rxSignalStats_subtitle => 'RSSI and SNR from all received packets';
+  String get rxSignalStats_subtitle => '수신한 모든 패킷의 RSSI와 SNR';
 
   @override
   String rxSignalStats_packets(int count) {
-    return '$count packets';
+    return '패킷 $count개';
   }
 
   @override
-  String get rxSignalStats_empty => 'No packets received yet';
+  String get rxSignalStats_empty => '아직 수신한 패킷이 없습니다';
 
   @override
-  String get rxSignalStats_emptyHint =>
-      'Keep the app open and the radio on to collect stats.';
+  String get rxSignalStats_emptyHint => '통계를 모으려면 앱을 연 상태로 무전기를 켜 두세요.';
 
   @override
   String get bastionDiag_online => '무전기 온라인';
@@ -9126,18 +9125,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hunt_toolSubtitle => '신호가 강할수록 빠르게 딸깍이는 큰 실시간 신호 계기';
 
   @override
-  String get whoRepeat_title => 'RF neighbours';
+  String get whoRepeat_title => 'RF 이웃';
 
   @override
-  String get whoRepeat_subtitle =>
-      'Every node your radio hears directly, strongest first';
+  String get whoRepeat_subtitle => '무전기가 직접 듣는 모든 노드, 강한 순서';
 
   @override
-  String get whoRepeat_emptyTitle => 'No RF neighbours yet';
+  String get whoRepeat_emptyTitle => '아직 RF 이웃이 없습니다';
 
   @override
   String get whoRepeat_empty =>
-      'Nodes your radio hears directly show up here as it receives traffic. Keep the app open while the radio is on and the list fills in.';
+      '무전기가 직접 듣는 노드는 트래픽을 수신하는 대로 여기에 표시됩니다. 무전기가 켜져 있는 동안 앱을 열어 두면 목록이 채워집니다.';
 
   @override
   String get hunt_noSignal => '아직 신호 없음';
@@ -9351,11 +9349,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '메시지 속 링크의 제목을 보여 줍니다. 기본값은 꺼짐: 페이지를 가져오면 그 사이트에 IP 주소가 알려집니다.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => '네트워크 통계 공유';
 
   @override
   String get settings_shareNetworkStatsHint =>
-      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names or locations. Off by default: sending tells that site your IP address.';
+      '몇 분마다 무전기가 들은 패킷 수, 가장 좋은 신호, 최대 홉 수, 들은 각 노드의 짧은 익명 ID를 meshmayhem.org로 보내 사이트의 실시간 네트워크 수치에 씁니다. 메시지, 이름, 위치는 절대 보내지 않습니다. 기본값은 꺼짐입니다. 보내면 해당 사이트가 IP 주소를 알게 됩니다.';
 
   @override
   String get guide_title => '현장 가이드';
@@ -15530,21 +15528,21 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return '리피터 $id 이름 지정';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      '이 앱은 이 리피터의 광고를 듣지 못해 짧은 ID만 알고 있습니다. 알아볼 수 있는 이름을 지정하세요. 이름은 이 기기에만 저장되며 ID를 알려진 노드와 맞출 수 없을 때만 사용됩니다.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => '이름';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => '이름 삭제';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => '탭하여 이름 지정';
 
   @override
   String get messages_pin => '고정';
