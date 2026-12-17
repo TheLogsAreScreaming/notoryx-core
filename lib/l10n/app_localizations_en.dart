@@ -4352,8 +4352,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get neighbors_heardUnknown =>
-      'Heard: time unknown (repeater clock was not set)';
+  String get neighbors_heardUnknown => 'Heard: before clock was set';
 
   @override
   String neighbors_heardAgo(String time) {

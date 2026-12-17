@@ -1622,7 +1622,7 @@
       }
     }
   },
-  "neighbors_heardUnknown": "Heard: time unknown (repeater clock was not set)",
+  "neighbors_heardUnknown": "Heard: before clock was set",
   "neighbors_heardAgo": "Počuli sme to: {time} dozadu",
   "neighbors_unknownContact": "Neznáma {pubkey}",
   "settings_locationGPSEnable": "Aktivovať GPS",

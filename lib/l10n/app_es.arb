@@ -1722,7 +1722,7 @@
     }
   },
   "neighbors_unknownContact": "Clave pública desconocida {pubkey}",
-  "neighbors_heardUnknown": "Heard: time unknown (repeater clock was not set)",
+  "neighbors_heardUnknown": "Heard: before clock was set",
   "neighbors_heardAgo": "Escuchado hace {time}",
   "settings_locationGPSEnable": "Habilitar GPS",
   "settings_locationGPSEnableSubtitle": "Habilita la actualización automática de la ubicación mediante GPS.",
