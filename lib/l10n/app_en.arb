@@ -7572,6 +7572,15 @@
   "@messageFilter_ghostIconTooltip": {
     "description": "Message filter: Hidden by your message filter"
   },
+  "autoRemove_setting": "Remove old nodes automatically",
+  "autoRemove_settingHint": "Removes contacts and repeaters from the radio when they have not been heard for this long. Favorites, chats with unread messages and chats you used in that time are kept.",
+  "autoRemove_confirmTitle": "Remove old nodes automatically?",
+  "autoRemove_confirmBody": "Each time the app loads the radio's contacts, it will remove nodes not heard for {period}. Their chat history on this phone is deleted too. Favorites are never removed. Removed nodes stay in Discovery and can be added again.",
+  "@autoRemove_confirmBody": {"placeholders": {"period": {"type": "String"}}},
+  "autoRemove_confirmNow": "{count, plural, =0{No contacts will be removed right now.} =1{1 contact will be removed right now.} other{{count} contacts will be removed right now.}}",
+  "@autoRemove_confirmNow": {"placeholders": {"count": {"type": "int"}}},
+  "autoRemove_confirmLater": "No radio is connected. Removal starts the next time one connects.",
+  "autoRemove_confirmYes": "Turn on",
   "stale_setting": "Mark nodes stale after",
   "stale_settingHint": "Contacts and repeaters not heard for this long are marked stale in the list and faded on the map.",
   "stale_off": "Off",

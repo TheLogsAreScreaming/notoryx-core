@@ -23671,6 +23671,48 @@ abstract class AppLocalizations {
   /// **'Hidden by your message filter'**
   String get messageFilter_ghostIconTooltip;
 
+  /// No description provided for @autoRemove_setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove old nodes automatically'**
+  String get autoRemove_setting;
+
+  /// No description provided for @autoRemove_settingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes contacts and repeaters from the radio when they have not been heard for this long. Favorites, chats with unread messages and chats you used in that time are kept.'**
+  String get autoRemove_settingHint;
+
+  /// No description provided for @autoRemove_confirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove old nodes automatically?'**
+  String get autoRemove_confirmTitle;
+
+  /// No description provided for @autoRemove_confirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each time the app loads the radio\'s contacts, it will remove nodes not heard for {period}. Their chat history on this phone is deleted too. Favorites are never removed. Removed nodes stay in Discovery and can be added again.'**
+  String autoRemove_confirmBody(String period);
+
+  /// No description provided for @autoRemove_confirmNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No contacts will be removed right now.} =1{1 contact will be removed right now.} other{{count} contacts will be removed right now.}}'**
+  String autoRemove_confirmNow(int count);
+
+  /// No description provided for @autoRemove_confirmLater.
+  ///
+  /// In en, this message translates to:
+  /// **'No radio is connected. Removal starts the next time one connects.'**
+  String get autoRemove_confirmLater;
+
+  /// No description provided for @autoRemove_confirmYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get autoRemove_confirmYes;
+
   /// No description provided for @stale_setting.
   ///
   /// In en, this message translates to:

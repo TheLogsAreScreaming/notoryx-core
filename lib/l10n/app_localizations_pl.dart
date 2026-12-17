@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14317,6 +14318,40 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get messageFilter_ghostIconTooltip =>
       'Ukryte przez Twój filtr wiadomości';
+
+  @override
+  String get autoRemove_setting => 'Remove old nodes automatically';
+
+  @override
+  String get autoRemove_settingHint =>
+      'Removes contacts and repeaters from the radio when they have not been heard for this long. Favorites, chats with unread messages and chats you used in that time are kept.';
+
+  @override
+  String get autoRemove_confirmTitle => 'Remove old nodes automatically?';
+
+  @override
+  String autoRemove_confirmBody(String period) {
+    return 'Each time the app loads the radio\'s contacts, it will remove nodes not heard for $period. Their chat history on this phone is deleted too. Favorites are never removed. Removed nodes stay in Discovery and can be added again.';
+  }
+
+  @override
+  String autoRemove_confirmNow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contacts will be removed right now.',
+      one: '1 contact will be removed right now.',
+      zero: 'No contacts will be removed right now.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoRemove_confirmLater =>
+      'No radio is connected. Removal starts the next time one connects.';
+
+  @override
+  String get autoRemove_confirmYes => 'Turn on';
 
   @override
   String get stale_setting => 'Oznacz węzły jako nieaktualne po';

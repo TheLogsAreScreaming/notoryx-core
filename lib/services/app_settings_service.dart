@@ -430,6 +430,10 @@ class AppSettingsService extends ChangeNotifier {
     await updateSettings(_settings.copyWith(staleAfterHours: value));
   }
 
+  Future<void> setAutoRemoveOldNodesDays(int value) async {
+    await updateSettings(_settings.copyWith(autoRemoveOldNodesDays: value));
+  }
+
   Future<void> setMapShowRangeRings(bool value) async {
     await updateSettings(_settings.copyWith(mapShowRangeRings: value));
   }
