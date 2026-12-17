@@ -86,7 +86,7 @@ import 'services/chat_text_scale_service.dart';
 import 'services/translation_service.dart';
 import 'services/ui_view_state_service.dart';
 import 'services/timeout_prediction_service.dart';
-import 'storage/contact_store.dart';
+import 'storage/db/contact_db_import.dart';
 import 'storage/prefs_manager.dart';
 import 'storage/secure_prefs.dart';
 import 'theme/mesh_theme.dart';
@@ -130,9 +130,10 @@ void main() async {
 Future<Widget> buildApp({BaseCacheManager? tileCacheManager}) async {
   await PrefsManager.initialize();
   await SecurePrefs.initialize();
-  await ContactStore.initialize();
   // A settings restore the app didn't finish is undone, not left half-way.
   await EncryptedBackupService.recoverInterruptedRestore();
+  // After that undo, which could otherwise remove what this brings in.
+  await importContactDb();
   final storage = StorageService();
   final connector = MeshCoreConnector();
   // Assigned once the shared services exist; see below.
