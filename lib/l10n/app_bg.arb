@@ -1622,6 +1622,7 @@
       }
     }
   },
+  "neighbors_heardUnknown": "Heard: time unknown (repeater clock was not set)",
   "neighbors_heardAgo": "Слушано преди {time}.",
   "neighbors_unknownContact": "Неизвестна {pubkey}",
   "settings_locationIntervalSec": "Интервал за GPS (Секунди)",

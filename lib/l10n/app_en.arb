@@ -2390,6 +2390,7 @@
       }
     }
   },
+  "neighbors_heardUnknown": "Heard: time unknown (repeater clock was not set)",
   "neighbors_heardAgo": "Heard: {time} ago",
   "@neighbors_heardAgo": {
     "placeholders": {

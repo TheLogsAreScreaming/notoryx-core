@@ -1765,6 +1765,7 @@
       }
     }
   },
+  "neighbors_heardUnknown": "Heard: time unknown (repeater clock was not set)",
   "neighbors_heardAgo": "Sentito: {time} fa",
   "neighbors_unknownContact": "Chiave pubblica sconosciuta {pubkey}",
   "settings_locationGPSEnable": "Abilita GPS",

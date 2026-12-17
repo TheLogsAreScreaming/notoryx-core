@@ -1634,6 +1634,7 @@
     }
   },
   "neighbors_unknownContact": "Невідомий відкритий ключ {pubkey}",
+  "neighbors_heardUnknown": "Heard: time unknown (repeater clock was not set)",
   "neighbors_heardAgo": "Почуто: {time} тому",
   "settings_locationGPSEnable": "Увімкнути GPS",
   "settings_locationGPSEnableSubtitle": "Вмикає автоматичне оновлення геопозиції через GPS.",

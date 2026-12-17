@@ -1623,6 +1623,7 @@
       }
     }
   },
+  "neighbors_heardUnknown": "Heard: time unknown (repeater clock was not set)",
   "neighbors_heardAgo": "Hördes: {time} sedan",
   "neighbors_unknownContact": "Okänd {pubkey}",
   "settings_locationGPSEnable": "Aktivera GPS",

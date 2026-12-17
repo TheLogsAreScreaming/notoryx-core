@@ -13,11 +13,27 @@ import '../services/repeater_command_service.dart';
 import '../services/repeater_status_history.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/admin_wait_banner.dart';
+import '../widgets/ember_backdrop.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/repeater_history_widgets.dart';
 import '../widgets/routing_sheet.dart';
 import '../helpers/snack_bar_builder.dart';
+
+/// A repeater reports each neighbor as "seconds ago" on its own clock. If it
+/// heard the neighbor before its clock was set, that figure comes out as
+/// years. Radio clocks start in 2024, so a time before 2025 is not real.
+final DateTime neighborHeardFloor = DateTime.utc(2025);
+
+/// False when [secondsAgo] points to a moment before any set clock could
+/// have recorded it.
+bool neighborHeardTimeKnown(int secondsAgo, DateTime now) {
+  if (secondsAgo < 0) return false;
+  return !now
+      .toUtc()
+      .subtract(Duration(seconds: secondsAgo))
+      .isBefore(neighborHeardFloor);
+}
 
 class NeighborsScreen extends StatefulWidget {
   final Contact repeater;
@@ -303,71 +319,85 @@ class _NeighborsScreenState extends State<NeighborsScreen> {
     final isFloodMode = repeater.pathOverride == -1;
     final wait = _isLoading ? _wait : null;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l10n.neighbors_repeatersNeighbors,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            Text(
-              repeater.name,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.normal,
+    return EmberBackdrop(
+      scene: EmberScene.nodes,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+          scrolledUnderElevation: 0,
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                l10n.neighbors_repeatersNeighbors,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              Text(
+                repeater.name,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.normal,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+          centerTitle: true,
+          actions: [
+            IconButton(
+              icon: Icon(isFloodMode ? Icons.waves : Icons.route),
+              tooltip: l10n.repeater_routingMode,
+              onPressed: () =>
+                  ContactRoutingSheet.show(context, contact: repeater),
+            ),
+            IconButton(
+              icon: _isLoading
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.refresh),
+              onPressed: _isLoading ? null : _loadNeighbors,
+              tooltip: l10n.repeater_refresh,
             ),
           ],
         ),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            icon: Icon(isFloodMode ? Icons.waves : Icons.route),
-            tooltip: l10n.repeater_routingMode,
-            onPressed: () =>
-                ContactRoutingSheet.show(context, contact: repeater),
-          ),
-          IconButton(
-            icon: _isLoading
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.refresh),
-            onPressed: _isLoading ? null : _loadNeighbors,
-            tooltip: l10n.repeater_refresh,
-          ),
-        ],
-      ),
-      body: SafeArea(
-        top: false,
-        child: RefreshIndicator(
-          onRefresh: _loadNeighbors,
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-            children: [
-              if (wait != null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: AdminWaitBanner(wait: wait),
-                ),
-              if (!_isLoaded &&
-                  !_hasData &&
-                  (_parsedNeighbors == null || _parsedNeighbors!.isEmpty))
-                EmptyState(icon: Icons.wifi_find, title: l10n.neighbors_noData),
-              if (_isLoaded ||
-                  _hasData &&
-                      !(_parsedNeighbors == null || _parsedNeighbors!.isEmpty))
-                _buildNeighborsList(connector),
-            ],
+        body: SafeArea(
+          top: false,
+          child: RefreshIndicator(
+            onRefresh: _loadNeighbors,
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              children: [
+                if (wait != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: AdminWaitBanner(wait: wait),
+                  ),
+                if (!_isLoaded &&
+                    !_hasData &&
+                    (_parsedNeighbors == null || _parsedNeighbors!.isEmpty))
+                  EmptyState(
+                    icon: Icons.wifi_find,
+                    title: l10n.neighbors_noData,
+                  ),
+                if (_isLoaded ||
+                    _hasData &&
+                        !(_parsedNeighbors == null ||
+                            _parsedNeighbors!.isEmpty))
+                  _buildNeighborsList(connector),
+              ],
+            ),
           ),
         ),
       ),
@@ -380,7 +410,7 @@ class _NeighborsScreenState extends State<NeighborsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(
-          '${l10n.repeater_neighbors} — $_neighborCount',
+          '${l10n.repeater_neighbors} · $_neighborCount',
           padding: const EdgeInsets.fromLTRB(4, 8, 4, 10),
         ),
         for (var i = 0; i < _parsedNeighbors!.length; i++)
@@ -406,9 +436,9 @@ class _NeighborsScreenState extends State<NeighborsScreen> {
           );
 
     final snrColor = MeshTheme.snrColor(snr, blocked: false);
-    final heardLabel = l10n.neighbors_heardAgo(
-      fmtDuration(lastHeardSeconds + 0.0),
-    );
+    final heardLabel = neighborHeardTimeKnown(lastHeardSeconds, DateTime.now())
+        ? l10n.neighbors_heardAgo(fmtDuration(lastHeardSeconds + 0.0))
+        : l10n.neighbors_heardUnknown;
 
     return MeshCard(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
