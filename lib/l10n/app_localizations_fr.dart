@@ -12922,6 +12922,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sauvegarde prête. Gardez le fichier et la phrase secrète en lieu sûr.';
 
   @override
+  String get bk_share => 'Partager la sauvegarde';
+
+  @override
+  String get bk_saved =>
+      'Sauvegarde enregistrée. Conservez le fichier et la phrase secrète en lieu sûr.';
+
+  @override
+  String get bk_cancelled => 'La sauvegarde n\'a pas été enregistrée.';
+
+  @override
   String get bk_failed =>
       'Impossible d\'exporter la sauvegarde. Vos données n\'ont pas été modifiées.';
 

@@ -12856,6 +12856,16 @@ class AppLocalizationsBg extends AppLocalizations {
       'Копието е готово. Пазете файла и паролата на сигурно място.';
 
   @override
+  String get bk_share => 'Сподели резервното копие';
+
+  @override
+  String get bk_saved =>
+      'Резервното копие е запазено. Пазете файла и паролата на сигурно място.';
+
+  @override
+  String get bk_cancelled => 'Резервното копие не беше запазено.';
+
+  @override
   String get bk_failed =>
       'Копието не можа да се експортира. Данните ви не са променени.';
 

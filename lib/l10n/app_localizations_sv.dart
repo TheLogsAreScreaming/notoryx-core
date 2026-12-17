@@ -12779,6 +12779,16 @@ class AppLocalizationsSv extends AppLocalizations {
       'Säkerhetskopian är klar. Förvara filen och lösenfrasen säkert.';
 
   @override
+  String get bk_share => 'Dela säkerhetskopia';
+
+  @override
+  String get bk_saved =>
+      'Säkerhetskopian sparades. Förvara filen och lösenfrasen på en säker plats.';
+
+  @override
+  String get bk_cancelled => 'Säkerhetskopian sparades inte.';
+
+  @override
   String get bk_failed =>
       'Kunde inte exportera säkerhetskopian. Dina data ändrades inte.';
 

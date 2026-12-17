@@ -12860,6 +12860,16 @@ class AppLocalizationsPt extends AppLocalizations {
       'Cópia preparada. Guarda o ficheiro e a frase-passe num local seguro.';
 
   @override
+  String get bk_share => 'Partilhar cópia';
+
+  @override
+  String get bk_saved =>
+      'Cópia guardada. Guarde o ficheiro e a frase-passe num local seguro.';
+
+  @override
+  String get bk_cancelled => 'A cópia não foi guardada.';
+
+  @override
   String get bk_failed =>
       'Não foi possível exportar a cópia. Os teus dados não foram alterados.';
 

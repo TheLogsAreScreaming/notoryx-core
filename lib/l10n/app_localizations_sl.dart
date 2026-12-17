@@ -12855,6 +12855,16 @@ class AppLocalizationsSl extends AppLocalizations {
       'Kopija je pripravljena. Datoteko in geslo hrani na varnem.';
 
   @override
+  String get bk_share => 'Deli varnostno kopijo';
+
+  @override
+  String get bk_saved =>
+      'Varnostna kopija je shranjena. Datoteko in geslo hranite na varnem.';
+
+  @override
+  String get bk_cancelled => 'Varnostna kopija ni bila shranjena.';
+
+  @override
   String get bk_failed =>
       'Kopije ni bilo mogoče izvoziti. Tvoji podatki se niso spremenili.';
 

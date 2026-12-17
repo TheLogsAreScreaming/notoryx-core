@@ -12291,6 +12291,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bk_done => 'バックアップを作成しました。ファイルとパスフレーズを安全な場所に保管してください。';
 
   @override
+  String get bk_share => 'バックアップを共有';
+
+  @override
+  String get bk_saved => 'バックアップを保存しました。ファイルとパスフレーズは安全な場所に保管してください。';
+
+  @override
+  String get bk_cancelled => 'バックアップは保存されませんでした。';
+
+  @override
   String get bk_failed => 'バックアップを書き出せませんでした。既存のデータは変更されていません。';
 
   @override

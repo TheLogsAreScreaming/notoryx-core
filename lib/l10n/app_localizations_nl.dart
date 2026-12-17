@@ -12834,6 +12834,16 @@ class AppLocalizationsNl extends AppLocalizations {
       'Back-up klaar. Bewaar het bestand en de wachtwoordzin op een veilige plek.';
 
   @override
+  String get bk_share => 'Back-up delen';
+
+  @override
+  String get bk_saved =>
+      'Back-up opgeslagen. Bewaar het bestand en de wachtwoordzin op een veilige plek.';
+
+  @override
+  String get bk_cancelled => 'De back-up is niet opgeslagen.';
+
+  @override
   String get bk_failed =>
       'Back-up exporteren mislukt. Je gegevens zijn niet gewijzigd.';
 

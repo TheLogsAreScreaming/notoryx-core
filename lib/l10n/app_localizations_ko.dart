@@ -12305,6 +12305,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bk_done => '백업이 준비되었습니다. 파일과 암호문을 안전한 곳에 보관하세요.';
 
   @override
+  String get bk_share => '백업 공유';
+
+  @override
+  String get bk_saved => '백업을 저장했습니다. 파일과 암호 문구를 안전한 곳에 보관하세요.';
+
+  @override
+  String get bk_cancelled => '백업이 저장되지 않았습니다.';
+
+  @override
   String get bk_failed => '백업을 내보내지 못했습니다. 기존 데이터는 그대로입니다.';
 
   @override

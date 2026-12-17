@@ -12901,6 +12901,16 @@ class AppLocalizationsUk extends AppLocalizations {
       'Копія готова. Зберігайте файл і парольну фразу в надійному місці.';
 
   @override
+  String get bk_share => 'Поділитися копією';
+
+  @override
+  String get bk_saved =>
+      'Резервну копію збережено. Зберігайте файл і парольну фразу в надійному місці.';
+
+  @override
+  String get bk_cancelled => 'Резервну копію не збережено.';
+
+  @override
   String get bk_failed =>
       'Не вдалося експортувати копію. Ваші дані не змінено.';
 

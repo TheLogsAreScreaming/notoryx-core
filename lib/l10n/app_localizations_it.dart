@@ -12890,6 +12890,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Backup pronto. Conserva il file e la passphrase in un luogo sicuro.';
 
   @override
+  String get bk_share => 'Condividi backup';
+
+  @override
+  String get bk_saved =>
+      'Backup salvato. Conserva il file e la passphrase in un luogo sicuro.';
+
+  @override
+  String get bk_cancelled => 'Il backup non è stato salvato.';
+
+  @override
   String get bk_failed =>
       'Impossibile esportare il backup. I tuoi dati non sono stati modificati.';
 
