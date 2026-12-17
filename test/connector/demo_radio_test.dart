@@ -7,6 +7,7 @@ import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/models/saved_radio.dart';
 import 'package:meshcore_open/storage/contact_discovery_store.dart';
+import 'package:meshcore_open/storage/contact_store_native.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -138,4 +139,23 @@ void main() {
     },
     timeout: const Timeout(Duration(minutes: 3)),
   );
+
+  test('contacts heard before the next radio says who it is leave the last '
+      'radio\'s saved contacts alone', () async {
+    await ContactStore.initialize();
+    final connector = MeshCoreConnector();
+    await connector.connectTcp(host: demoRadioHost, port: 1);
+    await _waitFor('demo contacts', () => connector.hasLoadedContacts);
+    final radioKey = connector.selfPublicKeyHex;
+    final contact = connector.contacts.first;
+    final count = connector.contacts.length;
+    await connector.disconnect();
+
+    connector.debugSetContacts([contact]);
+    connector.updateContactInMemory(contact.publicKeyHex, pathLength: -1);
+    await Future<void>.delayed(Duration.zero);
+
+    final saved = ContactStore()..setPublicKeyHex = radioKey;
+    expect(await saved.loadContacts(), hasLength(count));
+  }, timeout: const Timeout(Duration(minutes: 3)));
 }

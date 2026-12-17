@@ -816,6 +816,8 @@ extension _ConnectorConnection on MeshCoreConnector {
     _deviceDisplayName = null;
     _deviceId = null;
     _contacts.clear();
+    // Nothing may save over this radio's list until the next one is known.
+    _contactStore.setPublicKeyHex = '';
     // Save waiting changes first: a save after the clear would write an
     // empty list and lose every remembered node.
     await flushDiscoveredContacts();

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -15,23 +16,38 @@ class ContactDatabase {
   final Database _db;
   final String _table;
 
-  static Future<ContactDatabase> open(String pubKeyHex) async {
+  static String? _directory;
+
+  /// Finds where the database lives. Call once at startup: doing it here lets
+  /// [open] run without waiting, so a load can't overlap a radio sync.
+  static Future<void> prepare() async {
+    try {
+      final dir = await getApplicationSupportDirectory();
+      await dir.create(recursive: true);
+      _directory = dir.path;
+    } catch (e) {
+      _directory = null;
+      appLogger.error(
+        'Contacts will not be saved, no folder for them: $e',
+        tag: 'ContactDatabase',
+      );
+    }
+  }
+
+  /// Opens the table for one radio, in memory if [prepare] found no folder.
+  static ContactDatabase open(String pubKeyHex) {
     final scope = pubKeyHex.length > 10
         ? pubKeyHex.substring(0, 10)
         : pubKeyHex;
     final table = 'contacts_$scope';
-    late Database db;
-    try {
-      final dir = await getApplicationSupportDirectory();
-      await dir.create(recursive: true);
-      final path = p.join(dir.path, 'contacts.db');
-      db = sqlite3.open(path);
+    final dir = _directory;
+    final Database db;
+    if (dir == null) {
+      db = sqlite3.openInMemory();
+    } else {
+      db = sqlite3.open(p.join(dir, 'contacts.db'));
       db.execute('PRAGMA journal_mode = WAL');
       db.execute('PRAGMA synchronous = NORMAL');
-    } catch (_) {
-      // path_provider unavailable (e.g. unit tests without a mock);
-      // use in-memory so migration from prefs still works.
-      db = sqlite3.openInMemory();
     }
     _ensureTable(db, table);
     return ContactDatabase._(db, table);
@@ -60,32 +76,43 @@ class ContactDatabase {
     ''');
   }
 
-  Future<void> saveContact(Contact c) async {
-    final row = _toRow(c);
-    final keys = row.keys.join(', ');
-    final placeholders = List.filled(row.length, '?').join(', ');
+  /// Makes [contacts] the whole saved list, dropping any others.
+  void replaceContacts(List<Contact> contacts) {
+    _db.execute('BEGIN IMMEDIATE');
+    try {
+      _db.execute('DELETE FROM $_table');
+      _insert(contacts, 'REPLACE');
+      _db.execute('COMMIT');
+    } catch (_) {
+      _db.execute('ROLLBACK');
+      rethrow;
+    }
+  }
+
+  void _insert(List<Contact> contacts, String onConflict) {
     final stmt = _db.prepare(
-      'INSERT OR REPLACE INTO $_table ($keys) VALUES ($placeholders)',
+      'INSERT OR $onConflict INTO $_table '
+      '(pub_key_hex, name, type, flags, path_length, path, '
+      'path_override, path_override_bytes, latitude, longitude, '
+      'last_seen, last_message_at, last_modified, is_active, '
+      'was_pulled, raw_packet) '
+      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
     );
     try {
-      stmt.execute(row.values.toList());
+      for (final c in contacts) {
+        stmt.execute(_toRow(c).values.toList());
+      }
     } finally {
       stmt.close();
     }
   }
 
-  Future<List<Contact>> loadContacts() async {
-    final rows = _db.select('SELECT * FROM $_table');
-    return rows.map(_fromRow).toList();
-  }
-
-  Future<void> deleteContact(String pubKeyHex) async {
-    _db.execute('DELETE FROM $_table WHERE pub_key_hex = ?', [pubKeyHex]);
-  }
+  List<Contact> loadContacts() =>
+      _db.select('SELECT * FROM $_table').map(_fromRow).toList();
 
   /// Copies contacts from the SecurePrefs JSON blob the old ContactStore wrote,
   /// then removes the blob so the migration only runs once.
-  Future<void> migrateFromPrefsIfNeeded(String pubKeyHex) async {
+  void migrateFromPrefsIfNeeded(String pubKeyHex) {
     final scope = pubKeyHex.length > 10
         ? pubKeyHex.substring(0, 10)
         : pubKeyHex;
@@ -100,28 +127,13 @@ class ContactDatabase {
           .toList();
       _db.execute('BEGIN');
       try {
-        final stmt = _db.prepare(
-          'INSERT OR IGNORE INTO $_table '
-          '(pub_key_hex, name, type, flags, path_length, path, '
-          'path_override, path_override_bytes, latitude, longitude, '
-          'last_seen, last_message_at, last_modified, is_active, '
-          'was_pulled, raw_packet) '
-          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        );
-        try {
-          for (final c in contacts) {
-            final row = _toRow(c);
-            stmt.execute(row.values.toList());
-          }
-        } finally {
-          stmt.close();
-        }
+        _insert(contacts, 'IGNORE');
         _db.execute('COMMIT');
       } catch (e) {
         _db.execute('ROLLBACK');
         rethrow;
       }
-      await SecurePrefs.remove(prefsKey);
+      unawaited(SecurePrefs.remove(prefsKey));
       appLogger.info(
         'Migrated ${contacts.length} contacts from prefs to sqlite ($scope)',
         tag: 'ContactDatabase',
