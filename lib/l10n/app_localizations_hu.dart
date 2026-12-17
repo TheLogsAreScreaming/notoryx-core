@@ -91,16 +91,16 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get reachability_twoWay => 'Two-way';
+  String get reachability_twoWay => 'Mindkét irányban';
 
   @override
-  String get reachability_theyHeardYou => 'They\'ve heard you';
+  String get reachability_theyHeardYou => 'Hallott téged';
 
   @override
-  String get reachability_noAnswerYet => 'No answer yet';
+  String get reachability_noAnswerYet => 'Még nincs válasz';
 
   @override
-  String get chats_jumpToUnread => 'Jump to unread';
+  String get chats_jumpToUnread => 'Ugrás az olvasatlanokhoz';
 
   @override
   String radioStatus_connectedVia(String transport) {
@@ -7323,22 +7323,23 @@ class AppLocalizationsHu extends AppLocalizations {
       'Az alkalmazás diagnosztikai eseményeinek áttekintése';
 
   @override
-  String get rxSignalStats_title => 'Signal stats since boot';
+  String get rxSignalStats_title => 'Jelstatisztika indítás óta';
 
   @override
-  String get rxSignalStats_subtitle => 'RSSI and SNR from all received packets';
+  String get rxSignalStats_subtitle =>
+      'Az összes vett csomag RSSI és SNR értéke';
 
   @override
   String rxSignalStats_packets(int count) {
-    return '$count packets';
+    return '$count csomag';
   }
 
   @override
-  String get rxSignalStats_empty => 'No packets received yet';
+  String get rxSignalStats_empty => 'Még nem érkezett csomag';
 
   @override
   String get rxSignalStats_emptyHint =>
-      'Keep the app open and the radio on to collect stats.';
+      'Hagyd nyitva az appot és bekapcsolva a rádiót a statisztika gyűjtéséhez.';
 
   @override
   String get bastionDiag_online => 'Rádió online';
@@ -9553,18 +9554,18 @@ class AppLocalizationsHu extends AppLocalizations {
       'Nagy élő jelmérő, amely erősebb jelnél gyorsabban kattog';
 
   @override
-  String get whoRepeat_title => 'RF neighbours';
+  String get whoRepeat_title => 'Rádiós szomszédok';
 
   @override
   String get whoRepeat_subtitle =>
-      'Every node your radio hears directly, strongest first';
+      'Minden csomópont, amit a rádiód közvetlenül hall, a legerősebbek elöl';
 
   @override
-  String get whoRepeat_emptyTitle => 'No RF neighbours yet';
+  String get whoRepeat_emptyTitle => 'Még nincsenek rádiós szomszédok';
 
   @override
   String get whoRepeat_empty =>
-      'Nodes your radio hears directly show up here as it receives traffic. Keep the app open while the radio is on and the list fills in.';
+      'A rádiód által közvetlenül hallott csomópontok itt jelennek meg, ahogy forgalmat vesz. Hagyd nyitva az appot, amíg a rádió be van kapcsolva, és a lista megtelik.';
 
   @override
   String get hunt_noSignal => 'Még nincs jel';
@@ -9787,11 +9788,11 @@ class AppLocalizationsHu extends AppLocalizations {
       'Megjeleníti az üzenetben lévő hivatkozás címét. Alapból ki: az oldal lekérése elárulja az IP-címét a webhelynek.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Hálózati statisztika megosztása';
 
   @override
   String get settings_shareNetworkStatsHint =>
-      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names or locations. Off by default: sending tells that site your IP address.';
+      'Néhány percenként elküldi a meshmayhem.org oldalnak, hány csomagot hallott a rádiód, a legjobb jelet, a legtöbb ugrást és minden hallott csomópont rövid, összekevert azonosítóját az oldal élő hálózati adataihoz. Soha nem küld üzeneteket, neveket vagy helyeket. Alapból ki van kapcsolva: küldéskor az oldal megtudja az IP-címedet.';
 
   @override
   String get guide_title => 'Terepi útmutató';
@@ -16197,21 +16198,21 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'A(z) $id átjátszó elnevezése';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Az app nem hallotta ennek az átjátszónak a hirdetését, ezért csak a rövid azonosítóját ismeri. Adj neki egy nevet, amit felismersz. A név ezen az eszközön marad, és csak akkor használja az app, ha az azonosító nem párosítható ismert csomóponttal.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Név';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Név törlése';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Koppints az elnevezéshez';
 
   @override
   String get messages_pin => 'Kitűzés';

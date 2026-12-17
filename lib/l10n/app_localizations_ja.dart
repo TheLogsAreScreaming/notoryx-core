@@ -90,16 +90,16 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get reachability_twoWay => 'Two-way';
+  String get reachability_twoWay => '双方向';
 
   @override
-  String get reachability_theyHeardYou => 'They\'ve heard you';
+  String get reachability_theyHeardYou => '相手に届いています';
 
   @override
-  String get reachability_noAnswerYet => 'No answer yet';
+  String get reachability_noAnswerYet => 'まだ応答がありません';
 
   @override
-  String get chats_jumpToUnread => 'Jump to unread';
+  String get chats_jumpToUnread => '未読へ移動';
 
   @override
   String radioStatus_connectedVia(String transport) {
@@ -6969,22 +6969,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bastionDiag_appLogHint => 'アプリの診断イベントを確認します';
 
   @override
-  String get rxSignalStats_title => 'Signal stats since boot';
+  String get rxSignalStats_title => '起動以降の信号統計';
 
   @override
-  String get rxSignalStats_subtitle => 'RSSI and SNR from all received packets';
+  String get rxSignalStats_subtitle => '受信したすべてのパケットのRSSIとSNR';
 
   @override
   String rxSignalStats_packets(int count) {
-    return '$count packets';
+    return '$countパケット';
   }
 
   @override
-  String get rxSignalStats_empty => 'No packets received yet';
+  String get rxSignalStats_empty => 'まだパケットを受信していません';
 
   @override
-  String get rxSignalStats_emptyHint =>
-      'Keep the app open and the radio on to collect stats.';
+  String get rxSignalStats_emptyHint => '統計を集めるには、アプリを開いたまま無線機の電源を入れておいてください。';
 
   @override
   String get bastionDiag_online => '無線機オンライン';
@@ -9115,18 +9114,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hunt_toolSubtitle => '強くなるほど速くクリックする大きな信号メーター';
 
   @override
-  String get whoRepeat_title => 'RF neighbours';
+  String get whoRepeat_title => 'RFの近隣ノード';
 
   @override
-  String get whoRepeat_subtitle =>
-      'Every node your radio hears directly, strongest first';
+  String get whoRepeat_subtitle => '無線機が直接受信しているすべてのノード(強い順)';
 
   @override
-  String get whoRepeat_emptyTitle => 'No RF neighbours yet';
+  String get whoRepeat_emptyTitle => 'RFの近隣ノードはまだありません';
 
   @override
   String get whoRepeat_empty =>
-      'Nodes your radio hears directly show up here as it receives traffic. Keep the app open while the radio is on and the list fills in.';
+      '無線機が直接受信しているノードは、通信を受信するとここに表示されます。無線機の電源が入っている間アプリを開いておくと、一覧が埋まっていきます。';
 
   @override
   String get hunt_noSignal => 'まだ信号なし';
@@ -9341,11 +9339,11 @@ class AppLocalizationsJa extends AppLocalizations {
       'メッセージ内のリンクのタイトルを表示します。既定はオフ：ページを取得するとそのサイトに IP アドレスが伝わります。';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'ネットワーク統計を共有';
 
   @override
   String get settings_shareNetworkStatsHint =>
-      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names or locations. Off by default: sending tells that site your IP address.';
+      '数分ごとに、無線機が受信したパケット数、最良の信号、最大ホップ数、受信した各ノードの短い匿名化IDを meshmayhem.org に送り、サイトのリアルタイムのネットワーク統計に使います。メッセージ、名前、位置は一切送りません。既定ではオフです。送信すると、そのサイトにあなたのIPアドレスが知られます。';
 
   @override
   String get guide_title => 'フィールドガイド';
@@ -15517,21 +15515,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'リピーター$idに名前を付ける';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'このアプリはこのリピーターのアドバートを受信していないため、短いIDしか分かりません。分かりやすい名前を付けてください。名前はこの端末にのみ保存され、IDが既知のノードと一致しない場合にだけ使われます。';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => '名前';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => '名前を削除';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'タップして名前を付ける';
 
   @override
   String get messages_pin => 'ピン留め';

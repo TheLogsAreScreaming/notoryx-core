@@ -91,16 +91,16 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get reachability_twoWay => 'Two-way';
+  String get reachability_twoWay => 'Obojsmerne';
 
   @override
-  String get reachability_theyHeardYou => 'They\'ve heard you';
+  String get reachability_theyHeardYou => 'Počul vás';
 
   @override
-  String get reachability_noAnswerYet => 'No answer yet';
+  String get reachability_noAnswerYet => 'Zatiaľ bez odpovede';
 
   @override
-  String get chats_jumpToUnread => 'Jump to unread';
+  String get chats_jumpToUnread => 'Prejsť na neprečítané';
 
   @override
   String radioStatus_connectedVia(String transport) {
@@ -7319,22 +7319,22 @@ class AppLocalizationsSk extends AppLocalizations {
       'Prezrite si diagnostické udalosti aplikácie';
 
   @override
-  String get rxSignalStats_title => 'Signal stats since boot';
+  String get rxSignalStats_title => 'Signál od spustenia';
 
   @override
-  String get rxSignalStats_subtitle => 'RSSI and SNR from all received packets';
+  String get rxSignalStats_subtitle => 'RSSI a SNR všetkých prijatých paketov';
 
   @override
   String rxSignalStats_packets(int count) {
-    return '$count packets';
+    return 'Pakety: $count';
   }
 
   @override
-  String get rxSignalStats_empty => 'No packets received yet';
+  String get rxSignalStats_empty => 'Zatiaľ neboli prijaté žiadne pakety';
 
   @override
   String get rxSignalStats_emptyHint =>
-      'Keep the app open and the radio on to collect stats.';
+      'Nechajte aplikáciu otvorenú a rádio zapnuté, aby sa zbierali štatistiky.';
 
   @override
   String get bastionDiag_online => 'Rádio online';
@@ -9543,18 +9543,18 @@ class AppLocalizationsSk extends AppLocalizations {
       'Veľký merač signálu, ktorý kliká rýchlejšie pri silnejšom signáli';
 
   @override
-  String get whoRepeat_title => 'RF neighbours';
+  String get whoRepeat_title => 'Rádioví susedia';
 
   @override
   String get whoRepeat_subtitle =>
-      'Every node your radio hears directly, strongest first';
+      'Každý uzol, ktorý vaše rádio počuje priamo, najsilnejšie ako prvé';
 
   @override
-  String get whoRepeat_emptyTitle => 'No RF neighbours yet';
+  String get whoRepeat_emptyTitle => 'Zatiaľ žiadni rádioví susedia';
 
   @override
   String get whoRepeat_empty =>
-      'Nodes your radio hears directly show up here as it receives traffic. Keep the app open while the radio is on and the list fills in.';
+      'Uzly, ktoré vaše rádio počuje priamo, sa tu zobrazia, keď prijíma prevádzku. Nechajte aplikáciu otvorenú, kým je rádio zapnuté, a zoznam sa naplní.';
 
   @override
   String get hunt_noSignal => 'Zatiaľ bez signálu';
@@ -9775,11 +9775,11 @@ class AppLocalizationsSk extends AppLocalizations {
       'Zobrazí názov odkazu v správe. Predvolene vypnuté: načítanie stránky prezradí webu vašu IP adresu.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Zdieľať štatistiky siete';
 
   @override
   String get settings_shareNetworkStatsHint =>
-      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names or locations. Off by default: sending tells that site your IP address.';
+      'Každých pár minút posiela na meshmayhem.org počet paketov, ktoré vaše rádio počulo, najlepší signál, najviac skokov a krátke zašifrované ID každého počutého uzla pre živé čísla siete na webe. Nikdy správy, mená ani polohy. Predvolene vypnuté: odosielaním sa web dozvie vašu IP adresu.';
 
   @override
   String get guide_title => 'Terénna príručka';
@@ -16176,21 +16176,21 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Pomenovať opakovač $id';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Aplikácia nepočula ohlásenie tohto opakovača, takže pozná len jeho krátke ID. Dajte mu meno, ktoré spoznáte. Meno zostáva na tomto zariadení a použije sa, len keď sa ID nedá priradiť k známemu uzlu.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Meno';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Odstrániť meno';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Ťuknutím pomenujete';
 
   @override
   String get messages_pin => 'Pripnúť';

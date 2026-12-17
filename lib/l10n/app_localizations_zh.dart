@@ -90,16 +90,16 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get reachability_twoWay => 'Two-way';
+  String get reachability_twoWay => '双向';
 
   @override
-  String get reachability_theyHeardYou => 'They\'ve heard you';
+  String get reachability_theyHeardYou => '对方已收到你';
 
   @override
-  String get reachability_noAnswerYet => 'No answer yet';
+  String get reachability_noAnswerYet => '尚无回应';
 
   @override
-  String get chats_jumpToUnread => 'Jump to unread';
+  String get chats_jumpToUnread => '跳到未读';
 
   @override
   String radioStatus_connectedVia(String transport) {
@@ -6828,22 +6828,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bastionDiag_appLogHint => '查看应用诊断事件';
 
   @override
-  String get rxSignalStats_title => 'Signal stats since boot';
+  String get rxSignalStats_title => '启动以来的信号统计';
 
   @override
-  String get rxSignalStats_subtitle => 'RSSI and SNR from all received packets';
+  String get rxSignalStats_subtitle => '所有已收数据包的 RSSI 和 SNR';
 
   @override
   String rxSignalStats_packets(int count) {
-    return '$count packets';
+    return '$count 个数据包';
   }
 
   @override
-  String get rxSignalStats_empty => 'No packets received yet';
+  String get rxSignalStats_empty => '尚未收到数据包';
 
   @override
-  String get rxSignalStats_emptyHint =>
-      'Keep the app open and the radio on to collect stats.';
+  String get rxSignalStats_emptyHint => '请保持应用打开、电台开启，以收集统计数据。';
 
   @override
   String get bastionDiag_online => '电台在线';
@@ -8936,18 +8935,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hunt_toolSubtitle => '信号越强点击越快的大型实时信号表';
 
   @override
-  String get whoRepeat_title => 'RF neighbours';
+  String get whoRepeat_title => '射频邻居';
 
   @override
-  String get whoRepeat_subtitle =>
-      'Every node your radio hears directly, strongest first';
+  String get whoRepeat_subtitle => '你的电台直接收到的每个节点，信号最强的在前';
 
   @override
-  String get whoRepeat_emptyTitle => 'No RF neighbours yet';
+  String get whoRepeat_emptyTitle => '尚无射频邻居';
 
   @override
-  String get whoRepeat_empty =>
-      'Nodes your radio hears directly show up here as it receives traffic. Keep the app open while the radio is on and the list fills in.';
+  String get whoRepeat_empty => '电台收到流量时，它直接收到的节点会显示在这里。电台开启时请保持应用打开，列表会逐渐填满。';
 
   @override
   String get hunt_noSignal => '尚无信号';
@@ -9155,11 +9152,11 @@ class AppLocalizationsZh extends AppLocalizations {
       '显示消息中链接的标题。默认关闭：获取页面会让该网站得知你的 IP 地址。';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => '共享网络统计';
 
   @override
   String get settings_shareNetworkStatsHint =>
-      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names or locations. Off by default: sending tells that site your IP address.';
+      '每隔几分钟向 meshmayhem.org 发送你的电台收到的数据包数量、最佳信号、最多跳数，以及每个收到节点的简短混淆 ID，用于网站上的实时网络数据。从不发送消息、名称或位置。默认关闭：发送时该网站会得知你的 IP 地址。';
 
   @override
   String get guide_title => '野外指南';
@@ -15237,21 +15234,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return '为中继器 $id 命名';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      '此应用未收到该中继器的广播，只知道它的短 ID。给它起一个你认得出的名字。名称只保存在此设备上，仅在该 ID 无法匹配已知节点时使用。';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => '名称';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => '移除名称';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => '点按以命名';
 
   @override
   String get messages_pin => '置顶';

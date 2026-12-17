@@ -92,16 +92,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get reachability_twoWay => 'Two-way';
+  String get reachability_twoWay => 'En ambos sentidos';
 
   @override
-  String get reachability_theyHeardYou => 'They\'ve heard you';
+  String get reachability_theyHeardYou => 'Te ha oído';
 
   @override
-  String get reachability_noAnswerYet => 'No answer yet';
+  String get reachability_noAnswerYet => 'Aún sin respuesta';
 
   @override
-  String get chats_jumpToUnread => 'Jump to unread';
+  String get chats_jumpToUnread => 'Ir a no leídos';
 
   @override
   String radioStatus_connectedVia(String transport) {
@@ -7348,22 +7348,23 @@ class AppLocalizationsEs extends AppLocalizations {
       'Revisa los eventos de diagnóstico de la aplicación';
 
   @override
-  String get rxSignalStats_title => 'Signal stats since boot';
+  String get rxSignalStats_title => 'Estadísticas de señal desde el inicio';
 
   @override
-  String get rxSignalStats_subtitle => 'RSSI and SNR from all received packets';
+  String get rxSignalStats_subtitle =>
+      'RSSI y SNR de todos los paquetes recibidos';
 
   @override
   String rxSignalStats_packets(int count) {
-    return '$count packets';
+    return '$count paquetes';
   }
 
   @override
-  String get rxSignalStats_empty => 'No packets received yet';
+  String get rxSignalStats_empty => 'Aún no se han recibido paquetes';
 
   @override
   String get rxSignalStats_emptyHint =>
-      'Keep the app open and the radio on to collect stats.';
+      'Mantén la app abierta y la radio encendida para reunir estadísticas.';
 
   @override
   String get bastionDiag_online => 'Radio en línea';
@@ -9578,18 +9579,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Medidor de señal grande que hace clic más rápido cuanto más fuerte';
 
   @override
-  String get whoRepeat_title => 'RF neighbours';
+  String get whoRepeat_title => 'Vecinos de radio';
 
   @override
   String get whoRepeat_subtitle =>
-      'Every node your radio hears directly, strongest first';
+      'Cada nodo que tu radio oye directamente, primero los más fuertes';
 
   @override
-  String get whoRepeat_emptyTitle => 'No RF neighbours yet';
+  String get whoRepeat_emptyTitle => 'Aún no hay vecinos de radio';
 
   @override
   String get whoRepeat_empty =>
-      'Nodes your radio hears directly show up here as it receives traffic. Keep the app open while the radio is on and the list fills in.';
+      'Los nodos que tu radio oye directamente aparecen aquí a medida que recibe tráfico. Mantén la app abierta con la radio encendida y la lista se irá llenando.';
 
   @override
   String get hunt_noSignal => 'Aún sin señal';
@@ -9810,11 +9811,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Muestra el título de un enlace en un mensaje. Desactivado por defecto: cargar la página revela tu IP al sitio.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Compartir estadísticas de la red';
 
   @override
   String get settings_shareNetworkStatsHint =>
-      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names or locations. Off by default: sending tells that site your IP address.';
+      'Cada pocos minutos envía a meshmayhem.org cuántos paquetes oyó tu radio, la mejor señal, el mayor número de saltos y un ID corto y cifrado de cada nodo oído, para las cifras de la red en directo del sitio. Nunca mensajes, nombres ni ubicaciones. Desactivado por defecto: al enviar, ese sitio conoce tu dirección IP.';
 
   @override
   String get guide_title => 'Guía de campo';
@@ -16241,21 +16242,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Nombrar el repetidor $id';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Esta app no ha oído el anuncio de este repetidor, así que solo conoce su ID corto. Ponle un nombre que reconozcas. El nombre se queda en este dispositivo y solo se usa cuando el ID no coincide con un nodo conocido.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Nombre';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Quitar nombre';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Toca para nombrar';
 
   @override
   String get messages_pin => 'Fijar';
