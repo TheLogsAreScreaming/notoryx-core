@@ -7610,6 +7610,12 @@ abstract class AppLocalizations {
   /// **'Unknown {pubkey}'**
   String neighbors_unknownContact(String pubkey);
 
+  /// No description provided for @neighbors_heardUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard: time unknown (repeater clock was not set)'**
+  String get neighbors_heardUnknown;
+
   /// No description provided for @neighbors_heardAgo.
   ///
   /// In en, this message translates to:

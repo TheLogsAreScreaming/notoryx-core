@@ -1767,6 +1767,7 @@
       }
     }
   },
+  "neighbors_heardUnknown": "Heard: time unknown (repeater clock was not set)",
   "neighbors_heardAgo": "聞いたのは、{time} くらい前です",
   "@neighbors_heardAgo": {
     "placeholders": {

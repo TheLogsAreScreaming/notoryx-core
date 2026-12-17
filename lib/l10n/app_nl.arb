@@ -1623,6 +1623,7 @@
     }
   },
   "neighbors_unknownContact": "Onbekende {pubkey}",
+  "neighbors_heardUnknown": "Heard: time unknown (repeater clock was not set)",
   "neighbors_heardAgo": "Horen: {time} geleden",
   "settings_locationGPSEnable": "GPS inschakelen",
   "settings_locationGPSEnableSubtitle": "Activeer automatisch locatieupdates via GPS.",

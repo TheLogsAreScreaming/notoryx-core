@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4403,6 +4402,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String neighbors_unknownContact(String pubkey) {
     return 'Ismeretlen $pubkey';
   }
+
+  @override
+  String get neighbors_heardUnknown =>
+      'Heard: time unknown (repeater clock was not set)';
 
   @override
   String neighbors_heardAgo(String time) {

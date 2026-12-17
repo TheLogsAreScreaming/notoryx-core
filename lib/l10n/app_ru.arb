@@ -935,6 +935,7 @@
   "chat_couldNotOpenLink": "Не удалось открыть ссылку: {url}",
   "chat_openLink": "Открыть ссылку?",
   "chat_openLinkConfirmation": "Хотите открыть эту ссылку в вашем браузере?",
+  "neighbors_heardUnknown": "Heard: time unknown (repeater clock was not set)",
   "neighbors_heardAgo": "Слушал(а): {time} назад",
   "chat_invalidLink": "Неправильный формат ссылки",
   "@contacts_pathTraceTo": {
