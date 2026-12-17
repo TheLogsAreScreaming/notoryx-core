@@ -216,6 +216,10 @@ class AppSettings {
   /// the contacts list and faded on the map. 0 turns it off.
   final int staleAfterHours;
 
+  /// Days a non-favorite contact may go unheard before it is removed from
+  /// the radio automatically. 0 turns it off.
+  final int autoRemoveOldNodesDays;
+
   /// Whether the map draws distance rings around your own position.
   final bool mapShowRangeRings;
 
@@ -367,6 +371,7 @@ class AppSettings {
     this.mapTelemetryMetric = 'battery',
     this.mapFavoritesOnly = false,
     this.staleAfterHours = 24,
+    this.autoRemoveOldNodesDays = 0,
     this.mapShowRangeRings = false,
     this.signChannelPosts = false,
     this.reactionsOverRadio = 'auto',
@@ -473,6 +478,7 @@ class AppSettings {
       'map_telemetry_metric': mapTelemetryMetric,
       'map_favorites_only': mapFavoritesOnly,
       'stale_after_hours': staleAfterHours,
+      'auto_remove_old_nodes_days': autoRemoveOldNodesDays,
       'map_show_range_rings': mapShowRangeRings,
       'sign_channel_posts': signChannelPosts,
       'reactions_over_radio': reactionsOverRadio,
@@ -620,6 +626,7 @@ class AppSettings {
       mapTelemetryMetric: json['map_telemetry_metric'] as String? ?? 'battery',
       mapFavoritesOnly: json['map_favorites_only'] as bool? ?? false,
       staleAfterHours: json['stale_after_hours'] as int? ?? 24,
+      autoRemoveOldNodesDays: json['auto_remove_old_nodes_days'] as int? ?? 0,
       mapShowRangeRings: json['map_show_range_rings'] as bool? ?? false,
       signChannelPosts: json['sign_channel_posts'] as bool? ?? false,
       reactionsOverRadio: switch (json['reactions_over_radio']) {
@@ -776,6 +783,7 @@ class AppSettings {
     String? mapTelemetryMetric,
     bool? mapFavoritesOnly,
     int? staleAfterHours,
+    int? autoRemoveOldNodesDays,
     bool? mapShowRangeRings,
     bool? signChannelPosts,
     String? reactionsOverRadio,
@@ -879,6 +887,8 @@ class AppSettings {
       mapTelemetryMetric: mapTelemetryMetric ?? this.mapTelemetryMetric,
       mapFavoritesOnly: mapFavoritesOnly ?? this.mapFavoritesOnly,
       staleAfterHours: staleAfterHours ?? this.staleAfterHours,
+      autoRemoveOldNodesDays:
+          autoRemoveOldNodesDays ?? this.autoRemoveOldNodesDays,
       mapShowRangeRings: mapShowRangeRings ?? this.mapShowRangeRings,
       signChannelPosts: signChannelPosts ?? this.signChannelPosts,
       reactionsOverRadio: reactionsOverRadio ?? this.reactionsOverRadio,

@@ -66,6 +66,7 @@ import '../services/open_check_in.dart';
 import '../services/image_codec_service.dart';
 import '../services/message_retry_service.dart';
 import '../services/path_history_service.dart';
+import '../models/contact_table_health.dart';
 import '../services/app_settings_service.dart';
 import '../services/background_service.dart';
 import '../services/timeout_prediction_service.dart';
@@ -3690,6 +3691,41 @@ class MeshCoreConnector extends ChangeNotifier {
     );
     _messageStore.clearMessages(contact.publicKeyHex);
     notifyListeners();
+  }
+
+  bool _autoRemovingOldNodes = false;
+
+  /// Removes non-favorite contacts not heard or messaged within the period
+  /// the user chose, and returns how many were removed. Does nothing when
+  /// the setting is Off. Removed contacts stay listed as heard nodes.
+  Future<int> autoRemoveOldNodes() async {
+    final days = _appSettingsService?.settings.autoRemoveOldNodesDays ?? 0;
+    if (days <= 0 || !isConnected || _demoSession || _autoRemovingOldNodes) {
+      return 0;
+    }
+    _autoRemovingOldNodes = true;
+    try {
+      final old = contactsToAutoRemove(
+        List<Contact>.of(_contacts),
+        DateTime.now(),
+        days,
+        hasUnread: (c) => getUnreadCountForContact(c) > 0,
+      );
+      var removed = 0;
+      for (final contact in old) {
+        if (!isConnected) break;
+        await removeContact(contact);
+        removed++;
+      }
+      if (removed > 0) {
+        appLogger.info(
+          'Auto-removed $removed contacts not heard in $days days',
+        );
+      }
+      return removed;
+    } finally {
+      _autoRemovingOldNodes = false;
+    }
   }
 
   Future<void> updateKnownDiscovered() async {
