@@ -27050,6 +27050,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update cancelled.'**
   String get gdfu_cancelled;
+
+  /// No description provided for @quietRadio_setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet radio alert'**
+  String get quietRadio_setting;
+
+  /// No description provided for @quietRadio_settingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify when the connected radio hears nothing for a while'**
+  String get quietRadio_settingHint;
+
+  /// No description provided for @quietRadio_minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'After {count} min'**
+  String quietRadio_minutes(int count);
+
+  /// No description provided for @quietRadio_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your radio has gone quiet'**
+  String get quietRadio_title;
+
+  /// No description provided for @quietRadio_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing heard for {minutes} min. It may have stopped receiving, or the mesh is quiet. Open the app to check.'**
+  String quietRadio_body(int minutes);
+
+  /// No description provided for @regionsCard_read.
+  ///
+  /// In en, this message translates to:
+  /// **'Read regions'**
+  String get regionsCard_read;
+
+  /// No description provided for @regionsCard_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeater drops flood messages for any region that is off.'**
+  String get regionsCard_hint;
+
+  /// No description provided for @regionsCard_unscoped.
+  ///
+  /// In en, this message translates to:
+  /// **'* (no region)'**
+  String get regionsCard_unscoped;
+
+  /// No description provided for @regionsCard_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home region'**
+  String get regionsCard_home;
+
+  /// No description provided for @regionsCard_apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get regionsCard_apply;
+
+  /// No description provided for @regionsCard_revert.
+  ///
+  /// In en, this message translates to:
+  /// **'Revert'**
+  String get regionsCard_revert;
+
+  /// No description provided for @regionsCard_outOfPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'The list was too long for one reply, so some regions are shown out of place.'**
+  String get regionsCard_outOfPlace;
+
+  /// No description provided for @regionsCard_incomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeater\'s list was cut off. Some regions may be missing here.'**
+  String get regionsCard_incomplete;
+
+  /// No description provided for @regionsCard_noReply.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply from the repeater.'**
+  String get regionsCard_noReply;
+
+  /// No description provided for @regionsCard_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This repeater didn\'t return a region list. Its firmware may be too old, or you may not be logged in as admin.'**
+  String get regionsCard_unsupported;
+
+  /// No description provided for @regionsCard_notChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t confirm the change to {region}. Refresh to see its current state.'**
+  String regionsCard_notChanged(String region);
+
+  /// No description provided for @regionsCard_notSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed, but not saved. The change is lost if the repeater restarts. Tap Apply to try again.'**
+  String get regionsCard_notSaved;
 }
 
 class _AppLocalizationsDelegate

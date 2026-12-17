@@ -38,6 +38,9 @@ const favoriteReturnChoices = [0, 1, 3, 6, 12, 24];
 /// Hours a favourite repeater may go unheard before a notification.
 const repeaterQuietChoices = [0, 12, 24, 48];
 
+/// Minutes the connected radio may hear nothing before a notification.
+const quietRadioChoices = [0, 45, 120, 360, 720];
+
 class AppSettingsScreen extends StatelessWidget {
   /// Scrolls the image-message settings into view once, on first build.
   ///
@@ -469,6 +472,45 @@ class AppSettingsScreen extends StatelessWidget {
                     h == 0
                         ? context.l10n.favReturn_off
                         : context.l10n.favReturn_hours(h),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const Divider(height: 1, indent: 16),
+        ListTile(
+          key: const ValueKey('quiet-radio-setting'),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 4,
+          ),
+          enabled: notifEnabled,
+          leading: const Icon(Icons.hearing_disabled_outlined, size: 20),
+          title: Text(context.l10n.quietRadio_setting),
+          subtitle: Text(context.l10n.quietRadio_settingHint),
+          trailing: DropdownButton<int>(
+            value:
+                quietRadioChoices.contains(
+                  settingsService.settings.quietRadioMinutes,
+                )
+                ? settingsService.settings.quietRadioMinutes
+                : 45,
+            underline: const SizedBox.shrink(),
+            onChanged: notifEnabled
+                ? (v) {
+                    if (v != null) settingsService.setQuietRadioMinutes(v);
+                  }
+                : null,
+            items: [
+              for (final m in quietRadioChoices)
+                DropdownMenuItem(
+                  value: m,
+                  child: Text(
+                    m == 0
+                        ? context.l10n.favReturn_off
+                        : m < 60
+                        ? context.l10n.quietRadio_minutes(m)
+                        : context.l10n.favReturn_hours(m ~/ 60),
                   ),
                 ),
             ],

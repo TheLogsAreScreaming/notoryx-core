@@ -5880,5 +5880,22 @@
   "gdfu_keepOpen": "请保持此屏幕打开，直到更新完成。",
   "gdfu_success": "更新完成。中继已使用新固件重启。",
   "gdfu_failed": "更新失败：{reason}",
-  "gdfu_cancelled": "更新已取消。"
+  "gdfu_cancelled": "更新已取消。",
+  "quietRadio_setting": "电台静默提醒",
+  "quietRadio_settingHint": "已连接的电台一段时间没有收到任何信号时通知",
+  "quietRadio_minutes": "{count} 分钟后",
+  "quietRadio_title": "你的电台安静下来了",
+  "quietRadio_body": "已有 {minutes} 分钟没有收到任何信号。电台可能已停止接收，也可能只是网络很安静。请打开应用检查。",
+  "regionsCard_read": "读取区域",
+  "regionsCard_hint": "对于已关闭的区域，中继器会丢弃其泛洪消息。",
+  "regionsCard_unscoped": "*（无区域）",
+  "regionsCard_home": "主区域",
+  "regionsCard_apply": "应用",
+  "regionsCard_revert": "还原",
+  "regionsCard_outOfPlace": "列表太长，一次回复放不下，因此部分区域未显示在原本的位置。",
+  "regionsCard_incomplete": "中继器的列表被截断，这里可能缺少部分区域。",
+  "regionsCard_noReply": "中继器没有回复。",
+  "regionsCard_unsupported": "此中继器没有返回区域列表。固件可能过旧，或者你没有以管理员身份登录。",
+  "regionsCard_notChanged": "无法确认对 {region} 的更改。请刷新查看当前状态。",
+  "regionsCard_notSaved": "已更改，但未保存。中继器重启后更改会丢失。点按“应用”重试。"
 }

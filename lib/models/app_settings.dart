@@ -158,6 +158,9 @@ class AppSettings {
   /// "back in range". 0 turns it off.
   final int favoriteReturnHours;
 
+  /// Minutes a connected radio may hear nothing before an alert; 0 is off.
+  final int quietRadioMinutes;
+
   /// Hours a favourite repeater may go unheard before a notification; 0 off.
   final int repeaterQuietHours;
 
@@ -339,6 +342,7 @@ class AppSettings {
     this.maxMessageRetries = defaultMaxMessageRetries,
     this.messageFloodAttempts = defaultMessageFloodAttempts,
     this.favoriteReturnHours = 6,
+    this.quietRadioMinutes = 45,
     this.repeaterQuietHours = 24,
     this.newRepeaterAlerts = false,
     this.themeMode = 'system',
@@ -444,6 +448,7 @@ class AppSettings {
       'max_message_retries': maxMessageRetries,
       'message_flood_attempts': messageFloodAttempts,
       'favorite_return_hours': favoriteReturnHours,
+      'quiet_radio_minutes': quietRadioMinutes,
       'repeater_quiet_hours': repeaterQuietHours,
       'new_repeater_alerts': newRepeaterAlerts,
       'theme_mode': themeMode,
@@ -569,6 +574,7 @@ class AppSettings {
       messageFloodAttempts:
           json['message_flood_attempts'] as int? ?? defaultMessageFloodAttempts,
       favoriteReturnHours: json['favorite_return_hours'] as int? ?? 6,
+      quietRadioMinutes: json['quiet_radio_minutes'] as int? ?? 45,
       repeaterQuietHours: json['repeater_quiet_hours'] as int? ?? 24,
       newRepeaterAlerts: json['new_repeater_alerts'] as bool? ?? false,
       themeMode: json['theme_mode'] as String? ?? 'system',
@@ -745,6 +751,7 @@ class AppSettings {
     int? maxMessageRetries,
     int? messageFloodAttempts,
     int? favoriteReturnHours,
+    int? quietRadioMinutes,
     int? repeaterQuietHours,
     bool? newRepeaterAlerts,
     String? themeMode,
@@ -842,6 +849,7 @@ class AppSettings {
       maxMessageRetries: maxMessageRetries ?? this.maxMessageRetries,
       messageFloodAttempts: messageFloodAttempts ?? this.messageFloodAttempts,
       favoriteReturnHours: favoriteReturnHours ?? this.favoriteReturnHours,
+      quietRadioMinutes: quietRadioMinutes ?? this.quietRadioMinutes,
       repeaterQuietHours: repeaterQuietHours ?? this.repeaterQuietHours,
       newRepeaterAlerts: newRepeaterAlerts ?? this.newRepeaterAlerts,
       themeMode: themeMode ?? this.themeMode,

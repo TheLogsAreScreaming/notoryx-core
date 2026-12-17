@@ -6009,5 +6009,22 @@
   "gdfu_keepOpen": "Mantén esta pantalla abierta hasta que termine la actualización.",
   "gdfu_success": "Actualización completada. El repetidor se reinició con el nuevo firmware.",
   "gdfu_failed": "La actualización falló: {reason}",
-  "gdfu_cancelled": "Actualización cancelada."
+  "gdfu_cancelled": "Actualización cancelada.",
+  "quietRadio_setting": "Alerta de radio en silencio",
+  "quietRadio_settingHint": "Avisar cuando la radio conectada no oye nada durante un rato",
+  "quietRadio_minutes": "Tras {count} min",
+  "quietRadio_title": "Tu radio se ha quedado en silencio",
+  "quietRadio_body": "No se ha oído nada en {minutes} min. Puede que haya dejado de recibir o que la malla esté tranquila. Abre la app para comprobarlo.",
+  "regionsCard_read": "Leer regiones",
+  "regionsCard_hint": "El repetidor descarta los mensajes de inundación de cualquier región desactivada.",
+  "regionsCard_unscoped": "* (sin región)",
+  "regionsCard_home": "Región principal",
+  "regionsCard_apply": "Aplicar",
+  "regionsCard_revert": "Deshacer",
+  "regionsCard_outOfPlace": "La lista era demasiado larga para una respuesta, así que algunas regiones aparecen fuera de su lugar.",
+  "regionsCard_incomplete": "La lista del repetidor llegó cortada. Puede que falten regiones aquí.",
+  "regionsCard_noReply": "El repetidor no respondió.",
+  "regionsCard_unsupported": "Este repetidor no devolvió una lista de regiones. Su firmware puede ser demasiado antiguo o quizá no has iniciado sesión como administrador.",
+  "regionsCard_notChanged": "No se pudo confirmar el cambio en {region}. Actualiza para ver su estado actual.",
+  "regionsCard_notSaved": "Cambiado, pero no guardado. El cambio se pierde si el repetidor se reinicia. Toca Aplicar para reintentarlo."
 }

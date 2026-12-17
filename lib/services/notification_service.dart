@@ -603,6 +603,41 @@ class NotificationService {
     } catch (_) {}
   }
 
+  /// Has the OS warn at [at] that the radio in [slot] has heard nothing for
+  /// [minutes]. Replaces that radio's earlier warning.
+  Future<void> scheduleQuietRadioAlert(
+    String slot,
+    DateTime at,
+    int minutes,
+  ) async {
+    if (_suppressNotifications || !await _ensureCanNotify()) return;
+    await _notifications.zonedSchedule(
+      id: 'quiet_radio:$slot'.hashCode,
+      title: _l10n.quietRadio_title,
+      body: _l10n.quietRadio_body(minutes),
+      scheduledDate: tz.TZDateTime.from(at.toUtc(), tz.UTC),
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'notoryx_quiet_radio',
+          'Quiet radio',
+          channelDescription:
+              'The connected radio has heard nothing for a while',
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
+          icon: '@mipmap/ic_launcher',
+        ),
+        iOS: DarwinNotificationDetails(),
+        macOS: DarwinNotificationDetails(),
+      ),
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+    );
+  }
+
+  Future<void> cancelQuietRadioAlert(String slot) async {
+    if (!await _ensureInitialized()) return;
+    await _notifications.cancel(id: 'quiet_radio:$slot'.hashCode);
+  }
+
   Future<bool> requestPermissions() async {
     if (!_isInitialized) {
       await initialize();

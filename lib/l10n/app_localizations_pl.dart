@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16391,4 +16390,67 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Aktualizacja anulowana.';
+
+  @override
+  String get quietRadio_setting => 'Alert o cichym radiu';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Powiadom, gdy połączone radio przez jakiś czas nic nie słyszy';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return 'Po $count min';
+  }
+
+  @override
+  String get quietRadio_title => 'Twoje radio ucichło';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return 'Nic nie słychać od $minutes min. Radio mogło przestać odbierać albo w sieci jest cicho. Otwórz aplikację, aby sprawdzić.';
+  }
+
+  @override
+  String get regionsCard_read => 'Odczytaj regiony';
+
+  @override
+  String get regionsCard_hint =>
+      'Przemiennik odrzuca wiadomości flood dla każdego wyłączonego regionu.';
+
+  @override
+  String get regionsCard_unscoped => '* (bez regionu)';
+
+  @override
+  String get regionsCard_home => 'Region macierzysty';
+
+  @override
+  String get regionsCard_apply => 'Zastosuj';
+
+  @override
+  String get regionsCard_revert => 'Cofnij';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'Lista była za długa na jedną odpowiedź, więc niektóre regiony są nie na swoim miejscu.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'Lista z przemiennika została ucięta. Może tu brakować regionów.';
+
+  @override
+  String get regionsCard_noReply => 'Brak odpowiedzi od przemiennika.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'Ten przemiennik nie zwrócił listy regionów. Jego firmware może być za stary albo nie zalogowano się jako administrator.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'Nie udało się potwierdzić zmiany $region. Odśwież, aby zobaczyć bieżący stan.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Zmieniono, ale nie zapisano. Zmiana przepadnie po ponownym uruchomieniu przemiennika. Dotknij Zastosuj, aby spróbować ponownie.';
 }

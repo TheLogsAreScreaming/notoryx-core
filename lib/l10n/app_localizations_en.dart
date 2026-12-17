@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16200,4 +16199,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Update cancelled.';
+
+  @override
+  String get quietRadio_setting => 'Quiet radio alert';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Notify when the connected radio hears nothing for a while';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return 'After $count min';
+  }
+
+  @override
+  String get quietRadio_title => 'Your radio has gone quiet';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return 'Nothing heard for $minutes min. It may have stopped receiving, or the mesh is quiet. Open the app to check.';
+  }
+
+  @override
+  String get regionsCard_read => 'Read regions';
+
+  @override
+  String get regionsCard_hint =>
+      'The repeater drops flood messages for any region that is off.';
+
+  @override
+  String get regionsCard_unscoped => '* (no region)';
+
+  @override
+  String get regionsCard_home => 'Home region';
+
+  @override
+  String get regionsCard_apply => 'Apply';
+
+  @override
+  String get regionsCard_revert => 'Revert';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'The list was too long for one reply, so some regions are shown out of place.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'The repeater\'s list was cut off. Some regions may be missing here.';
+
+  @override
+  String get regionsCard_noReply => 'No reply from the repeater.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'This repeater didn\'t return a region list. Its firmware may be too old, or you may not be logged in as admin.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'Couldn\'t confirm the change to $region. Refresh to see its current state.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Changed, but not saved. The change is lost if the repeater restarts. Tap Apply to try again.';
 }

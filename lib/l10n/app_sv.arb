@@ -5875,5 +5875,22 @@
   "gdfu_keepOpen": "Håll den här skärmen öppen tills uppdateringen är klar.",
   "gdfu_success": "Uppdateringen är klar. Repeatern startade om med den nya firmwaren.",
   "gdfu_failed": "Uppdateringen misslyckades: {reason}",
-  "gdfu_cancelled": "Uppdateringen avbröts."
+  "gdfu_cancelled": "Uppdateringen avbröts.",
+  "quietRadio_setting": "Varning för tyst radio",
+  "quietRadio_settingHint": "Meddela när den anslutna radion inte hört något på ett tag",
+  "quietRadio_minutes": "Efter {count} min",
+  "quietRadio_title": "Din radio har tystnat",
+  "quietRadio_body": "Inget hört på {minutes} min. Den kan ha slutat ta emot, eller så är det lugnt i nätet. Öppna appen och kontrollera.",
+  "regionsCard_read": "Läs regioner",
+  "regionsCard_hint": "Repeatern kastar flood-meddelanden för varje region som är av.",
+  "regionsCard_unscoped": "* (ingen region)",
+  "regionsCard_home": "Hemregion",
+  "regionsCard_apply": "Verkställ",
+  "regionsCard_revert": "Återställ",
+  "regionsCard_outOfPlace": "Listan var för lång för ett svar, så vissa regioner visas på fel plats.",
+  "regionsCard_incomplete": "Repeaterns lista blev avkortad. Regioner kan saknas här.",
+  "regionsCard_noReply": "Inget svar från repeatern.",
+  "regionsCard_unsupported": "Repeatern skickade ingen regionlista. Dess firmware kan vara för gammal, eller så är du inte inloggad som admin.",
+  "regionsCard_notChanged": "Ändringen av {region} kunde inte bekräftas. Uppdatera för att se aktuellt läge.",
+  "regionsCard_notSaved": "Ändrat, men inte sparat. Ändringen försvinner om repeatern startar om. Tryck på Verkställ för att försöka igen."
 }

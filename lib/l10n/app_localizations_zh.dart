@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -15364,4 +15363,61 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => '更新已取消。';
+
+  @override
+  String get quietRadio_setting => '电台静默提醒';
+
+  @override
+  String get quietRadio_settingHint => '已连接的电台一段时间没有收到任何信号时通知';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return '$count 分钟后';
+  }
+
+  @override
+  String get quietRadio_title => '你的电台安静下来了';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return '已有 $minutes 分钟没有收到任何信号。电台可能已停止接收，也可能只是网络很安静。请打开应用检查。';
+  }
+
+  @override
+  String get regionsCard_read => '读取区域';
+
+  @override
+  String get regionsCard_hint => '对于已关闭的区域，中继器会丢弃其泛洪消息。';
+
+  @override
+  String get regionsCard_unscoped => '*（无区域）';
+
+  @override
+  String get regionsCard_home => '主区域';
+
+  @override
+  String get regionsCard_apply => '应用';
+
+  @override
+  String get regionsCard_revert => '还原';
+
+  @override
+  String get regionsCard_outOfPlace => '列表太长，一次回复放不下，因此部分区域未显示在原本的位置。';
+
+  @override
+  String get regionsCard_incomplete => '中继器的列表被截断，这里可能缺少部分区域。';
+
+  @override
+  String get regionsCard_noReply => '中继器没有回复。';
+
+  @override
+  String get regionsCard_unsupported => '此中继器没有返回区域列表。固件可能过旧，或者你没有以管理员身份登录。';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return '无法确认对 $region 的更改。请刷新查看当前状态。';
+  }
+
+  @override
+  String get regionsCard_notSaved => '已更改，但未保存。中继器重启后更改会丢失。点按“应用”重试。';
 }

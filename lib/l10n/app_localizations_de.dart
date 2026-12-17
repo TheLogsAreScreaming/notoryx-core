@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5828,7 +5827,8 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           '$count Sprünge haben keinen Standort - der angezeigte Pfad ist unvollständig',
-      one: '1 Sprung hat keinen Standort - der angezeigte Pfad ist unvollständig',
+      one:
+          '1 Sprung hat keinen Standort - der angezeigte Pfad ist unvollständig',
     );
     return '$_temp0';
   }
@@ -16392,4 +16392,67 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Update abgebrochen.';
+
+  @override
+  String get quietRadio_setting => 'Warnung bei stillem Funkgerät';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Benachrichtigen, wenn das verbundene Funkgerät eine Weile nichts hört';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return 'Nach $count Min.';
+  }
+
+  @override
+  String get quietRadio_title => 'Dein Funkgerät ist verstummt';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return 'Seit $minutes Min. nichts gehört. Vielleicht empfängt es nicht mehr, oder im Netz ist es ruhig. Öffne die App zum Prüfen.';
+  }
+
+  @override
+  String get regionsCard_read => 'Regionen lesen';
+
+  @override
+  String get regionsCard_hint =>
+      'Der Repeater verwirft Flood-Nachrichten für jede ausgeschaltete Region.';
+
+  @override
+  String get regionsCard_unscoped => '* (ohne Region)';
+
+  @override
+  String get regionsCard_home => 'Heimatregion';
+
+  @override
+  String get regionsCard_apply => 'Anwenden';
+
+  @override
+  String get regionsCard_revert => 'Zurücksetzen';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'Die Liste war zu lang für eine Antwort, daher stehen einige Regionen nicht an ihrem Platz.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'Die Liste des Repeaters wurde abgeschnitten. Hier fehlen möglicherweise Regionen.';
+
+  @override
+  String get regionsCard_noReply => 'Keine Antwort vom Repeater.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'Dieser Repeater hat keine Regionsliste geliefert. Seine Firmware ist vielleicht zu alt, oder du bist nicht als Admin angemeldet.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'Die Änderung an $region konnte nicht bestätigt werden. Aktualisiere, um den aktuellen Stand zu sehen.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Geändert, aber nicht gespeichert. Bei einem Neustart des Repeaters geht die Änderung verloren. Tippe auf Anwenden, um es erneut zu versuchen.';
 }

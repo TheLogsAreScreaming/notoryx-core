@@ -259,6 +259,10 @@ class AppSettingsService extends ChangeNotifier {
     await updateSettings(_settings.copyWith(favoriteReturnHours: value));
   }
 
+  Future<void> setQuietRadioMinutes(int value) async {
+    await updateSettings(_settings.copyWith(quietRadioMinutes: value));
+  }
+
   Future<void> setThemeMode(String value) async {
     await updateSettings(_settings.copyWith(themeMode: value));
   }

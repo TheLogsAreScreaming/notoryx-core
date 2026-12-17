@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5828,7 +5827,8 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           '$count salti non hanno una posizione specifica — il percorso mostrato è parziale',
-      one: '1 salto non ha una posizione specifica — il percorso mostrato è parziale',
+      one:
+          '1 salto non ha una posizione specifica — il percorso mostrato è parziale',
     );
     return '$_temp0';
   }
@@ -16382,4 +16382,67 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Aggiornamento annullato.';
+
+  @override
+  String get quietRadio_setting => 'Avviso radio silenziosa';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Avvisa quando la radio connessa non sente nulla per un po’';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return 'Dopo $count min';
+  }
+
+  @override
+  String get quietRadio_title => 'La tua radio è diventata silenziosa';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return 'Nessun segnale da $minutes min. Potrebbe aver smesso di ricevere, oppure la rete è tranquilla. Apri l’app per controllare.';
+  }
+
+  @override
+  String get regionsCard_read => 'Leggi regioni';
+
+  @override
+  String get regionsCard_hint =>
+      'Il ripetitore scarta i messaggi flood di ogni regione disattivata.';
+
+  @override
+  String get regionsCard_unscoped => '* (nessuna regione)';
+
+  @override
+  String get regionsCard_home => 'Regione principale';
+
+  @override
+  String get regionsCard_apply => 'Applica';
+
+  @override
+  String get regionsCard_revert => 'Ripristina';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'L’elenco era troppo lungo per una sola risposta, quindi alcune regioni sono fuori posto.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'L’elenco del ripetitore è stato troncato. Qui potrebbero mancare delle regioni.';
+
+  @override
+  String get regionsCard_noReply => 'Nessuna risposta dal ripetitore.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'Questo ripetitore non ha restituito un elenco di regioni. Il firmware potrebbe essere troppo vecchio, o forse non hai effettuato l’accesso come amministratore.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'Impossibile confermare la modifica a $region. Aggiorna per vedere lo stato attuale.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Modificato, ma non salvato. La modifica va persa se il ripetitore si riavvia. Tocca Applica per riprovare.';
 }

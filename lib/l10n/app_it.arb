@@ -6009,5 +6009,22 @@
   "gdfu_keepOpen": "Tieni aperta questa schermata fino al termine dell'aggiornamento.",
   "gdfu_success": "Aggiornamento completato. Il ripetitore si è riavviato con il nuovo firmware.",
   "gdfu_failed": "Aggiornamento non riuscito: {reason}",
-  "gdfu_cancelled": "Aggiornamento annullato."
+  "gdfu_cancelled": "Aggiornamento annullato.",
+  "quietRadio_setting": "Avviso radio silenziosa",
+  "quietRadio_settingHint": "Avvisa quando la radio connessa non sente nulla per un po’",
+  "quietRadio_minutes": "Dopo {count} min",
+  "quietRadio_title": "La tua radio è diventata silenziosa",
+  "quietRadio_body": "Nessun segnale da {minutes} min. Potrebbe aver smesso di ricevere, oppure la rete è tranquilla. Apri l’app per controllare.",
+  "regionsCard_read": "Leggi regioni",
+  "regionsCard_hint": "Il ripetitore scarta i messaggi flood di ogni regione disattivata.",
+  "regionsCard_unscoped": "* (nessuna regione)",
+  "regionsCard_home": "Regione principale",
+  "regionsCard_apply": "Applica",
+  "regionsCard_revert": "Ripristina",
+  "regionsCard_outOfPlace": "L’elenco era troppo lungo per una sola risposta, quindi alcune regioni sono fuori posto.",
+  "regionsCard_incomplete": "L’elenco del ripetitore è stato troncato. Qui potrebbero mancare delle regioni.",
+  "regionsCard_noReply": "Nessuna risposta dal ripetitore.",
+  "regionsCard_unsupported": "Questo ripetitore non ha restituito un elenco di regioni. Il firmware potrebbe essere troppo vecchio, o forse non hai effettuato l’accesso come amministratore.",
+  "regionsCard_notChanged": "Impossibile confermare la modifica a {region}. Aggiorna per vedere lo stato attuale.",
+  "regionsCard_notSaved": "Modificato, ma non salvato. La modifica va persa se il ripetitore si riavvia. Tocca Applica per riprovare."
 }

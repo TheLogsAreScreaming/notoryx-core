@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16400,4 +16399,67 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Оновлення скасовано.';
+
+  @override
+  String get quietRadio_setting => 'Сповіщення про тишу в ефірі';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Сповіщати, якщо підключена рація довго нічого не чує';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return 'Через $count хв';
+  }
+
+  @override
+  String get quietRadio_title => 'Ваша рація замовкла';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return 'Нічого не чути $minutes хв. Можливо, прийом припинився або в мережі тихо. Відкрийте застосунок, щоб перевірити.';
+  }
+
+  @override
+  String get regionsCard_read => 'Прочитати регіони';
+
+  @override
+  String get regionsCard_hint =>
+      'Ретранслятор відкидає flood-повідомлення для кожного вимкненого регіону.';
+
+  @override
+  String get regionsCard_unscoped => '* (без регіону)';
+
+  @override
+  String get regionsCard_home => 'Домашній регіон';
+
+  @override
+  String get regionsCard_apply => 'Застосувати';
+
+  @override
+  String get regionsCard_revert => 'Скасувати';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'Список не вмістився в одну відповідь, тому деякі регіони показано не на своєму місці.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'Список ретранслятора обрізано. Тут можуть бути не всі регіони.';
+
+  @override
+  String get regionsCard_noReply => 'Немає відповіді від ретранслятора.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'Ретранслятор не повернув список регіонів. Можливо, прошивка застаріла або ви ввійшли не як адміністратор.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'Не вдалося підтвердити зміну $region. Оновіть, щоб побачити поточний стан.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Змінено, але не збережено. Після перезапуску ретранслятора зміну буде втрачено. Натисніть «Застосувати», щоб повторити.';
 }

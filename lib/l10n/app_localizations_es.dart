@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16378,4 +16377,67 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Actualización cancelada.';
+
+  @override
+  String get quietRadio_setting => 'Alerta de radio en silencio';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Avisar cuando la radio conectada no oye nada durante un rato';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return 'Tras $count min';
+  }
+
+  @override
+  String get quietRadio_title => 'Tu radio se ha quedado en silencio';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return 'No se ha oído nada en $minutes min. Puede que haya dejado de recibir o que la malla esté tranquila. Abre la app para comprobarlo.';
+  }
+
+  @override
+  String get regionsCard_read => 'Leer regiones';
+
+  @override
+  String get regionsCard_hint =>
+      'El repetidor descarta los mensajes de inundación de cualquier región desactivada.';
+
+  @override
+  String get regionsCard_unscoped => '* (sin región)';
+
+  @override
+  String get regionsCard_home => 'Región principal';
+
+  @override
+  String get regionsCard_apply => 'Aplicar';
+
+  @override
+  String get regionsCard_revert => 'Deshacer';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'La lista era demasiado larga para una respuesta, así que algunas regiones aparecen fuera de su lugar.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'La lista del repetidor llegó cortada. Puede que falten regiones aquí.';
+
+  @override
+  String get regionsCard_noReply => 'El repetidor no respondió.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'Este repetidor no devolvió una lista de regiones. Su firmware puede ser demasiado antiguo o quizá no has iniciado sesión como administrador.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'No se pudo confirmar el cambio en $region. Actualiza para ver su estado actual.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Cambiado, pero no guardado. El cambio se pierde si el repetidor se reinicia. Toca Aplicar para reintentarlo.';
 }

@@ -6009,5 +6009,22 @@
   "gdfu_keepOpen": "Lass diesen Bildschirm geöffnet, bis das Update abgeschlossen ist.",
   "gdfu_success": "Update abgeschlossen. Der Repeater wurde mit der neuen Firmware neu gestartet.",
   "gdfu_failed": "Update fehlgeschlagen: {reason}",
-  "gdfu_cancelled": "Update abgebrochen."
+  "gdfu_cancelled": "Update abgebrochen.",
+  "quietRadio_setting": "Warnung bei stillem Funkgerät",
+  "quietRadio_settingHint": "Benachrichtigen, wenn das verbundene Funkgerät eine Weile nichts hört",
+  "quietRadio_minutes": "Nach {count} Min.",
+  "quietRadio_title": "Dein Funkgerät ist verstummt",
+  "quietRadio_body": "Seit {minutes} Min. nichts gehört. Vielleicht empfängt es nicht mehr, oder im Netz ist es ruhig. Öffne die App zum Prüfen.",
+  "regionsCard_read": "Regionen lesen",
+  "regionsCard_hint": "Der Repeater verwirft Flood-Nachrichten für jede ausgeschaltete Region.",
+  "regionsCard_unscoped": "* (ohne Region)",
+  "regionsCard_home": "Heimatregion",
+  "regionsCard_apply": "Anwenden",
+  "regionsCard_revert": "Zurücksetzen",
+  "regionsCard_outOfPlace": "Die Liste war zu lang für eine Antwort, daher stehen einige Regionen nicht an ihrem Platz.",
+  "regionsCard_incomplete": "Die Liste des Repeaters wurde abgeschnitten. Hier fehlen möglicherweise Regionen.",
+  "regionsCard_noReply": "Keine Antwort vom Repeater.",
+  "regionsCard_unsupported": "Dieser Repeater hat keine Regionsliste geliefert. Seine Firmware ist vielleicht zu alt, oder du bist nicht als Admin angemeldet.",
+  "regionsCard_notChanged": "Die Änderung an {region} konnte nicht bestätigt werden. Aktualisiere, um den aktuellen Stand zu sehen.",
+  "regionsCard_notSaved": "Geändert, aber nicht gespeichert. Bei einem Neustart des Repeaters geht die Änderung verloren. Tippe auf Anwenden, um es erneut zu versuchen."
 }

@@ -56,6 +56,7 @@ import 'services/storage_service.dart';
 import 'services/message_retry_service.dart';
 import 'services/bot_service.dart';
 import 'services/favorite_return_service.dart';
+import 'services/quiet_radio_service.dart';
 import 'services/field_ops_service.dart';
 import 'services/path_history_service.dart';
 import 'services/app_settings_service.dart';
@@ -448,6 +449,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
   late final RxSignalStatsService _rxSignalStats;
   late final NetworkStatsSharingService _networkStatsSharing;
   late final FavoriteReturnService _favoriteReturn;
+  late final QuietRadioService _quietRadio;
   late final PositionWatchService _positionWatch;
   late final NetworkChangeService _networkChanges;
   late final NodeJournalService _nodeJournal;
@@ -578,6 +580,21 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
           quietHours: back.quiet.inHours,
         );
       },
+    );
+    _quietRadio = QuietRadioService(
+      widget.connector,
+      settings: widget.appSettingsService,
+      quietMinutes: () {
+        final settings = widget.appSettingsService.settings;
+        return settings.notificationsEnabled ? settings.quietRadioMinutes : 0;
+      },
+      schedule: (at, minutes) => NotificationService().scheduleQuietRadioAlert(
+        widget.connector.slot,
+        at,
+        minutes,
+      ),
+      cancel: () =>
+          NotificationService().cancelQuietRadioAlert(widget.connector.slot),
     );
     _positionWatch = PositionWatchService(
       widget.connector,
@@ -756,6 +773,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
     _rxSignalStats.dispose();
     _networkStatsSharing.dispose();
     _favoriteReturn.dispose();
+    _quietRadio.dispose();
     _positionWatch.dispose();
     _networkChanges.dispose();
     _nodeJournal.dispose();
