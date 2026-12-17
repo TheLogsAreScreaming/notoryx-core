@@ -1,4 +1,5 @@
 import 'contact.dart';
+import 'node_staleness.dart';
 
 /// How full the radio's contact table is.
 enum ContactTableLevel { ok, nearlyFull, full }
@@ -60,4 +61,36 @@ List<Contact> contactRemovalSuggestions(Iterable<Contact> contacts) {
     return a.name.toLowerCase().compareTo(b.name.toLowerCase());
   });
   return candidates;
+}
+
+/// The periods offered for removing old contacts automatically, in days.
+/// 0 is Off.
+const List<int> autoRemoveOldNodesChoices = [0, 7, 14, 30, 60, 90];
+
+/// Contacts to remove automatically at [now]: not a favorite, with no unread
+/// messages, and neither heard nor messaged within [days].
+///
+/// A contact whose last-heard time is unknown is kept, because nothing shows
+/// it is old. Nothing is returned when [days] is not positive (Off).
+List<Contact> contactsToAutoRemove(
+  Iterable<Contact> contacts,
+  DateTime now,
+  int days, {
+  bool Function(Contact contact)? hasUnread,
+}) {
+  if (days <= 0) return const [];
+  final cutoff = now.subtract(Duration(days: days));
+  return [
+    for (final c in contacts)
+      if (!c.isFavorite &&
+          !(hasUnread?.call(c) ?? false) &&
+          _knownBefore(c.lastHeardAt(now), now, cutoff) &&
+          !c.lastMessageAt.isAfter(cutoff))
+        c,
+  ];
+}
+
+bool _knownBefore(DateTime time, DateTime now, DateTime cutoff) {
+  final known = knownLastHeard(time, now);
+  return known != null && known.isBefore(cutoff);
 }

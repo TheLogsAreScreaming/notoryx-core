@@ -72,6 +72,7 @@ extension _ConnectorSync on MeshCoreConnector {
     // stalled sync the sender may still be missing, so they wait for the
     // next one instead of being dropped.
     if (!stalled) unawaited(_replayUnresolvedContactMessages());
+    if (!stalled) unawaited(autoRemoveOldNodes());
     if (PlatformInfo.isWeb &&
         _activeTransport == MeshCoreTransportType.bluetooth &&
         _isSyncingChannels &&
