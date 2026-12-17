@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16352,4 +16351,67 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Обновяването е отменено.';
+
+  @override
+  String get quietRadio_setting => 'Известие при замлъкнало радио';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Известяване, когато свързаното радио не чува нищо известно време';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return 'След $count мин';
+  }
+
+  @override
+  String get quietRadio_title => 'Радиото ви замлъкна';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return 'Нищо не е чуто от $minutes мин. Може да е спряло да приема или в мрежата е тихо. Отворете приложението, за да проверите.';
+  }
+
+  @override
+  String get regionsCard_read => 'Прочети регионите';
+
+  @override
+  String get regionsCard_hint =>
+      'Ретранслаторът отхвърля flood съобщенията за всеки изключен регион.';
+
+  @override
+  String get regionsCard_unscoped => '* (без регион)';
+
+  @override
+  String get regionsCard_home => 'Основен регион';
+
+  @override
+  String get regionsCard_apply => 'Приложи';
+
+  @override
+  String get regionsCard_revert => 'Отмени';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'Списъкът беше твърде дълъг за един отговор, затова някои региони не са на мястото си.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'Списъкът на ретранслатора е отрязан. Тук може да липсват региони.';
+
+  @override
+  String get regionsCard_noReply => 'Няма отговор от ретранслатора.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'Този ретранслатор не върна списък с региони. Фърмуерът му може да е твърде стар или да не сте влезли като администратор.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'Промяната на $region не можа да бъде потвърдена. Обновете, за да видите текущото състояние.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Променено, но не е запазено. Промяната се губи, ако ретранслаторът се рестартира. Докоснете Приложи, за да опитате отново.';
 }

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16342,4 +16341,67 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Posodobitev je preklicana.';
+
+  @override
+  String get quietRadio_setting => 'Opozorilo o tihem radiu';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Obvesti, ko povezani radio nekaj časa ničesar ne sliši';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return 'Po $count min';
+  }
+
+  @override
+  String get quietRadio_title => 'Vaš radio je utihnil';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return 'Že $minutes min ni slišati ničesar. Morda ne sprejema več ali pa je v omrežju tiho. Odprite aplikacijo in preverite.';
+  }
+
+  @override
+  String get regionsCard_read => 'Preberi regije';
+
+  @override
+  String get regionsCard_hint =>
+      'Repetitor zavrže sporočila flood za vsako izklopljeno regijo.';
+
+  @override
+  String get regionsCard_unscoped => '* (brez regije)';
+
+  @override
+  String get regionsCard_home => 'Domača regija';
+
+  @override
+  String get regionsCard_apply => 'Uporabi';
+
+  @override
+  String get regionsCard_revert => 'Razveljavi';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'Seznam je bil predolg za en odgovor, zato nekatere regije niso na svojem mestu.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'Seznam repetitorja je bil odrezan. Tu morda manjkajo regije.';
+
+  @override
+  String get regionsCard_noReply => 'Repetitor se ne odziva.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'Ta repetitor ni vrnil seznama regij. Njegova programska oprema je morda prestara ali pa niste prijavljeni kot skrbnik.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'Spremembe za $region ni bilo mogoče potrditi. Osvežite, da vidite trenutno stanje.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Spremenjeno, a ni shranjeno. Ob ponovnem zagonu repetitorja se sprememba izgubi. Tapnite Uporabi za nov poskus.';
 }

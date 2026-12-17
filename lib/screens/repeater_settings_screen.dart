@@ -14,11 +14,13 @@ import '../services/repeater_login_doctor.dart';
 import '../services/storage_service.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/mesh_ui.dart';
+import '../widgets/repeater_regions_card.dart';
 import '../widgets/us_bandwidth_notice.dart';
 import '../widgets/routing_sheet.dart';
 import '../models/prefix_census.dart';
 import '../utils/keys.dart';
 import '../helpers/snack_bar_builder.dart';
+import 'region_setup_screen.dart';
 
 class RepeaterSettingsScreen extends StatefulWidget {
   final Contact repeater;
@@ -1178,6 +1180,19 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
                   _buildRadioSettingsCard(),
                   _buildLocationSettingsCard(),
                   _buildFeatureTogglesCard(),
+                  RepeaterRegionsCard(
+                    send: (command) => _commandService!.sendCommand(
+                      _resolveRepeater(connector),
+                      command,
+                      retries: 2,
+                    ),
+                    onAddRegion: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => RegionSetupScreen(repeater: repeater),
+                      ),
+                    ),
+                  ),
                   _buildNetworkHealthCard(),
                   _buildAdvertisementSettingsCard(),
                   _buildOwnerInfoCard(),

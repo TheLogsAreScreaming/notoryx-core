@@ -5875,5 +5875,22 @@
   "gdfu_keepOpen": "Mantenha este ecrã aberto até a atualização terminar.",
   "gdfu_success": "Atualização concluída. O repetidor reiniciou com o novo firmware.",
   "gdfu_failed": "A atualização falhou: {reason}",
-  "gdfu_cancelled": "Atualização cancelada."
+  "gdfu_cancelled": "Atualização cancelada.",
+  "quietRadio_setting": "Alerta de rádio em silêncio",
+  "quietRadio_settingHint": "Notificar quando o rádio ligado não ouve nada durante algum tempo",
+  "quietRadio_minutes": "Após {count} min",
+  "quietRadio_title": "O seu rádio ficou em silêncio",
+  "quietRadio_body": "Nada ouvido há {minutes} min. Pode ter deixado de receber, ou a rede está calma. Abra a app para verificar.",
+  "regionsCard_read": "Ler regiões",
+  "regionsCard_hint": "O repetidor descarta mensagens flood de qualquer região desligada.",
+  "regionsCard_unscoped": "* (sem região)",
+  "regionsCard_home": "Região principal",
+  "regionsCard_apply": "Aplicar",
+  "regionsCard_revert": "Reverter",
+  "regionsCard_outOfPlace": "A lista era demasiado longa para uma resposta, por isso algumas regiões aparecem fora do lugar.",
+  "regionsCard_incomplete": "A lista do repetidor foi cortada. Podem faltar regiões aqui.",
+  "regionsCard_noReply": "Sem resposta do repetidor.",
+  "regionsCard_unsupported": "Este repetidor não devolveu uma lista de regiões. O firmware pode ser demasiado antigo ou pode não ter sessão iniciada como administrador.",
+  "regionsCard_notChanged": "Não foi possível confirmar a alteração em {region}. Atualize para ver o estado atual.",
+  "regionsCard_notSaved": "Alterado, mas não guardado. A alteração perde-se se o repetidor reiniciar. Toque em Aplicar para tentar novamente."
 }

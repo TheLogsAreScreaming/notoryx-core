@@ -6009,5 +6009,22 @@
   "gdfu_keepOpen": "更新が完了するまでこの画面を開いたままにしてください。",
   "gdfu_success": "更新が完了しました。リピーターは新しいファームウェアで再起動しました。",
   "gdfu_failed": "更新に失敗しました: {reason}",
-  "gdfu_cancelled": "更新をキャンセルしました。"
+  "gdfu_cancelled": "更新をキャンセルしました。",
+  "quietRadio_setting": "無線機の無音アラート",
+  "quietRadio_settingHint": "接続中の無線機がしばらく何も受信しないときに通知します",
+  "quietRadio_minutes": "{count}分後",
+  "quietRadio_title": "無線機の受信が途絶えています",
+  "quietRadio_body": "{minutes}分間何も受信していません。受信が止まったか、メッシュが静かなだけかもしれません。アプリを開いて確認してください。",
+  "regionsCard_read": "リージョンを読み込む",
+  "regionsCard_hint": "オフのリージョンのフラッドメッセージは、リピーターが破棄します。",
+  "regionsCard_unscoped": "*（リージョンなし）",
+  "regionsCard_home": "ホームリージョン",
+  "regionsCard_apply": "適用",
+  "regionsCard_revert": "元に戻す",
+  "regionsCard_outOfPlace": "一覧が1回の返信に収まらなかったため、一部のリージョンは本来の位置に表示されていません。",
+  "regionsCard_incomplete": "リピーターの一覧が途中で切れています。表示されていないリージョンがあるかもしれません。",
+  "regionsCard_noReply": "リピーターから応答がありません。",
+  "regionsCard_unsupported": "このリピーターはリージョン一覧を返しませんでした。ファームウェアが古いか、管理者としてログインしていない可能性があります。",
+  "regionsCard_notChanged": "{region}の変更を確認できませんでした。更新して現在の状態を確認してください。",
+  "regionsCard_notSaved": "変更しましたが、保存されていません。リピーターが再起動すると変更は失われます。「適用」をタップして再試行してください。"
 }

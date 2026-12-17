@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16257,4 +16256,67 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Uppdateringen avbröts.';
+
+  @override
+  String get quietRadio_setting => 'Varning för tyst radio';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Meddela när den anslutna radion inte hört något på ett tag';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return 'Efter $count min';
+  }
+
+  @override
+  String get quietRadio_title => 'Din radio har tystnat';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return 'Inget hört på $minutes min. Den kan ha slutat ta emot, eller så är det lugnt i nätet. Öppna appen och kontrollera.';
+  }
+
+  @override
+  String get regionsCard_read => 'Läs regioner';
+
+  @override
+  String get regionsCard_hint =>
+      'Repeatern kastar flood-meddelanden för varje region som är av.';
+
+  @override
+  String get regionsCard_unscoped => '* (ingen region)';
+
+  @override
+  String get regionsCard_home => 'Hemregion';
+
+  @override
+  String get regionsCard_apply => 'Verkställ';
+
+  @override
+  String get regionsCard_revert => 'Återställ';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'Listan var för lång för ett svar, så vissa regioner visas på fel plats.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'Repeaterns lista blev avkortad. Regioner kan saknas här.';
+
+  @override
+  String get regionsCard_noReply => 'Inget svar från repeatern.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'Repeatern skickade ingen regionlista. Dess firmware kan vara för gammal, eller så är du inte inloggad som admin.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'Ändringen av $region kunde inte bekräftas. Uppdatera för att se aktuellt läge.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Ändrat, men inte sparat. Ändringen försvinner om repeatern startar om. Tryck på Verkställ för att försöka igen.';
 }

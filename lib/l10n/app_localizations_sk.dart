@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16311,4 +16310,67 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Aktualizácia zrušená.';
+
+  @override
+  String get quietRadio_setting => 'Upozornenie na tiché rádio';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Upozorniť, keď pripojené rádio chvíľu nič nepočuje';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return 'Po $count min';
+  }
+
+  @override
+  String get quietRadio_title => 'Vaše rádio stíchlo';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return 'Už $minutes min nič nepočuť. Možno prestalo prijímať alebo je v sieti ticho. Otvorte aplikáciu a skontrolujte to.';
+  }
+
+  @override
+  String get regionsCard_read => 'Načítať regióny';
+
+  @override
+  String get regionsCard_hint =>
+      'Opakovač zahadzuje flood správy pre každý vypnutý región.';
+
+  @override
+  String get regionsCard_unscoped => '* (bez regiónu)';
+
+  @override
+  String get regionsCard_home => 'Domovský región';
+
+  @override
+  String get regionsCard_apply => 'Použiť';
+
+  @override
+  String get regionsCard_revert => 'Vrátiť späť';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'Zoznam bol na jednu odpoveď pridlhý, preto niektoré regióny nie sú na svojom mieste.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'Zoznam z opakovača bol skrátený. Niektoré regióny tu môžu chýbať.';
+
+  @override
+  String get regionsCard_noReply => 'Opakovač neodpovedá.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'Tento opakovač nevrátil zoznam regiónov. Jeho firmvér môže byť príliš starý alebo nie ste prihlásený ako správca.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'Zmenu regiónu $region sa nepodarilo potvrdiť. Obnovte, aby ste videli aktuálny stav.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Zmenené, ale neuložené. Po reštarte opakovača sa zmena stratí. Ťuknite na Použiť a skúste to znova.';
 }

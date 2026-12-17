@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16332,4 +16331,67 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Frissítés megszakítva.';
+
+  @override
+  String get quietRadio_setting => 'Riasztás elnémult rádiónál';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Értesítés, ha a csatlakoztatott rádió egy ideje semmit sem hall';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return '$count perc után';
+  }
+
+  @override
+  String get quietRadio_title => 'A rádiód elnémult';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return '$minutes perce semmi sem hallható. Lehet, hogy már nem vesz, vagy csend van a hálózaton. Nyisd meg az appot az ellenőrzéshez.';
+  }
+
+  @override
+  String get regionsCard_read => 'Régiók beolvasása';
+
+  @override
+  String get regionsCard_hint =>
+      'Az átjátszó eldobja a flood üzeneteket minden kikapcsolt régiónál.';
+
+  @override
+  String get regionsCard_unscoped => '* (régió nélkül)';
+
+  @override
+  String get regionsCard_home => 'Saját régió';
+
+  @override
+  String get regionsCard_apply => 'Alkalmaz';
+
+  @override
+  String get regionsCard_revert => 'Visszaállítás';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'A lista túl hosszú volt egy válaszhoz, ezért néhány régió nem a helyén látszik.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'Az átjátszó listája csonkán érkezett. Hiányozhatnak innen régiók.';
+
+  @override
+  String get regionsCard_noReply => 'Nincs válasz az átjátszótól.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'Ez az átjátszó nem adott régiólistát. Lehet, hogy túl régi a firmware-e, vagy nem adminként jelentkeztél be.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'Nem sikerült megerősíteni a módosítást: $region. Frissíts az aktuális állapothoz.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Módosítva, de nincs mentve. Az átjátszó újraindításakor elvész. Koppints az Alkalmaz gombra az újrapróbáláshoz.';
 }

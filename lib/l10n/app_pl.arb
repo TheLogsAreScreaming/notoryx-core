@@ -5913,5 +5913,22 @@
   "gdfu_keepOpen": "Nie zamykaj tego ekranu do zakończenia aktualizacji.",
   "gdfu_success": "Aktualizacja zakończona. Przemiennik uruchomił się ponownie z nowym firmware.",
   "gdfu_failed": "Aktualizacja nie powiodła się: {reason}",
-  "gdfu_cancelled": "Aktualizacja anulowana."
+  "gdfu_cancelled": "Aktualizacja anulowana.",
+  "quietRadio_setting": "Alert o cichym radiu",
+  "quietRadio_settingHint": "Powiadom, gdy połączone radio przez jakiś czas nic nie słyszy",
+  "quietRadio_minutes": "Po {count} min",
+  "quietRadio_title": "Twoje radio ucichło",
+  "quietRadio_body": "Nic nie słychać od {minutes} min. Radio mogło przestać odbierać albo w sieci jest cicho. Otwórz aplikację, aby sprawdzić.",
+  "regionsCard_read": "Odczytaj regiony",
+  "regionsCard_hint": "Przemiennik odrzuca wiadomości flood dla każdego wyłączonego regionu.",
+  "regionsCard_unscoped": "* (bez regionu)",
+  "regionsCard_home": "Region macierzysty",
+  "regionsCard_apply": "Zastosuj",
+  "regionsCard_revert": "Cofnij",
+  "regionsCard_outOfPlace": "Lista była za długa na jedną odpowiedź, więc niektóre regiony są nie na swoim miejscu.",
+  "regionsCard_incomplete": "Lista z przemiennika została ucięta. Może tu brakować regionów.",
+  "regionsCard_noReply": "Brak odpowiedzi od przemiennika.",
+  "regionsCard_unsupported": "Ten przemiennik nie zwrócił listy regionów. Jego firmware może być za stary albo nie zalogowano się jako administrator.",
+  "regionsCard_notChanged": "Nie udało się potwierdzić zmiany {region}. Odśwież, aby zobaczyć bieżący stan.",
+  "regionsCard_notSaved": "Zmieniono, ale nie zapisano. Zmiana przepadnie po ponownym uruchomieniu przemiennika. Dotknij Zastosuj, aby spróbować ponownie."
 }

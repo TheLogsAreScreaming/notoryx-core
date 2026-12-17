@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -15646,4 +15645,65 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => '更新をキャンセルしました。';
+
+  @override
+  String get quietRadio_setting => '無線機の無音アラート';
+
+  @override
+  String get quietRadio_settingHint => '接続中の無線機がしばらく何も受信しないときに通知します';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return '$count分後';
+  }
+
+  @override
+  String get quietRadio_title => '無線機の受信が途絶えています';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return '$minutes分間何も受信していません。受信が止まったか、メッシュが静かなだけかもしれません。アプリを開いて確認してください。';
+  }
+
+  @override
+  String get regionsCard_read => 'リージョンを読み込む';
+
+  @override
+  String get regionsCard_hint => 'オフのリージョンのフラッドメッセージは、リピーターが破棄します。';
+
+  @override
+  String get regionsCard_unscoped => '*（リージョンなし）';
+
+  @override
+  String get regionsCard_home => 'ホームリージョン';
+
+  @override
+  String get regionsCard_apply => '適用';
+
+  @override
+  String get regionsCard_revert => '元に戻す';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      '一覧が1回の返信に収まらなかったため、一部のリージョンは本来の位置に表示されていません。';
+
+  @override
+  String get regionsCard_incomplete =>
+      'リピーターの一覧が途中で切れています。表示されていないリージョンがあるかもしれません。';
+
+  @override
+  String get regionsCard_noReply => 'リピーターから応答がありません。';
+
+  @override
+  String get regionsCard_unsupported =>
+      'このリピーターはリージョン一覧を返しませんでした。ファームウェアが古いか、管理者としてログインしていない可能性があります。';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return '$regionの変更を確認できませんでした。更新して現在の状態を確認してください。';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      '変更しましたが、保存されていません。リピーターが再起動すると変更は失われます。「適用」をタップして再試行してください。';
 }

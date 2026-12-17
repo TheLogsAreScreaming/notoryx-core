@@ -5913,5 +5913,22 @@
   "gdfu_keepOpen": "Tartsd nyitva ezt a képernyőt, amíg a frissítés be nem fejeződik.",
   "gdfu_success": "A frissítés kész. Az átjátszó újraindult az új firmware-rel.",
   "gdfu_failed": "A frissítés sikertelen: {reason}",
-  "gdfu_cancelled": "Frissítés megszakítva."
+  "gdfu_cancelled": "Frissítés megszakítva.",
+  "quietRadio_setting": "Riasztás elnémult rádiónál",
+  "quietRadio_settingHint": "Értesítés, ha a csatlakoztatott rádió egy ideje semmit sem hall",
+  "quietRadio_minutes": "{count} perc után",
+  "quietRadio_title": "A rádiód elnémult",
+  "quietRadio_body": "{minutes} perce semmi sem hallható. Lehet, hogy már nem vesz, vagy csend van a hálózaton. Nyisd meg az appot az ellenőrzéshez.",
+  "regionsCard_read": "Régiók beolvasása",
+  "regionsCard_hint": "Az átjátszó eldobja a flood üzeneteket minden kikapcsolt régiónál.",
+  "regionsCard_unscoped": "* (régió nélkül)",
+  "regionsCard_home": "Saját régió",
+  "regionsCard_apply": "Alkalmaz",
+  "regionsCard_revert": "Visszaállítás",
+  "regionsCard_outOfPlace": "A lista túl hosszú volt egy válaszhoz, ezért néhány régió nem a helyén látszik.",
+  "regionsCard_incomplete": "Az átjátszó listája csonkán érkezett. Hiányozhatnak innen régiók.",
+  "regionsCard_noReply": "Nincs válasz az átjátszótól.",
+  "regionsCard_unsupported": "Ez az átjátszó nem adott régiólistát. Lehet, hogy túl régi a firmware-e, vagy nem adminként jelentkeztél be.",
+  "regionsCard_notChanged": "Nem sikerült megerősíteni a módosítást: {region}. Frissíts az aktuális állapothoz.",
+  "regionsCard_notSaved": "Módosítva, de nincs mentve. Az átjátszó újraindításakor elvész. Koppints az Alkalmaz gombra az újrapróbáláshoz."
 }

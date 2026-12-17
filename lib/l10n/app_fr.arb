@@ -6009,5 +6009,22 @@
   "gdfu_keepOpen": "Gardez cet écran ouvert jusqu'à la fin de la mise à jour.",
   "gdfu_success": "Mise à jour terminée. Le relais a redémarré avec le nouveau firmware.",
   "gdfu_failed": "Échec de la mise à jour : {reason}",
-  "gdfu_cancelled": "Mise à jour annulée."
+  "gdfu_cancelled": "Mise à jour annulée.",
+  "quietRadio_setting": "Alerte de radio silencieuse",
+  "quietRadio_settingHint": "Avertir quand la radio connectée n’entend rien pendant un moment",
+  "quietRadio_minutes": "Après {count} min",
+  "quietRadio_title": "Votre radio est devenue silencieuse",
+  "quietRadio_body": "Rien entendu depuis {minutes} min. Elle ne reçoit peut-être plus, ou le réseau est calme. Ouvrez l’appli pour vérifier.",
+  "regionsCard_read": "Lire les régions",
+  "regionsCard_hint": "Le répéteur ignore les messages diffusés par inondation pour toute région désactivée.",
+  "regionsCard_unscoped": "* (sans région)",
+  "regionsCard_home": "Région d’origine",
+  "regionsCard_apply": "Appliquer",
+  "regionsCard_revert": "Rétablir",
+  "regionsCard_outOfPlace": "La liste était trop longue pour une seule réponse ; certaines régions ne sont pas à leur place.",
+  "regionsCard_incomplete": "La liste du répéteur a été tronquée. Il manque peut-être des régions ici.",
+  "regionsCard_noReply": "Pas de réponse du répéteur.",
+  "regionsCard_unsupported": "Ce répéteur n’a pas renvoyé de liste de régions. Son firmware est peut-être trop ancien, ou vous n’êtes pas connecté en tant qu’administrateur.",
+  "regionsCard_notChanged": "Impossible de confirmer le changement pour {region}. Actualisez pour voir son état actuel.",
+  "regionsCard_notSaved": "Modifié, mais pas enregistré. Le changement sera perdu si le répéteur redémarre. Touchez Appliquer pour réessayer."
 }

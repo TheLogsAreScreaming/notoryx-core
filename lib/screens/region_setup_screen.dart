@@ -1,10 +1,12 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
+import '../connector/meshcore_protocol.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../models/contact.dart';
@@ -90,7 +92,31 @@ class _RegionSetupScreenState extends State<RegionSetupScreen> {
 
   Future<void> _send(List<String> commands) async {
     final repeater = widget.repeater!;
-    final service = RepeaterCommandService(context.read<MeshCoreConnector>());
+    final connector = context.read<MeshCoreConnector>();
+    final service = RepeaterCommandService(connector);
+    // The service doesn't read the radio itself: whoever sends a command
+    // must hand it the repeater's replies.
+    final replies = connector.receivedFrames.listen((frame) {
+      final parsed = parseContactMessageText(frame);
+      if (parsed == null ||
+          !listEquals(parsed.senderPrefix, repeater.publicKey.sublist(0, 6))) {
+        return;
+      }
+      service.handleResponse(repeater, parsed.text);
+    });
+    try {
+      await _sendAll(service, repeater, commands);
+    } finally {
+      await replies.cancel();
+      service.dispose();
+    }
+  }
+
+  Future<void> _sendAll(
+    RepeaterCommandService service,
+    Contact repeater,
+    List<String> commands,
+  ) async {
     setState(() {
       _sending = true;
       _sent = {for (var i = 0; i < commands.length; i++) i: _SendState.pending};

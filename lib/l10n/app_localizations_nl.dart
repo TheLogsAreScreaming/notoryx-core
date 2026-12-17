@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16316,4 +16315,67 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Update geannuleerd.';
+
+  @override
+  String get quietRadio_setting => 'Melding bij stille radio';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Melden wanneer de verbonden radio een tijd niets hoort';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return 'Na $count min';
+  }
+
+  @override
+  String get quietRadio_title => 'Je radio is stil geworden';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return 'Al $minutes min niets gehoord. Misschien ontvangt hij niet meer, of is het rustig op het netwerk. Open de app om te controleren.';
+  }
+
+  @override
+  String get regionsCard_read => 'Regio’s lezen';
+
+  @override
+  String get regionsCard_hint =>
+      'De repeater negeert floodberichten voor elke regio die uit staat.';
+
+  @override
+  String get regionsCard_unscoped => '* (geen regio)';
+
+  @override
+  String get regionsCard_home => 'Thuisregio';
+
+  @override
+  String get regionsCard_apply => 'Toepassen';
+
+  @override
+  String get regionsCard_revert => 'Terugzetten';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'De lijst was te lang voor één antwoord, dus sommige regio’s staan niet op hun plaats.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'De lijst van de repeater is afgekapt. Er kunnen hier regio’s ontbreken.';
+
+  @override
+  String get regionsCard_noReply => 'Geen antwoord van de repeater.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'Deze repeater gaf geen regiolijst terug. De firmware is misschien te oud, of je bent niet als beheerder ingelogd.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'De wijziging van $region kon niet worden bevestigd. Vernieuw om de huidige stand te zien.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Gewijzigd, maar niet opgeslagen. De wijziging gaat verloren als de repeater herstart. Tik op Toepassen om het opnieuw te proberen.';
 }

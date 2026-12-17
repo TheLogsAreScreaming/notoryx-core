@@ -5875,5 +5875,22 @@
   "gdfu_keepOpen": "Houd dit scherm open tot de update klaar is.",
   "gdfu_success": "Update voltooid. De repeater is opnieuw opgestart met de nieuwe firmware.",
   "gdfu_failed": "Update mislukt: {reason}",
-  "gdfu_cancelled": "Update geannuleerd."
+  "gdfu_cancelled": "Update geannuleerd.",
+  "quietRadio_setting": "Melding bij stille radio",
+  "quietRadio_settingHint": "Melden wanneer de verbonden radio een tijd niets hoort",
+  "quietRadio_minutes": "Na {count} min",
+  "quietRadio_title": "Je radio is stil geworden",
+  "quietRadio_body": "Al {minutes} min niets gehoord. Misschien ontvangt hij niet meer, of is het rustig op het netwerk. Open de app om te controleren.",
+  "regionsCard_read": "Regio’s lezen",
+  "regionsCard_hint": "De repeater negeert floodberichten voor elke regio die uit staat.",
+  "regionsCard_unscoped": "* (geen regio)",
+  "regionsCard_home": "Thuisregio",
+  "regionsCard_apply": "Toepassen",
+  "regionsCard_revert": "Terugzetten",
+  "regionsCard_outOfPlace": "De lijst was te lang voor één antwoord, dus sommige regio’s staan niet op hun plaats.",
+  "regionsCard_incomplete": "De lijst van de repeater is afgekapt. Er kunnen hier regio’s ontbreken.",
+  "regionsCard_noReply": "Geen antwoord van de repeater.",
+  "regionsCard_unsupported": "Deze repeater gaf geen regiolijst terug. De firmware is misschien te oud, of je bent niet als beheerder ingelogd.",
+  "regionsCard_notChanged": "De wijziging van {region} kon niet worden bevestigd. Vernieuw om de huidige stand te zien.",
+  "regionsCard_notSaved": "Gewijzigd, maar niet opgeslagen. De wijziging gaat verloren als de repeater herstart. Tik op Toepassen om het opnieuw te proberen."
 }

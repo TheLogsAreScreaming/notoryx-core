@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -15660,4 +15659,64 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => '업데이트가 취소되었습니다.';
+
+  @override
+  String get quietRadio_setting => '무전기 무수신 알림';
+
+  @override
+  String get quietRadio_settingHint => '연결된 무전기가 한동안 아무것도 수신하지 못하면 알립니다';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return '$count분 후';
+  }
+
+  @override
+  String get quietRadio_title => '무전기가 조용해졌습니다';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return '$minutes분 동안 아무것도 수신하지 못했습니다. 수신이 멈췄거나 메시가 조용한 것일 수 있습니다. 앱을 열어 확인하세요.';
+  }
+
+  @override
+  String get regionsCard_read => '지역 읽기';
+
+  @override
+  String get regionsCard_hint => '꺼진 지역의 플러드 메시지는 리피터가 버립니다.';
+
+  @override
+  String get regionsCard_unscoped => '* (지역 없음)';
+
+  @override
+  String get regionsCard_home => '홈 지역';
+
+  @override
+  String get regionsCard_apply => '적용';
+
+  @override
+  String get regionsCard_revert => '되돌리기';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      '목록이 한 번의 응답에 담기에 너무 길어 일부 지역이 제자리에 표시되지 않습니다.';
+
+  @override
+  String get regionsCard_incomplete => '리피터 목록이 잘렸습니다. 일부 지역이 빠져 있을 수 있습니다.';
+
+  @override
+  String get regionsCard_noReply => '리피터의 응답이 없습니다.';
+
+  @override
+  String get regionsCard_unsupported =>
+      '이 리피터가 지역 목록을 보내지 않았습니다. 펌웨어가 너무 오래되었거나 관리자로 로그인하지 않았을 수 있습니다.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return '$region 변경을 확인하지 못했습니다. 새로 고쳐 현재 상태를 확인하세요.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      '변경했지만 저장되지 않았습니다. 리피터가 다시 시작되면 변경 내용이 사라집니다. 적용을 눌러 다시 시도하세요.';
 }

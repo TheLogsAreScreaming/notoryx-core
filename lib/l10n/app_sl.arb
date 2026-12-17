@@ -5875,5 +5875,22 @@
   "gdfu_keepOpen": "Ta zaslon pustite odprt, dokler se posodobitev ne konča.",
   "gdfu_success": "Posodobitev je končana. Repetitor se je znova zagnal z novo strojno programsko opremo.",
   "gdfu_failed": "Posodobitev ni uspela: {reason}",
-  "gdfu_cancelled": "Posodobitev je preklicana."
+  "gdfu_cancelled": "Posodobitev je preklicana.",
+  "quietRadio_setting": "Opozorilo o tihem radiu",
+  "quietRadio_settingHint": "Obvesti, ko povezani radio nekaj časa ničesar ne sliši",
+  "quietRadio_minutes": "Po {count} min",
+  "quietRadio_title": "Vaš radio je utihnil",
+  "quietRadio_body": "Že {minutes} min ni slišati ničesar. Morda ne sprejema več ali pa je v omrežju tiho. Odprite aplikacijo in preverite.",
+  "regionsCard_read": "Preberi regije",
+  "regionsCard_hint": "Repetitor zavrže sporočila flood za vsako izklopljeno regijo.",
+  "regionsCard_unscoped": "* (brez regije)",
+  "regionsCard_home": "Domača regija",
+  "regionsCard_apply": "Uporabi",
+  "regionsCard_revert": "Razveljavi",
+  "regionsCard_outOfPlace": "Seznam je bil predolg za en odgovor, zato nekatere regije niso na svojem mestu.",
+  "regionsCard_incomplete": "Seznam repetitorja je bil odrezan. Tu morda manjkajo regije.",
+  "regionsCard_noReply": "Repetitor se ne odziva.",
+  "regionsCard_unsupported": "Ta repetitor ni vrnil seznama regij. Njegova programska oprema je morda prestara ali pa niste prijavljeni kot skrbnik.",
+  "regionsCard_notChanged": "Spremembe za {region} ni bilo mogoče potrditi. Osvežite, da vidite trenutno stanje.",
+  "regionsCard_notSaved": "Spremenjeno, a ni shranjeno. Ob ponovnem zagonu repetitorja se sprememba izgubi. Tapnite Uporabi za nov poskus."
 }

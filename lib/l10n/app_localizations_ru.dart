@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16397,4 +16396,67 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gdfu_cancelled => 'Обновление отменено.';
+
+  @override
+  String get quietRadio_setting => 'Оповещение о тишине в эфире';
+
+  @override
+  String get quietRadio_settingHint =>
+      'Уведомлять, если подключённая рация долго ничего не слышит';
+
+  @override
+  String quietRadio_minutes(int count) {
+    return 'Через $count мин';
+  }
+
+  @override
+  String get quietRadio_title => 'Ваша рация замолчала';
+
+  @override
+  String quietRadio_body(int minutes) {
+    return 'Ничего не слышно $minutes мин. Возможно, приём прекратился или в сети тихо. Откройте приложение, чтобы проверить.';
+  }
+
+  @override
+  String get regionsCard_read => 'Прочитать регионы';
+
+  @override
+  String get regionsCard_hint =>
+      'Ретранслятор отбрасывает flood-сообщения для каждого выключенного региона.';
+
+  @override
+  String get regionsCard_unscoped => '* (без региона)';
+
+  @override
+  String get regionsCard_home => 'Домашний регион';
+
+  @override
+  String get regionsCard_apply => 'Применить';
+
+  @override
+  String get regionsCard_revert => 'Отменить';
+
+  @override
+  String get regionsCard_outOfPlace =>
+      'Список не поместился в один ответ, поэтому некоторые регионы показаны не на своём месте.';
+
+  @override
+  String get regionsCard_incomplete =>
+      'Список ретранслятора обрезан. Здесь могут быть не все регионы.';
+
+  @override
+  String get regionsCard_noReply => 'Нет ответа от ретранслятора.';
+
+  @override
+  String get regionsCard_unsupported =>
+      'Ретранслятор не вернул список регионов. Возможно, прошивка слишком старая или вы вошли не как администратор.';
+
+  @override
+  String regionsCard_notChanged(String region) {
+    return 'Не удалось подтвердить изменение $region. Обновите, чтобы увидеть текущее состояние.';
+  }
+
+  @override
+  String get regionsCard_notSaved =>
+      'Изменено, но не сохранено. При перезапуске ретранслятора изменение пропадёт. Нажмите «Применить», чтобы повторить.';
 }
