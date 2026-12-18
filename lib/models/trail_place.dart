@@ -1,21 +1,20 @@
 import 'dart:convert';
 import 'dart:io' show gzip;
 
+/// A kind of place. Its name on screen comes from the translations, via
+/// `placeKindLabel`.
 enum TrailPlaceKind {
-  peak('Peak'),
-  saddle('Pass'),
-  spring('Spring'),
-  hut('Hut'),
-  campsite('Campsite'),
-  viewpoint('Viewpoint'),
-  shelter('Shelter'),
-  trailhead('Trailhead'),
-  town('Town'),
-  locality('Locality'),
-  waypoint('Saved waypoint');
-
-  const TrailPlaceKind(this.label);
-  final String label;
+  peak,
+  saddle,
+  spring,
+  hut,
+  campsite,
+  viewpoint,
+  shelter,
+  trailhead,
+  town,
+  locality,
+  waypoint,
 }
 
 /// A named place someone might search for.
