@@ -259,12 +259,15 @@ class _FieldOpsState extends State<BastionFieldOpsScreen> {
     'At Camp' => _l10n.checkIn_labelAtCamp,
     'Delayed' => _l10n.checkIn_labelDelayed,
     'Heading Back' => _l10n.checkIn_labelHeadingBack,
+    needHelpLabel => _l10n.checkIn_labelNeedHelp,
+    pickMeUpLabel => _l10n.checkIn_labelPickMeUp,
     _ => label,
   };
 
   String _kindLabel(String kind) => switch (kind) {
     'all' => _l10n.fieldOps_kindAll,
     'check-in' => _l10n.fieldOps_kindCheckIn,
+    'sweep' => _l10n.fieldOps_kindSweep,
     'received' => _l10n.fieldOps_kindReceived,
     'note' => _l10n.fieldOps_kindNote,
     'dead-zone' => _l10n.fieldOps_kindDeadZone,
@@ -373,6 +376,7 @@ class _FieldOpsState extends State<BastionFieldOpsScreen> {
         _deliveryView(ops, delivery),
       ],
     ]),
+    _sweepCard(ops, radio),
     _card(_l10n.fieldOps_tripRoster, [
       if (ops.trip.members.isEmpty) Text(_l10n.fieldOps_rosterEmpty),
       for (final key in ops.trip.members) _memberTile(ops, key),
@@ -400,6 +404,131 @@ class _FieldOpsState extends State<BastionFieldOpsScreen> {
       ),
     ]),
   ]);
+
+  String _clock(DateTime at) => TimeOfDay.fromDateTime(at).format(context);
+
+  /// "Are you OK?": one send to every trip contact, then who answered.
+  Widget _sweepCard(FieldOpsService ops, MeshCoreConnector radio) {
+    final sweep = ops.sweep;
+    final reason = sweepUnavailableReason(
+      ready: ops.ready,
+      storageError: ops.error != null,
+      connected: radio.isConnected,
+      busy: ops.busy,
+      selectedContacts: ops.trip.members.length,
+      availableContacts: ops.members.length,
+      l10n: _l10n,
+    );
+    return _card(_l10n.sweep_title, [
+      Text(_l10n.sweep_hint),
+      const SizedBox(height: 10),
+      if (reason != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Text(reason, style: Theme.of(context).textTheme.bodyMedium),
+        ),
+      if (sweep != null) ...[
+        Text(
+          '${_l10n.sweep_startedAt(_clock(sweep.startedAt))} • '
+          '${_l10n.sweep_summary(sweep.answers.length, sweep.asked.length)}',
+          key: const ValueKey('sweep-summary'),
+          style: const TextStyle(fontWeight: FontWeight.w700),
+        ),
+        for (final entry in sweep.asked.entries)
+          _sweepRow(entry.value, sweep.answers[entry.key]),
+        const SizedBox(height: 8),
+      ],
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          FilledButton.tonalIcon(
+            key: const ValueKey('sweep-ask'),
+            onPressed: reason != null ? null : () => _startSweep(ops),
+            icon: const Icon(Icons.record_voice_over_outlined),
+            label: Text(_l10n.sweep_ask),
+          ),
+          if (sweep != null && !sweep.complete)
+            OutlinedButton(
+              key: const ValueKey('sweep-ask-again'),
+              onPressed: reason != null
+                  ? null
+                  : () => _perform(ops.askSweepAgain),
+              child: Text(_l10n.sweep_askAgain),
+            ),
+          if (sweep != null)
+            TextButton(
+              onPressed: ops.busy ? null : () => _perform(ops.clearSweep),
+              child: Text(_l10n.sweep_clear),
+            ),
+        ],
+      ),
+    ]);
+  }
+
+  Widget _sweepRow(String name, WelfareAnswer? answer) {
+    final scheme = Theme.of(context).colorScheme;
+    final (icon, color, text) = switch (answer) {
+      null => (Icons.hourglass_empty, scheme.outline, _l10n.sweep_noAnswer),
+      final a when a.needsHelp => (
+        Icons.priority_high_rounded,
+        scheme.error,
+        _l10n.sweep_answeredAt(_checkInLabel(a.status!), _clock(a.at)),
+      ),
+      final a => (
+        Icons.check_circle_outline,
+        scheme.primary,
+        _l10n.sweep_answeredAt(
+          a.status == null ? _l10n.sweep_replied : _checkInLabel(a.status!),
+          _clock(a.at),
+        ),
+      ),
+    };
+    return ListTile(
+      dense: true,
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(icon, color: color),
+      title: Text(name),
+      subtitle: Text(text),
+    );
+  }
+
+  Future<void> _startSweep(FieldOpsService ops) async {
+    final text = checkInText(areYouOkLabel, DateTime.now());
+    final approved = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(_l10n.sweep_confirmTitle),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _l10n.fieldOps_recipients(
+                  ops.members.map((c) => c.name).join(', '),
+                ),
+              ),
+              const SizedBox(height: 12),
+              SelectableText(text),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(_l10n.common_cancel),
+          ),
+          FilledButton(
+            key: const ValueKey('sweep-confirm'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(_l10n.fieldOps_send),
+          ),
+        ],
+      ),
+    );
+    if (approved == true) await _perform(ops.startSweep);
+  }
 
   Widget _deliveryView(FieldOpsService ops, CheckInDelivery delivery) {
     final failed = delivery.failedKeys.length;

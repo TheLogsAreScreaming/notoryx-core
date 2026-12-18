@@ -969,7 +969,8 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get settings_aboutLegalese => '2026 MeshCore nyílt forráskódú projekt';
+  String get settings_aboutLegalese =>
+      'NOTORYX Core • Nyílt forráskódú MeshCore Open összetevőkkel készült';
 
   @override
   String get settings_aboutDescription =>
@@ -16036,7 +16037,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tak_intro =>
-      '30 másodpercenként elküldi ennek a rádiónak és az elmúlt napban hallott csomópontoknak a helyzetét egy TAK-alkalmazásnak, hogy megjelenjenek a térképén. A TAK-tól semmi nem érkezik vissza.';
+      '30 másodpercenként elküldi ennek a rádiónak és az elmúlt napban hallott csomópontoknak a helyzetét egy TAK-alkalmazásnak, hogy megjelenjenek a térképén. Azt is meg tudja jeleníteni ennek az alkalmazásnak a térképén, amit a TAK-alkalmazása jelent.';
 
   @override
   String get tak_enable => 'Küldés a TAK-nak';
@@ -16467,4 +16468,252 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get regionsCard_notSaved =>
       'Módosítva, de nincs mentve. Az átjátszó újraindításakor elvész. Koppints az Alkalmaz gombra az újrapróbáláshoz.';
+
+  @override
+  String get linkSilent_status => 'Csatlakoztatva, de néma';
+
+  @override
+  String linkSilent_body(String name, String time) {
+    return '$name még csatlakoztatva van, de $time óta semmit sem küldött, és nem válaszol. Ez nem ugyanaz, mint a megszakadt kapcsolat: a kapcsolat él, de semmi sem jut át.';
+  }
+
+  @override
+  String linkSilent_bodyNoTime(String name) {
+    return '$name még csatlakoztatva van, de nem válaszol. Ez nem ugyanaz, mint a megszakadt kapcsolat: a kapcsolat él, de semmi sem jut át.';
+  }
+
+  @override
+  String get linkSilent_reconnect => 'Újracsatlakozás';
+
+  @override
+  String get linkSilent_setting => 'Néma kapcsolat ellenőrzése';
+
+  @override
+  String get linkSilent_settingHint =>
+      'Ha a csatlakoztatott rádió ennyi ideig semmit sem küld az alkalmazásnak, az alkalmazás kérdést küld neki. Ha nem válaszol, csatlakoztatva, de némaként jelenik meg.';
+
+  @override
+  String get checkIn_labelNeedHelp => 'Segítség kell';
+
+  @override
+  String get checkIn_labelPickMeUp => 'Jöjjenek értem';
+
+  @override
+  String get fieldOps_kindSweep => 'Körkérdés';
+
+  @override
+  String get sweep_title => 'Jól van? körkérdés';
+
+  @override
+  String get sweep_hint =>
+      'Egyszerre megkérdezi az összes túrakapcsolatot, majd megmutatja, ki válaszolt és ki nem.';
+
+  @override
+  String get sweep_ask => 'Mindenki megkérdezése';
+
+  @override
+  String get sweep_askAgain => 'A még nem válaszolók megkérdezése';
+
+  @override
+  String get sweep_clear => 'Törlés';
+
+  @override
+  String get sweep_confirmTitle => 'Megkérdez mindenkit, hogy jól van-e?';
+
+  @override
+  String sweep_startedAt(String time) {
+    return 'Megkérdezve: $time';
+  }
+
+  @override
+  String sweep_summary(int answered, int total) {
+    return '$answered / $total válaszolt';
+  }
+
+  @override
+  String get sweep_noAnswer => 'Még nincs válasz';
+
+  @override
+  String sweep_answeredAt(String status, String time) {
+    return '$status, $time';
+  }
+
+  @override
+  String get sweep_replied => 'Válaszolt';
+
+  @override
+  String sweep_requestTitle(String name) {
+    return '$name kérdezi: jól van?';
+  }
+
+  @override
+  String sweep_requestHint(String name) {
+    return 'A válaszát csak $name kapja meg.';
+  }
+
+  @override
+  String get sweep_dismiss => 'Most nem';
+
+  @override
+  String notification_sweepNeedsHelp(String name, String status) {
+    return '$name válasza: $status';
+  }
+
+  @override
+  String get appLock_pinTitle => 'Feloldó PIN';
+
+  @override
+  String get appLock_pinOn =>
+      'Bekapcsolva. A zárolási képernyő ezt a PIN-t is elfogadja.';
+
+  @override
+  String get appLock_pinOff =>
+      'Kikapcsolva. Adjon meg egy PIN-t, hogy beírással is feloldhassa.';
+
+  @override
+  String get appLock_pinNeedsLock => 'Előbb kapcsolja be az alkalmazászárat.';
+
+  @override
+  String get appLock_pinSet => 'PIN beállítása';
+
+  @override
+  String get appLock_pinChange => 'PIN módosítása';
+
+  @override
+  String get appLock_pinField => 'PIN';
+
+  @override
+  String get appLock_pinRepeat => 'PIN újra';
+
+  @override
+  String get appLock_pinRule => '4 és 8 közötti számú számjegyet használjon.';
+
+  @override
+  String get appLock_pinMismatch => 'A két PIN nem egyezik.';
+
+  @override
+  String get appLock_pinSameAsOther =>
+      'Olyan PIN-t válasszon, amely eltér a másik PIN-jétől.';
+
+  @override
+  String get appLock_pinWrong => 'Hibás PIN.';
+
+  @override
+  String appLock_pinBlocked(int seconds) {
+    return 'Túl sok próbálkozás. Várjon $seconds másodpercet.';
+  }
+
+  @override
+  String get appLock_pinUnlock => 'Feloldás PIN-nel';
+
+  @override
+  String get duress_title => 'Kényszerhelyzeti PIN';
+
+  @override
+  String get duress_off =>
+      'Kikapcsolva. Egy második PIN, amely megnyitja az alkalmazást, és csendben riasztja a csapatát.';
+
+  @override
+  String get duress_on => 'Bekapcsolva';
+
+  @override
+  String get duress_intro =>
+      'Ha valaki az alkalmazás megnyitására kényszeríti, a saját PIN-je helyett ezt írja be. Az alkalmazás a szokott módon megnyílik, és a háttérben riasztja a csapatát. A képernyőn semmi sem utal erre.';
+
+  @override
+  String get duress_set => 'Kényszerhelyzeti PIN beállítása';
+
+  @override
+  String get duress_change => 'Kényszerhelyzeti PIN módosítása';
+
+  @override
+  String get duress_needsPin => 'Előbb állítson be feloldó PIN-t.';
+
+  @override
+  String get duress_actionTitle => 'Mit küld';
+
+  @override
+  String get duress_actionSos => 'SOS';
+
+  @override
+  String get duress_actionSosHint =>
+      'Elküldi az SOS-t a pozíciójával az SOS címzettjeinek, és megismétli. Az SOS sáv rejtve marad.';
+
+  @override
+  String get duress_actionMessage => 'Saját üzenet';
+
+  @override
+  String get duress_actionMessageHint =>
+      'Egyszer elküldi az alábbi szöveget az SOS címzettjeinek.';
+
+  @override
+  String get duress_messageLabel => 'Üzenet';
+
+  @override
+  String get duress_messageDefault =>
+      'Segítségre van szükségem. Ne válaszoljon erre az üzenetre.';
+
+  @override
+  String duress_recipients(String names) {
+    return 'Címzettek: $names';
+  }
+
+  @override
+  String get duress_noRecipients =>
+      'Még nincsenek SOS címzettjei. Előbb válasszon túrakapcsolatokat vagy SOS csatornát, különben a kényszerhelyzeti PIN senkit sem riaszt.';
+
+  @override
+  String get duress_limits =>
+      'Ismerje a korlátait. Csatlakoztatott rádió kell hozzá. A csapata válaszai továbbra is szokásos üzenetként és értesítésként érkeznek. A rejtett SOS leállításához zárolja az alkalmazást, majd oldja fel a saját PIN-jével. Ekkor megjelenik az SOS sáv, és a szokott módon leállíthatja.';
+
+  @override
+  String get tak_receiveSection => 'FOGADÁS A TAK-TÓL';
+
+  @override
+  String get tak_receiveEnable => 'TAK-kapcsolatok megjelenítése a térképen';
+
+  @override
+  String tak_receiveListening(int port) {
+    return 'Figyelés a(z) $port UDP-porton. Még semmi sem érkezett.';
+  }
+
+  @override
+  String tak_receiveStatus(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count a térképen, utoljára ekkor: $time',
+      one: '1 a térképen, utoljára ekkor: $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tak_receiveError(String error) {
+    return 'Nem sikerült figyelni: $error';
+  }
+
+  @override
+  String get tak_receivePort => 'Figyelt UDP-port';
+
+  @override
+  String get tak_receiveHint =>
+      'A TAK-alkalmazásában adjon hozzá egy kimenetet, amely erre az eszközre és erre a portra küld. Ugyanazon a telefonon a 127.0.0.1 címet használja. Ugyanazon a hálózaton bárki küldhet ide jelölőket, és ezeket semmi sem ellenőrzi, ezért csak megbízható hálózaton kapcsolja be. A fogadott adatokból semmi sem kerül a mesh hálózatra. A port módosításához kapcsolja ki a fogadást.';
+
+  @override
+  String get tak_badReceivePort => 'Adjon meg egy portot 1024 és 65535 között';
+
+  @override
+  String get tak_markerKindContact => 'TAK-kapcsolat';
+
+  @override
+  String get tak_markerKindMarker => 'TAK-jelölő';
+
+  @override
+  String tak_markerHeard(String time) {
+    return 'Jelentve: $time';
+  }
+
+  @override
+  String get tak_markerSource => 'TAK-alkalmazásból. Nincs ellenőrizve.';
 }

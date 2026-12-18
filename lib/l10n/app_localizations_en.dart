@@ -15907,7 +15907,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tak_intro =>
-      'Sends the positions of this radio and the nodes it has heard in the last day to a TAK app every 30 seconds, so they show on its map. Nothing comes back from TAK.';
+      'Sends the positions of this radio and the nodes it has heard in the last day to a TAK app every 30 seconds, so they show on its map. It can also show what your TAK app reports on this app\'s map.';
 
   @override
   String get tak_enable => 'Send to TAK';
@@ -16334,4 +16334,250 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get regionsCard_notSaved =>
       'Changed, but not saved. The change is lost if the repeater restarts. Tap Apply to try again.';
+
+  @override
+  String get linkSilent_status => 'Connected but silent';
+
+  @override
+  String linkSilent_body(String name, String time) {
+    return '$name is still connected but has sent nothing since $time and does not answer. This is not the same as disconnected: the link is up, but nothing is getting through.';
+  }
+
+  @override
+  String linkSilent_bodyNoTime(String name) {
+    return '$name is still connected but does not answer. This is not the same as disconnected: the link is up, but nothing is getting through.';
+  }
+
+  @override
+  String get linkSilent_reconnect => 'Reconnect';
+
+  @override
+  String get linkSilent_setting => 'Silent link check';
+
+  @override
+  String get linkSilent_settingHint =>
+      'When a connected radio sends the app nothing for this long, the app asks it a question. If it does not answer, it shows as connected but silent.';
+
+  @override
+  String get checkIn_labelNeedHelp => 'Need help';
+
+  @override
+  String get checkIn_labelPickMeUp => 'Pick me up';
+
+  @override
+  String get fieldOps_kindSweep => 'Sweep';
+
+  @override
+  String get sweep_title => 'Are you OK? sweep';
+
+  @override
+  String get sweep_hint =>
+      'Asks every trip contact at once, then shows who has answered and who has not.';
+
+  @override
+  String get sweep_ask => 'Ask everyone';
+
+  @override
+  String get sweep_askAgain => 'Ask the ones who have not answered';
+
+  @override
+  String get sweep_clear => 'Clear';
+
+  @override
+  String get sweep_confirmTitle => 'Ask everyone if they are OK?';
+
+  @override
+  String sweep_startedAt(String time) {
+    return 'Asked at $time';
+  }
+
+  @override
+  String sweep_summary(int answered, int total) {
+    return '$answered of $total answered';
+  }
+
+  @override
+  String get sweep_noAnswer => 'No answer yet';
+
+  @override
+  String sweep_answeredAt(String status, String time) {
+    return '$status at $time';
+  }
+
+  @override
+  String get sweep_replied => 'Replied';
+
+  @override
+  String sweep_requestTitle(String name) {
+    return '$name asks: are you OK?';
+  }
+
+  @override
+  String sweep_requestHint(String name) {
+    return 'Your answer goes to $name only.';
+  }
+
+  @override
+  String get sweep_dismiss => 'Not now';
+
+  @override
+  String notification_sweepNeedsHelp(String name, String status) {
+    return '$name answered: $status';
+  }
+
+  @override
+  String get appLock_pinTitle => 'Unlock PIN';
+
+  @override
+  String get appLock_pinOn => 'On. The lock screen also takes this PIN.';
+
+  @override
+  String get appLock_pinOff => 'Off. Add a PIN to unlock by typing it.';
+
+  @override
+  String get appLock_pinNeedsLock => 'Turn on the app lock first.';
+
+  @override
+  String get appLock_pinSet => 'Set PIN';
+
+  @override
+  String get appLock_pinChange => 'Change PIN';
+
+  @override
+  String get appLock_pinField => 'PIN';
+
+  @override
+  String get appLock_pinRepeat => 'Repeat PIN';
+
+  @override
+  String get appLock_pinRule => 'Use 4 to 8 digits.';
+
+  @override
+  String get appLock_pinMismatch => 'The two PINs do not match.';
+
+  @override
+  String get appLock_pinSameAsOther =>
+      'Choose a PIN that differs from your other PIN.';
+
+  @override
+  String get appLock_pinWrong => 'Wrong PIN.';
+
+  @override
+  String appLock_pinBlocked(int seconds) {
+    return 'Too many tries. Wait $seconds seconds.';
+  }
+
+  @override
+  String get appLock_pinUnlock => 'Unlock with PIN';
+
+  @override
+  String get duress_title => 'Duress PIN';
+
+  @override
+  String get duress_off =>
+      'Off. A second PIN that opens the app and quietly alerts your team.';
+
+  @override
+  String get duress_on => 'On';
+
+  @override
+  String get duress_intro =>
+      'If someone forces you to open the app, type this PIN instead of your own. The app opens as usual and alerts your team in the background. Nothing on screen shows that it did.';
+
+  @override
+  String get duress_set => 'Set duress PIN';
+
+  @override
+  String get duress_change => 'Change duress PIN';
+
+  @override
+  String get duress_needsPin => 'Set an unlock PIN first.';
+
+  @override
+  String get duress_actionTitle => 'What it sends';
+
+  @override
+  String get duress_actionSos => 'SOS';
+
+  @override
+  String get duress_actionSosHint =>
+      'Sends your SOS with your position to your SOS recipients and repeats it. The SOS banner stays hidden.';
+
+  @override
+  String get duress_actionMessage => 'My own message';
+
+  @override
+  String get duress_actionMessageHint =>
+      'Sends the text below once to your SOS recipients.';
+
+  @override
+  String get duress_messageLabel => 'Message';
+
+  @override
+  String get duress_messageDefault =>
+      'I need help. Do not reply to this message.';
+
+  @override
+  String duress_recipients(String names) {
+    return 'Goes to: $names';
+  }
+
+  @override
+  String get duress_noRecipients =>
+      'You have no SOS recipients yet. Choose trip contacts or an SOS channel first, or the duress PIN alerts nobody.';
+
+  @override
+  String get duress_limits =>
+      'Know the limits. It needs a connected radio. Replies from your team still arrive as normal messages and notifications. To end a hidden SOS, lock the app and unlock it with your own PIN. The SOS banner then shows and you can stop it as usual.';
+
+  @override
+  String get tak_receiveSection => 'RECEIVE FROM TAK';
+
+  @override
+  String get tak_receiveEnable => 'Show TAK contacts on the map';
+
+  @override
+  String tak_receiveListening(int port) {
+    return 'Listening on UDP port $port. Nothing heard yet.';
+  }
+
+  @override
+  String tak_receiveStatus(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count on the map, last heard at $time',
+      one: '1 on the map, last heard at $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tak_receiveError(String error) {
+    return 'Couldn\'t listen: $error';
+  }
+
+  @override
+  String get tak_receivePort => 'Listen on UDP port';
+
+  @override
+  String get tak_receiveHint =>
+      'In your TAK app, add an output that sends to this device on this port. On the same phone, use 127.0.0.1. Anyone on the same network can send markers here and they are not checked, so only turn this on for a network you trust. Nothing received is sent to the mesh. Turn receiving off to change the port.';
+
+  @override
+  String get tak_badReceivePort => 'Enter a port from 1024 to 65535';
+
+  @override
+  String get tak_markerKindContact => 'TAK contact';
+
+  @override
+  String get tak_markerKindMarker => 'TAK marker';
+
+  @override
+  String tak_markerHeard(String time) {
+    return 'Reported at $time';
+  }
+
+  @override
+  String get tak_markerSource => 'From a TAK app. Not verified.';
 }

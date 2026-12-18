@@ -980,7 +980,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get settings_aboutLegalese => 'Projet open source MeshCore 2026';
+  String get settings_aboutLegalese =>
+      'NOTORYX Core • Conçu avec des composants open source de MeshCore Open';
 
   @override
   String get settings_aboutDescription =>
@@ -16130,7 +16131,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tak_intro =>
-      'Envoie toutes les 30 secondes les positions de cette radio et des nœuds entendus le dernier jour à une application TAK, pour qu\'ils apparaissent sur sa carte. Rien ne revient de TAK.';
+      'Envoie toutes les 30 secondes les positions de cette radio et des nœuds entendus le dernier jour à une application TAK, pour qu\'ils apparaissent sur sa carte. Peut aussi afficher sur la carte de cette app ce que signale votre application TAK.';
 
   @override
   String get tak_enable => 'Envoyer à TAK';
@@ -16563,4 +16564,254 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get regionsCard_notSaved =>
       'Modifié, mais pas enregistré. Le changement sera perdu si le répéteur redémarre. Touchez Appliquer pour réessayer.';
+
+  @override
+  String get linkSilent_status => 'Connectée mais silencieuse';
+
+  @override
+  String linkSilent_body(String name, String time) {
+    return '$name est toujours connectée, mais n\'a rien envoyé depuis $time et ne répond pas. Ce n\'est pas la même chose que déconnectée : la liaison est active, mais rien ne passe.';
+  }
+
+  @override
+  String linkSilent_bodyNoTime(String name) {
+    return '$name est toujours connectée, mais ne répond pas. Ce n\'est pas la même chose que déconnectée : la liaison est active, mais rien ne passe.';
+  }
+
+  @override
+  String get linkSilent_reconnect => 'Reconnecter';
+
+  @override
+  String get linkSilent_setting => 'Contrôle de liaison silencieuse';
+
+  @override
+  String get linkSilent_settingHint =>
+      'Quand une radio connectée n\'envoie rien à l\'app pendant cette durée, l\'app l\'interroge. Si elle ne répond pas, elle s\'affiche comme connectée mais silencieuse.';
+
+  @override
+  String get checkIn_labelNeedHelp => 'Besoin d\'aide';
+
+  @override
+  String get checkIn_labelPickMeUp => 'Venez me chercher';
+
+  @override
+  String get fieldOps_kindSweep => 'Appel général';
+
+  @override
+  String get sweep_title => 'Appel général : tout va bien ?';
+
+  @override
+  String get sweep_hint =>
+      'Interroge tous les contacts de sortie en même temps, puis montre qui a répondu et qui n\'a pas répondu.';
+
+  @override
+  String get sweep_ask => 'Demander à tous';
+
+  @override
+  String get sweep_askAgain => 'Demander à ceux qui n\'ont pas répondu';
+
+  @override
+  String get sweep_clear => 'Effacer';
+
+  @override
+  String get sweep_confirmTitle => 'Demander à tous si tout va bien ?';
+
+  @override
+  String sweep_startedAt(String time) {
+    return 'Demandé à $time';
+  }
+
+  @override
+  String sweep_summary(int answered, int total) {
+    return '$answered sur $total ont répondu';
+  }
+
+  @override
+  String get sweep_noAnswer => 'Pas encore de réponse';
+
+  @override
+  String sweep_answeredAt(String status, String time) {
+    return '$status à $time';
+  }
+
+  @override
+  String get sweep_replied => 'A répondu';
+
+  @override
+  String sweep_requestTitle(String name) {
+    return '$name demande : tout va bien ?';
+  }
+
+  @override
+  String sweep_requestHint(String name) {
+    return 'Votre réponse est envoyée uniquement à $name.';
+  }
+
+  @override
+  String get sweep_dismiss => 'Pas maintenant';
+
+  @override
+  String notification_sweepNeedsHelp(String name, String status) {
+    return '$name a répondu : $status';
+  }
+
+  @override
+  String get appLock_pinTitle => 'PIN de déverrouillage';
+
+  @override
+  String get appLock_pinOn =>
+      'Activé. L\'écran de verrouillage accepte aussi ce PIN.';
+
+  @override
+  String get appLock_pinOff =>
+      'Désactivé. Ajoutez un PIN pour déverrouiller en le saisissant.';
+
+  @override
+  String get appLock_pinNeedsLock =>
+      'Activez d\'abord le verrouillage de l\'app.';
+
+  @override
+  String get appLock_pinSet => 'Définir le PIN';
+
+  @override
+  String get appLock_pinChange => 'Modifier le PIN';
+
+  @override
+  String get appLock_pinField => 'PIN';
+
+  @override
+  String get appLock_pinRepeat => 'Répétez le PIN';
+
+  @override
+  String get appLock_pinRule => 'Utilisez 4 à 8 chiffres.';
+
+  @override
+  String get appLock_pinMismatch => 'Les deux PIN ne correspondent pas.';
+
+  @override
+  String get appLock_pinSameAsOther =>
+      'Choisissez un PIN différent de votre autre PIN.';
+
+  @override
+  String get appLock_pinWrong => 'PIN incorrect.';
+
+  @override
+  String appLock_pinBlocked(int seconds) {
+    return 'Trop de tentatives. Attendez $seconds secondes.';
+  }
+
+  @override
+  String get appLock_pinUnlock => 'Déverrouiller avec le PIN';
+
+  @override
+  String get duress_title => 'PIN de contrainte';
+
+  @override
+  String get duress_off =>
+      'Désactivé. Un second PIN qui ouvre l\'app et alerte discrètement votre équipe.';
+
+  @override
+  String get duress_on => 'Activé';
+
+  @override
+  String get duress_intro =>
+      'Si quelqu\'un vous force à ouvrir l\'app, saisissez ce PIN à la place du vôtre. L\'app s\'ouvre comme d\'habitude et alerte votre équipe en arrière-plan. Rien à l\'écran ne le montre.';
+
+  @override
+  String get duress_set => 'Définir le PIN de contrainte';
+
+  @override
+  String get duress_change => 'Modifier le PIN de contrainte';
+
+  @override
+  String get duress_needsPin => 'Définissez d\'abord un PIN de déverrouillage.';
+
+  @override
+  String get duress_actionTitle => 'Ce qui est envoyé';
+
+  @override
+  String get duress_actionSos => 'SOS';
+
+  @override
+  String get duress_actionSosHint =>
+      'Envoie votre SOS avec votre position à vos destinataires SOS et le répète. La bannière SOS reste masquée.';
+
+  @override
+  String get duress_actionMessage => 'Mon propre message';
+
+  @override
+  String get duress_actionMessageHint =>
+      'Envoie une fois le texte ci-dessous à vos destinataires SOS.';
+
+  @override
+  String get duress_messageLabel => 'Message';
+
+  @override
+  String get duress_messageDefault =>
+      'J\'ai besoin d\'aide. Ne répondez pas à ce message.';
+
+  @override
+  String duress_recipients(String names) {
+    return 'Envoyé à : $names';
+  }
+
+  @override
+  String get duress_noRecipients =>
+      'Vous n\'avez pas encore de destinataires SOS. Choisissez d\'abord des contacts de sortie ou un canal SOS, sinon le PIN de contrainte n\'alerte personne.';
+
+  @override
+  String get duress_limits =>
+      'Connaissez les limites. Il faut une radio connectée. Les réponses de votre équipe arrivent toujours comme des messages et des notifications ordinaires. Pour arrêter un SOS masqué, verrouillez l\'app et déverrouillez-la avec votre propre PIN. La bannière SOS s\'affiche alors et vous pouvez l\'arrêter comme d\'habitude.';
+
+  @override
+  String get tak_receiveSection => 'RECEVOIR DE TAK';
+
+  @override
+  String get tak_receiveEnable => 'Afficher les contacts TAK sur la carte';
+
+  @override
+  String tak_receiveListening(int port) {
+    return 'Écoute sur le port UDP $port. Rien entendu pour l\'instant.';
+  }
+
+  @override
+  String tak_receiveStatus(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sur la carte, dernière réception à $time',
+      one: '1 sur la carte, dernière réception à $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tak_receiveError(String error) {
+    return 'Écoute impossible : $error';
+  }
+
+  @override
+  String get tak_receivePort => 'Écouter sur le port UDP';
+
+  @override
+  String get tak_receiveHint =>
+      'Dans votre application TAK, ajoutez une sortie qui envoie vers cet appareil sur ce port. Sur le même téléphone, utilisez 127.0.0.1. Toute personne sur le même réseau peut envoyer des marqueurs ici et ils ne sont pas vérifiés, alors n\'activez ceci que sur un réseau de confiance. Rien de ce qui est reçu n\'est envoyé sur le maillage. Désactivez la réception pour changer le port.';
+
+  @override
+  String get tak_badReceivePort => 'Saisissez un port entre 1024 et 65535';
+
+  @override
+  String get tak_markerKindContact => 'Contact TAK';
+
+  @override
+  String get tak_markerKindMarker => 'Marqueur TAK';
+
+  @override
+  String tak_markerHeard(String time) {
+    return 'Signalé à $time';
+  }
+
+  @override
+  String get tak_markerSource =>
+      'Provient d\'une application TAK. Non vérifié.';
 }

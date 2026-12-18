@@ -964,7 +964,8 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get settings_aboutLegalese => 'MeshCore Open Source Projekt 2024';
+  String get settings_aboutLegalese =>
+      'NOTORYX Core • Vytvorené z open-source komponentov MeshCore Open';
 
   @override
   String get settings_aboutDescription =>
@@ -16013,7 +16014,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tak_intro =>
-      'Každých 30 sekúnd posiela do aplikácie TAK polohy tohto rádia a uzlov počutých za posledný deň, aby sa zobrazili na jej mape. Z TAK sa nič nevracia.';
+      'Každých 30 sekúnd posiela do aplikácie TAK polohy tohto rádia a uzlov počutých za posledný deň, aby sa zobrazili na jej mape. Môže tiež zobrazovať na mape tejto aplikácie to, čo hlási vaša aplikácia TAK.';
 
   @override
   String get tak_enable => 'Posielať do TAK';
@@ -16445,4 +16446,253 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get regionsCard_notSaved =>
       'Zmenené, ale neuložené. Po reštarte opakovača sa zmena stratí. Ťuknite na Použiť a skúste to znova.';
+
+  @override
+  String get linkSilent_status => 'Pripojené, ale mlčí';
+
+  @override
+  String linkSilent_body(String name, String time) {
+    return '$name: pripojenie stále trvá, ale od $time nič neprišlo a odpoveď neprichádza. Nie je to to isté ako odpojenie: spojenie funguje, ale nič neprechádza.';
+  }
+
+  @override
+  String linkSilent_bodyNoTime(String name) {
+    return '$name: pripojenie stále trvá, ale odpoveď neprichádza. Nie je to to isté ako odpojenie: spojenie funguje, ale nič neprechádza.';
+  }
+
+  @override
+  String get linkSilent_reconnect => 'Pripojiť znova';
+
+  @override
+  String get linkSilent_setting => 'Kontrola tichého spojenia';
+
+  @override
+  String get linkSilent_settingHint =>
+      'Keď pripojené rádio takto dlho nič nepošle aplikácii, aplikácia mu položí otázku. Ak neodpovie, zobrazí sa ako pripojené, ale mlčiace.';
+
+  @override
+  String get checkIn_labelNeedHelp => 'Potrebujem pomoc';
+
+  @override
+  String get checkIn_labelPickMeUp => 'Príďte po mňa';
+
+  @override
+  String get fieldOps_kindSweep => 'Kontrola';
+
+  @override
+  String get sweep_title => 'Kontrola: ste v poriadku?';
+
+  @override
+  String get sweep_hint =>
+      'Opýta sa všetkých kontaktov túry naraz a potom ukáže, kto odpovedal a kto nie.';
+
+  @override
+  String get sweep_ask => 'Opýtať sa všetkých';
+
+  @override
+  String get sweep_askAgain => 'Opýtať sa tých, ktorí neodpovedali';
+
+  @override
+  String get sweep_clear => 'Vymazať';
+
+  @override
+  String get sweep_confirmTitle => 'Opýtať sa všetkých, či sú v poriadku?';
+
+  @override
+  String sweep_startedAt(String time) {
+    return 'Otázka odoslaná o $time';
+  }
+
+  @override
+  String sweep_summary(int answered, int total) {
+    return 'Odpovedali: $answered z $total';
+  }
+
+  @override
+  String get sweep_noAnswer => 'Zatiaľ bez odpovede';
+
+  @override
+  String sweep_answeredAt(String status, String time) {
+    return '$status o $time';
+  }
+
+  @override
+  String get sweep_replied => 'Odpoveď prišla';
+
+  @override
+  String sweep_requestTitle(String name) {
+    return '$name sa pýta: ste v poriadku?';
+  }
+
+  @override
+  String sweep_requestHint(String name) {
+    return 'Vašu odpoveď dostane iba $name.';
+  }
+
+  @override
+  String get sweep_dismiss => 'Teraz nie';
+
+  @override
+  String notification_sweepNeedsHelp(String name, String status) {
+    return '$name odpovedá: $status';
+  }
+
+  @override
+  String get appLock_pinTitle => 'PIN na odomknutie';
+
+  @override
+  String get appLock_pinOn =>
+      'Zapnuté. Uzamknutá obrazovka prijíma aj tento PIN.';
+
+  @override
+  String get appLock_pinOff =>
+      'Vypnuté. Pridajte PIN, aby ste mohli odomykať jeho zadaním.';
+
+  @override
+  String get appLock_pinNeedsLock => 'Najprv zapnite zámok aplikácie.';
+
+  @override
+  String get appLock_pinSet => 'Nastaviť PIN';
+
+  @override
+  String get appLock_pinChange => 'Zmeniť PIN';
+
+  @override
+  String get appLock_pinField => 'PIN';
+
+  @override
+  String get appLock_pinRepeat => 'Zopakujte PIN';
+
+  @override
+  String get appLock_pinRule => 'Použite 4 až 8 číslic.';
+
+  @override
+  String get appLock_pinMismatch => 'Zadané kódy PIN sa nezhodujú.';
+
+  @override
+  String get appLock_pinSameAsOther =>
+      'Zvoľte PIN, ktorý sa líši od vášho druhého kódu PIN.';
+
+  @override
+  String get appLock_pinWrong => 'Nesprávny PIN.';
+
+  @override
+  String appLock_pinBlocked(int seconds) {
+    return 'Príliš veľa pokusov. Počkajte $seconds s.';
+  }
+
+  @override
+  String get appLock_pinUnlock => 'Odomknúť kódom PIN';
+
+  @override
+  String get duress_title => 'PIN pod nátlakom';
+
+  @override
+  String get duress_off =>
+      'Vypnuté. Druhý PIN, ktorý otvorí aplikáciu a potichu upozorní váš tím.';
+
+  @override
+  String get duress_on => 'Zapnuté';
+
+  @override
+  String get duress_intro =>
+      'Ak vás niekto núti otvoriť aplikáciu, zadajte tento PIN namiesto svojho. Aplikácia sa otvorí ako zvyčajne a na pozadí upozorní váš tím. Na obrazovke to nič neprezradí.';
+
+  @override
+  String get duress_set => 'Nastaviť PIN pod nátlakom';
+
+  @override
+  String get duress_change => 'Zmeniť PIN pod nátlakom';
+
+  @override
+  String get duress_needsPin => 'Najprv nastavte PIN na odomknutie.';
+
+  @override
+  String get duress_actionTitle => 'Čo sa odošle';
+
+  @override
+  String get duress_actionSos => 'SOS';
+
+  @override
+  String get duress_actionSosHint =>
+      'Odošle vaše SOS s vašou polohou príjemcom SOS a opakuje ho. Banner SOS zostane skrytý.';
+
+  @override
+  String get duress_actionMessage => 'Moja vlastná správa';
+
+  @override
+  String get duress_actionMessageHint =>
+      'Odošle text nižšie jedenkrát vašim príjemcom SOS.';
+
+  @override
+  String get duress_messageLabel => 'Správa';
+
+  @override
+  String get duress_messageDefault =>
+      'Potrebujem pomoc. Na túto správu neodpovedajte.';
+
+  @override
+  String duress_recipients(String names) {
+    return 'Príjemcovia: $names';
+  }
+
+  @override
+  String get duress_noRecipients =>
+      'Zatiaľ nemáte žiadnych príjemcov SOS. Najprv vyberte kontakty túry alebo kanál SOS, inak PIN pod nátlakom nikoho neupozorní.';
+
+  @override
+  String get duress_limits =>
+      'Poznajte obmedzenia. Potrebné je pripojené rádio. Odpovede vášho tímu stále prichádzajú ako bežné správy a upozornenia. Ak chcete skryté SOS ukončiť, uzamknite aplikáciu a odomknite ju vlastným kódom PIN. Potom sa zobrazí banner SOS a môžete ho zastaviť ako zvyčajne.';
+
+  @override
+  String get tak_receiveSection => 'PRÍJEM Z TAK';
+
+  @override
+  String get tak_receiveEnable => 'Zobrazovať kontakty TAK na mape';
+
+  @override
+  String tak_receiveListening(int port) {
+    return 'Počúva na porte UDP $port. Zatiaľ nič neprišlo.';
+  }
+
+  @override
+  String tak_receiveStatus(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Na mape: $count, posledný signál o $time',
+      few: 'Na mape: $count, posledný signál o $time',
+      one: 'Na mape: $count, posledný signál o $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tak_receiveError(String error) {
+    return 'Počúvanie zlyhalo: $error';
+  }
+
+  @override
+  String get tak_receivePort => 'Počúvať na porte UDP';
+
+  @override
+  String get tak_receiveHint =>
+      'Vo svojej aplikácii TAK pridajte výstup, ktorý posiela údaje na toto zariadenie na tento port. Na tom istom telefóne použite 127.0.0.1. Ktokoľvek v tej istej sieti sem môže posielať značky a tie sa nekontrolujú, preto to zapínajte iba v sieti, ktorej dôverujete. Nič z prijatého sa neposiela do siete mesh. Ak chcete zmeniť port, vypnite príjem.';
+
+  @override
+  String get tak_badReceivePort => 'Zadajte port od 1024 do 65535';
+
+  @override
+  String get tak_markerKindContact => 'Kontakt TAK';
+
+  @override
+  String get tak_markerKindMarker => 'Značka TAK';
+
+  @override
+  String tak_markerHeard(String time) {
+    return 'Nahlásené o $time';
+  }
+
+  @override
+  String get tak_markerSource => 'Z aplikácie TAK. Neoverené.';
 }

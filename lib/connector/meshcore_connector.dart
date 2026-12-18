@@ -93,6 +93,7 @@ import '../utils/platform_info.dart';
 import 'meshcore_uuids.dart';
 import 'connector_types.dart';
 import 'meshcore_protocol.dart';
+import 'link_watchdog.dart';
 import 'reconnect_policy.dart';
 import 'tx_backoff.dart';
 
@@ -680,6 +681,55 @@ class MeshCoreConnector extends ChangeNotifier {
   List<ChannelConflict> get channelConflicts =>
       List.unmodifiable(_channelConflicts);
   bool get isConnected => _state == MeshCoreConnectionState.connected;
+
+  /// Watches for a link that is connected but silent. Each connection has
+  /// its own, so every radio is watched when several are connected.
+  late final LinkWatchdog _linkWatchdog = LinkWatchdog(
+    probe: () => sendFrame(buildGetBattAndStorageFrame()),
+    onChanged: _onLinkHealthChanged,
+  );
+
+  /// The link watchdog, so tests can drive it without waiting.
+  @visibleForTesting
+  LinkWatchdog get debugLinkWatchdog => _linkWatchdog;
+
+  /// Whether the radio is connected but has stopped answering: nothing has
+  /// arrived for the set time and it ignored the app's questions. Differs
+  /// from disconnected, where the phone knows the link is down.
+  bool get isLinkSilent =>
+      isConnected && _linkWatchdog.health == LinkHealth.silent;
+
+  /// When the link was found silent, or null while it isn't.
+  DateTime? get linkSilentSince =>
+      isLinkSilent ? _linkWatchdog.silentSince : null;
+
+  /// When the radio last sent the app anything on this connection.
+  DateTime? get lastInboundAt => isConnected ? _linkWatchdog.lastHeardAt : null;
+
+  void _onLinkHealthChanged() {
+    final health = _linkWatchdog.health;
+    if (health == LinkHealth.silent) {
+      _appDebugLogService?.warn(
+        'Link is up but silent on ${_activeTransport.name}: no frames and '
+        'no answer to ${_linkWatchdog.probes} questions',
+        tag: 'Connection',
+      );
+    }
+    // A probe that starts or is answered changes nothing a screen shows.
+    if (health != LinkHealth.probing) notifyListeners();
+  }
+
+  /// Drops a silent link and connects again to the same radio, over the
+  /// same transport. Unlike a disconnect the user asks for, this keeps
+  /// automatic reconnects going.
+  Future<void> reconnectSilentLink() async {
+    if (!isConnected) return;
+    _appDebugLogService?.info(
+      'Reconnecting a silent link on ${_activeTransport.name}',
+      tag: 'Connection',
+    );
+    await disconnect(manual: false);
+  }
 
   /// The radio said its contact table is full, so it can't add the new
   /// nodes it hears until a contact is removed.
@@ -1476,11 +1526,25 @@ class MeshCoreConnector extends ChangeNotifier {
     _appSettingsService = settings;
     _lastMutedChannels = {...?settings?.settings.mutedChannels};
     settings?.addListener(_onAppSettingsChanged);
+    _syncLinkWatchdogSetting();
+  }
+
+  void _syncLinkWatchdogSetting() {
+    final minutes = _appSettingsService?.settings.linkSilenceMinutes;
+    if (minutes == null) return;
+    _linkWatchdog.quietAfter = Duration(minutes: minutes);
+    // Turned off while silent: nothing would ever clear the warning.
+    if (minutes == 0 && _linkWatchdog.health != LinkHealth.ok) {
+      _linkWatchdog
+        ..stop()
+        ..start();
+    }
   }
 
   /// Muting or unmuting a channel changes the unread totals, so screens
   /// that show them (which listen to the connector) must rebuild.
   void _onAppSettingsChanged() {
+    _syncLinkWatchdogSetting();
     final muted = _appSettingsService?.settings.mutedChannels ?? const {};
     if (setEquals(muted, _lastMutedChannels)) return;
     _lastMutedChannels = {...muted};
@@ -3498,6 +3562,36 @@ class MeshCoreConnector extends ChangeNotifier {
     }, region: getChannelRegion(channel.index));
   }
 
+  /// Sends [text] to [contact] once and keeps nothing about it in the app:
+  /// no chat entry, no retry, no delivery status. For the duress PIN, whose
+  /// alert must not show on this phone.
+  Future<void> sendUnrecordedMessage(Contact contact, String text) async {
+    if (!isConnected || text.isEmpty) return;
+    final outbound = prepareContactOutboundText(contact, text);
+    if (utf8.encode(outbound).length > maxTextPayloadBytes) return;
+    await sendFrame(buildSendTextMsgFrame(contact.publicKey, outbound));
+  }
+
+  /// Posts [text] to [channel] once without adding it to the channel's
+  /// messages on this phone. Unsigned: a signature is tied to a stored post.
+  Future<void> sendUnrecordedChannelMessage(
+    Channel channel,
+    String text,
+  ) async {
+    if (!isConnected || text.isEmpty) return;
+    final queueId = _nextReactionSendQueueId();
+    _pendingChannelSentQueue.add(queueId);
+    final outbound = prepareChannelOutboundText(channel.index, text);
+    await _runScopedChannelSend(() async {
+      await _waitForRadioQuiet(lastInboundRxTime: _lastChannelMsgRxTime);
+      await _sendFrameAndWaitForCommandAck(
+        buildSendChannelTextMsgFrame(channel.index, outbound),
+        channelSendQueueId: queueId,
+        expectsGenericAck: true,
+      );
+    }, region: getChannelRegion(channel.index));
+  }
+
   /// Whether this radio can sign channel posts: it carries channel data,
   /// its key is known, and its name reaches receivers unchanged.
   bool get canSignPosts =>
@@ -5212,6 +5306,12 @@ class MeshCoreConnector extends ChangeNotifier {
         connectionTimeline.record(newState, _activeTransport, _nextCause);
       }
       _state = newState;
+      if (newState == MeshCoreConnectionState.connected) {
+        // The pretend radio has no link to lose.
+        if (!isDemoRadio) _linkWatchdog.start();
+      } else {
+        _linkWatchdog.stop();
+      }
       notifyListeners();
     }
   }
@@ -5252,6 +5352,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
   @override
   void dispose() {
+    _linkWatchdog.stop();
     _appSettingsService?.removeListener(_onAppSettingsChanged);
     _channelDigestTimer?.cancel();
     unawaited(_sendOutcomes.close());

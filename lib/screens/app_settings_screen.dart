@@ -43,6 +43,9 @@ const repeaterQuietChoices = [0, 12, 24, 48];
 /// Minutes the connected radio may hear nothing before a notification.
 const quietRadioChoices = [0, 45, 120, 360, 720];
 
+/// Choices for the silent link check, in minutes; 0 is off.
+const linkSilenceChoices = [0, 2, 5, 15];
+
 class AppSettingsScreen extends StatelessWidget {
   /// Scrolls the image-message settings into view once, on first build.
   ///
@@ -513,6 +516,40 @@ class AppSettingsScreen extends StatelessWidget {
                         : m < 60
                         ? context.l10n.quietRadio_minutes(m)
                         : context.l10n.favReturn_hours(m ~/ 60),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const Divider(height: 1, indent: 16),
+        ListTile(
+          key: const ValueKey('link-silence-setting'),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 4,
+          ),
+          leading: const Icon(Icons.link_off_rounded, size: 20),
+          title: Text(context.l10n.linkSilent_setting),
+          subtitle: Text(context.l10n.linkSilent_settingHint),
+          trailing: DropdownButton<int>(
+            value:
+                linkSilenceChoices.contains(
+                  settingsService.settings.linkSilenceMinutes,
+                )
+                ? settingsService.settings.linkSilenceMinutes
+                : 2,
+            underline: const SizedBox.shrink(),
+            onChanged: (v) {
+              if (v != null) settingsService.setLinkSilenceMinutes(v);
+            },
+            items: [
+              for (final m in linkSilenceChoices)
+                DropdownMenuItem(
+                  value: m,
+                  child: Text(
+                    m == 0
+                        ? context.l10n.favReturn_off
+                        : context.l10n.quietRadio_minutes(m),
                   ),
                 ),
             ],

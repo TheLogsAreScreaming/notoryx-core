@@ -5,6 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/l10n.dart';
 import '../services/app_lock_service.dart';
 import '../storage/db/message_db.dart';
+import '../widgets/pin_entry_dialog.dart';
+import 'duress_pin_screen.dart';
 
 /// The app lock and encrypted message history switches.
 class SecurityScreen extends StatefulWidget {
@@ -52,6 +54,33 @@ class _SecurityScreenState extends State<SecurityScreen> {
     }
   }
 
+  Future<void> _editPin() async {
+    final lock = context.read<AppLockService>();
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    if (!await lock.confirmOwner(l10n.appLock_reason)) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.appLock_unavailable)));
+      return;
+    }
+    if (!mounted) return;
+    final result = await showPinEntryDialog(
+      context,
+      title: lock.hasPin ? l10n.appLock_pinChange : l10n.appLock_pinSet,
+      canRemove: lock.hasPin,
+    );
+    if (result == null) return;
+    if (result.remove) {
+      await lock.clearPin();
+      return;
+    }
+    final change = await lock.setPin(result.pin);
+    if (change != PinChange.saved) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(pinChangeMessage(l10n, change))),
+      );
+    }
+  }
+
   String _encryptStatus(BuildContext context, bool want) {
     final l10n = context.l10n;
     final state = MessageDb.encryptionState;
@@ -81,6 +110,38 @@ class _SecurityScreenState extends State<SecurityScreen> {
             value: lock.enabled,
             onChanged: _lockAvailable ? _setLock : null,
           ),
+          ListTile(
+            key: const ValueKey('app-lock-pin'),
+            leading: const Icon(Icons.pin_outlined),
+            title: Text(l10n.appLock_pinTitle),
+            subtitle: Text(
+              !lock.enabled
+                  ? l10n.appLock_pinNeedsLock
+                  : lock.hasPin
+                  ? l10n.appLock_pinOn
+                  : l10n.appLock_pinOff,
+            ),
+            enabled: lock.enabled,
+            onTap: _editPin,
+          ),
+          // Opened with the duress PIN, the app shows no sign that one
+          // exists.
+          if (lock.enabled && lock.hasPin && !lock.duressSession)
+            ListTile(
+              key: const ValueKey('duress-pin'),
+              leading: const Icon(Icons.shield_outlined),
+              title: Text(l10n.duress_title),
+              subtitle: Text(
+                lock.hasDuressPin ? l10n.duress_on : l10n.duress_off,
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => const DuressPinScreen(),
+                ),
+              ),
+            ),
           const Divider(),
           SwitchListTile(
             secondary: const Icon(Icons.enhanced_encryption_outlined),

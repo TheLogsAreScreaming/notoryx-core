@@ -39,7 +39,7 @@ class SosPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     context.watch<MeshCoreConnector>();
     final ops = context.watch<FieldOpsService>();
-    if (ops.sos.active) return _ActiveSos(ops: ops);
+    if (ops.shownSos.active) return _ActiveSos(ops: ops);
     // Only a missing radio or loading blocks the button. With nobody to
     // send to yet, the hold asks who should get it, then sends.
     final reason = hardBlockReason(ops);
@@ -109,7 +109,7 @@ class _LockScreenSosState extends State<LockScreenSos> {
   Widget build(BuildContext context) {
     context.watch<MeshCoreConnector>();
     final ops = context.watch<FieldOpsService>();
-    if (ops.sos.active) return _ActiveSos(ops: ops);
+    if (ops.shownSos.active) return _ActiveSos(ops: ops);
     final l10n = context.l10n;
     final reason =
         hardBlockReason(ops) ??

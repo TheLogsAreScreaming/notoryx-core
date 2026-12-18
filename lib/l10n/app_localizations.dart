@@ -26556,7 +26556,7 @@ abstract class AppLocalizations {
   /// No description provided for @tak_intro.
   ///
   /// In en, this message translates to:
-  /// **'Sends the positions of this radio and the nodes it has heard in the last day to a TAK app every 30 seconds, so they show on its map. Nothing comes back from TAK.'**
+  /// **'Sends the positions of this radio and the nodes it has heard in the last day to a TAK app every 30 seconds, so they show on its map. It can also show what your TAK app reports on this app\'s map.'**
   String get tak_intro;
 
   /// No description provided for @tak_enable.
@@ -27266,6 +27266,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changed, but not saved. The change is lost if the repeater restarts. Tap Apply to try again.'**
   String get regionsCard_notSaved;
+
+  /// No description provided for @linkSilent_status.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected but silent'**
+  String get linkSilent_status;
+
+  /// No description provided for @linkSilent_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is still connected but has sent nothing since {time} and does not answer. This is not the same as disconnected: the link is up, but nothing is getting through.'**
+  String linkSilent_body(String name, String time);
+
+  /// No description provided for @linkSilent_bodyNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is still connected but does not answer. This is not the same as disconnected: the link is up, but nothing is getting through.'**
+  String linkSilent_bodyNoTime(String name);
+
+  /// No description provided for @linkSilent_reconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect'**
+  String get linkSilent_reconnect;
+
+  /// No description provided for @linkSilent_setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent link check'**
+  String get linkSilent_setting;
+
+  /// No description provided for @linkSilent_settingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When a connected radio sends the app nothing for this long, the app asks it a question. If it does not answer, it shows as connected but silent.'**
+  String get linkSilent_settingHint;
+
+  /// No description provided for @checkIn_labelNeedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Need help'**
+  String get checkIn_labelNeedHelp;
+
+  /// No description provided for @checkIn_labelPickMeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick me up'**
+  String get checkIn_labelPickMeUp;
+
+  /// No description provided for @fieldOps_kindSweep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweep'**
+  String get fieldOps_kindSweep;
+
+  /// No description provided for @sweep_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you OK? sweep'**
+  String get sweep_title;
+
+  /// No description provided for @sweep_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks every trip contact at once, then shows who has answered and who has not.'**
+  String get sweep_hint;
+
+  /// No description provided for @sweep_ask.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask everyone'**
+  String get sweep_ask;
+
+  /// No description provided for @sweep_askAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the ones who have not answered'**
+  String get sweep_askAgain;
+
+  /// No description provided for @sweep_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get sweep_clear;
+
+  /// No description provided for @sweep_confirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask everyone if they are OK?'**
+  String get sweep_confirmTitle;
+
+  /// No description provided for @sweep_startedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked at {time}'**
+  String sweep_startedAt(String time);
+
+  /// No description provided for @sweep_summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} answered'**
+  String sweep_summary(int answered, int total);
+
+  /// No description provided for @sweep_noAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet'**
+  String get sweep_noAnswer;
+
+  /// No description provided for @sweep_answeredAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{status} at {time}'**
+  String sweep_answeredAt(String status, String time);
+
+  /// No description provided for @sweep_replied.
+  ///
+  /// In en, this message translates to:
+  /// **'Replied'**
+  String get sweep_replied;
+
+  /// No description provided for @sweep_requestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asks: are you OK?'**
+  String sweep_requestTitle(String name);
+
+  /// No description provided for @sweep_requestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer goes to {name} only.'**
+  String sweep_requestHint(String name);
+
+  /// No description provided for @sweep_dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get sweep_dismiss;
+
+  /// No description provided for @notification_sweepNeedsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} answered: {status}'**
+  String notification_sweepNeedsHelp(String name, String status);
+
+  /// No description provided for @appLock_pinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock PIN'**
+  String get appLock_pinTitle;
+
+  /// No description provided for @appLock_pinOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On. The lock screen also takes this PIN.'**
+  String get appLock_pinOn;
+
+  /// No description provided for @appLock_pinOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Add a PIN to unlock by typing it.'**
+  String get appLock_pinOff;
+
+  /// No description provided for @appLock_pinNeedsLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the app lock first.'**
+  String get appLock_pinNeedsLock;
+
+  /// No description provided for @appLock_pinSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set PIN'**
+  String get appLock_pinSet;
+
+  /// No description provided for @appLock_pinChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get appLock_pinChange;
+
+  /// No description provided for @appLock_pinField.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN'**
+  String get appLock_pinField;
+
+  /// No description provided for @appLock_pinRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat PIN'**
+  String get appLock_pinRepeat;
+
+  /// No description provided for @appLock_pinRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 4 to 8 digits.'**
+  String get appLock_pinRule;
+
+  /// No description provided for @appLock_pinMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two PINs do not match.'**
+  String get appLock_pinMismatch;
+
+  /// No description provided for @appLock_pinSameAsOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PIN that differs from your other PIN.'**
+  String get appLock_pinSameAsOther;
+
+  /// No description provided for @appLock_pinWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN.'**
+  String get appLock_pinWrong;
+
+  /// No description provided for @appLock_pinBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait {seconds} seconds.'**
+  String appLock_pinBlocked(int seconds);
+
+  /// No description provided for @appLock_pinUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with PIN'**
+  String get appLock_pinUnlock;
+
+  /// No description provided for @duress_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Duress PIN'**
+  String get duress_title;
+
+  /// No description provided for @duress_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. A second PIN that opens the app and quietly alerts your team.'**
+  String get duress_off;
+
+  /// No description provided for @duress_on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get duress_on;
+
+  /// No description provided for @duress_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'If someone forces you to open the app, type this PIN instead of your own. The app opens as usual and alerts your team in the background. Nothing on screen shows that it did.'**
+  String get duress_intro;
+
+  /// No description provided for @duress_set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set duress PIN'**
+  String get duress_set;
+
+  /// No description provided for @duress_change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change duress PIN'**
+  String get duress_change;
+
+  /// No description provided for @duress_needsPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Set an unlock PIN first.'**
+  String get duress_needsPin;
+
+  /// No description provided for @duress_actionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What it sends'**
+  String get duress_actionTitle;
+
+  /// No description provided for @duress_actionSos.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS'**
+  String get duress_actionSos;
+
+  /// No description provided for @duress_actionSosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends your SOS with your position to your SOS recipients and repeats it. The SOS banner stays hidden.'**
+  String get duress_actionSosHint;
+
+  /// No description provided for @duress_actionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'My own message'**
+  String get duress_actionMessage;
+
+  /// No description provided for @duress_actionMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends the text below once to your SOS recipients.'**
+  String get duress_actionMessageHint;
+
+  /// No description provided for @duress_messageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get duress_messageLabel;
+
+  /// No description provided for @duress_messageDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'I need help. Do not reply to this message.'**
+  String get duress_messageDefault;
+
+  /// No description provided for @duress_recipients.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to: {names}'**
+  String duress_recipients(String names);
+
+  /// No description provided for @duress_noRecipients.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no SOS recipients yet. Choose trip contacts or an SOS channel first, or the duress PIN alerts nobody.'**
+  String get duress_noRecipients;
+
+  /// No description provided for @duress_limits.
+  ///
+  /// In en, this message translates to:
+  /// **'Know the limits. It needs a connected radio. Replies from your team still arrive as normal messages and notifications. To end a hidden SOS, lock the app and unlock it with your own PIN. The SOS banner then shows and you can stop it as usual.'**
+  String get duress_limits;
+
+  /// No description provided for @tak_receiveSection.
+  ///
+  /// In en, this message translates to:
+  /// **'RECEIVE FROM TAK'**
+  String get tak_receiveSection;
+
+  /// No description provided for @tak_receiveEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Show TAK contacts on the map'**
+  String get tak_receiveEnable;
+
+  /// No description provided for @tak_receiveListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening on UDP port {port}. Nothing heard yet.'**
+  String tak_receiveListening(int port);
+
+  /// No description provided for @tak_receiveStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 on the map, last heard at {time}} other{{count} on the map, last heard at {time}}}'**
+  String tak_receiveStatus(int count, String time);
+
+  /// No description provided for @tak_receiveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t listen: {error}'**
+  String tak_receiveError(String error);
+
+  /// No description provided for @tak_receivePort.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen on UDP port'**
+  String get tak_receivePort;
+
+  /// No description provided for @tak_receiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In your TAK app, add an output that sends to this device on this port. On the same phone, use 127.0.0.1. Anyone on the same network can send markers here and they are not checked, so only turn this on for a network you trust. Nothing received is sent to the mesh. Turn receiving off to change the port.'**
+  String get tak_receiveHint;
+
+  /// No description provided for @tak_badReceivePort.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a port from 1024 to 65535'**
+  String get tak_badReceivePort;
+
+  /// No description provided for @tak_markerKindContact.
+  ///
+  /// In en, this message translates to:
+  /// **'TAK contact'**
+  String get tak_markerKindContact;
+
+  /// No description provided for @tak_markerKindMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'TAK marker'**
+  String get tak_markerKindMarker;
+
+  /// No description provided for @tak_markerHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported at {time}'**
+  String tak_markerHeard(String time);
+
+  /// No description provided for @tak_markerSource.
+  ///
+  /// In en, this message translates to:
+  /// **'From a TAK app. Not verified.'**
+  String get tak_markerSource;
 }
 
 class _AppLocalizationsDelegate

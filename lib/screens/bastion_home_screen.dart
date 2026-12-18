@@ -37,6 +37,8 @@ import '../widgets/quick_trip_setup.dart';
 import '../widgets/quick_switch_bar.dart';
 import '../widgets/home_quick_actions.dart';
 import '../widgets/getting_started_card.dart';
+import '../widgets/link_silent_banner.dart';
+import '../widgets/welfare_request_card.dart';
 import '../widgets/radio_list.dart';
 import '../utils/main_tab_navigation.dart';
 
@@ -132,12 +134,16 @@ class BastionHomeScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          online
+                          c.isLinkSilent
+                              ? '◐ ${_transport(c.activeTransport)}'
+                              : online
                               ? '● ${_transport(c.activeTransport)}'
                               : '○ offline',
                           style: MeshTheme.mono(
                             fontSize: 12.5,
-                            color: online
+                            color: c.isLinkSilent
+                                ? MeshPalette.warn
+                                : online
                                 ? MeshPalette.signal
                                 : MeshPalette.ink4,
                           ),
@@ -155,6 +161,8 @@ class BastionHomeScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+                  const LinkSilentBanner(),
+                  const WelfareRequestCard(),
                   const GettingStartedCard(),
                   const RegionalPresetBanner(),
                   Padding(
@@ -262,7 +270,7 @@ class BastionHomeScreen extends StatelessWidget {
                       MeshSpace.lg,
                       0,
                     ),
-                    child: ops.sos.active
+                    child: ops.shownSos.active
                         ? const SosPanel()
                         : Row(
                             children: [
@@ -287,7 +295,7 @@ class BastionHomeScreen extends StatelessWidget {
                             ],
                           ),
                   ),
-                  if (!ops.sos.active)
+                  if (!ops.shownSos.active)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(
                         MeshSpace.lg,

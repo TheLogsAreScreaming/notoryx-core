@@ -54,6 +54,7 @@ import '../services/traffic_controller.dart';
 import '../widgets/map_toolbar.dart';
 import '../widgets/range_rings_layer.dart';
 import '../widgets/node_map_pin.dart';
+import '../widgets/tak_map_layer.dart';
 import '../widgets/traffic_map_layer.dart';
 import '../widgets/traffic_route_card.dart';
 import 'rx_log_screen.dart';
@@ -1219,6 +1220,7 @@ class _MapScreenState extends State<MapScreen> {
                           ),
                       ],
                     ),
+                    if (!_isBuildingPathTrace) const TakMapLayer(),
                     if (_traffic != null && !_isBuildingPathTrace)
                       TrafficMapLayer(controller: _traffic!),
                     if (_showTelemetry && !_isBuildingPathTrace)

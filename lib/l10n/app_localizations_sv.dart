@@ -959,7 +959,8 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get settings_aboutLegalese => '2026 MeshCore Open Source Project';
+  String get settings_aboutLegalese =>
+      'NOTORYX Core • Byggd med komponenter med öppen källkod från MeshCore Open';
 
   @override
   String get settings_aboutDescription =>
@@ -15959,7 +15960,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get tak_intro =>
-      'Skickar var 30:e sekund positionerna för den här radion och de noder som hörts det senaste dygnet till en TAK-app så att de syns på dess karta. Inget kommer tillbaka från TAK.';
+      'Skickar var 30:e sekund positionerna för den här radion och de noder som hörts det senaste dygnet till en TAK-app så att de syns på dess karta. Den kan också visa det som din TAK-app rapporterar på den här appens karta.';
 
   @override
   String get tak_enable => 'Skicka till TAK';
@@ -16391,4 +16392,251 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get regionsCard_notSaved =>
       'Ändrat, men inte sparat. Ändringen försvinner om repeatern startar om. Tryck på Verkställ för att försöka igen.';
+
+  @override
+  String get linkSilent_status => 'Ansluten men tyst';
+
+  @override
+  String linkSilent_body(String name, String time) {
+    return '$name är fortfarande ansluten men har inte skickat något sedan $time och svarar inte. Det är inte samma sak som frånkopplad: länken är uppe, men inget kommer fram.';
+  }
+
+  @override
+  String linkSilent_bodyNoTime(String name) {
+    return '$name är fortfarande ansluten men svarar inte. Det är inte samma sak som frånkopplad: länken är uppe, men inget kommer fram.';
+  }
+
+  @override
+  String get linkSilent_reconnect => 'Återanslut';
+
+  @override
+  String get linkSilent_setting => 'Kontroll av tyst länk';
+
+  @override
+  String get linkSilent_settingHint =>
+      'När en ansluten radio inte skickar något till appen så här länge ställer appen en fråga till den. Om den inte svarar visas den som ansluten men tyst.';
+
+  @override
+  String get checkIn_labelNeedHelp => 'Behöver hjälp';
+
+  @override
+  String get checkIn_labelPickMeUp => 'Hämta mig';
+
+  @override
+  String get fieldOps_kindSweep => 'Lägeskoll';
+
+  @override
+  String get sweep_title => 'Lägeskoll: Mår du bra?';
+
+  @override
+  String get sweep_hint =>
+      'Frågar alla turkontakter samtidigt och visar sedan vilka som har svarat och vilka som inte har det.';
+
+  @override
+  String get sweep_ask => 'Fråga alla';
+
+  @override
+  String get sweep_askAgain => 'Fråga dem som inte har svarat';
+
+  @override
+  String get sweep_clear => 'Rensa';
+
+  @override
+  String get sweep_confirmTitle => 'Fråga alla om de mår bra?';
+
+  @override
+  String sweep_startedAt(String time) {
+    return 'Frågade $time';
+  }
+
+  @override
+  String sweep_summary(int answered, int total) {
+    return '$answered av $total har svarat';
+  }
+
+  @override
+  String get sweep_noAnswer => 'Inget svar än';
+
+  @override
+  String sweep_answeredAt(String status, String time) {
+    return '$status, $time';
+  }
+
+  @override
+  String get sweep_replied => 'Har svarat';
+
+  @override
+  String sweep_requestTitle(String name) {
+    return '$name frågar: mår du bra?';
+  }
+
+  @override
+  String sweep_requestHint(String name) {
+    return 'Ditt svar går bara till $name.';
+  }
+
+  @override
+  String get sweep_dismiss => 'Inte nu';
+
+  @override
+  String notification_sweepNeedsHelp(String name, String status) {
+    return '$name svarade: $status';
+  }
+
+  @override
+  String get appLock_pinTitle => 'PIN för upplåsning';
+
+  @override
+  String get appLock_pinOn => 'På. Låsskärmen tar också emot denna PIN.';
+
+  @override
+  String get appLock_pinOff =>
+      'Av. Lägg till en PIN för att låsa upp genom att skriva in den.';
+
+  @override
+  String get appLock_pinNeedsLock => 'Slå på applåset först.';
+
+  @override
+  String get appLock_pinSet => 'Ställ in PIN';
+
+  @override
+  String get appLock_pinChange => 'Byt PIN';
+
+  @override
+  String get appLock_pinField => 'PIN';
+
+  @override
+  String get appLock_pinRepeat => 'Upprepa PIN';
+
+  @override
+  String get appLock_pinRule => 'Använd 4 till 8 siffror.';
+
+  @override
+  String get appLock_pinMismatch => 'De två PIN-koderna stämmer inte överens.';
+
+  @override
+  String get appLock_pinSameAsOther =>
+      'Välj en PIN som skiljer sig från din andra PIN.';
+
+  @override
+  String get appLock_pinWrong => 'Fel PIN.';
+
+  @override
+  String appLock_pinBlocked(int seconds) {
+    return 'För många försök. Vänta $seconds sekunder.';
+  }
+
+  @override
+  String get appLock_pinUnlock => 'Lås upp med PIN';
+
+  @override
+  String get duress_title => 'Tvångs-PIN';
+
+  @override
+  String get duress_off =>
+      'Av. En andra PIN som öppnar appen och i tysthet larmar ditt team.';
+
+  @override
+  String get duress_on => 'På';
+
+  @override
+  String get duress_intro =>
+      'Om någon tvingar dig att öppna appen skriver du denna PIN i stället för din egen. Appen öppnas som vanligt och larmar ditt team i bakgrunden. Inget på skärmen visar att den gjorde det.';
+
+  @override
+  String get duress_set => 'Ställ in tvångs-PIN';
+
+  @override
+  String get duress_change => 'Byt tvångs-PIN';
+
+  @override
+  String get duress_needsPin => 'Ställ in en PIN för upplåsning först.';
+
+  @override
+  String get duress_actionTitle => 'Vad den skickar';
+
+  @override
+  String get duress_actionSos => 'SOS';
+
+  @override
+  String get duress_actionSosHint =>
+      'Skickar ditt SOS med din position till dina SOS-mottagare och upprepar det. SOS-banderollen förblir dold.';
+
+  @override
+  String get duress_actionMessage => 'Mitt eget meddelande';
+
+  @override
+  String get duress_actionMessageHint =>
+      'Skickar texten nedan en gång till dina SOS-mottagare.';
+
+  @override
+  String get duress_messageLabel => 'Meddelande';
+
+  @override
+  String get duress_messageDefault =>
+      'Jag behöver hjälp. Svara inte på det här meddelandet.';
+
+  @override
+  String duress_recipients(String names) {
+    return 'Går till: $names';
+  }
+
+  @override
+  String get duress_noRecipients =>
+      'Du har inga SOS-mottagare än. Välj turkontakter eller en SOS-kanal först, annars larmar din tvångs-PIN ingen.';
+
+  @override
+  String get duress_limits =>
+      'Känn till gränserna. Den kräver en ansluten radio. Svar från ditt team kommer fortfarande som vanliga meddelanden och aviseringar. För att avsluta ett dolt SOS låser du appen och låser upp den med din egen PIN. Då visas SOS-banderollen och du kan stoppa det som vanligt.';
+
+  @override
+  String get tak_receiveSection => 'TA EMOT FRÅN TAK';
+
+  @override
+  String get tak_receiveEnable => 'Visa TAK-kontakter på kartan';
+
+  @override
+  String tak_receiveListening(int port) {
+    return 'Lyssnar på UDP-port $port. Inget hört än.';
+  }
+
+  @override
+  String tak_receiveStatus(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count på kartan, senast hörd $time',
+      one: '1 på kartan, senast hörd $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tak_receiveError(String error) {
+    return 'Kunde inte lyssna: $error';
+  }
+
+  @override
+  String get tak_receivePort => 'Lyssna på UDP-port';
+
+  @override
+  String get tak_receiveHint =>
+      'Lägg till en utgång i din TAK-app som skickar till den här enheten på den här porten. På samma telefon använder du 127.0.0.1. Alla på samma nätverk kan skicka markörer hit och de kontrolleras inte, så slå bara på detta i ett nätverk du litar på. Inget som tas emot skickas till meshen. Stäng av mottagningen för att ändra porten.';
+
+  @override
+  String get tak_badReceivePort => 'Ange en port från 1024 till 65535';
+
+  @override
+  String get tak_markerKindContact => 'TAK-kontakt';
+
+  @override
+  String get tak_markerKindMarker => 'TAK-markör';
+
+  @override
+  String tak_markerHeard(String time) {
+    return 'Rapporterad $time';
+  }
+
+  @override
+  String get tak_markerSource => 'Från en TAK-app. Inte verifierad.';
 }

@@ -136,6 +136,11 @@ class FieldOpsService extends ChangeNotifier {
   /// [sosMaxSends] transmissions. Works without an active trip.
   Future<void> startSos() async {
     final reason = sosUnavailable;
+    if (sos.active && sos.silent) {
+      // Asking for an SOS openly while a hidden one runs shows that one.
+      await revealSos();
+      return;
+    }
     if (reason != null) throw StateError(reason);
     if (sos.active) return;
     sos = SosState(active: true, startedAt: _now());
@@ -146,6 +151,44 @@ class FieldOpsService extends ChangeNotifier {
       (_) => unawaited(sosTick()),
     );
     await sosTick();
+  }
+
+  /// The SOS as the screens may show it: a silent one looks like no SOS.
+  SosState get shownSos => sos.silent ? SosState.idle : sos;
+
+  /// Starts an SOS that shows and logs nothing, for the duress PIN. It
+  /// sends and repeats like any SOS. With no radio connected it waits and
+  /// sends once one is; with nobody to send to it does nothing.
+  Future<void> startSilentSos() async {
+    if (!ready || error != null || sos.active) return;
+    if (members.isEmpty && sosChannel == null) return;
+    sos = SosState(active: true, startedAt: _now(), silent: true);
+    _sosTimer?.cancel();
+    _sosTimer = Timer.periodic(
+      const Duration(seconds: 15),
+      (_) => unawaited(sosTick()),
+    );
+    await sosTick();
+  }
+
+  /// Sends [text] once to the SOS recipients, leaving no trace in the app.
+  /// For the duress PIN's "my own message".
+  Future<void> sendSilentAlert(String text) async {
+    final message = text.trim();
+    if (!ready || message.isEmpty || !connector.isConnected) return;
+    await _sendSosText(message, 'alert', hidden: true);
+  }
+
+  /// Turns a silent SOS into an ordinary one: shown, logged, and stoppable
+  /// from its banner. Called when the owner's own PIN opens the app.
+  Future<void> revealSos() async {
+    if (!sos.active || !sos.silent) return;
+    sos = sos.revealed();
+    await record(
+      'sos',
+      'An SOS started by the duress PIN is running. It is now shown.',
+    );
+    _notify();
   }
 
   /// Stops the SOS. With [allClear] the recipients are told the sender is
@@ -185,7 +228,7 @@ class FieldOpsService extends ChangeNotifier {
         battery: connector.batteryPercent,
       );
       await _sendSosText(text, 'SOS ${sos.sends}/$sosMaxSends');
-      if (sos.active && sos.sends >= sosMaxSends) {
+      if (sos.active && !sos.silent && sos.sends >= sosMaxSends) {
         await record(
           'sos',
           'SOS repeats finished after $sosMaxSends sends. The SOS stays shown until you stop it.',
@@ -197,7 +240,15 @@ class FieldOpsService extends ChangeNotifier {
     }
   }
 
-  Future<void> _sendSosText(String text, String label) async {
+  Future<void> _sendSosText(
+    String text,
+    String label, {
+    bool hidden = false,
+  }) async {
+    if (hidden || sos.silent) {
+      await _sendUnrecorded(text);
+      return;
+    }
     for (final contact in members.where((c) => c.type == advTypeChat)) {
       final before = connector
           .getMessages(contact)
@@ -236,6 +287,21 @@ class FieldOpsService extends ChangeNotifier {
     }
   }
 
+  /// Sends [text] to the SOS recipients without a chat entry, a log line or
+  /// an error anyone could see.
+  Future<void> _sendUnrecorded(String text) async {
+    for (final contact in members.where((c) => c.type == advTypeChat)) {
+      try {
+        await connector.sendUnrecordedMessage(contact, text);
+      } catch (_) {}
+    }
+    final channel = sosChannel;
+    if (channel == null) return;
+    try {
+      await connector.sendUnrecordedChannelMessage(channel, text);
+    } catch (_) {}
+  }
+
   /// Sends a SALUTE or 9-Line report's [parts] to the SOS recipients.
   Future<void> sendFieldReport(List<String> parts) async {
     for (final part in parts) {
@@ -265,6 +331,7 @@ class FieldOpsService extends ChangeNotifier {
         }
         _lastAutoSend = DateTime.tryParse(j['lastAutoSend'] as String? ?? '');
         sos = SosState.fromJson(j['sos']);
+        sweep = WelfareSweep.fromJson(j['sweep']);
       }
     } catch (_) {
       error = loadErrorText;
@@ -319,6 +386,7 @@ class FieldOpsService extends ChangeNotifier {
       'lastAutoSend': _lastAutoSend?.toIso8601String(),
       // Saved so an SOS survives the app being closed or killed.
       if (sos.active) 'sos': sos.toJson(),
+      if (sweep != null) 'sweep': sweep!.toJson(),
     });
     final write = _writes.then((_) async {
       final prefs = await SharedPreferences.getInstance();
@@ -469,6 +537,8 @@ class FieldOpsService extends ChangeNotifier {
     String? batch,
   }) async {
     if (!ready || _disposed || error != null) return;
+    // A silent SOS leaves nothing in the Field Log.
+    if (kind == 'sos' && sos.silent) return;
     final now = DateTime.now();
     _entries.insert(
       0,
@@ -505,13 +575,168 @@ class FieldOpsService extends ChangeNotifier {
     'entries': _entries.map((e) => e.toJson()).toList(),
   });
 
-  String previewCheckIn(String label) => checkInText(
-    label,
-    DateTime.now(),
-    latitude: trip.shareLocation ? connector.selfLatitude : null,
-    longitude: trip.shareLocation ? connector.selfLongitude : null,
-    battery: trip.shareBattery ? connector.batteryPercent : null,
+  /// The check-in text for [label]. "Need help" and "Pick me up" carry the
+  /// radio's position even when the trip doesn't share it: whoever answers
+  /// needs to know where to go. The sender sees the text before it goes.
+  String previewCheckIn(String label) {
+    final where = trip.shareLocation || checkInAsksForHelp(label);
+    return checkInText(
+      label,
+      DateTime.now(),
+      latitude: where ? connector.selfLatitude : null,
+      longitude: where ? connector.selfLongitude : null,
+      battery: trip.shareBattery ? connector.batteryPercent : null,
+    );
+  }
+
+  /// The newest "Are you OK?" sweep, kept until cleared.
+  WelfareSweep? sweep;
+
+  /// A contact who asked this phone "Are you OK?" and hasn't been answered.
+  WelfareRequest? welfareRequest;
+
+  String? get sweepUnavailable => sweepUnavailableReason(
+    ready: ready,
+    storageError: error != null,
+    connected: connector.isConnected,
+    busy: busy,
+    selectedContacts: trip.members.length,
+    availableContacts: members.length,
   );
+
+  /// Asks every trip contact "Are you OK?" in one go, then tracks who
+  /// answers. With [only], asks just those contacts again and keeps the
+  /// answers already in. Needs no active trip: it is one deliberate send.
+  Future<void> startSweep({List<String>? only}) async {
+    final reason = sweepUnavailable;
+    if (reason != null) throw StateError(reason);
+    final targets = members
+        .where(
+          (c) =>
+              c.type == advTypeChat &&
+              (only == null || only.contains(c.publicKeyHex)),
+        )
+        .toList();
+    if (targets.isEmpty) return;
+    final now = _now();
+    final text = checkInText(areYouOkLabel, now);
+    if (only == null || sweep == null) {
+      sweep = WelfareSweep(
+        startedAt: now,
+        asked: {for (final c in targets) c.publicKeyHex: c.name},
+      );
+    }
+    busy = true;
+    _notify();
+    try {
+      for (final contact in targets) {
+        if (!connector.isConnected) {
+          await record('sweep', 'Stopped asking: the radio disconnected.');
+          break;
+        }
+        try {
+          await connector.sendMessage(contact, text);
+          await record(
+            'sweep',
+            '${contact.name}: asked "$areYouOkLabel"',
+            contactKey: contact.publicKeyHex,
+          );
+        } catch (e) {
+          await record(
+            'sweep',
+            '${contact.name}: could not be asked: $e',
+            contactKey: contact.publicKeyHex,
+            status: 'failed',
+          );
+        }
+      }
+    } finally {
+      busy = false;
+      await _save();
+      _notify();
+    }
+  }
+
+  /// Asks the contacts who haven't answered the sweep once more.
+  Future<void> askSweepAgain() async {
+    final waiting = sweep?.unansweredKeys ?? const <String>[];
+    if (waiting.isNotEmpty) await startSweep(only: waiting);
+  }
+
+  Future<void> clearSweep() async {
+    sweep = null;
+    await _save();
+    _notify();
+  }
+
+  /// Answers the contact who asked "Are you OK?" with a check-in sent to
+  /// them alone. Works without a trip.
+  Future<void> answerWelfare(String label) async {
+    final request = welfareRequest;
+    if (request == null) return;
+    final contact = connector.contacts
+        .where((c) => c.publicKeyHex == request.contactKey)
+        .firstOrNull;
+    if (contact == null || !connector.isConnected) {
+      throw StateError('Connect your radio first.');
+    }
+    final text = previewCheckIn(label);
+    await connector.sendMessage(contact, text);
+    welfareRequest = null;
+    await record(
+      'sweep',
+      '${contact.name}: answered "$label"',
+      contactKey: contact.publicKeyHex,
+    );
+    _notify();
+  }
+
+  void dismissWelfare() {
+    welfareRequest = null;
+    _notify();
+  }
+
+  /// Sorts out an incoming message's part in a sweep: a question to this
+  /// phone, or an answer to the sweep this phone sent.
+  void _welfare(Message message) {
+    final status = checkInStatusOf(message.text);
+    final key = message.senderKeyHex;
+    if (status == areYouOkLabel) {
+      final contact = connector.contacts
+          .where((c) => c.publicKeyHex == key)
+          .firstOrNull;
+      if (contact == null) return;
+      welfareRequest = WelfareRequest(
+        contactKey: key,
+        name: contact.name,
+        at: _now(),
+      );
+      _notify();
+      return;
+    }
+    final current = sweep;
+    final now = _now();
+    if (current == null || !current.wants(key, now)) return;
+    final answer = WelfareAnswer(at: now, status: status);
+    sweep = current.answered(key, answer);
+    final name = current.asked[key] ?? 'A trip contact';
+    unawaited(
+      record(
+        'sweep',
+        '$name answered: ${status ?? 'replied in their own words'}',
+        contactKey: key,
+      ),
+    );
+    if (answer.needsHelp) {
+      final notifications = NotificationService();
+      unawaited(
+        notifications.showFieldAlert(
+          notifications.l10n.notification_sweepNeedsHelp(name, status!),
+        ),
+      );
+    }
+    _notify();
+  }
 
   /// Where the newest check-in stands with each trip contact.
   CheckInDelivery? get latestDelivery => CheckInDelivery.latest(_entries);
@@ -674,6 +899,7 @@ class FieldOpsService extends ChangeNotifier {
   }
 
   void _incoming(Message message) {
+    _welfare(message);
     // A reply from a trip contact acknowledges an SOS, trip or no trip.
     if (sos.active &&
         sos.acknowledgedBy == null &&
@@ -690,12 +916,16 @@ class FieldOpsService extends ChangeNotifier {
           contactKey: message.senderKeyHex,
         ),
       );
-      final notifications = NotificationService();
-      unawaited(
-        notifications.showFieldAlert(
-          notifications.l10n.notification_sosAcknowledged(sos.acknowledgedBy!),
-        ),
-      );
+      if (!sos.silent) {
+        final notifications = NotificationService();
+        unawaited(
+          notifications.showFieldAlert(
+            notifications.l10n.notification_sosAcknowledged(
+              sos.acknowledgedBy!,
+            ),
+          ),
+        );
+      }
       _notify();
     }
     if (trip.active && trip.members.contains(message.senderKeyHex)) {
