@@ -44,4 +44,20 @@ void main() {
     );
     debugDefaultTargetPlatformOverride = null;
   });
+
+  testWidgets('the restore field leaves room under its heading', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_app());
+    final heading = tester.getRect(find.text('Restore a backup'));
+    final field = tester.getRect(
+      find.byKey(const ValueKey('restore-passphrase')),
+    );
+    // The field's label floats above it once text is typed, so a gap is
+    // needed or the label lands on the heading.
+    expect(field.top - heading.bottom, greaterThanOrEqualTo(16));
+  });
 }
