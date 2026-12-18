@@ -44,7 +44,150 @@ bool isSosText(String text) {
   return t.startsWith(sosTag) || t.startsWith(legacySosTag);
 }
 
-const checkInLabels = ["I'm OK", 'At Camp', 'Delayed', 'Heading Back'];
+/// The status that asks the team for help without starting an SOS.
+const needHelpLabel = 'Need help';
+
+/// The status that asks to be collected.
+const pickMeUpLabel = 'Pick me up';
+
+/// The status an "Are you OK?" sweep sends. It is a question, not one of
+/// the [checkInLabels] a person reports about themselves.
+const areYouOkLabel = 'Are you OK?';
+
+const checkInLabels = [
+  "I'm OK",
+  'At Camp',
+  'Delayed',
+  'Heading Back',
+  needHelpLabel,
+  pickMeUpLabel,
+];
+
+/// Statuses that ask the team to act. They always carry the radio's
+/// position when one is known, because the answer depends on where.
+bool checkInAsksForHelp(String label) =>
+    label == needHelpLabel || label == pickMeUpLabel;
+
+/// The status words of a check-in [text] ("I'm OK", "Pick me up"), or null
+/// when it isn't a check-in. Unknown words come back as they are, so a
+/// status another app adds still shows.
+String? checkInStatusOf(String text) {
+  final t = text.trimLeft();
+  final String rest;
+  if (t.startsWith(checkInTag)) {
+    rest = t.substring(checkInTag.length);
+  } else if (t.startsWith(legacyCheckInTag)) {
+    rest = t.substring(legacyCheckInTag.length);
+  } else {
+    return null;
+  }
+  final end = rest.indexOf(' | ');
+  final label = (end < 0 ? rest : rest.substring(0, end)).trim();
+  return label.isEmpty ? null : label;
+}
+
+/// One "Are you OK?" sweep: who was asked, and what each has said since.
+class WelfareSweep {
+  final DateTime startedAt;
+
+  /// Names by contact key, as they were when asked.
+  final Map<String, String> asked;
+
+  /// What each contact said first after being asked, by contact key.
+  final Map<String, WelfareAnswer> answers;
+
+  const WelfareSweep({
+    required this.startedAt,
+    required this.asked,
+    this.answers = const {},
+  });
+
+  List<String> get unansweredKeys => [
+    for (final key in asked.keys)
+      if (!answers.containsKey(key)) key,
+  ];
+
+  bool get complete => asked.isNotEmpty && unansweredKeys.isEmpty;
+
+  /// Whether a message from [key] at [at] is an answer still wanted.
+  bool wants(String key, DateTime at) =>
+      asked.containsKey(key) &&
+      !answers.containsKey(key) &&
+      !at.isBefore(startedAt);
+
+  WelfareSweep answered(String key, WelfareAnswer answer) => WelfareSweep(
+    startedAt: startedAt,
+    asked: asked,
+    answers: {...answers, key: answer},
+  );
+
+  Map<String, dynamic> toJson() => {
+    'startedAt': startedAt.toUtc().toIso8601String(),
+    'asked': asked,
+    'answers': {for (final e in answers.entries) e.key: e.value.toJson()},
+  };
+
+  /// Reads a saved sweep; anything unreadable is treated as no sweep.
+  static WelfareSweep? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final startedAt = DateTime.tryParse(json['startedAt'] as String? ?? '');
+    final asked = json['asked'];
+    if (startedAt == null || asked is! Map || asked.isEmpty) return null;
+    final answers = json['answers'];
+    return WelfareSweep(
+      startedAt: startedAt.toLocal(),
+      asked: {
+        for (final e in asked.entries)
+          if (e.key is String && e.value is String)
+            e.key as String: e.value as String,
+      },
+      answers: {
+        if (answers is Map)
+          for (final e in answers.entries)
+            if (e.key is String)
+              e.key as String: ?WelfareAnswer.fromJson(e.value),
+      },
+    );
+  }
+}
+
+/// A team member's answer to a sweep.
+class WelfareAnswer {
+  final DateTime at;
+
+  /// The check-in status they sent, or null when they answered in their
+  /// own words.
+  final String? status;
+
+  const WelfareAnswer({required this.at, this.status});
+
+  /// Whether they asked for help or a pick up.
+  bool get needsHelp => status != null && checkInAsksForHelp(status!);
+
+  Map<String, dynamic> toJson() => {
+    'at': at.toUtc().toIso8601String(),
+    if (status != null) 'status': status,
+  };
+
+  static WelfareAnswer? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final at = DateTime.tryParse(json['at'] as String? ?? '');
+    if (at == null) return null;
+    return WelfareAnswer(at: at.toLocal(), status: json['status'] as String?);
+  }
+}
+
+/// Someone asked this phone "Are you OK?" and hasn't been answered yet.
+class WelfareRequest {
+  final String contactKey;
+  final String name;
+  final DateTime at;
+  const WelfareRequest({
+    required this.contactKey,
+    required this.name,
+    required this.at,
+  });
+}
 
 /// A local summary: never includes message history, public keys or coordinates.
 String tripBrief(
@@ -107,6 +250,26 @@ String? checkInUnavailableReason({
   }
   if (!connected) return t.checkIn_blockNotConnected;
   if (!active) return t.checkIn_blockNotActive;
+  return null;
+}
+
+/// Why an "Are you OK?" sweep can't be sent right now, or null when it can.
+String? sweepUnavailableReason({
+  required bool ready,
+  required bool storageError,
+  required bool connected,
+  required bool busy,
+  required int selectedContacts,
+  required int availableContacts,
+  AppLocalizations? l10n,
+}) {
+  final t = l10n ?? _en;
+  if (!ready) return t.checkIn_blockLoading;
+  if (storageError) return t.checkIn_blockStorage;
+  if (busy) return t.checkIn_blockBusy;
+  if (selectedContacts == 0) return t.checkIn_blockNoContacts;
+  if (availableContacts == 0) return t.checkIn_blockRosterIncomplete;
+  if (!connected) return t.checkIn_blockNotConnected;
   return null;
 }
 
@@ -478,13 +641,27 @@ class SosState {
   /// Name of the trip contact whose reply acknowledged the SOS.
   final String? acknowledgedBy;
 
+  /// Started by the duress PIN: it sends like any SOS, but the app shows
+  /// and logs nothing about it.
+  final bool silent;
+
   const SosState({
     this.active = false,
     this.startedAt,
     this.lastSentAt,
     this.sends = 0,
     this.acknowledgedBy,
+    this.silent = false,
   });
+
+  /// The same SOS, no longer hidden.
+  SosState revealed() => SosState(
+    active: active,
+    startedAt: startedAt,
+    lastSentAt: lastSentAt,
+    sends: sends,
+    acknowledgedBy: acknowledgedBy,
+  );
 
   static const idle = SosState();
 
@@ -507,6 +684,7 @@ class SosState {
     lastSentAt: at,
     sends: sends + 1,
     acknowledgedBy: acknowledgedBy,
+    silent: silent,
   );
 
   SosState acknowledged(String by) => SosState(
@@ -515,6 +693,7 @@ class SosState {
     lastSentAt: lastSentAt,
     sends: sends,
     acknowledgedBy: by,
+    silent: silent,
   );
 
   /// The same SOS with its repeats used up, so it stays shown but sends
@@ -525,6 +704,7 @@ class SosState {
     lastSentAt: lastSentAt,
     sends: sosMaxSends,
     acknowledgedBy: acknowledgedBy,
+    silent: silent,
   );
 
   Map<String, dynamic> toJson() => {
@@ -533,6 +713,7 @@ class SosState {
     'lastSentAt': lastSentAt?.toUtc().toIso8601String(),
     'sends': sends,
     'acknowledgedBy': acknowledgedBy,
+    if (silent) 'silent': true,
   };
 
   /// Reads a saved SOS; anything unreadable is treated as no SOS.
@@ -547,6 +728,7 @@ class SosState {
       lastSentAt: DateTime.tryParse(json['lastSentAt'] as String? ?? ''),
       sends: sends is int ? sends.clamp(0, sosMaxSends) : 0,
       acknowledgedBy: json['acknowledgedBy'] as String?,
+      silent: json['silent'] == true,
     );
   }
 }

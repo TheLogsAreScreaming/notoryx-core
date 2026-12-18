@@ -20,6 +20,7 @@ class TakFeedScreen extends StatefulWidget {
 class _TakFeedScreenState extends State<TakFeedScreen> {
   late final TextEditingController _host;
   late final TextEditingController _port;
+  late final TextEditingController _receivePort;
 
   @override
   void initState() {
@@ -27,12 +28,49 @@ class _TakFeedScreenState extends State<TakFeedScreen> {
     final feed = context.read<TakFeedService>();
     _host = TextEditingController(text: feed.host);
     _port = TextEditingController(text: '${feed.port}');
+    _receivePort = TextEditingController(text: '${feed.receivePort}');
+  }
+
+  Future<void> _toggleReceive(TakFeedService feed, bool on) async {
+    if (on) {
+      final saved = await feed.setReceivePort(
+        int.tryParse(_receivePort.text.trim()) ?? 0,
+      );
+      if (!saved) {
+        if (mounted) {
+          showDismissibleSnackBar(
+            context,
+            content: Text(context.l10n.tak_badReceivePort),
+          );
+        }
+        return;
+      }
+    }
+    await feed.setReceiveEnabled(on);
+  }
+
+  String _receiveStatus(BuildContext context, TakFeedService feed) {
+    final l10n = context.l10n;
+    if (!TakFeedService.supported) return l10n.tak_unsupported;
+    if (!feed.receiveEnabled) return l10n.tak_off;
+    if (feed.receiveError case final error?) {
+      return l10n.tak_receiveError(error);
+    }
+    final heardAt = feed.lastReceivedAt;
+    if (heardAt == null) return l10n.tak_receiveListening(feed.receivePort);
+    return l10n.tak_receiveStatus(
+      feed.receivedContacts.length,
+      MaterialLocalizations.of(
+        context,
+      ).formatTimeOfDay(TimeOfDay.fromDateTime(heardAt)),
+    );
   }
 
   @override
   void dispose() {
     _host.dispose();
     _port.dispose();
+    _receivePort.dispose();
     super.dispose();
   }
 
@@ -145,6 +183,43 @@ class _TakFeedScreenState extends State<TakFeedScreen> {
                   Text(
                     l10n.tak_targetHint,
                     style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            SectionHeader(l10n.tak_receiveSection),
+            MeshCard(
+              padding: const EdgeInsets.fromLTRB(0, 4, 0, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SwitchListTile(
+                    key: const ValueKey('tak-receive-enabled'),
+                    title: Text(l10n.tak_receiveEnable),
+                    subtitle: Text(_receiveStatus(context, feed)),
+                    value: feed.receiveEnabled,
+                    onChanged: supported
+                        ? (v) => unawaited(_toggleReceive(feed, v))
+                        : null,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: TextField(
+                      key: const ValueKey('tak-receive-port'),
+                      controller: _receivePort,
+                      enabled: !feed.receiveEnabled,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        labelText: l10n.tak_receivePort,
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                    child: Text(
+                      l10n.tak_receiveHint,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
                   ),
                 ],
               ),

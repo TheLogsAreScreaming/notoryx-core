@@ -499,6 +499,14 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
       waypoints: _waypoints,
     );
     _appLock = widget.appLock;
+    // The duress PIN opens the app like any PIN and alerts the team with
+    // nothing shown; the owner's own PIN brings a hidden SOS into view.
+    _appLock.onDuress = (action, message) => unawaited(
+      action == DuressAction.sos
+          ? _fieldOps.startSilentSos()
+          : _fieldOps.sendSilentAlert(message),
+    );
+    _appLock.onOwnerPin = () => unawaited(_fieldOps.revealSos());
     _checklists = ChecklistStore(PrefsManager.instance);
     _outbox = widget.outbox;
     _trackLog = TrackLogService(widget.connector);
@@ -822,6 +830,8 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
     unawaited(_notificationReplies?.cancel());
     unawaited(_notificationMarkReads?.cancel());
     _appLock.removeListener(_syncQuickReply);
+    _appLock.onDuress = null;
+    _appLock.onOwnerPin = null;
     unawaited(_mqttPackets?.cancel());
     unawaited(_radioRxPackets?.cancel());
     widget.connector.removeListener(_syncMqttObserverIdentity);

@@ -228,7 +228,9 @@ class Contact {
         final latRaw = reader.readInt32LE();
         final lonRaw = reader.readInt32LE();
         final lastModRaw = reader.readUInt32LE();
-        // TODO: should this be &&?
+        // Only 0,0 means "no position". A node on the equator or the prime
+        // meridian has one zero coordinate and a real position, so this
+        // must be "or": with "and" those nodes would lose their place.
         if (latRaw != 0 || lonRaw != 0) {
           lat = latRaw / 1e6;
           lon = lonRaw / 1e6;

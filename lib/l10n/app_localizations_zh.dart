@@ -913,7 +913,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get settings_aboutLegalese => '2026 MeshCore 开源项目';
+  String get settings_aboutLegalese =>
+      'NOTORYX Core • 基于开源的 MeshCore Open 组件构建';
 
   @override
   String get settings_aboutDescription =>
@@ -15080,7 +15081,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tak_intro =>
-      '每 30 秒把本无线电和过去一天收到的节点位置发送到 TAK 应用，让它们显示在其地图上。不会从 TAK 接收任何内容。';
+      '每 30 秒把本无线电和过去一天收到的节点位置发送到 TAK 应用，让它们显示在其地图上。它还可以把你的 TAK 应用报告的内容显示在本应用的地图上。';
 
   @override
   String get tak_enable => '发送到 TAK';
@@ -15488,4 +15489,244 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get regionsCard_notSaved => '已更改，但未保存。中继器重启后更改会丢失。点按“应用”重试。';
+
+  @override
+  String get linkSilent_status => '已连接但无响应';
+
+  @override
+  String linkSilent_body(String name, String time) {
+    return '$name 仍处于连接状态，但自 $time 起没有发送任何内容，也不应答。这与断开连接不同：链路还在，但没有任何内容传过来。';
+  }
+
+  @override
+  String linkSilent_bodyNoTime(String name) {
+    return '$name 仍处于连接状态，但不应答。这与断开连接不同：链路还在，但没有任何内容传过来。';
+  }
+
+  @override
+  String get linkSilent_reconnect => '重新连接';
+
+  @override
+  String get linkSilent_setting => '无响应链路检查';
+
+  @override
+  String get linkSilent_settingHint =>
+      '已连接的电台在这段时间内没有向应用发送任何内容时，应用会向它发出询问。如果它不应答，就显示为已连接但无响应。';
+
+  @override
+  String get checkIn_labelNeedHelp => '需要帮助';
+
+  @override
+  String get checkIn_labelPickMeUp => '来接我';
+
+  @override
+  String get fieldOps_kindSweep => '平安确认';
+
+  @override
+  String get sweep_title => '全员平安确认';
+
+  @override
+  String get sweep_hint => '同时询问所有行程联系人，然后显示谁已回复、谁还没有。';
+
+  @override
+  String get sweep_ask => '询问所有人';
+
+  @override
+  String get sweep_askAgain => '询问尚未回复的人';
+
+  @override
+  String get sweep_clear => '清除';
+
+  @override
+  String get sweep_confirmTitle => '询问所有人是否平安？';
+
+  @override
+  String sweep_startedAt(String time) {
+    return '询问时间：$time';
+  }
+
+  @override
+  String sweep_summary(int answered, int total) {
+    return '$total 人中 $answered 人已回复';
+  }
+
+  @override
+  String get sweep_noAnswer => '尚未回复';
+
+  @override
+  String sweep_answeredAt(String status, String time) {
+    return '$status（$time）';
+  }
+
+  @override
+  String get sweep_replied => '已回复';
+
+  @override
+  String sweep_requestTitle(String name) {
+    return '$name 问：你还好吗？';
+  }
+
+  @override
+  String sweep_requestHint(String name) {
+    return '你的回答只会发给 $name。';
+  }
+
+  @override
+  String get sweep_dismiss => '暂不';
+
+  @override
+  String notification_sweepNeedsHelp(String name, String status) {
+    return '$name 回答：$status';
+  }
+
+  @override
+  String get appLock_pinTitle => '解锁 PIN';
+
+  @override
+  String get appLock_pinOn => '已开启。锁定界面也接受此 PIN。';
+
+  @override
+  String get appLock_pinOff => '已关闭。添加 PIN 后可输入 PIN 解锁。';
+
+  @override
+  String get appLock_pinNeedsLock => '请先开启应用锁。';
+
+  @override
+  String get appLock_pinSet => '设置 PIN';
+
+  @override
+  String get appLock_pinChange => '更改 PIN';
+
+  @override
+  String get appLock_pinField => 'PIN';
+
+  @override
+  String get appLock_pinRepeat => '再次输入 PIN';
+
+  @override
+  String get appLock_pinRule => '请使用 4 到 8 位数字。';
+
+  @override
+  String get appLock_pinMismatch => '两次输入的 PIN 不一致。';
+
+  @override
+  String get appLock_pinSameAsOther => '请选择与你另一个 PIN 不同的 PIN。';
+
+  @override
+  String get appLock_pinWrong => 'PIN 错误。';
+
+  @override
+  String appLock_pinBlocked(int seconds) {
+    return '尝试次数过多。请等待 $seconds 秒。';
+  }
+
+  @override
+  String get appLock_pinUnlock => '用 PIN 解锁';
+
+  @override
+  String get duress_title => '胁迫 PIN';
+
+  @override
+  String get duress_off => '已关闭。这是第二个 PIN，可以打开应用并悄悄提醒你的队伍。';
+
+  @override
+  String get duress_on => '已开启';
+
+  @override
+  String get duress_intro =>
+      '如果有人强迫你打开应用，请输入这个 PIN，而不是你自己的 PIN。应用会照常打开，并在后台提醒你的队伍。屏幕上不会有任何显示。';
+
+  @override
+  String get duress_set => '设置胁迫 PIN';
+
+  @override
+  String get duress_change => '更改胁迫 PIN';
+
+  @override
+  String get duress_needsPin => '请先设置解锁 PIN。';
+
+  @override
+  String get duress_actionTitle => '发送内容';
+
+  @override
+  String get duress_actionSos => 'SOS';
+
+  @override
+  String get duress_actionSosHint =>
+      '向你的 SOS 接收人发送带有你位置的 SOS，并重复发送。SOS 横幅保持隐藏。';
+
+  @override
+  String get duress_actionMessage => '我自己的消息';
+
+  @override
+  String get duress_actionMessageHint => '向你的 SOS 接收人发送一次下面的文字。';
+
+  @override
+  String get duress_messageLabel => '消息';
+
+  @override
+  String get duress_messageDefault => '我需要帮助。请不要回复这条消息。';
+
+  @override
+  String duress_recipients(String names) {
+    return '发送给：$names';
+  }
+
+  @override
+  String get duress_noRecipients =>
+      '你还没有 SOS 接收人。请先选择行程联系人或 SOS 频道，否则胁迫 PIN 不会提醒任何人。';
+
+  @override
+  String get duress_limits =>
+      '请了解它的限制。它需要已连接的电台。队伍的回复仍会作为普通消息和通知送达。要结束隐藏的 SOS，请锁定应用，再用你自己的 PIN 解锁。这时会显示 SOS 横幅，你可以照常停止它。';
+
+  @override
+  String get tak_receiveSection => '从 TAK 接收';
+
+  @override
+  String get tak_receiveEnable => '在地图上显示 TAK 联系人';
+
+  @override
+  String tak_receiveListening(int port) {
+    return '正在监听 UDP 端口 $port。尚未收到任何内容。';
+  }
+
+  @override
+  String tak_receiveStatus(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '地图上有 $count 个，最后收到于 $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tak_receiveError(String error) {
+    return '无法监听：$error';
+  }
+
+  @override
+  String get tak_receivePort => '监听的 UDP 端口';
+
+  @override
+  String get tak_receiveHint =>
+      '在你的 TAK 应用中添加一个输出，发送到本设备的这个端口。在同一部手机上请使用 127.0.0.1。同一网络中的任何人都可以向这里发送标记，而且这些标记不经检查，所以只在你信任的网络中开启。收到的内容不会发送到网状网络。要更改端口，请先关闭接收。';
+
+  @override
+  String get tak_badReceivePort => '请输入 1024 到 65535 之间的端口';
+
+  @override
+  String get tak_markerKindContact => 'TAK 联系人';
+
+  @override
+  String get tak_markerKindMarker => 'TAK 标记';
+
+  @override
+  String tak_markerHeard(String time) {
+    return '报告时间：$time';
+  }
+
+  @override
+  String get tak_markerSource => '来自 TAK 应用。未经验证。';
 }

@@ -7,6 +7,7 @@ extension _ConnectorFrameHandlers on MeshCoreConnector {
     if (data.isEmpty) return;
 
     final frame = Uint8List.fromList(data);
+    _linkWatchdog.heard();
     _receivedFramesController.add(frame);
     _bleDebugLogService?.logFrame(frame, outgoing: false);
 

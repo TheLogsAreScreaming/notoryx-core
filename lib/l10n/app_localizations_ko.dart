@@ -926,7 +926,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get settings_aboutLegalese => '2026 MeshCore 오픈 소스 프로젝트';
+  String get settings_aboutLegalese =>
+      'NOTORYX Core • 오픈 소스 MeshCore Open 구성 요소로 제작';
 
   @override
   String get settings_aboutDescription =>
@@ -15373,7 +15374,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tak_intro =>
-      '이 무전기와 지난 하루 동안 수신한 노드의 위치를 30초마다 TAK 앱으로 보내 지도에 표시합니다. TAK에서는 아무것도 돌아오지 않습니다.';
+      '이 무전기와 지난 하루 동안 수신한 노드의 위치를 30초마다 TAK 앱으로 보내 지도에 표시합니다. TAK 앱이 보고하는 내용을 이 앱의 지도에 표시할 수도 있습니다.';
 
   @override
   String get tak_enable => 'TAK로 보내기';
@@ -15788,4 +15789,244 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get regionsCard_notSaved =>
       '변경했지만 저장되지 않았습니다. 리피터가 다시 시작되면 변경 내용이 사라집니다. 적용을 눌러 다시 시도하세요.';
+
+  @override
+  String get linkSilent_status => '연결됨, 응답 없음';
+
+  @override
+  String linkSilent_body(String name, String time) {
+    return '$name은(는) 아직 연결되어 있지만 $time 이후 아무것도 보내지 않았고 응답도 없습니다. 연결 끊김과는 다릅니다. 링크는 살아 있지만 아무것도 전달되지 않고 있습니다.';
+  }
+
+  @override
+  String linkSilent_bodyNoTime(String name) {
+    return '$name은(는) 아직 연결되어 있지만 응답이 없습니다. 연결 끊김과는 다릅니다. 링크는 살아 있지만 아무것도 전달되지 않고 있습니다.';
+  }
+
+  @override
+  String get linkSilent_reconnect => '다시 연결';
+
+  @override
+  String get linkSilent_setting => '무응답 링크 확인';
+
+  @override
+  String get linkSilent_settingHint =>
+      '연결된 무전기가 이 시간 동안 앱에 아무것도 보내지 않으면 앱이 무전기에 질의합니다. 응답이 없으면 연결됨, 응답 없음으로 표시합니다.';
+
+  @override
+  String get checkIn_labelNeedHelp => '도움이 필요해요';
+
+  @override
+  String get checkIn_labelPickMeUp => '데리러 와 주세요';
+
+  @override
+  String get fieldOps_kindSweep => '안부 확인';
+
+  @override
+  String get sweep_title => '전체 안부 확인';
+
+  @override
+  String get sweep_hint => '모든 여정 연락처에 한꺼번에 물어본 뒤 누가 응답했고 누가 응답하지 않았는지 보여 줍니다.';
+
+  @override
+  String get sweep_ask => '모두에게 묻기';
+
+  @override
+  String get sweep_askAgain => '응답하지 않은 사람에게 묻기';
+
+  @override
+  String get sweep_clear => '지우기';
+
+  @override
+  String get sweep_confirmTitle => '모두에게 괜찮은지 물어볼까요?';
+
+  @override
+  String sweep_startedAt(String time) {
+    return '$time에 물어봄';
+  }
+
+  @override
+  String sweep_summary(int answered, int total) {
+    return '$total명 중 $answered명 응답';
+  }
+
+  @override
+  String get sweep_noAnswer => '아직 응답 없음';
+
+  @override
+  String sweep_answeredAt(String status, String time) {
+    return '$status ($time)';
+  }
+
+  @override
+  String get sweep_replied => '응답함';
+
+  @override
+  String sweep_requestTitle(String name) {
+    return '$name 님의 질문: 괜찮으세요?';
+  }
+
+  @override
+  String sweep_requestHint(String name) {
+    return '답변은 $name 님에게만 전송됩니다.';
+  }
+
+  @override
+  String get sweep_dismiss => '나중에';
+
+  @override
+  String notification_sweepNeedsHelp(String name, String status) {
+    return '$name 님의 답변: $status';
+  }
+
+  @override
+  String get appLock_pinTitle => '잠금 해제 PIN';
+
+  @override
+  String get appLock_pinOn => '켜짐. 잠금 화면에서 이 PIN도 사용할 수 있습니다.';
+
+  @override
+  String get appLock_pinOff => '꺼짐. PIN을 추가하면 입력해서 잠금을 해제할 수 있습니다.';
+
+  @override
+  String get appLock_pinNeedsLock => '먼저 앱 잠금을 켜세요.';
+
+  @override
+  String get appLock_pinSet => 'PIN 설정';
+
+  @override
+  String get appLock_pinChange => 'PIN 변경';
+
+  @override
+  String get appLock_pinField => 'PIN';
+
+  @override
+  String get appLock_pinRepeat => 'PIN 다시 입력';
+
+  @override
+  String get appLock_pinRule => '숫자 4자리에서 8자리를 사용하세요.';
+
+  @override
+  String get appLock_pinMismatch => '두 PIN이 일치하지 않습니다.';
+
+  @override
+  String get appLock_pinSameAsOther => '다른 PIN과 다른 PIN을 선택하세요.';
+
+  @override
+  String get appLock_pinWrong => 'PIN이 틀렸습니다.';
+
+  @override
+  String appLock_pinBlocked(int seconds) {
+    return '시도 횟수가 너무 많습니다. $seconds초 기다리세요.';
+  }
+
+  @override
+  String get appLock_pinUnlock => 'PIN으로 잠금 해제';
+
+  @override
+  String get duress_title => '강압 PIN';
+
+  @override
+  String get duress_off => '꺼짐. 앱을 열면서 팀에 조용히 알리는 두 번째 PIN입니다.';
+
+  @override
+  String get duress_on => '켜짐';
+
+  @override
+  String get duress_intro =>
+      '누군가 앱을 열도록 강요하면 내 PIN 대신 이 PIN을 입력하세요. 앱은 평소처럼 열리고 백그라운드에서 팀에 알립니다. 알렸다는 사실은 화면에 전혀 표시되지 않습니다.';
+
+  @override
+  String get duress_set => '강압 PIN 설정';
+
+  @override
+  String get duress_change => '강압 PIN 변경';
+
+  @override
+  String get duress_needsPin => '먼저 잠금 해제 PIN을 설정하세요.';
+
+  @override
+  String get duress_actionTitle => '보내는 내용';
+
+  @override
+  String get duress_actionSos => 'SOS';
+
+  @override
+  String get duress_actionSosHint =>
+      '위치가 포함된 SOS를 SOS 수신자에게 보내고 반복해서 보냅니다. SOS 배너는 숨겨진 상태로 유지됩니다.';
+
+  @override
+  String get duress_actionMessage => '내 메시지';
+
+  @override
+  String get duress_actionMessageHint => '아래 문구를 SOS 수신자에게 한 번 보냅니다.';
+
+  @override
+  String get duress_messageLabel => '메시지';
+
+  @override
+  String get duress_messageDefault => '도움이 필요합니다. 이 메시지에 답장하지 마세요.';
+
+  @override
+  String duress_recipients(String names) {
+    return '수신: $names';
+  }
+
+  @override
+  String get duress_noRecipients =>
+      '아직 SOS 수신자가 없습니다. 먼저 여정 연락처나 SOS 채널을 선택하세요. 그러지 않으면 강압 PIN이 아무에게도 알리지 않습니다.';
+
+  @override
+  String get duress_limits =>
+      '한계를 알아 두세요. 연결된 무전기가 필요합니다. 팀의 답장은 여전히 일반 메시지와 알림으로 도착합니다. 숨겨진 SOS를 끝내려면 앱을 잠근 뒤 내 PIN으로 잠금을 해제하세요. 그러면 SOS 배너가 표시되고 평소처럼 중지할 수 있습니다.';
+
+  @override
+  String get tak_receiveSection => 'TAK에서 받기';
+
+  @override
+  String get tak_receiveEnable => '지도에 TAK 연락처 표시';
+
+  @override
+  String tak_receiveListening(int port) {
+    return 'UDP 포트 $port에서 수신 대기 중입니다. 아직 수신한 것이 없습니다.';
+  }
+
+  @override
+  String tak_receiveStatus(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '지도에 $count개, 마지막 수신 $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tak_receiveError(String error) {
+    return '수신 대기할 수 없습니다: $error';
+  }
+
+  @override
+  String get tak_receivePort => '수신 대기 UDP 포트';
+
+  @override
+  String get tak_receiveHint =>
+      'TAK 앱에서 이 기기의 이 포트로 보내는 출력을 추가하세요. 같은 휴대전화에서는 127.0.0.1을 사용하세요. 같은 네트워크에 있는 누구나 여기로 마커를 보낼 수 있고 마커는 검증되지 않으므로 신뢰하는 네트워크에서만 켜세요. 수신한 내용은 메시로 전송되지 않습니다. 포트를 변경하려면 수신을 끄세요.';
+
+  @override
+  String get tak_badReceivePort => '1024에서 65535 사이의 포트를 입력하세요';
+
+  @override
+  String get tak_markerKindContact => 'TAK 연락처';
+
+  @override
+  String get tak_markerKindMarker => 'TAK 마커';
+
+  @override
+  String tak_markerHeard(String time) {
+    return '$time에 보고됨';
+  }
+
+  @override
+  String get tak_markerSource => 'TAK 앱에서 받음. 검증되지 않음.';
 }

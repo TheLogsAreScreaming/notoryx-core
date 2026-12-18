@@ -24,6 +24,7 @@ String radioLabel(
 
 String _status(BuildContext context, MeshCoreConnector r) {
   final l10n = context.l10n;
+  if (r.isLinkSilent) return l10n.linkSilent_status;
   return switch (r.state) {
     MeshCoreConnectionState.connected => l10n.connections_statusConnected,
     MeshCoreConnectionState.connecting => l10n.connections_statusConnecting,
@@ -103,11 +104,18 @@ class RadioTile extends StatelessWidget {
     final name = radioLabel(context, radios, radio);
     final status = _status(context, radio);
     final unread = radio.getTotalUnreadCount();
-    final color = connected ? MeshPalette.signal : MeshPalette.ink3;
+    final silent = radio.isLinkSilent;
+    final color = silent
+        ? MeshPalette.warn
+        : connected
+        ? MeshPalette.signal
+        : MeshPalette.ink3;
     return ListTile(
       key: ValueKey('radio-${radio.slot}'),
       leading: Icon(
-        connected
+        silent
+            ? Icons.warning_amber_rounded
+            : connected
             ? Icons.settings_input_antenna_rounded
             : Icons.portable_wifi_off_rounded,
         color: color,
@@ -128,12 +136,18 @@ class RadioTile extends StatelessWidget {
         onSelected: (choice) => switch (choice) {
           'use' => radios.setActive(radio),
           'reconnect' => unawaited(radio.reconnectSavedRadio()),
+          'revive' => unawaited(radio.reconnectSilentLink()),
           'remove' => unawaited(_confirmRemove(context, name)),
           _ => null,
         },
         itemBuilder: (_) => [
           if (!active)
             PopupMenuItem(value: 'use', child: Text(l10n.radios_switch)),
+          if (silent)
+            PopupMenuItem(
+              value: 'revive',
+              child: Text(l10n.linkSilent_reconnect),
+            ),
           if (!connected && !busy && saved != null)
             PopupMenuItem(
               value: 'reconnect',

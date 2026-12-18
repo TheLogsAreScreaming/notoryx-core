@@ -964,7 +964,8 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
-  String get settings_aboutLegalese => 'Odprtokodni projekt MeshCore 2024';
+  String get settings_aboutLegalese =>
+      'NOTORYX Core • Zgrajeno z odprtokodnimi komponentami MeshCore Open';
 
   @override
   String get settings_aboutDescription =>
@@ -16039,7 +16040,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get tak_intro =>
-      'Vsakih 30 sekund pošlje aplikaciji TAK položaje tega radia in vozlišč, slišanih v zadnjem dnevu, da se prikažejo na njenem zemljevidu. Iz TAK se nič ne vrne.';
+      'Vsakih 30 sekund pošlje aplikaciji TAK položaje tega radia in vozlišč, slišanih v zadnjem dnevu, da se prikažejo na njenem zemljevidu. Na zemljevidu te aplikacije lahko prikaže tudi to, kar sporoča vaša aplikacija TAK.';
 
   @override
   String get tak_enable => 'Pošiljaj v TAK';
@@ -16476,4 +16477,254 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get regionsCard_notSaved =>
       'Spremenjeno, a ni shranjeno. Ob ponovnem zagonu repetitorja se sprememba izgubi. Tapnite Uporabi za nov poskus.';
+
+  @override
+  String get linkSilent_status => 'Povezano, a tiho';
+
+  @override
+  String linkSilent_body(String name, String time) {
+    return '$name: povezava še vedno obstaja, vendar od $time ni prišlo nič in odgovora ni. To ni isto kot prekinjena povezava: povezava deluje, vendar nič ne pride skozi.';
+  }
+
+  @override
+  String linkSilent_bodyNoTime(String name) {
+    return '$name: povezava še vedno obstaja, vendar odgovora ni. To ni isto kot prekinjena povezava: povezava deluje, vendar nič ne pride skozi.';
+  }
+
+  @override
+  String get linkSilent_reconnect => 'Poveži znova';
+
+  @override
+  String get linkSilent_setting => 'Preverjanje tihe povezave';
+
+  @override
+  String get linkSilent_settingHint =>
+      'Ko povezani radio tako dolgo aplikaciji ne pošlje ničesar, mu aplikacija pošlje vprašanje. Če ne odgovori, je prikazan kot povezan, a tih.';
+
+  @override
+  String get checkIn_labelNeedHelp => 'Potrebujem pomoč';
+
+  @override
+  String get checkIn_labelPickMeUp => 'Pridite pome';
+
+  @override
+  String get fieldOps_kindSweep => 'Preverjanje';
+
+  @override
+  String get sweep_title => 'Preverjanje: ste v redu?';
+
+  @override
+  String get sweep_hint =>
+      'Vpraša vse stike na turi hkrati, nato pokaže, kdo je odgovoril in kdo ne.';
+
+  @override
+  String get sweep_ask => 'Vprašaj vse';
+
+  @override
+  String get sweep_askAgain => 'Vprašaj tiste, ki niso odgovorili';
+
+  @override
+  String get sweep_clear => 'Počisti';
+
+  @override
+  String get sweep_confirmTitle => 'Želite vse vprašati, ali so v redu?';
+
+  @override
+  String sweep_startedAt(String time) {
+    return 'Vprašanje poslano ob $time';
+  }
+
+  @override
+  String sweep_summary(int answered, int total) {
+    return 'Odgovorili: $answered od $total';
+  }
+
+  @override
+  String get sweep_noAnswer => 'Odgovora še ni';
+
+  @override
+  String sweep_answeredAt(String status, String time) {
+    return '$status ob $time';
+  }
+
+  @override
+  String get sweep_replied => 'Odgovor prejet';
+
+  @override
+  String sweep_requestTitle(String name) {
+    return '$name sprašuje: ste v redu?';
+  }
+
+  @override
+  String sweep_requestHint(String name) {
+    return 'Vaš odgovor prejme samo $name.';
+  }
+
+  @override
+  String get sweep_dismiss => 'Ne zdaj';
+
+  @override
+  String notification_sweepNeedsHelp(String name, String status) {
+    return '$name odgovarja: $status';
+  }
+
+  @override
+  String get appLock_pinTitle => 'PIN za odklepanje';
+
+  @override
+  String get appLock_pinOn =>
+      'Vklopljeno. Zaklenjeni zaslon sprejme tudi ta PIN.';
+
+  @override
+  String get appLock_pinOff =>
+      'Izklopljeno. Dodajte PIN, da boste lahko odklepali z vnosom.';
+
+  @override
+  String get appLock_pinNeedsLock => 'Najprej vklopite zaklep aplikacije.';
+
+  @override
+  String get appLock_pinSet => 'Nastavi PIN';
+
+  @override
+  String get appLock_pinChange => 'Spremeni PIN';
+
+  @override
+  String get appLock_pinField => 'PIN';
+
+  @override
+  String get appLock_pinRepeat => 'Ponovite PIN';
+
+  @override
+  String get appLock_pinRule => 'Uporabite od 4 do 8 števk.';
+
+  @override
+  String get appLock_pinMismatch => 'Vneseni kodi PIN se ne ujemata.';
+
+  @override
+  String get appLock_pinSameAsOther =>
+      'Izberite PIN, ki se razlikuje od vaše druge kode PIN.';
+
+  @override
+  String get appLock_pinWrong => 'Napačen PIN.';
+
+  @override
+  String appLock_pinBlocked(int seconds) {
+    return 'Preveč poskusov. Počakajte $seconds s.';
+  }
+
+  @override
+  String get appLock_pinUnlock => 'Odkleni s kodo PIN';
+
+  @override
+  String get duress_title => 'PIN pod prisilo';
+
+  @override
+  String get duress_off =>
+      'Izklopljeno. Drugi PIN, ki odpre aplikacijo in tiho opozori vašo ekipo.';
+
+  @override
+  String get duress_on => 'Vklopljeno';
+
+  @override
+  String get duress_intro =>
+      'Če vas kdo prisili, da odprete aplikacijo, vnesite ta PIN namesto svojega. Aplikacija se odpre kot običajno in v ozadju opozori vašo ekipo. Na zaslonu tega nič ne pokaže.';
+
+  @override
+  String get duress_set => 'Nastavi PIN pod prisilo';
+
+  @override
+  String get duress_change => 'Spremeni PIN pod prisilo';
+
+  @override
+  String get duress_needsPin => 'Najprej nastavite PIN za odklepanje.';
+
+  @override
+  String get duress_actionTitle => 'Kaj pošlje';
+
+  @override
+  String get duress_actionSos => 'SOS';
+
+  @override
+  String get duress_actionSosHint =>
+      'Pošlje vaš SOS z vašim položajem prejemnikom SOS in ga ponavlja. Pasica SOS ostane skrita.';
+
+  @override
+  String get duress_actionMessage => 'Moje sporočilo';
+
+  @override
+  String get duress_actionMessageHint =>
+      'Spodnje besedilo enkrat pošlje vašim prejemnikom SOS.';
+
+  @override
+  String get duress_messageLabel => 'Sporočilo';
+
+  @override
+  String get duress_messageDefault =>
+      'Potrebujem pomoč. Ne odgovarjajte na to sporočilo.';
+
+  @override
+  String duress_recipients(String names) {
+    return 'Prejemniki: $names';
+  }
+
+  @override
+  String get duress_noRecipients =>
+      'Nimate še prejemnikov SOS. Najprej izberite stike na turi ali kanal SOS, sicer PIN pod prisilo ne opozori nikogar.';
+
+  @override
+  String get duress_limits =>
+      'Poznajte omejitve. Potreben je povezan radio. Odgovori vaše ekipe še vedno prispejo kot običajna sporočila in obvestila. Če želite končati skriti SOS, zaklenite aplikacijo in jo odklenite s svojo kodo PIN. Nato se prikaže pasica SOS in ga lahko ustavite kot običajno.';
+
+  @override
+  String get tak_receiveSection => 'SPREJEM IZ TAK';
+
+  @override
+  String get tak_receiveEnable => 'Prikaži stike TAK na zemljevidu';
+
+  @override
+  String tak_receiveListening(int port) {
+    return 'Posluša na vratih UDP $port. Zaenkrat ni prišlo nič.';
+  }
+
+  @override
+  String tak_receiveStatus(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Na zemljevidu: $count, zadnji signal ob $time',
+      few: 'Na zemljevidu: $count, zadnji signal ob $time',
+      two: 'Na zemljevidu: $count, zadnji signal ob $time',
+      one: 'Na zemljevidu: $count, zadnji signal ob $time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tak_receiveError(String error) {
+    return 'Poslušanje ni uspelo: $error';
+  }
+
+  @override
+  String get tak_receivePort => 'Poslušaj na vratih UDP';
+
+  @override
+  String get tak_receiveHint =>
+      'V aplikaciji TAK dodajte izhod, ki pošilja podatke tej napravi na ta vrata. Na istem telefonu uporabite 127.0.0.1. Kdor koli v istem omrežju lahko sem pošilja oznake in te se ne preverjajo, zato to vklopite samo v omrežju, ki mu zaupate. Nič od prejetega se ne pošlje v omrežje mesh. Če želite spremeniti vrata, izklopite sprejem.';
+
+  @override
+  String get tak_badReceivePort => 'Vnesite vrata od 1024 do 65535';
+
+  @override
+  String get tak_markerKindContact => 'Stik TAK';
+
+  @override
+  String get tak_markerKindMarker => 'Oznaka TAK';
+
+  @override
+  String tak_markerHeard(String time) {
+    return 'Sporočeno ob $time';
+  }
+
+  @override
+  String get tak_markerSource => 'Iz aplikacije TAK. Ni preverjeno.';
 }
