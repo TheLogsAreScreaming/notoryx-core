@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'contact.dart';
 import 'message.dart';
 
-/// Why a direct message did or didn't get through, in one of four kinds.
+/// Why a direct message did or didn't get through.
 enum DeliveryVerdict {
   /// Confirmed received.
   delivered,
@@ -95,10 +95,17 @@ DeliveryDiagnosis diagnoseDelivery(
   if (!lastFlood) {
     final bytes = message.pathBytes;
     final hops = message.pathLength ?? 0;
-    final width = hops > 0 && bytes.length >= hops ? bytes.length ~/ hops : 1;
+    // A MeshCore hop hash is one to four bytes. Partial or malformed
+    // stored paths cannot identify a route reliably.
+    final valid =
+        hops > 0 &&
+        bytes.length % hops == 0 &&
+        bytes.length >= hops &&
+        bytes.length <= hops * 4;
+    final width = valid ? bytes.length ~/ hops : 1;
     for (
       var i = 0;
-      i + width <= bytes.length && hashes.length < hops;
+      valid && i + width <= bytes.length && hashes.length < hops;
       i += width
     ) {
       hashes.add(
