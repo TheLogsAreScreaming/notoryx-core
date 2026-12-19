@@ -109,6 +109,41 @@ void main() {
       expect(radios.takeHandOff(), isNull);
     });
 
+    test('ignores handoff from an unmanaged radio', () {
+      final radios = RadioManager(MeshCoreConnector());
+      final foreign = MeshCoreConnector(slot: 'r9');
+      radios.switchFor(foreign, 'message:r9/abcd', reply: 'private');
+      expect(radios.active, radios.primary);
+      expect(radios.takeHandOff(), isNull);
+      foreign.dispose();
+    });
+
+    test('switching radios discards a pending reply', () {
+      final radios = RadioManager(MeshCoreConnector());
+      final second = radios.add();
+      radios.switchFor(second, 'message:r2/abcd', reply: 'private');
+      radios.setActive(radios.primary);
+      radios.setActive(second);
+      expect(radios.takeHandOff(), isNull);
+    });
+
+    test('removing a radio discards its pending reply', () async {
+      final radios = RadioManager(MeshCoreConnector());
+      final second = radios.add();
+      radios.switchFor(second, 'message:r2/abcd', reply: 'private');
+      await radios.remove(second);
+      expect(radios.takeHandOff(), isNull);
+    });
+
+    test('a slot is not reused while disconnecting', () async {
+      final radios = RadioManager(MeshCoreConnector());
+      final second = radios.add();
+      final removal = radios.remove(second);
+      expect(radios.add().slot, 'r3');
+      await removal;
+      expect(radios.add().slot, 'r2');
+    });
+
     test('unread on the radio in use is not counted as background', () {
       final radios = RadioManager(MeshCoreConnector())..add();
       expect(radios.backgroundUnread, 0);
