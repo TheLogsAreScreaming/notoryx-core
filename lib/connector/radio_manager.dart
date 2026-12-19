@@ -59,6 +59,7 @@ class RadioManager extends ChangeNotifier {
   final List<MeshCoreConnector> _radios;
   final ConnectorFactory _create;
   int _active = 0;
+  final Set<String> _removingSlots = {};
 
   /// Every connection, the first radio first.
   List<MeshCoreConnector> get radios => List.unmodifiable(_radios);
@@ -73,13 +74,13 @@ class RadioManager extends ChangeNotifier {
   bool get hasMultiple => _radios.length > 1;
 
   /// Whether another radio can be added.
-  bool get canAdd => _radios.length < maxRadios;
+  bool get canAdd => _radios.length + _removingSlots.length < maxRadios;
 
   /// Adds a new, unconnected radio in the first free slot and returns it.
   /// Throws a [StateError] when [maxRadios] are already added.
   MeshCoreConnector add() {
     if (!canAdd) throw StateError('At most $maxRadios radios.');
-    final used = {for (final r in _radios) r.slot};
+    final used = {..._removingSlots, for (final r in _radios) r.slot};
     var n = 2;
     while (used.contains('r$n')) {
       n++;
@@ -95,12 +96,13 @@ class RadioManager extends ChangeNotifier {
     prefs?.setStringList(slotsKey, [for (final r in _radios.skip(1)) r.slot]),
   );
 
-  ({String payload, String? reply})? _handOff;
+  ({MeshCoreConnector radio, String payload, String? reply})? _handOff;
 
   /// Switches to [radio] and leaves a notification tap ([reply] null) or a
   /// quick reply for the app to finish once it's rebuilt for that radio.
   void switchFor(MeshCoreConnector radio, String payload, {String? reply}) {
-    _handOff = (payload: payload, reply: reply);
+    if (!_radios.contains(radio)) return;
+    _handOff = (radio: radio, payload: payload, reply: reply);
     setActive(radio);
   }
 
@@ -108,7 +110,8 @@ class RadioManager extends ChangeNotifier {
   ({String payload, String? reply})? takeHandOff() {
     final handOff = _handOff;
     _handOff = null;
-    return handOff;
+    if (handOff == null || handOff.radio != active) return null;
+    return (payload: handOff.payload, reply: handOff.reply);
   }
 
   /// Unread messages on the radios not in use.
@@ -159,6 +162,7 @@ class RadioManager extends ChangeNotifier {
     // radio may scan.
     unawaited(active.stopScan());
     _active = index;
+    if (_handOff?.radio != radio) _handOff = null;
     notifyListeners();
   }
 
@@ -169,6 +173,8 @@ class RadioManager extends ChangeNotifier {
     if (index <= 0) return;
     final wasActive = index == _active;
     final active = this.active;
+    _removingSlots.add(radio.slot);
+    if (_handOff?.radio == radio) _handOff = null;
     _radios.removeAt(index);
     _active = wasActive ? 0 : _radios.indexOf(active);
     _saveSlots();
@@ -177,7 +183,12 @@ class RadioManager extends ChangeNotifier {
       await radio.disconnect(manual: true);
       await radio.forgetSavedRadio();
     } finally {
-      radio.dispose();
+      try {
+        radio.dispose();
+      } finally {
+        _removingSlots.remove(radio.slot);
+        notifyListeners();
+      }
     }
   }
 }
