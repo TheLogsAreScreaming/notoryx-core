@@ -132,4 +132,20 @@ void main() {
     );
     expect(d.lastRouteHashes, ['A1B2', '3F4E']);
   });
+
+  test('partial and inconsistent paths never invent hop hashes', () {
+    for (final path in <List<int>>[
+      [0xA1],
+      [0xA1, 0xB2, 0xC3],
+      List.filled(10, 0xA1),
+    ]) {
+      final d = diagnose(sent(path: path));
+      expect(d.lastRouteHashes, isEmpty);
+    }
+  });
+
+  test('four byte hop hashes are grouped without losing bytes', () {
+    final d = diagnose(sent(path: const [1, 2, 3, 4, 5, 6, 7, 8]));
+    expect(d.lastRouteHashes, ['01020304', '05060708']);
+  });
 }
