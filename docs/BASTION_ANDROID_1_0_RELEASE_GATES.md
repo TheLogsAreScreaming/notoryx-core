@@ -65,7 +65,7 @@ Each needs at least two radios; note which ones.
 
 ## Signing and update compatibility
 
-The RC GitHub workflow can fall back to debug signing because `android/app/build.gradle.kts` uses the debug key when `android/key.properties` is absent. **Do not distribute those RC artifacts as the permanent 1.0 release.** Use the manual signed-release workflow after provisioning GitHub Actions secrets. Keep the release keystore backed up securely and never commit it or its passwords. APKs signed with different keys cannot be installed as an in-place update over one another; testers moving from a debug-signed RC to a production-signed release may need to export data and uninstall the RC first.
+The RC GitHub workflows build debug-signed APKs on purpose: without `android/key.properties`, `android/app/build.gradle.kts` stops a release build unless `NOTORYX_ALLOW_DEBUG_SIGNED_RELEASE=true` is set, and those workflows set it. **Do not distribute those RC artifacts as the permanent 1.0 release.** Use the manual signed-release workflow after provisioning GitHub Actions secrets. Keep the release keystore backed up securely and never commit it or its passwords. APKs signed with different keys cannot be installed as an in-place update over one another; testers moving from a debug-signed RC to a production-signed release may need to export data and uninstall the RC first.
 
 ## One-time signing setup
 

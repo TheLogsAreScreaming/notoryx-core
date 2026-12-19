@@ -285,7 +285,7 @@ App version: `9.5.0+13` — Dart SDK constraint: `^3.9.2`
 
 `flutter_foreground_task` registers a `ForegroundService` with `foregroundServiceType="connectedDevice"` and `stopWithTask="false"`.
 
-**Build config (`android/app/build.gradle.kts`)**: `applicationId = com.meshcore.meshcore_open`, NDK `29.0.14206865`, Java 8 core-library desugaring (`desugar_jdk_libs:2.1.4`), release signing via `key.properties` (debug fallback).
+**Build config (`android/app/build.gradle.kts`)**: `applicationId = com.meshcore.meshcore_open`, NDK `29.0.14206865`, Java 8 core-library desugaring (`desugar_jdk_libs:2.1.4`), release signing via `key.properties`; a release build without a complete key fails unless `NOTORYX_ALLOW_DEBUG_SIGNED_RELEASE=true` (or Gradle property `notoryx.allowDebugSignedRelease=true`) is set for a debug-signed test build. Android auto backup is off (`allowBackup=false`, rules in `res/xml/backup_rules.xml` and `data_extraction_rules.xml`); the in-app encrypted backup is separate.
 
 ### iOS (`ios/Runner/Info.plist`)
 - `NSBluetoothAlwaysUsageDescription`, `NSBluetoothPeripheralUsageDescription`
