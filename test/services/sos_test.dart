@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -310,6 +311,123 @@ void main() {
       await tester.tap(find.text("I'M SAFE"));
       await settle(tester);
       expect(find.text('HOLD FOR SOS'), findsOneWidget);
+      ops.dispose();
+      ops = FieldOpsService(radio);
+    });
+
+    // A screen reader's double-tap (or its long press) on the SOS button.
+    void readerAction(WidgetTester tester, SemanticsAction action) {
+      final node = tester.getSemantics(find.byKey(const ValueKey('sos-hold')));
+      node.owner!.performAction(node.id, action);
+    }
+
+    void screenReaderOn(WidgetTester tester) {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(accessibleNavigation: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+    }
+
+    testWidgets('with a screen reader, SOS asks before sending and Cancel '
+        'sends nothing', (tester) async {
+      screenReaderOn(tester);
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(app());
+      expect(
+        find.bySemanticsLabel('SOS. Double-tap, then confirm to send.'),
+        findsOneWidget,
+      );
+
+      for (final action in [SemanticsAction.tap, SemanticsAction.longPress]) {
+        readerAction(tester, action);
+        await tester.pump();
+        expect(find.text('Send SOS now?'), findsOneWidget);
+        expect(radio.sent, isEmpty);
+        await tester.tap(find.byKey(const ValueKey('sos-confirm-cancel')));
+        await settle(tester);
+        expect(radio.sent, isEmpty);
+        expect(find.byKey(const ValueKey('sos-hold')), findsOneWidget);
+      }
+      handle.dispose();
+    });
+
+    testWidgets('with a screen reader, confirming sends the SOS once', (
+      tester,
+    ) async {
+      screenReaderOn(tester);
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(app());
+      readerAction(tester, SemanticsAction.tap);
+      await tester.pump();
+      // The question is announced as it appears, and both answers are
+      // full-width buttons a screen reader can reach.
+      final prompt = tester.getSemantics(find.text('Send SOS now?'));
+      expect(prompt.hasFlag(SemanticsFlag.isLiveRegion), isTrue);
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+
+      await tester.tap(find.byKey(const ValueKey('sos-confirm-send')));
+      await settle(tester);
+      expect(radio.sent, hasLength(1));
+      expect(find.text('SOS ACTIVE'), findsOneWidget);
+      handle.dispose();
+      await tester.tap(find.text("I'M SAFE"));
+      await settle(tester);
+      ops.dispose();
+      ops = FieldOpsService(radio);
+    });
+
+    testWidgets('without a screen reader nothing asks: the semantics long '
+        'press still sends as before', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(app());
+      expect(find.bySemanticsLabel('SOS. Hold to send.'), findsOneWidget);
+      readerAction(tester, SemanticsAction.longPress);
+      await settle(tester);
+      expect(find.text('Send SOS now?'), findsNothing);
+      expect(radio.sent, hasLength(1));
+      handle.dispose();
+      await tester.tap(find.text("I'M SAFE"));
+      await settle(tester);
+      ops.dispose();
+      ops = FieldOpsService(radio);
+    });
+
+    testWidgets('the lock screen asks in place, without a navigator', (
+      tester,
+    ) async {
+      screenReaderOn(tester);
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider<MeshCoreConnector>.value(value: radio),
+            ChangeNotifierProvider<FieldOpsService>.value(value: ops),
+          ],
+          child: Localizations(
+            locale: const Locale('en'),
+            delegates: AppLocalizations.localizationsDelegates,
+            child: MediaQuery(
+              data: const MediaQueryData(accessibleNavigation: true),
+              child: const Directionality(
+                textDirection: TextDirection.ltr,
+                child: Material(child: LockScreenSos()),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      readerAction(tester, SemanticsAction.tap);
+      await tester.pump();
+      expect(find.text('Send SOS now?'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('sos-confirm-send')));
+      await settle(tester);
+      expect(radio.sent, hasLength(1));
+      handle.dispose();
+      await ops.stopSos(allClear: true);
+      await settle(tester);
       ops.dispose();
       ops = FieldOpsService(radio);
     });

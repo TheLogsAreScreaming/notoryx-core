@@ -108,6 +108,10 @@ class _MapScreenState extends State<MapScreen> {
   final Set<String> _hiddenMarkerIds = {};
   Set<String> _removedMarkerIds = {};
   bool _isBuildingPathTrace = false;
+
+  /// Set once a screen-reader user picks "Show map" on the Map tab, which
+  /// otherwise opens on the list.
+  bool _mapChosen = false;
   bool _isSelectingPoi = false;
   bool _hasInitializedMap = false;
   bool _removedMarkersLoaded = false;
@@ -617,6 +621,25 @@ class _MapScreenState extends State<MapScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // With a screen reader on, the Map tab opens on the map in words; the
+    // map stays one action away.
+    if (widget.hideBackButton &&
+        !_mapChosen &&
+        (MediaQuery.maybeAccessibleNavigationOf(context) ?? false)) {
+      final showWaypoints = context.select<AppSettingsService, bool>(
+        (service) => service.settings.mapShowWaypoints,
+      );
+      return MapListScreen(
+        waypoints: showWaypoints
+            ? context.watch<WaypointStore>().waypoints.toList()
+            : const [],
+        onShowMap: () => setState(() => _mapChosen = true),
+        bottomNavigationBar: const SafeArea(
+          top: false,
+          child: QuickSwitchBar(current: MainTab.map),
+        ),
+      );
+    }
     return Builder(
       builder: (context) {
         final connectorSnapshot = context

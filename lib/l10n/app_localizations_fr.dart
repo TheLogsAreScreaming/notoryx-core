@@ -6198,6 +6198,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sos_holdSemantics => 'SOS. Maintenez pour envoyer.';
 
   @override
+  String get sos_readerSemantics =>
+      'SOS. Touchez deux fois, puis confirmez pour envoyer.';
+
+  @override
+  String get sos_confirmPrompt => 'Envoyer le SOS maintenant ?';
+
+  @override
+  String get sos_confirmSend => 'ENVOYER SOS';
+
+  @override
   String get sos_keepHolding => 'CONTINUEZ…';
 
   @override
@@ -13968,6 +13978,27 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String ml_heard(String ago) {
     return 'entendu $ago';
+  }
+
+  @override
+  String get ml_showMap => 'Afficher la carte';
+
+  @override
+  String ml_route(String hops) {
+    return 'route radio : $hops';
+  }
+
+  @override
+  String ml_routeVia(String hops, String ids) {
+    return 'route radio : $hops via $ids';
+  }
+
+  @override
+  String get ml_routeNone => 'aucune route radio connue pour l\'instant';
+
+  @override
+  String ml_hop(int index, int total, String name) {
+    return 'Saut radio $index sur $total : $name';
   }
 
   @override

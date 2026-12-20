@@ -5868,6 +5868,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sos_holdSemantics => 'SOS. 길게 눌러 보내기.';
 
   @override
+  String get sos_readerSemantics => 'SOS. 두 번 탭한 다음 확인하면 전송됩니다.';
+
+  @override
+  String get sos_confirmPrompt => '지금 SOS를 보낼까요?';
+
+  @override
+  String get sos_confirmSend => 'SOS 보내기';
+
+  @override
   String get sos_keepHolding => '계속 누르세요…';
 
   @override
@@ -13294,6 +13303,27 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String ml_heard(String ago) {
     return '수신 $ago';
+  }
+
+  @override
+  String get ml_showMap => '지도 보기';
+
+  @override
+  String ml_route(String hops) {
+    return '무선 경로: $hops';
+  }
+
+  @override
+  String ml_routeVia(String hops, String ids) {
+    return '무선 경로: $ids 경유 $hops';
+  }
+
+  @override
+  String get ml_routeNone => '아직 알려진 무선 경로 없음';
+
+  @override
+  String ml_hop(int index, int total, String name) {
+    return '무선 홉 $index/$total: $name';
   }
 
   @override

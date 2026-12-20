@@ -8,9 +8,12 @@ import '../helpers/direct_heard_name.dart';
 import '../helpers/path_helper.dart';
 import '../helpers/path_hop_resolver.dart';
 import '../l10n/l10n.dart';
+import '../models/app_settings.dart';
 import '../models/contact.dart';
 import '../models/direct_repeaters.dart';
+import '../models/field_intel.dart';
 import '../models/path_history.dart';
+import '../services/app_settings_service.dart';
 import '../services/corescope.dart';
 import '../services/direct_repeater_service.dart';
 import '../services/path_history_service.dart';
@@ -20,6 +23,7 @@ import '../widgets/instrument.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/node_sheet.dart';
 import 'discovery_screen.dart';
+import 'map_list_screen.dart';
 import 'map_screen.dart';
 import '../services/hop_tie_memory.dart';
 
@@ -374,6 +378,30 @@ class _ContactRouteCard extends StatelessWidget {
           if (current == null || p.tripTimeMs < current.tripTimeMs) return p;
           return current;
         });
+    // Where the contact is from you and how fresh, in words, so the card
+    // can be used without the route map.
+    final connector = context.read<MeshCoreConnector>();
+    final c = entry.contact;
+    final selfLat = connector.selfLatitude, selfLon = connector.selfLongitude;
+    final hasSelf =
+        selfLat != null && selfLon != null && (selfLat != 0 || selfLon != 0);
+    final located = hasSelf && c.hasLocation;
+    final where = [
+      if (c.hasLocation)
+        mapListWhere(
+          l10n,
+          located
+              ? distanceKm(selfLat, selfLon, c.latitude!, c.longitude!)
+              : null,
+          located
+              ? bearingDeg(selfLat, selfLon, c.latitude!, c.longitude!)
+              : null,
+          imperial:
+              context.read<AppSettingsService>().settings.unitSystem ==
+              UnitSystem.imperial,
+        ),
+      l10n.ml_heard(midSentence(agoLabel(l10n, c.lastHeard))),
+    ].join(' • ');
 
     return MeshCard(
       key: ValueKey('route-${entry.contact.publicKeyHex}'),
@@ -402,12 +430,16 @@ class _ContactRouteCard extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 4),
+          Text(
+            where,
+            key: ValueKey('route-where-${c.publicKeyHex}'),
+            style: TextStyle(color: MeshPalette.ink2, fontSize: 12.5),
+          ),
           if (best != null) ...[
             const SizedBox(height: 10),
             Text(
               l10n.routes_best(_path(context, best)),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
               style: MeshTheme.mono(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -418,8 +450,6 @@ class _ContactRouteCard extends StatelessWidget {
               const SizedBox(height: 3),
               Text(
                 l10n.routes_via(names),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: MeshPalette.ink2, fontSize: 12.5),
               ),
             ],

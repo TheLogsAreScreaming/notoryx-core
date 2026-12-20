@@ -10372,6 +10372,24 @@ abstract class AppLocalizations {
   /// **'SOS. Hold to send.'**
   String get sos_holdSemantics;
 
+  /// No description provided for @sos_readerSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS. Double-tap, then confirm to send.'**
+  String get sos_readerSemantics;
+
+  /// No description provided for @sos_confirmPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Send SOS now?'**
+  String get sos_confirmPrompt;
+
+  /// No description provided for @sos_confirmSend.
+  ///
+  /// In en, this message translates to:
+  /// **'SEND SOS'**
+  String get sos_confirmSend;
+
   /// No description provided for @sos_keepHolding.
   ///
   /// In en, this message translates to:
@@ -23106,6 +23124,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'heard {ago}'**
   String ml_heard(String ago);
+
+  /// No description provided for @ml_showMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Show map'**
+  String get ml_showMap;
+
+  /// No description provided for @ml_route.
+  ///
+  /// In en, this message translates to:
+  /// **'radio route: {hops}'**
+  String ml_route(String hops);
+
+  /// No description provided for @ml_routeVia.
+  ///
+  /// In en, this message translates to:
+  /// **'radio route: {hops} via {ids}'**
+  String ml_routeVia(String hops, String ids);
+
+  /// No description provided for @ml_routeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'no radio route learned yet'**
+  String get ml_routeNone;
+
+  /// No description provided for @ml_hop.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio hop {index} of {total}: {name}'**
+  String ml_hop(int index, int total, String name);
 
   /// No description provided for @ml_distanceDir.
   ///

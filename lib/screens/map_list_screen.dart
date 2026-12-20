@@ -24,12 +24,65 @@ String mapListWhere(
         compassPoint(bearing).toLowerCase(),
       );
 
+/// How messages reach [c] over the radio: "radio route: direct", "radio
+/// route: 2 hops via A1,B2", or that none is known yet. Always a radio
+/// route, never a way over the ground.
+String mapListRoute(AppLocalizations l10n, Contact c) {
+  final band = hopBand(c);
+  if (band == HopBand.unknown) return l10n.ml_routeNone;
+  final hops = midSentence(hopLabel(l10n, band));
+  final ids = c.pathIdList;
+  return band == HopBand.direct || ids.isEmpty
+      ? l10n.ml_route(hops)
+      : l10n.ml_routeVia(hops, ids);
+}
+
+/// One hop of a radio route in words, for a screen reader: "Radio hop 2 of
+/// 3: (A1) Ridge • 1.2 km north-east • heard 5m ago". Distance and direction
+/// are from [self] when both ends have a position; otherwise the hop says it
+/// has no location ([noLocation]).
+String mapListHop(
+  AppLocalizations l10n, {
+  required int index,
+  required int total,
+  required String name,
+  required ({double lat, double lon})? at,
+  required ({double lat, double lon})? self,
+  required DateTime? heard,
+  required String noLocation,
+  required bool imperial,
+}) => [
+  l10n.ml_hop(index, total, name),
+  if (at == null)
+    noLocation
+  else
+    mapListWhere(
+      l10n,
+      self == null ? null : distanceKm(self.lat, self.lon, at.lat, at.lon),
+      self == null ? null : bearingDeg(self.lat, self.lon, at.lat, at.lon),
+      imperial: imperial,
+    ),
+  if (heard != null) l10n.ml_heard(midSentence(agoLabel(l10n, heard))),
+].join(' • ');
+
 /// The map in words: located nodes and waypoints, nearest first, each
 /// with how far, which way, how fresh and how messages reach it.
 class MapListScreen extends StatelessWidget {
-  const MapListScreen({super.key, this.waypoints = const []});
+  const MapListScreen({
+    super.key,
+    this.waypoints = const [],
+    this.onShowMap,
+    this.bottomNavigationBar,
+  });
 
   final List<Waypoint> waypoints;
+
+  /// Set when this list stands in for the Map tab (a screen reader is on):
+  /// adds a "Show map" action that switches to the map itself.
+  final VoidCallback? onShowMap;
+
+  /// The tab bar, when this list stands in for the Map tab.
+  final Widget? bottomNavigationBar;
 
   @override
   Widget build(BuildContext context) {
@@ -77,11 +130,25 @@ class MapListScreen extends StatelessWidget {
     String nodeLine(Contact c, double? km, double? bearing) => [
       mapListWhere(l10n, km, bearing, imperial: imperial),
       l10n.ml_heard(midSentence(agoLabel(l10n, c.lastHeard))),
-      hopLabel(l10n, hopBand(c)),
+      mapListRoute(l10n, c),
     ].join(' • ');
 
+    final showMap = onShowMap;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.ml_title)),
+      appBar: AppBar(
+        title: Text(l10n.ml_title),
+        automaticallyImplyLeading: showMap == null,
+        actions: [
+          if (showMap != null)
+            TextButton.icon(
+              key: const ValueKey('map-list-show-map'),
+              onPressed: showMap,
+              icon: const Icon(Icons.map_outlined),
+              label: Text(l10n.ml_showMap),
+            ),
+        ],
+      ),
+      bottomNavigationBar: bottomNavigationBar,
       body: ListView(
         children: [
           Padding(
@@ -113,6 +180,5 @@ class MapListScreen extends StatelessWidget {
 
 /// [label] for use inside a sentence: "Just now" becomes "just now".
 /// Other labels ("5m ago") and scripts without case are unchanged.
-@visibleForTesting
 String midSentence(String label) =>
     label.isEmpty ? label : label[0].toLowerCase() + label.substring(1);

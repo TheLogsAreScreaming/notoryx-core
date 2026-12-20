@@ -6187,6 +6187,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get sos_holdSemantics => 'SOS. Утримуйте, щоб надіслати.';
 
   @override
+  String get sos_readerSemantics =>
+      'SOS. Торкніться двічі, потім підтвердьте надсилання.';
+
+  @override
+  String get sos_confirmPrompt => 'Надіслати SOS зараз?';
+
+  @override
+  String get sos_confirmSend => 'НАДІСЛАТИ SOS';
+
+  @override
   String get sos_keepHolding => 'ПРОДОВЖУЙТЕ УТРИМУВАТИ…';
 
   @override
@@ -13931,6 +13941,27 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String ml_heard(String ago) {
     return 'чути $ago';
+  }
+
+  @override
+  String get ml_showMap => 'Показати карту';
+
+  @override
+  String ml_route(String hops) {
+    return 'радіомаршрут: $hops';
+  }
+
+  @override
+  String ml_routeVia(String hops, String ids) {
+    return 'радіомаршрут: $hops через $ids';
+  }
+
+  @override
+  String get ml_routeNone => 'радіомаршрут поки невідомий';
+
+  @override
+  String ml_hop(int index, int total, String name) {
+    return 'Радіоперехід $index з $total: $name';
   }
 
   @override

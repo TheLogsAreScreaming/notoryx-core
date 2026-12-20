@@ -6184,6 +6184,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sos_holdSemantics => 'SOS. Zum Senden gedrückt halten.';
 
   @override
+  String get sos_readerSemantics =>
+      'SOS. Doppeltippen, dann zum Senden bestätigen.';
+
+  @override
+  String get sos_confirmPrompt => 'SOS jetzt senden?';
+
+  @override
+  String get sos_confirmSend => 'SOS SENDEN';
+
+  @override
   String get sos_keepHolding => 'WEITER HALTEN…';
 
   @override
@@ -13932,6 +13942,27 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String ml_heard(String ago) {
     return 'gehört $ago';
+  }
+
+  @override
+  String get ml_showMap => 'Karte zeigen';
+
+  @override
+  String ml_route(String hops) {
+    return 'Funkroute: $hops';
+  }
+
+  @override
+  String ml_routeVia(String hops, String ids) {
+    return 'Funkroute: $hops über $ids';
+  }
+
+  @override
+  String get ml_routeNone => 'noch keine Funkroute bekannt';
+
+  @override
+  String ml_hop(int index, int total, String name) {
+    return 'Funk-Hop $index von $total: $name';
   }
 
   @override

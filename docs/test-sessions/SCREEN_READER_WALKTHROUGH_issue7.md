@@ -1,0 +1,116 @@
+# Screen-reader walkthrough: connect, send, SOS, routes, app lock (issue #7)
+
+**Status: not done yet.** This is the script for the owner's walkthrough on real phones. No one has run it. The automated semantics tests (`test/screens/routes_without_sight_test.dart`, `test/services/sos_test.dart`) check what the app *gives* a screen reader. They can't tell how it sounds, how gestures behave, or whether focus lands in the right place. Only this walkthrough can.
+
+Part of notoryxappdev/notoryx-core-releases#7. Same table format as `RELEASE_HARDWARE_CHECK_10.1.0-rc.2.md`.
+
+## The build
+
+| | |
+|---|---|
+| Tag / build | TBD |
+| Which build counts as the VoiceOver build | **TBD, owner to decide** (iOS isn't released yet: TestFlight, a debug build on a real iPhone, or none) |
+| Date | |
+| Tester | Owner |
+
+## Equipment
+
+| | Phone + OS version | Screen reader | Radio + firmware |
+|---|---|---|---|
+| A | TBD | TalkBack (version: ) | |
+| B | TBD | VoiceOver | |
+
+## Set-up before every run
+
+1. Set the system text size to the **largest**. On Android: Settings → Display → Font size at maximum, plus Display size at maximum. On iOS: Settings → Accessibility → Display & Text Size → Larger Text, all the way, which is the scale the tests call 3.12.
+2. Turn **Bold text** on.
+3. Turn the screen reader on. Use headphones if anyone nearby shouldn't hear names and positions (see Privacy below).
+4. Optional: turn Screen curtain (VoiceOver) or a dimmed screen on so you're really working without looking.
+
+For each step, write Pass, Fail or Not tried. In Notes, write what was actually spoken when it differs from what's expected.
+
+## 1. Connect
+
+| # | Step | Expected spoken / behaviour | A (TalkBack) | B (VoiceOver) | Notes |
+|---|---|---|---|---|---|
+| 1.1 | Open the app with no radio connected | The first screen's title is spoken. The connect button can be reached by swiping. | | | |
+| 1.2 | Find the radio in the scan list | Each radio is one item: its name and signal, read as a button. | | | |
+| 1.3 | Double-tap to connect | A progress state is announced (or at least spoken when focused). Contacts and channels load. | | | |
+| 1.4 | Radio off, then on again | The disconnect and reconnect are spoken or can be found by swiping. Nothing is cut off at the largest text. | | | |
+
+## 2. Send
+
+| # | Step | Expected | A | B | Notes |
+|---|---|---|---|---|---|
+| 2.1 | Chats tab → open a channel | The tab bar items are spoken as tabs with their names. The channel title is spoken. | | | |
+| 2.2 | Type and send a channel message | The text field is labelled. Send is a labelled button. The sent message and its status can be reached by swiping. | | | |
+| 2.3 | Open a DM, send | Same as 2.2. The delivery status ("Delivered", or similar) is spoken, not shown only by colour or icon. | | | |
+| 2.4 | Open a received message's path ("Packet Path") | See 4.3. | | | |
+
+## 3. SOS (new behaviour in this PR)
+
+With a screen reader on, SOS no longer sends from the screen reader's long press. A double-tap asks "Send SOS now?" in place, with **SEND SOS** and **Cancel**. Only use a real SOS channel or trip contacts who know a test is running.
+
+| # | Step | Expected | A | B | Notes |
+|---|---|---|---|---|---|
+| 3.1 | Home → swipe to the SOS button | "SOS. Double-tap, then confirm to send." Button. | | | |
+| 3.2 | Double-tap it | "Send SOS now?" is announced (it's a live region), and **nothing is sent yet**. | | | |
+| 3.3 | Swipe to Cancel, double-tap | The question goes away and nothing is sent. Focus goes somewhere sensible (note where). | | | |
+| 3.4 | Double-tap SOS, then SEND SOS | It sends. "SOS ACTIVE" and the status line can be reached. A haptic buzz. | | | |
+| 3.5 | Find STOP and I'M SAFE | Both are labelled buttons. I'M SAFE sends the all-clear. | | | |
+| 3.6 | Screen reader's own long press on SOS (double-tap and hold) | Also asks first. It doesn't send straight away. | | | |
+| 3.7 | Lock screen SOS (app lock on, step 5 first) | Same ask-then-send flow on the lock screen. | | | |
+| 3.8 | Where does focus go after 3.2? | Note whether the reader moves to SEND SOS or stays put. If it stays put, that's worth a follow-up. | | | |
+
+## 4. Route inspection (new in this PR)
+
+Radio routes must be read as **how messages travel over the radio**, never as a way to walk. "Trail route" (Tools → Trail routing) really is a walking route and keeps that name.
+
+| # | Step | Expected | A | B | Notes |
+|---|---|---|---|---|---|
+| 4.1 | Tap the Map tab | With a screen reader on, it opens on **"Map as a list"**, with a **Show map** button and the tab bar still there. | | | |
+| 4.2 | Swipe through Nodes | Each node is one button, e.g. "Far peak, 11 km north, heard 5m ago, radio route: 2 hops via A1,B2". Nearest first. "Nodes (n)" and "Waypoints (n)" are headings, so heading navigation jumps between them. | | | |
+| 4.3 | Packet Path for a received message | Each hop is one sentence: "Radio hop 1 of 2: (AB) Ridge, 11 km north, heard 5m ago", or "No location data". No raw coordinates are read out. | | | |
+| 4.4 | Tools → Route Intelligence → a contact | The card reads the name, where it is from you and how fresh, the best route and success/fail counts. Opening it lists every route. | | | |
+| 4.5 | Double-tap a node in the list | Its node sheet opens and can be read. Back or the escape gesture returns to the list. | | | |
+| 4.6 | Show map | The map opens. Note what the reader says on the map itself (see Unsupported). | | | |
+| 4.7 | Listen for wording | Nothing about radio routes says walk, trail, path on the ground, or similar. | | | |
+
+## 5. App lock
+
+| # | Step | Expected | A | B | Notes |
+|---|---|---|---|---|---|
+| 5.1 | Turn on the app lock with a PIN; leave and reopen the app | The lock screen title and PIN field are labelled. | | | |
+| 5.2 | Type the PIN | Digits are **not** spoken aloud, unless the phone's own "speak passwords" setting is on. Note which. | | | |
+| 5.3 | Wrong PIN | "Wrong PIN." is spoken without moving focus by hand. | | | |
+| 5.4 | Right PIN | The app opens and focus lands on the screen behind. | | | |
+| 5.5 | Duress PIN (test radio only) | It opens like normal and nothing spoken gives away the silent SOS. | | | |
+
+## Unsupported cases and limits (known, to confirm or correct)
+
+- **The map itself** (markers, clusters, range rings, the route overlay) can't be used with a screen reader. "Map as a list" is the supported way. The same goes for Line of sight, coverage hexagons, heat and gap maps, the path-trace map and Antenna hunt.
+- **Trail routing** sets the start and end by tapping the map. Without sight, use "Search places" to set each point. Not checked yet whether that covers both points.
+- **Distances** are straight-line from your **radio's** position, not your phone's. With no radio position, the list says "Distance unknown: your radio has no position" and sorts by name.
+- **"Heard"** is when the node was last heard, not how good the route is. A route with a hop count can still fail. Route Intelligence success/fail counts are the evidence.
+- **Hop names** come from short IDs. Two repeaters can share an ID, so the name is a best guess (Shared-ID memory).
+- **Desktop keyboard**: the hold-to-SOS button can't take keyboard focus yet (seen in CONNECT #231). Not in this PR.
+- **Translations** of the new strings were written for this PR and need a native-speaker check.
+
+## Offline and privacy
+
+- The list views need no network or map tiles, so they work fully offline. Positions come from the radio mesh.
+- The screen reader **speaks node names, distances and directions out loud**. In the field, that tells anyone nearby where your group is. Use headphones.
+- SOS confirm and status are spoken too. A duress (silent) SOS speaks nothing that gives it away. Confirm this in 5.5.
+
+## Results summary
+
+| Area | A | B |
+|---|---|---|
+| Connect | | |
+| Send | | |
+| SOS | | |
+| Route inspection | | |
+| App lock | | |
+
+Problems found:
+-

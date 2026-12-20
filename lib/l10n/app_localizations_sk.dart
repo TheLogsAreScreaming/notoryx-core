@@ -6146,6 +6146,16 @@ class AppLocalizationsSk extends AppLocalizations {
   String get sos_holdSemantics => 'SOS. Podržte na odoslanie.';
 
   @override
+  String get sos_readerSemantics =>
+      'SOS. Dvakrát ťuknite a potom potvrďte odoslanie.';
+
+  @override
+  String get sos_confirmPrompt => 'Odoslať SOS teraz?';
+
+  @override
+  String get sos_confirmSend => 'ODOSLAŤ SOS';
+
+  @override
   String get sos_keepHolding => 'DRŽTE ĎALEJ…';
 
   @override
@@ -13863,6 +13873,27 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String ml_heard(String ago) {
     return 'počutý $ago';
+  }
+
+  @override
+  String get ml_showMap => 'Zobraziť mapu';
+
+  @override
+  String ml_route(String hops) {
+    return 'rádiová trasa: $hops';
+  }
+
+  @override
+  String ml_routeVia(String hops, String ids) {
+    return 'rádiová trasa: $hops cez $ids';
+  }
+
+  @override
+  String get ml_routeNone => 'zatiaľ nie je známa žiadna rádiová trasa';
+
+  @override
+  String ml_hop(int index, int total, String name) {
+    return 'Rádiový skok $index z $total: $name';
   }
 
   @override
