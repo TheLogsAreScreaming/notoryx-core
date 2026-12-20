@@ -8,8 +8,8 @@ Part of notoryxappdev/notoryx-core-releases#7. Same table format as `RELEASE_HAR
 
 | | |
 |---|---|
-| Tag / build | TBD |
-| Which build counts as the VoiceOver build | **TBD, owner to decide** (iOS isn't released yet: TestFlight, a debug build on a real iPhone, or none) |
+| Tag / build | TBD: needs a build from `dev` at 63dd32ad or later. rc.50 comes before #514 and #515 and doesn't have them. |
+| Which build counts as the VoiceOver build | **None for now** (owner's decision, 2026-12-20). Device B is skipped and marked Not tried until iOS has a build. |
 | Date | |
 | Tester | Owner |
 
@@ -17,9 +17,9 @@ Part of notoryxappdev/notoryx-core-releases#7. Same table format as `RELEASE_HAR
 
 | | Phone + OS version | Screen reader | Radio + firmware |
 |---|---|---|---|
-| A | TBD | TalkBack (version: ) | |
-| B | TBD | VoiceOver | |
-| K | TBD: a desktop build (macOS, Windows or Linux), or a phone or tablet with a Bluetooth keyboard | None for 3K; also try with A's or B's reader on | |
+| A | Samsung Galaxy A15 (Android version: ) | TalkBack (version: ) | |
+| B | Skipped for now: no iOS build | VoiceOver | |
+| K | macOS desktop build on a Mac (macOS version: ), using the Mac's own keyboard | None for 3K; also try with VoiceOver on the Mac | Radio over USB or TCP |
 
 ## Set-up before every run
 
