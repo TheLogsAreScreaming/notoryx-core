@@ -69,6 +69,9 @@ jobs:
       - name: Test
         run: flutter test --timeout 2m
       - name: Build Bastion RC1 APK
+        env:
+          # No release key in this job: a debug-signed test build only.
+          NOTORYX_ALLOW_DEBUG_SIGNED_RELEASE: 'true'
         run: flutter build apk --dart-define=GIPHY_API_KEY=${{ secrets.GIPHY_API_KEY }} --release --target-platform android-arm64 --target lib/main.dart
       - name: Verify packaged Bastion icon resources
         run: |

@@ -79,6 +79,9 @@ jobs:
 
       - name: Build ARM64 release APK
         shell: bash
+        env:
+          # No release key in this job: a debug-signed test build only.
+          NOTORYX_ALLOW_DEBUG_SIGNED_RELEASE: 'true'
         run: |
           set -euo pipefail
           version=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)

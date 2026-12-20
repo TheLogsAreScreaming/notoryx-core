@@ -63,6 +63,9 @@ jobs:
         run: flutter pub get
 
       - name: Build ARM64 release APK
+        env:
+          # No release key in this job: a debug-signed test build only.
+          NOTORYX_ALLOW_DEBUG_SIGNED_RELEASE: 'true'
         run: flutter build apk --dart-define=GIPHY_API_KEY=${{ secrets.GIPHY_API_KEY }} --release --target-platform android-arm64 --no-pub
 
       - name: Prepare artifact
@@ -112,6 +115,9 @@ jobs:
 
       - name: Build release app bundle
         if: github.event_name != 'pull_request'
+        env:
+          # No release key in this job: a debug-signed test build only.
+          NOTORYX_ALLOW_DEBUG_SIGNED_RELEASE: 'true'
         run: flutter build appbundle --dart-define=GIPHY_API_KEY=${{ secrets.GIPHY_API_KEY }} --release --no-pub
 
       - name: Prepare app bundle artifact

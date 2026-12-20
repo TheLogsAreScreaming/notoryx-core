@@ -12,6 +12,37 @@ if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
+// Release builds must be signed with the real release key. A missing or
+// incomplete android/key.properties used to fall back to the debug key
+// without a word, which produced release APKs anyone could re-sign.
+//
+// Local or CI test builds that really want a debug-signed release APK must
+// say so, either with the Gradle property notoryx.allowDebugSignedRelease=true
+// (for example ORG_GRADLE_PROJECT_notoryx.allowDebugSignedRelease=true) or the
+// environment variable NOTORYX_ALLOW_DEBUG_SIGNED_RELEASE=true.
+val releaseKeyFields = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+val missingReleaseKeyFields = releaseKeyFields.filter {
+    (keystoreProperties[it] as String?).isNullOrBlank()
+}
+val releaseStoreFile = (keystoreProperties["storeFile"] as String?)
+    ?.takeIf { it.isNotBlank() }
+    ?.let { file(it) }
+val hasReleaseKey = keystorePropertiesFile.exists() &&
+    missingReleaseKeyFields.isEmpty() &&
+    releaseStoreFile?.isFile == true
+val allowDebugSignedRelease =
+    (findProperty("notoryx.allowDebugSignedRelease") as String?)?.toBoolean() == true ||
+        System.getenv("NOTORYX_ALLOW_DEBUG_SIGNED_RELEASE")?.toBoolean() == true
+val releaseKeyProblem = when {
+    !keystorePropertiesFile.exists() ->
+        "android/key.properties was not found"
+    missingReleaseKeyFields.isNotEmpty() ->
+        "android/key.properties is missing " + missingReleaseKeyFields.joinToString(", ")
+    releaseStoreFile?.isFile != true ->
+        "the keystore named in android/key.properties was not found: " + releaseStoreFile
+    else -> null
+}
+
 android {
     namespace = "com.bastionmesh.bastion"
     compileSdk = flutter.compileSdkVersion
@@ -40,9 +71,8 @@ android {
 
     signingConfigs {
         create("release") {
-            val storeFilePath = keystoreProperties["storeFile"] as String?
-            if (storeFilePath != null) {
-                storeFile = file(storeFilePath)
+            if (hasReleaseKey) {
+                storeFile = releaseStoreFile
                 storePassword = keystoreProperties["storePassword"] as String?
                 keyAlias = keystoreProperties["keyAlias"] as String?
                 keyPassword = keystoreProperties["keyPassword"] as String?
@@ -52,9 +82,10 @@ android {
 
     buildTypes {
         release {
-            signingConfig = if (keystorePropertiesFile.exists()) {
+            signingConfig = if (hasReleaseKey) {
                 signingConfigs.getByName("release")
             } else {
+                // Only reached when the check below lets the build go on.
                 signingConfigs.getByName("debug")
             }
             proguardFiles(
@@ -67,6 +98,30 @@ android {
 
 flutter {
     source = "../.."
+}
+
+// Checked when a release task runs, not when Gradle configures the project,
+// so debug builds, tests and analysis still work without a release key.
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    doFirst {
+        if (releaseKeyProblem != null) {
+            if (allowDebugSignedRelease) {
+                logger.warn(
+                    "WARNING: this release build is signed with the DEBUG key " +
+                        "($releaseKeyProblem). Do not publish it.",
+                )
+            } else {
+                throw GradleException(
+                    "Release build stopped: $releaseKeyProblem.\n" +
+                        "Release builds must be signed with the release key. " +
+                        "Add android/key.properties (storeFile, storePassword, " +
+                        "keyAlias, keyPassword), or for a test build that must " +
+                        "not be published set NOTORYX_ALLOW_DEBUG_SIGNED_RELEASE=true " +
+                        "or the Gradle property notoryx.allowDebugSignedRelease=true.",
+                )
+            }
+        }
+    }
 }
 
 dependencies {

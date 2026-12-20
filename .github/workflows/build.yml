@@ -56,7 +56,11 @@ jobs:
             sleep 10
           done
       - run: flutter pub get
-      - run: flutter build apk --dart-define=GIPHY_API_KEY=${{ secrets.GIPHY_API_KEY }} --release --no-pub
+      - name: Build release APK
+        env:
+          # No release key in this job: a debug-signed test build only.
+          NOTORYX_ALLOW_DEBUG_SIGNED_RELEASE: 'true'
+        run: flutter build apk --dart-define=GIPHY_API_KEY=${{ secrets.GIPHY_API_KEY }} --release --no-pub
 
   ios:
     if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || startsWith(github.head_ref, 'release/')
