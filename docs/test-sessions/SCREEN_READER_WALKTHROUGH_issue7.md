@@ -19,6 +19,7 @@ Part of notoryxappdev/notoryx-core-releases#7. Same table format as `RELEASE_HAR
 |---|---|---|---|
 | A | TBD | TalkBack (version: ) | |
 | B | TBD | VoiceOver | |
+| K | TBD: a desktop build (macOS, Windows or Linux), or a phone or tablet with a Bluetooth keyboard | None for 3K; also try with A's or B's reader on | |
 
 ## Set-up before every run
 
@@ -62,6 +63,22 @@ With a screen reader on, SOS no longer sends from the screen reader's long press
 | 3.7 | Lock screen SOS (app lock on, step 5 first) | Same ask-then-send flow on the lock screen. | | | |
 | 3.8 | Where does focus go after 3.2? | Note whether the reader moves to SEND SOS or stays put. If it stays put, that's worth a follow-up. | | | |
 
+## 3K. SOS with a keyboard (PR #515)
+
+Hold-to-SOS can now be reached with Tab. Enter or Space can't stand in for the 2-second hold, so they open the same "Send SOS now?" confirm, with **Cancel** focused first. Run this on device K at the largest text size. Use only a test SOS channel or trip contacts who know a test is running.
+
+| # | Step | Expected | K | Notes |
+|---|---|---|---|---|
+| 3K.1 | Home → press Tab until SOS is reached | Tab gets to the SOS button in a sensible order. Its outline gets visibly thicker while it has focus. Note how many Tabs it took. | | |
+| 3K.2 | Press Enter | "Send SOS now?" appears in place and **nothing is sent**. Focus is on **Cancel** and you can see that. | | |
+| 3K.3 | Press Enter again | The question goes away and nothing is sent. Note where focus goes; ideally it's back on SOS. | | |
+| 3K.4 | Tab back to SOS, press Space | The same question opens. Space works just like Enter. | | |
+| 3K.5 | Shift+Tab to SEND SOS, press Enter | It sends exactly once. "SOS ACTIVE" appears. | | |
+| 3K.6 | Tab to I'M SAFE, press Enter | The all-clear is sent and the SOS button comes back. | | |
+| 3K.7 | Press Escape while the question is showing | Note what happens. Escape isn't wired up, so it probably does nothing. If that feels wrong, it's a follow-up. | | |
+| 3K.8 | Lock screen SOS with a keyboard (app lock on) | The same Tab → Enter → question → Cancel or Send flow works on the lock screen. | | |
+| 3K.9 | Holding with the mouse, and on touch (if the device has it) | Holding 2 s still sends, and the keyboard change hasn't broken it. | | |
+
 ## 4. Route inspection (new in this PR)
 
 Radio routes must be read as **how messages travel over the radio**, never as a way to walk. "Trail route" (Tools → Trail routing) really is a walking route and keeps that name.
@@ -93,7 +110,7 @@ Radio routes must be read as **how messages travel over the radio**, never as a 
 - **Distances** are straight-line from your **radio's** position, not your phone's. With no radio position, the list says "Distance unknown: your radio has no position" and sorts by name.
 - **"Heard"** is when the node was last heard, not how good the route is. A route with a hop count can still fail. Route Intelligence success/fail counts are the evidence.
 - **Hop names** come from short IDs. Two repeaters can share an ID, so the name is a best guess (Shared-ID memory).
-- **Desktop keyboard**: the hold-to-SOS button can't take keyboard focus yet (seen in CONNECT #231). Not in this PR.
+- **Keyboard SOS**: fixed in #515. See 3K. Escape doesn't close the "Send SOS now?" question; Cancel does.
 - **Translations** of the new strings were written for this PR and need a native-speaker check.
 
 ## Offline and privacy
@@ -109,6 +126,7 @@ Radio routes must be read as **how messages travel over the radio**, never as a 
 | Connect | | |
 | Send | | |
 | SOS | | |
+| SOS with a keyboard (K) | | |
 | Route inspection | | |
 | App lock | | |
 
