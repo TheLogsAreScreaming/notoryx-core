@@ -6150,6 +6150,16 @@ class AppLocalizationsSl extends AppLocalizations {
   String get sos_holdSemantics => 'SOS. Pridržite za pošiljanje.';
 
   @override
+  String get sos_readerSemantics =>
+      'SOS. Dvakrat se dotaknite, nato potrdite pošiljanje.';
+
+  @override
+  String get sos_confirmPrompt => 'Pošljem SOS zdaj?';
+
+  @override
+  String get sos_confirmSend => 'POŠLJI SOS';
+
+  @override
   String get sos_keepHolding => 'DRŽITE NAPREJ…';
 
   @override
@@ -13885,6 +13895,27 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String ml_heard(String ago) {
     return 'slišan $ago';
+  }
+
+  @override
+  String get ml_showMap => 'Pokaži zemljevid';
+
+  @override
+  String ml_route(String hops) {
+    return 'radijska pot: $hops';
+  }
+
+  @override
+  String ml_routeVia(String hops, String ids) {
+    return 'radijska pot: $hops prek $ids';
+  }
+
+  @override
+  String get ml_routeNone => 'radijska pot še ni znana';
+
+  @override
+  String ml_hop(int index, int total, String name) {
+    return 'Radijski skok $index od $total: $name';
   }
 
   @override

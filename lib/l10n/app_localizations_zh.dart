@@ -5739,6 +5739,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sos_holdSemantics => 'SOS。按住发送。';
 
   @override
+  String get sos_readerSemantics => 'SOS。双击，然后确认即可发送。';
+
+  @override
+  String get sos_confirmPrompt => '现在发送 SOS？';
+
+  @override
+  String get sos_confirmSend => '发送 SOS';
+
+  @override
   String get sos_keepHolding => '继续按住…';
 
   @override
@@ -13032,6 +13041,27 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String ml_heard(String ago) {
     return '收到于 $ago';
+  }
+
+  @override
+  String get ml_showMap => '显示地图';
+
+  @override
+  String ml_route(String hops) {
+    return '无线电路由：$hops';
+  }
+
+  @override
+  String ml_routeVia(String hops, String ids) {
+    return '无线电路由：$hops，经由 $ids';
+  }
+
+  @override
+  String get ml_routeNone => '尚未得知无线电路由';
+
+  @override
+  String ml_hop(int index, int total, String name) {
+    return '无线电跳 $index/$total：$name';
   }
 
   @override

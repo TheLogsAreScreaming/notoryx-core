@@ -6154,6 +6154,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get sos_holdSemantics => 'SOS. Tartsa nyomva a küldéshez.';
 
   @override
+  String get sos_readerSemantics =>
+      'SOS. Koppints duplán, majd erősítsd meg a küldést.';
+
+  @override
+  String get sos_confirmPrompt => 'Elküldöd most az SOS-t?';
+
+  @override
+  String get sos_confirmSend => 'SOS KÜLDÉSE';
+
+  @override
   String get sos_keepHolding => 'TARTSA TOVÁBB…';
 
   @override
@@ -13891,6 +13901,27 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String ml_heard(String ago) {
     return 'hallva $ago';
+  }
+
+  @override
+  String get ml_showMap => 'Térkép megjelenítése';
+
+  @override
+  String ml_route(String hops) {
+    return 'rádióútvonal: $hops';
+  }
+
+  @override
+  String ml_routeVia(String hops, String ids) {
+    return 'rádióútvonal: $hops, ezeken át: $ids';
+  }
+
+  @override
+  String get ml_routeNone => 'még nincs ismert rádióútvonal';
+
+  @override
+  String ml_hop(int index, int total, String name) {
+    return '$index/$total. rádióugrás: $name';
   }
 
   @override

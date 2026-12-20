@@ -214,6 +214,11 @@ class _ActiveSos extends StatelessWidget {
 
 /// A button that fires [onConfirmed] only after being held for [holdFor],
 /// so the SOS can't be sent by a stray tap.
+///
+/// With a screen reader on, a double-tap (or the reader's long press)
+/// instead asks "Send SOS now?" in place, with Send and Cancel, so exploring
+/// by touch can't send it. The question is shown inline rather than in a
+/// dialog because the lock screen has no navigator to open one.
 class HoldToConfirmButton extends StatefulWidget {
   final bool enabled;
   final VoidCallback onConfirmed;
@@ -248,6 +253,17 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton>
 
   Offset? _start;
 
+  /// Showing "Send SOS now?" after a screen-reader activation.
+  var _asking = false;
+
+  void _ask() => setState(() => _asking = true);
+
+  void _send() {
+    setState(() => _asking = false);
+    HapticFeedback.heavyImpact();
+    widget.onConfirmed();
+  }
+
   void _cancel() {
     _start = null;
     // The SOS replaces this button once it starts, before the finger lifts.
@@ -263,6 +279,53 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton>
 
   @override
   Widget build(BuildContext context) {
+    final reader = MediaQuery.maybeAccessibleNavigationOf(context) ?? false;
+    final l10n = context.l10n;
+    if (reader && _asking && widget.enabled) {
+      return Column(
+        key: const ValueKey('sos-confirm'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              l10n.sos_confirmPrompt,
+              style: TextStyle(
+                color: _red,
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          // Styled like the hold button: an alert-coloured label and
+          // outline on a light tint, which clears 4.5:1 in every theme.
+          OutlinedButton.icon(
+            key: const ValueKey('sos-confirm-send'),
+            style: OutlinedButton.styleFrom(
+              backgroundColor: _red.withValues(alpha: 0.14),
+              foregroundColor: _red,
+              side: BorderSide(color: _red, width: 1.2),
+              minimumSize: const Size.fromHeight(48),
+              textStyle: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+            onPressed: _send,
+            icon: const Icon(Icons.sos_rounded),
+            label: Text(l10n.sos_confirmSend),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            key: const ValueKey('sos-confirm-cancel'),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+            ),
+            onPressed: () => setState(() => _asking = false),
+            child: Text(l10n.common_cancel),
+          ),
+        ],
+      );
+    }
     // An alert-coloured outline and label on the page, with a translucent
     // fill sweeping across while held. Every theme's alert colour clears
     // 4.5:1 against its page, so the label stays readable throughout.
@@ -271,8 +334,13 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton>
     return Semantics(
       button: true,
       enabled: widget.enabled,
-      label: context.l10n.sos_holdSemantics,
-      onLongPress: widget.enabled ? widget.onConfirmed : null,
+      label: reader ? l10n.sos_readerSemantics : l10n.sos_holdSemantics,
+      onTap: reader && widget.enabled ? _ask : null,
+      onLongPress: !widget.enabled
+          ? null
+          : reader
+          ? _ask
+          : widget.onConfirmed,
       excludeSemantics: true,
       // Raw pointer events: a gesture recognizer would cancel the hold when
       // its long-press timer wins the arena.

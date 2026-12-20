@@ -6117,6 +6117,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sos_holdSemantics => 'SOS. Håll in för att skicka.';
 
   @override
+  String get sos_readerSemantics =>
+      'SOS. Dubbeltryck och bekräfta för att skicka.';
+
+  @override
+  String get sos_confirmPrompt => 'Skicka SOS nu?';
+
+  @override
+  String get sos_confirmSend => 'SKICKA SOS';
+
+  @override
   String get sos_keepHolding => 'FORTSÄTT HÅLLA…';
 
   @override
@@ -13810,6 +13820,27 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String ml_heard(String ago) {
     return 'hörd $ago';
+  }
+
+  @override
+  String get ml_showMap => 'Visa karta';
+
+  @override
+  String ml_route(String hops) {
+    return 'radiorutt: $hops';
+  }
+
+  @override
+  String ml_routeVia(String hops, String ids) {
+    return 'radiorutt: $hops via $ids';
+  }
+
+  @override
+  String get ml_routeNone => 'ingen radiorutt känd ännu';
+
+  @override
+  String ml_hop(int index, int total, String name) {
+    return 'Radiohopp $index av $total: $name';
   }
 
   @override

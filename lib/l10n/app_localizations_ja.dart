@@ -5862,6 +5862,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sos_holdSemantics => 'SOS。長押しで送信します。';
 
   @override
+  String get sos_readerSemantics => 'SOS。ダブルタップしてから確認すると送信します。';
+
+  @override
+  String get sos_confirmPrompt => '今すぐSOSを送信しますか？';
+
+  @override
+  String get sos_confirmSend => 'SOSを送信';
+
+  @override
   String get sos_keepHolding => 'そのまま押し続けて…';
 
   @override
@@ -13278,6 +13287,27 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String ml_heard(String ago) {
     return '受信 $ago';
+  }
+
+  @override
+  String get ml_showMap => '地図を表示';
+
+  @override
+  String ml_route(String hops) {
+    return '無線ルート: $hops';
+  }
+
+  @override
+  String ml_routeVia(String hops, String ids) {
+    return '無線ルート: $ids 経由で $hops';
+  }
+
+  @override
+  String get ml_routeNone => '無線ルートはまだ不明です';
+
+  @override
+  String ml_hop(int index, int total, String name) {
+    return '無線ホップ $index/$total: $name';
   }
 
   @override

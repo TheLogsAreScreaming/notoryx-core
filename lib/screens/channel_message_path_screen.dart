@@ -23,6 +23,7 @@ import '../theme/mesh_theme.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/path_map_ui.dart';
+import 'map_list_screen.dart';
 import '../services/hop_tie_memory.dart';
 
 class ChannelMessagePathScreen extends StatelessWidget {
@@ -371,6 +372,7 @@ class ChannelMessagePathScreen extends StatelessWidget {
                 hops[i],
                 l10n,
                 isLast: i == hops.length - 1,
+                total: hops.length,
               ),
             ),
         ],
@@ -383,9 +385,56 @@ class ChannelMessagePathScreen extends StatelessWidget {
     _PathHop hop,
     AppLocalizations l10n, {
     required bool isLast,
+    required int total,
   }) {
     final scheme = Theme.of(context).colorScheme;
     final hexPrefix = _formatPrefix(hop.prefix);
+    final connector = context.read<MeshCoreConnector>();
+    final selfLat = connector.selfLatitude, selfLon = connector.selfLongitude;
+    // One sentence per hop for a screen reader, in place of the avatar
+    // letters, badge, hex and raw coordinates drawn below.
+    final spoken = mapListHop(
+      l10n,
+      index: hop.index,
+      total: total,
+      name: hop.displayLabel,
+      at: hop.position == null
+          ? null
+          : (lat: hop.position!.latitude, lon: hop.position!.longitude),
+      self: selfLat == null || selfLon == null || (selfLat == 0 && selfLon == 0)
+          ? null
+          : (lat: selfLat, lon: selfLon),
+      heard: hop.contact?.lastHeard,
+      noLocation: l10n.channelPath_noLocationData,
+      imperial:
+          context.read<AppSettingsService>().settings.unitSystem ==
+          UnitSystem.imperial,
+    );
+
+    return Semantics(
+      key: ValueKey('path-hop-${hop.index}'),
+      container: true,
+      label: spoken,
+      excludeSemantics: true,
+      child: _timelineNodeBody(
+        context,
+        hop,
+        l10n,
+        isLast: isLast,
+        scheme: scheme,
+        hexPrefix: hexPrefix,
+      ),
+    );
+  }
+
+  Widget _timelineNodeBody(
+    BuildContext context,
+    _PathHop hop,
+    AppLocalizations l10n, {
+    required bool isLast,
+    required ColorScheme scheme,
+    required String hexPrefix,
+  }) {
     final locationText = hop.hasLocation
         ? '${hop.position!.latitude.toStringAsFixed(5)}, '
               '${hop.position!.longitude.toStringAsFixed(5)}'
