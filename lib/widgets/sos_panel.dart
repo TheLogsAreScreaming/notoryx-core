@@ -253,8 +253,11 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton>
 
   Offset? _start;
 
-  /// Showing "Send SOS now?" after a screen-reader activation.
+  /// Showing "Send SOS now?" after a screen-reader or keyboard activation.
   var _asking = false;
+
+  /// Keyboard focus is on the button, so it draws a focus ring.
+  var _focused = false;
 
   void _ask() => setState(() => _asking = true);
 
@@ -281,7 +284,7 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton>
   Widget build(BuildContext context) {
     final reader = MediaQuery.maybeAccessibleNavigationOf(context) ?? false;
     final l10n = context.l10n;
-    if (reader && _asking && widget.enabled) {
+    if (_asking && widget.enabled) {
       return Column(
         key: const ValueKey('sos-confirm'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -315,8 +318,10 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton>
             label: Text(l10n.sos_confirmSend),
           ),
           const SizedBox(height: 8),
+          // Keyboard focus lands here, so a second Enter cancels.
           OutlinedButton(
             key: const ValueKey('sos-confirm-cancel'),
+            autofocus: true,
             style: OutlinedButton.styleFrom(
               minimumSize: const Size.fromHeight(48),
             ),
@@ -342,73 +347,83 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton>
           ? _ask
           : widget.onConfirmed,
       excludeSemantics: true,
-      // Raw pointer events: a gesture recognizer would cancel the hold when
-      // its long-press timer wins the arena.
-      child: Listener(
-        onPointerDown: widget.enabled
-            ? (e) {
-                _start = e.position;
-                HapticFeedback.lightImpact();
-                _hold.forward();
-              }
-            : null,
-        onPointerMove: widget.enabled
-            ? (e) {
-                // Scrolling the page is not a hold.
-                if (_start != null && (e.position - _start!).distance > 24) {
-                  _cancel();
+      // A key press can't stand in for the hold, so Enter or Space asks first.
+      child: FocusableActionDetector(
+        enabled: widget.enabled,
+        onShowFocusHighlight: (on) => setState(() => _focused = on),
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) => _ask(),
+          ),
+        },
+        // Raw pointer events: a gesture recognizer would cancel the hold when
+        // its long-press timer wins the arena.
+        child: Listener(
+          onPointerDown: widget.enabled
+              ? (e) {
+                  _start = e.position;
+                  HapticFeedback.lightImpact();
+                  _hold.forward();
                 }
-              }
-            : null,
-        onPointerUp: widget.enabled ? (_) => _cancel() : null,
-        onPointerCancel: widget.enabled ? (_) => _cancel() : null,
-        child: AnimatedBuilder(
-          animation: _hold,
-          builder: (context, _) => Container(
-            height: 48,
-            decoration: BoxDecoration(
-              // A red-tinted glass fill, matching the frosted look.
-              color: color.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: color, width: 1.2),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Stack(
-              children: [
-                FractionallySizedBox(
-                  widthFactor: _hold.value,
-                  heightFactor: 1,
-                  child: ColoredBox(color: fill),
-                ),
-                Center(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.sos_rounded, size: 20, color: color),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            _hold.value > 0
-                                ? context.l10n.sos_keepHolding
-                                : context.l10n.sos_holdForSos,
-                            maxLines: 1,
-                            overflow: TextOverflow.fade,
-                            softWrap: false,
-                            style: TextStyle(
-                              color: color,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.4,
+              : null,
+          onPointerMove: widget.enabled
+              ? (e) {
+                  // Scrolling the page is not a hold.
+                  if (_start != null && (e.position - _start!).distance > 24) {
+                    _cancel();
+                  }
+                }
+              : null,
+          onPointerUp: widget.enabled ? (_) => _cancel() : null,
+          onPointerCancel: widget.enabled ? (_) => _cancel() : null,
+          child: AnimatedBuilder(
+            animation: _hold,
+            builder: (context, _) => Container(
+              height: 48,
+              decoration: BoxDecoration(
+                // A red-tinted glass fill, matching the frosted look.
+                color: color.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: color, width: _focused ? 3 : 1.2),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: Stack(
+                children: [
+                  FractionallySizedBox(
+                    widthFactor: _hold.value,
+                    heightFactor: 1,
+                    child: ColoredBox(color: fill),
+                  ),
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.sos_rounded, size: 20, color: color),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              _hold.value > 0
+                                  ? context.l10n.sos_keepHolding
+                                  : context.l10n.sos_holdForSos,
+                              maxLines: 1,
+                              overflow: TextOverflow.fade,
+                              softWrap: false,
+                              style: TextStyle(
+                                color: color,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.4,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

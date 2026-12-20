@@ -1,8 +1,8 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -388,6 +388,78 @@ void main() {
       expect(find.text('Send SOS now?'), findsNothing);
       expect(radio.sent, hasLength(1));
       handle.dispose();
+      await tester.tap(find.text("I'M SAFE"));
+      await settle(tester);
+      ops.dispose();
+      ops = FieldOpsService(radio);
+    });
+
+    testWidgets('a keyboard reaches SOS, Enter asks first, and the focus '
+        'ring shows', (tester) async {
+      await tester.pumpWidget(app());
+      final hold = find.byKey(const ValueKey('sos-hold'));
+      bool onHold() {
+        final focused = FocusManager.instance.primaryFocus?.context;
+        if (focused == null) return false;
+        var inside = false;
+        focused.visitAncestorElements((e) {
+          inside = e.widget.key == const ValueKey('sos-hold');
+          return !inside;
+        });
+        return inside;
+      }
+
+      Future<void> tabToHold() async {
+        for (var i = 0; i < 20 && !onHold(); i++) {
+          await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+          await tester.pump();
+        }
+        expect(onHold(), isTrue, reason: 'Tab never reached the SOS button');
+      }
+
+      double ring() =>
+          ((tester
+                              .widget<Container>(
+                                find
+                                    .descendant(
+                                      of: hold,
+                                      matching: find.byType(Container),
+                                    )
+                                    .first,
+                              )
+                              .decoration!
+                          as BoxDecoration)
+                      .border!
+                  as Border)
+              .top
+              .width;
+
+      final idle = ring();
+      await tabToHold();
+      expect(ring(), greaterThan(idle));
+
+      // Enter asks; focus waits on Cancel, so a second Enter cancels.
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(find.text('Send SOS now?'), findsOneWidget);
+      expect(radio.sent, isEmpty);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await settle(tester);
+      expect(radio.sent, isEmpty);
+      expect(hold, findsOneWidget);
+
+      // Space asks too; Shift+Tab back to SEND SOS and Enter sends once.
+      await tabToHold();
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      expect(find.text('Send SOS now?'), findsOneWidget);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shift);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shift);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await settle(tester);
+      expect(radio.sent, hasLength(1));
       await tester.tap(find.text("I'M SAFE"));
       await settle(tester);
       ops.dispose();
