@@ -1,5 +1,22 @@
 [
   {
+    "version": "10.1.0-rc.50",
+    "date": "2026-12-19",
+    "new": [
+      "Check-ins can send Need help and Pick me up. Both carry your position when the radio has one, and the exact text is shown before it goes.",
+      "Are you OK? sweep on the Trip screen. It asks every trip contact at once and lists who answered and who has not. When someone asks you, the home screen offers a one tap answer.",
+      "Unlock PIN and duress PIN in Security. The duress PIN opens the app like the normal PIN and quietly starts an SOS or sends a message you wrote. Unlocking later with your own PIN shows it so you can stop it.",
+      "Connected but silent warning. If the radio stops answering while the link still looks up, the app says so and offers Reconnect. Set the time or turn it off in notification settings.",
+      "TAK receive, off by default. Turn it on in the TAK screen to show TAK contacts and markers on the map. Nothing received is sent to the mesh."
+    ],
+    "fixed": [
+      "Android cloud backup and device transfer no longer copy the app's data, including keys and messages. Use Encrypted backup to move to a new phone.",
+      "On the Encrypted backup page the restore passphrase label no longer sits on the heading.",
+      "Delivery details no longer show hop IDs from broken or incomplete stored routes.",
+      "A reply from a notification can no longer go out through a different radio after you switch or remove radios."
+    ]
+  },
+  {
     "version": "10.1.0-rc.49",
     "date": "2026-12-17",
     "new": [
