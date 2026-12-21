@@ -1,5 +1,14 @@
 [
   {
+    "version": "10.1.0-rc.51",
+    "date": "2026-12-21",
+    "new": [
+      "Holiday theme. Santa, the elf, the snowman, the reindeer and the gingerbread man in red, green and snow white. Pick it with the other themes in app settings.",
+      "Hold to SOS can be reached and triggered from a keyboard.",
+      "Routes and the map can be used with a screen reader."
+    ]
+  },
+  {
     "version": "10.1.0-rc.50",
     "date": "2026-12-19",
     "new": [

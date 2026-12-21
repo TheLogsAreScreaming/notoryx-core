@@ -11141,6 +11141,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get theme_descSeasonal => 'Cambia con le stagioni e le feste';
 
   @override
+  String get theme_descHoliday =>
+      'Babbo Natale, l\'elfo, il pupazzo di neve e gli amici nella neve';
+
+  @override
   String get theme_selected => 'Selezionato';
 
   @override

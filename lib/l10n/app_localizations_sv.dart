@@ -11043,6 +11043,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get theme_descSeasonal => 'Växlar med årstider och högtider';
 
   @override
+  String get theme_descHoliday =>
+      'Tomten, nissen, snögubben och vännerna i snön';
+
+  @override
   String get theme_selected => 'Vald';
 
   @override

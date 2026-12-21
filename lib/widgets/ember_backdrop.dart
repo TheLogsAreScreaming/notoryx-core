@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../services/backdrop_store.dart';
 import '../theme/mesh_theme.dart';
 import 'custom_backdrop.dart';
+import 'holiday_scene.dart';
 
 /// Which main screen the backdrop sits behind; each places its glows a
 /// little differently so moving between tabs doesn't look like a repeat.
@@ -21,14 +22,23 @@ class EmberBackdrop extends StatelessWidget {
     super.key,
     required this.child,
     this.scene = EmberScene.home,
+    this.holidayCharacters = true,
   });
 
   final Widget child;
   final EmberScene scene;
 
+  /// Whether the Holiday theme draws its characters here, not only its snow
+  /// and lights. Off on Home, which shows them in a [HolidayBanner] instead.
+  final bool holidayCharacters;
+
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final holiday = identical(
+      MeshPalette.current,
+      BastionTheme.holiday.palette,
+    );
     // The second glow is the theme's own second and third hue, so each tab
     // reads as two colors, not one accent on grey.
     final second = switch (scene) {
@@ -54,17 +64,28 @@ class EmberBackdrop extends StatelessWidget {
               reduceEffects: MediaQuery.disableAnimationsOf(context),
             );
           },
-          child: RepaintBoundary(
-            child: CustomPaint(
-              painter: EmberPainter(
-                scene: scene,
-                ground: MeshPalette.bg,
-                glow: MeshPalette.accent,
-                second: second,
-                contour: MeshPalette.ink,
-                dark: dark,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              RepaintBoundary(
+                child: CustomPaint(
+                  painter: EmberPainter(
+                    scene: scene,
+                    ground: MeshPalette.bg,
+                    glow: holiday ? HolidayScene.glowRed : MeshPalette.accent,
+                    second: holiday ? HolidayScene.glowRed : second,
+                    contour: MeshPalette.ink,
+                    dark: dark,
+                  ),
+                ),
               ),
-            ),
+              if (holiday)
+                HolidayScene(
+                  characters: holidayCharacters,
+                  // Clear of the bottom bar, so the characters are seen.
+                  bottomInset: MediaQuery.viewPaddingOf(context).bottom + 72,
+                ),
+            ],
           ),
         ),
         child,

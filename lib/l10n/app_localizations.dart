@@ -18397,6 +18397,12 @@ abstract class AppLocalizations {
   /// **'Changes with the seasons and holidays'**
   String get theme_descSeasonal;
 
+  /// No description provided for @theme_descHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'Santa, the elf, the snowman and friends in the snow'**
+  String get theme_descHoliday;
+
   /// No description provided for @theme_selected.
   ///
   /// In en, this message translates to:

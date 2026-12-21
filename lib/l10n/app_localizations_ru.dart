@@ -11166,6 +11166,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get theme_descSeasonal => 'Меняется с временами года и праздниками';
 
   @override
+  String get theme_descHoliday => 'Санта, эльф, снеговик и друзья в снегу';
+
+  @override
   String get theme_selected => 'Выбрана';
 
   @override

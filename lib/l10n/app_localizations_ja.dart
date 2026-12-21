@@ -10600,6 +10600,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get theme_descSeasonal => '季節や行事に合わせて変化';
 
   @override
+  String get theme_descHoliday => '雪の中のサンタ、エルフ、雪だるまと仲間たち';
+
+  @override
   String get theme_selected => '選択中';
 
   @override

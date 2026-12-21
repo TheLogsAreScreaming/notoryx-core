@@ -18,7 +18,7 @@ double contrast(Color a, Color b) {
   return x > y ? (x + .05) / (y + .05) : (y + .05) / (x + .05);
 }
 
-/// Every palette the app can show: four themes plus Seasonal's seven.
+/// Every palette the app can show: five themes plus Seasonal's seven.
 Map<String, BastionPalette> allPalettes() => {
   for (final t in BastionTheme.values)
     if (t != BastionTheme.seasonal) t.id: t.palette,
@@ -61,13 +61,14 @@ void main() {
   tearDown(() => MeshPalette.current = BastionTheme.fallback.palette);
 
   group('lineup', () {
-    test('exactly five themes, in display order, BLACKOUT the default', () {
+    test('exactly six themes, in display order, BLACKOUT the default', () {
       expect(BastionTheme.values.map((t) => t.id), [
         'blackout',
         'tactical',
         'okabe_ito',
         'night_ops',
         'seasonal',
+        'holiday',
       ]);
       expect(AppSettings().appTheme, 'blackout');
       expect(BastionTheme.fromId(null), BastionTheme.blackout);
