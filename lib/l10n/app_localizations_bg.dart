@@ -11104,6 +11104,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get theme_descSeasonal => 'Сменя се със сезоните и празниците';
 
   @override
+  String get theme_descHoliday =>
+      'Дядо Коледа, елфът, снежният човек и приятели в снега';
+
+  @override
   String get theme_selected => 'Избрана';
 
   @override

@@ -11116,6 +11116,10 @@ class AppLocalizationsSl extends AppLocalizations {
   String get theme_descSeasonal => 'Spreminja se z letnimi časi in prazniki';
 
   @override
+  String get theme_descHoliday =>
+      'Božiček, škrat, snežak in prijatelji v snegu';
+
+  @override
   String get theme_selected => 'Izbrano';
 
   @override

@@ -11086,6 +11086,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get theme_descSeasonal => 'Verandert met de seizoenen en feestdagen';
 
   @override
+  String get theme_descHoliday =>
+      'De Kerstman, de elf, de sneeuwpop en vrienden in de sneeuw';
+
+  @override
   String get theme_selected => 'Geselecteerd';
 
   @override

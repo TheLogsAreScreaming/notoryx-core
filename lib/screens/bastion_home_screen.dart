@@ -5,6 +5,7 @@ import '../widgets/back_keeps_running.dart';
 import '../widgets/my_sensors_panel.dart';
 import '../widgets/radio_stats_while_visible.dart';
 import '../widgets/ember_backdrop.dart';
+import '../widgets/holiday_scene.dart';
 import '../widgets/notoryx_logo.dart';
 import '../widgets/tactical_glass_panel.dart';
 import '../widgets/glass_action_row.dart';
@@ -101,6 +102,7 @@ class BastionHomeScreen extends StatelessWidget {
       child: RadioStatsWhileVisible(
         child: EmberBackdrop(
           scene: EmberScene.home,
+          holidayCharacters: false,
           child: Scaffold(
             backgroundColor: Colors.transparent,
             bottomNavigationBar: const QuickSwitchBar(current: MainTab.home),
@@ -356,6 +358,11 @@ class BastionHomeScreen extends StatelessWidget {
                     title: l10n.bastionHome_getStarted,
                     onTap: () => open(const BastionSetupScreen()),
                   ),
+                  if (identical(
+                    MeshPalette.current,
+                    BastionTheme.holiday.palette,
+                  ))
+                    const HolidayBanner(),
                 ],
               ),
             ),

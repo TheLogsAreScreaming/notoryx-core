@@ -54,6 +54,8 @@ class QuickSwitchBar extends StatelessWidget {
         shadowColor: Colors.transparent,
         indicatorColor: highContrast
             ? Colors.transparent
+            : identical(MeshPalette.current, BastionTheme.holiday.palette)
+            ? MeshPalette.current.me
             : MeshPalette.accent.withValues(alpha: 0.16),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);

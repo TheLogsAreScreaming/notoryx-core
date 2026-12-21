@@ -10393,6 +10393,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get theme_descSeasonal => '随季节和节日变化';
 
   @override
+  String get theme_descHoliday => '雪中的圣诞老人、小精灵、雪人和伙伴们';
+
+  @override
   String get theme_selected => '已选择';
 
   @override

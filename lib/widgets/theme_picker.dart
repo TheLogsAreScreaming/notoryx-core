@@ -6,8 +6,9 @@ import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart';
 import '../services/backdrop_store.dart';
 import '../theme/mesh_theme.dart';
+import 'holiday_scene.dart';
 
-/// The eight themes as cards, each with a miniature of the app in that
+/// The themes as cards, each with a miniature of the app in that
 /// theme. A tap applies and saves the theme at once. When Seasonal is
 /// chosen, its season and holiday controls appear below.
 ///
@@ -109,6 +110,7 @@ String themeDescription(AppLocalizations l10n, BastionTheme theme) =>
       BastionTheme.okabeIto => l10n.theme_descOkabeIto,
       BastionTheme.nightOps => l10n.theme_descNightOps,
       BastionTheme.seasonal => l10n.theme_descSeasonal,
+      BastionTheme.holiday => l10n.theme_descHoliday,
     };
 
 /// The name of [season], in the app's language.
@@ -181,6 +183,14 @@ class _ThemeCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _MiniApp(palette: p),
+                if (theme == BastionTheme.holiday)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 4),
+                    child: Image(
+                      image: AssetImage(HolidayScene.asset),
+                      excludeFromSemantics: true,
+                    ),
+                  ),
                 const SizedBox(height: 8),
                 Row(
                   children: [

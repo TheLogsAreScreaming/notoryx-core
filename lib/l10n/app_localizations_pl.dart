@@ -11164,6 +11164,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get theme_descSeasonal => 'Zmienia się z porami roku i świętami';
 
   @override
+  String get theme_descHoliday =>
+      'Mikołaj, elf, bałwan i przyjaciele na śniegu';
+
+  @override
   String get theme_selected => 'Wybrany';
 
   @override

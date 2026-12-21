@@ -11107,6 +11107,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get theme_descSeasonal => 'Az évszakokkal és ünnepekkel változik';
 
   @override
+  String get theme_descHoliday =>
+      'A Mikulás, a manó, a hóember és barátaik a hóban';
+
+  @override
   String get theme_selected => 'Kiválasztva';
 
   @override

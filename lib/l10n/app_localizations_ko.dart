@@ -10612,6 +10612,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get theme_descSeasonal => '계절과 기념일에 따라 바뀜';
 
   @override
+  String get theme_descHoliday => '눈 속의 산타, 요정, 눈사람과 친구들';
+
+  @override
   String get theme_selected => '선택됨';
 
   @override

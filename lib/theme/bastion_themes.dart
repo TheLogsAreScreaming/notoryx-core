@@ -149,7 +149,8 @@ enum BastionTheme {
   tactical('tactical', 'Tactical'),
   okabeIto('okabe_ito', 'Okabe-Ito'),
   nightOps('night_ops', 'Night Ops'),
-  seasonal('seasonal', 'Seasonal');
+  seasonal('seasonal', 'Seasonal'),
+  holiday('holiday', 'Holiday');
 
   const BastionTheme(this.id, this.label);
 
@@ -169,6 +170,7 @@ enum BastionTheme {
     okabeIto => _okabeIto,
     nightOps => _nightOps,
     seasonal => Season.autumn.palette,
+    holiday => _holiday,
   };
 
   /// Saved ids from earlier versions and the theme each now opens as.
@@ -522,6 +524,30 @@ final _christmas = BastionPalette.derive(
   primaryContainer: const Color(0xFF5A1420),
   secondaryContainer: const Color(0xFF4F4012),
   tertiaryContainer: const Color(0xFF1D4A30),
+);
+
+// Holiday: evergreen pages, candy red glows, bubbles and selections, and
+// snow-white buttons and text. Its backdrop adds the HolidayScene characters,
+// candy-cane stripe and lights. Buttons are white rather than red, so they
+// never look like SOS.
+final _holiday = BastionPalette.derive(
+  brightness: _dark,
+  bg: const Color(0xFF052616),
+  surface: const Color(0xFF0F4429),
+  ink: const Color(0xFFFFFFFF),
+  muted: const Color(0xFFD3E6DA),
+  accent: const Color(0xFFFFFFFF),
+  onAccent: const Color(0xFFA3142A),
+  secondary: const Color(0xFFFF9AA2),
+  tertiary: const Color(0xFF7BE0A3),
+  signal: const Color(0xFF8BE39B),
+  warn: const Color(0xFFFFC24A),
+  alert: const Color(0xFFFF6459),
+  me: const Color(0xFFB3162C),
+  meInk: const Color(0xFFFFFFFF),
+  primaryContainer: const Color(0xFFA3142A),
+  secondaryContainer: const Color(0xFF1B6B3F),
+  tertiaryContainer: const Color(0xFF7A1A26),
 );
 
 final _valentine = BastionPalette.derive(
