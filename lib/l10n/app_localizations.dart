@@ -10336,18 +10336,6 @@ abstract class AppLocalizations {
   /// **'Waiting for the radio to send…'**
   String get sos_waitingForRadio;
 
-  /// No description provided for @sos_repeatsFinished.
-  ///
-  /// In en, this message translates to:
-  /// **'Sent {sends} of {max} times. Repeats finished; no reply yet.'**
-  String sos_repeatsFinished(int sends, int max);
-
-  /// No description provided for @sos_nextAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Sent {sends} of {max} times. Next at {time}.'**
-  String sos_nextAt(int sends, int max, String time);
-
   /// No description provided for @sos_active.
   ///
   /// In en, this message translates to:
@@ -27734,6 +27722,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} is a different radio from {trusted}, but its name looks almost the same. Anyone can pick any name, so check with the owner before trusting it.'**
   String lookalike_body(String name, String trusted);
+
+  /// No description provided for @sos_repeatsEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {sends} times. Repeats ended; no reply yet.'**
+  String sos_repeatsEnded(int sends);
+
+  /// No description provided for @sos_nextRepeatAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {sends} times. Next at {time}. Repeats until someone replies or you stop it.'**
+  String sos_nextRepeatAt(int sends, String time);
+
+  /// No description provided for @safety_beaconSos.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS'**
+  String get safety_beaconSos;
+
+  /// No description provided for @safety_beaconDrill.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS drill. Practice only, not a real emergency.'**
+  String get safety_beaconDrill;
+
+  /// No description provided for @safety_beaconAllClear.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS all clear'**
+  String get safety_beaconAllClear;
+
+  /// No description provided for @safety_beaconPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Position {position}'**
+  String safety_beaconPosition(String position);
+
+  /// No description provided for @duress_limitsSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'On a channel, a hidden SOS goes out without the signature a normal SOS carries. Someone who checks signatures could tell the two apart.'**
+  String get duress_limitsSignature;
 }
 
 class _AppLocalizationsDelegate

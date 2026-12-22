@@ -1,3 +1,5 @@
+import 'field_ops.dart';
+
 /// How a channel alerts you about new messages.
 enum ChannelNotifyMode {
   /// Every message notifies.
@@ -37,6 +39,7 @@ bool shouldNotifyForChannelMode(
     case ChannelNotifyMode.muted:
       return false;
     case ChannelNotifyMode.mentionsOnly:
-      return mentionsName(text, selfName);
+      // A real SOS alerts like a mention. Drills and all clears don't.
+      return mentionsName(text, selfName) || isRealSosText(text);
   }
 }

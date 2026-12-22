@@ -2997,8 +2997,6 @@
   "sos_notSent": "SOS 未发送：{error}",
   "sos_acknowledged": "{name} 已确认。已停止重复发送。",
   "sos_waitingForRadio": "正在等待电台发送…",
-  "sos_repeatsFinished": "已发送 {sends}/{max} 次。重复发送已结束；尚无回复。",
-  "sos_nextAt": "已发送 {sends}/{max} 次。下次发送：{time}。",
   "sos_active": "SOS 进行中",
   "sos_stop": "停止",
   "sos_imSafe": "我已安全",
@@ -6014,5 +6012,12 @@
   "tak_markerHeard": "报告时间：{time}",
   "tak_markerSource": "来自 TAK 应用。未经验证。",
   "lookalike_title": "名称与 {trusted} 相似",
-  "lookalike_body": "{name} 与 {trusted} 是不同的电台，但名称几乎一样。任何人都可以随意取名，所以在信任之前请先向机主确认。"
+  "lookalike_body": "{name} 与 {trusted} 是不同的电台，但名称几乎一样。任何人都可以随意取名，所以在信任之前请先向机主确认。",
+  "sos_repeatsEnded": "已发送 {sends} 次。重复发送已结束；尚无回复。",
+  "sos_nextRepeatAt": "已发送 {sends} 次。下次在 {time}。会一直重复，直到有人回复或你停止。",
+  "safety_beaconSos": "SOS",
+  "safety_beaconDrill": "SOS 演练。仅为练习，并非真实紧急情况。",
+  "safety_beaconAllClear": "SOS 已解除",
+  "safety_beaconPosition": "位置 {position}",
+  "duress_limitsSignature": "在频道中，隐藏的 SOS 发出时不带普通 SOS 所带的签名。检查签名的人可能分辨出两者。"
 }

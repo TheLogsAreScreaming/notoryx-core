@@ -149,7 +149,11 @@ class _DuressPinScreenState extends State<DuressPinScreen> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: Text(l10n.duress_limits, style: theme.textTheme.bodySmall),
+            child: Text(
+              '${l10n.duress_limits} ${l10n.duress_limitsSignature}',
+              key: const ValueKey('duress-limits'),
+              style: theme.textTheme.bodySmall,
+            ),
           ),
         ],
       ),

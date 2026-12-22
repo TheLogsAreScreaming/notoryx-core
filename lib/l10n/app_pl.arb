@@ -3030,8 +3030,6 @@
   "sos_notSent": "SOS nie wysłano: {error}",
   "sos_acknowledged": "Potwierdzone przez {name}. Powtórzenia zatrzymane.",
   "sos_waitingForRadio": "Czekam, aż radio wyśle…",
-  "sos_repeatsFinished": "Wysłano {sends} z {max} razy. Powtórzenia zakończone; jeszcze brak odpowiedzi.",
-  "sos_nextAt": "Wysłano {sends} z {max} razy. Następne o {time}.",
   "sos_active": "SOS AKTYWNE",
   "sos_stop": "ZATRZYMAJ",
   "sos_imSafe": "JESTEM BEZPIECZNY",
@@ -6047,5 +6045,12 @@
   "tak_markerHeard": "Zgłoszono o {time}",
   "tak_markerSource": "Z aplikacji TAK. Niezweryfikowane.",
   "lookalike_title": "Nazwa przypomina {trusted}",
-  "lookalike_body": "{name} to inne radio niż {trusted}, ale jego nazwa jest prawie taka sama. Każdy może wybrać dowolną nazwę, więc zanim zaufasz, sprawdź to u właściciela."
+  "lookalike_body": "{name} to inne radio niż {trusted}, ale jego nazwa jest prawie taka sama. Każdy może wybrać dowolną nazwę, więc zanim zaufasz, sprawdź to u właściciela.",
+  "sos_repeatsEnded": "Wysłano {sends} razy. Powtórzenia zakończone; brak odpowiedzi.",
+  "sos_nextRepeatAt": "Wysłano {sends} razy. Następne o {time}. Powtarza się, aż ktoś odpowie lub to zatrzymasz.",
+  "safety_beaconSos": "SOS",
+  "safety_beaconDrill": "Ćwiczenie SOS. Tylko próba, to nie jest prawdziwy alarm.",
+  "safety_beaconAllClear": "SOS odwołany",
+  "safety_beaconPosition": "Pozycja {position}",
+  "duress_limitsSignature": "Na kanale ukryty SOS wychodzi bez podpisu, który ma zwykły SOS. Ktoś, kto sprawdza podpisy, mógłby je odróżnić."
 }

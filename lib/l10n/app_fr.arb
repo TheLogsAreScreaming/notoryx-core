@@ -3126,8 +3126,6 @@
   "sos_notSent": "SOS non envoyé : {error}",
   "sos_acknowledged": "Accusé de réception par {name}. Répétitions arrêtées.",
   "sos_waitingForRadio": "En attente de l'envoi par la radio…",
-  "sos_repeatsFinished": "Envoyé {sends} fois sur {max}. Répétitions terminées ; pas encore de réponse.",
-  "sos_nextAt": "Envoyé {sends} fois sur {max}. Prochain à {time}.",
   "sos_active": "SOS ACTIF",
   "sos_stop": "ARRÊTER",
   "sos_imSafe": "JE SUIS EN SÉCURITÉ",
@@ -6143,5 +6141,12 @@
   "tak_markerHeard": "Signalé à {time}",
   "tak_markerSource": "Provient d'une application TAK. Non vérifié.",
   "lookalike_title": "Le nom ressemble à {trusted}",
-  "lookalike_body": "{name} est une autre radio que {trusted}, mais son nom est presque identique. N'importe qui peut choisir n'importe quel nom : vérifiez auprès du propriétaire avant de faire confiance."
+  "lookalike_body": "{name} est une autre radio que {trusted}, mais son nom est presque identique. N'importe qui peut choisir n'importe quel nom : vérifiez auprès du propriétaire avant de faire confiance.",
+  "sos_repeatsEnded": "Envoyé {sends} fois. Répétitions terminées ; pas encore de réponse.",
+  "sos_nextRepeatAt": "Envoyé {sends} fois. Prochain à {time}. Se répète jusqu’à ce que quelqu’un réponde ou que vous l’arrêtiez.",
+  "safety_beaconSos": "SOS",
+  "safety_beaconDrill": "Exercice SOS. Simple entraînement, pas une urgence réelle.",
+  "safety_beaconAllClear": "Fin d’alerte SOS",
+  "safety_beaconPosition": "Position {position}",
+  "duress_limitsSignature": "Sur un canal, un SOS caché part sans la signature que porte un SOS normal. Une personne qui vérifie les signatures pourrait les distinguer."
 }

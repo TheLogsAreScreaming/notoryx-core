@@ -14,9 +14,13 @@ extension _ConnectorMessageFilter on MeshCoreConnector {
   );
 
   /// Whether [text] must always be shown: this app's SOS and check-in
-  /// posts (current and legacy tags) and anything naming an emergency.
+  /// posts (current and legacy tags), MECP emergency messages, and
+  /// anything naming an emergency.
   static bool _isProtectedFromFilter(String text) =>
-      isSosText(text) || isCheckInText(text) || _emergencyWords.hasMatch(text);
+      isSosText(text) ||
+      isCheckInText(text) ||
+      isMecpText(text) ||
+      _emergencyWords.hasMatch(text);
 
   String _messageFilterChannelIdForSlot(int slot) {
     final channel = _findChannelByIndex(slot);

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5838,16 +5839,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sos_waitingForRadio => '無線機の送信を待っています…';
-
-  @override
-  String sos_repeatsFinished(int sends, int max) {
-    return '$max回中$sends回送信しました。再送は終了しましたが、まだ応答はありません。';
-  }
-
-  @override
-  String sos_nextAt(int sends, int max, String time) {
-    return '$max回中$sends回送信しました。次回は$timeです。';
-  }
 
   @override
   String get sos_active => 'SOS発信中';
@@ -16059,4 +16050,32 @@ class AppLocalizationsJa extends AppLocalizations {
   String lookalike_body(String name, String trusted) {
     return '$nameは$trustedとは別の無線機ですが、名前がほとんど同じです。名前は誰でも自由に付けられるため、信頼する前に持ち主に確認してください。';
   }
+
+  @override
+  String sos_repeatsEnded(int sends) {
+    return '$sends 回送信しました。繰り返しは終了しました。まだ返信はありません。';
+  }
+
+  @override
+  String sos_nextRepeatAt(int sends, String time) {
+    return '$sends 回送信しました。次は $time。誰かが返信するか、停止するまで繰り返します。';
+  }
+
+  @override
+  String get safety_beaconSos => 'SOS';
+
+  @override
+  String get safety_beaconDrill => 'SOS訓練。練習であり、本当の緊急事態ではありません。';
+
+  @override
+  String get safety_beaconAllClear => 'SOS解除';
+
+  @override
+  String safety_beaconPosition(String position) {
+    return '位置 $position';
+  }
+
+  @override
+  String get duress_limitsSignature =>
+      'チャンネルでは、隠しSOSは通常のSOSに付く署名なしで送信されます。署名を確認する人には見分けられる可能性があります。';
 }

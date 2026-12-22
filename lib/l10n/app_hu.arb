@@ -3030,8 +3030,6 @@
   "sos_notSent": "Az SOS nem lett elküldve: {error}",
   "sos_acknowledged": "{name} visszaigazolta. Az ismétlések leálltak.",
   "sos_waitingForRadio": "Várakozás a rádió küldésére…",
-  "sos_repeatsFinished": "Elküldve {sends}/{max} alkalommal. Az ismétlések befejeződtek; még nincs válasz.",
-  "sos_nextAt": "Elküldve {sends}/{max} alkalommal. Következő: {time}.",
   "sos_active": "SOS AKTÍV",
   "sos_stop": "LEÁLLÍTÁS",
   "sos_imSafe": "BIZTONSÁGBAN VAGYOK",
@@ -6047,5 +6045,12 @@
   "tak_markerHeard": "Jelentve: {time}",
   "tak_markerSource": "TAK-alkalmazásból. Nincs ellenőrizve.",
   "lookalike_title": "A név hasonlít erre: {trusted}",
-  "lookalike_body": "A(z) {name} nem ugyanaz a rádió, mint a(z) {trusted}, de a neve szinte azonos. Bárki bármilyen nevet választhat, ezért bizalom előtt kérdezd meg a tulajdonosát."
+  "lookalike_body": "A(z) {name} nem ugyanaz a rádió, mint a(z) {trusted}, de a neve szinte azonos. Bárki bármilyen nevet választhat, ezért bizalom előtt kérdezd meg a tulajdonosát.",
+  "sos_repeatsEnded": "{sends} alkalommal elküldve. Az ismétlések véget értek; még nincs válasz.",
+  "sos_nextRepeatAt": "{sends} alkalommal elküldve. Következő: {time}. Addig ismétlődik, amíg valaki válaszol, vagy le nem állítod.",
+  "safety_beaconSos": "SOS",
+  "safety_beaconDrill": "SOS gyakorlat. Csak próba, nem valódi vészhelyzet.",
+  "safety_beaconAllClear": "SOS lefújva, minden rendben",
+  "safety_beaconPosition": "Pozíció: {position}",
+  "duress_limitsSignature": "Csatornán a rejtett SOS a szokásos SOS aláírása nélkül megy ki. Aki ellenőrzi az aláírásokat, meg tudná különböztetni a kettőt."
 }

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5715,16 +5716,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sos_waitingForRadio => '正在等待电台发送…';
-
-  @override
-  String sos_repeatsFinished(int sends, int max) {
-    return '已发送 $sends/$max 次。重复发送已结束；尚无回复。';
-  }
-
-  @override
-  String sos_nextAt(int sends, int max, String time) {
-    return '已发送 $sends/$max 次。下次发送：$time。';
-  }
 
   @override
   String get sos_active => 'SOS 进行中';
@@ -15772,4 +15763,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String lookalike_body(String name, String trusted) {
     return '$name 与 $trusted 是不同的电台，但名称几乎一样。任何人都可以随意取名，所以在信任之前请先向机主确认。';
   }
+
+  @override
+  String sos_repeatsEnded(int sends) {
+    return '已发送 $sends 次。重复发送已结束；尚无回复。';
+  }
+
+  @override
+  String sos_nextRepeatAt(int sends, String time) {
+    return '已发送 $sends 次。下次在 $time。会一直重复，直到有人回复或你停止。';
+  }
+
+  @override
+  String get safety_beaconSos => 'SOS';
+
+  @override
+  String get safety_beaconDrill => 'SOS 演练。仅为练习，并非真实紧急情况。';
+
+  @override
+  String get safety_beaconAllClear => 'SOS 已解除';
+
+  @override
+  String safety_beaconPosition(String position) {
+    return '位置 $position';
+  }
+
+  @override
+  String get duress_limitsSignature =>
+      '在频道中，隐藏的 SOS 发出时不带普通 SOS 所带的签名。检查签名的人可能分辨出两者。';
 }

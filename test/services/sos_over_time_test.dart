@@ -153,19 +153,26 @@ void main() {
     });
   });
 
-  test('stops sending after twelve, but stays shown', () {
+  test('keeps sending until answered, at a slower pace', () {
     _withSos((time, radio, ops) {
       _start(time, ops);
+      // Six sends five minutes apart, six ten apart, then twenty apart:
+      // the 13th goes at about 1 h 45 and the 14th at about 2 h 05.
       time.elapse(const Duration(hours: 2));
-      expect(ops.sos.sends, sosMaxSends);
-      expect(radio.sent, hasLength(sosMaxSends));
-      expect(radio.channelSends, hasLength(sosMaxSends));
+      expect(ops.sos.sends, 13);
+      expect(radio.sent, hasLength(13));
+      expect(radio.channelSends, hasLength(13));
       expect(ops.sos.active, true);
-      expect(ops.sos.nextSendAt, isNull);
+      expect(ops.sos.nextSendAt, isNotNull);
       expect(
         ops.entries.where((e) => e.text.contains('repeats finished')),
-        hasLength(1),
+        isEmpty,
       );
+      // Still going many hours later, now every half hour.
+      time.elapse(const Duration(hours: 10));
+      expect(ops.sos.sends, greaterThan(28));
+      expect(radio.sent, hasLength(ops.sos.sends));
+      expect(ops.sos.nextSendAt, isNotNull);
     });
   });
 
@@ -412,15 +419,21 @@ void main() {
       });
     });
 
-    test('never sends more than twelve in all', () {
+    test('keeps its count and its slower pace across a restart', () {
       run((time, radio, ops, restartFrom) {
         _start(time, ops);
-        time.elapse(const Duration(minutes: 31)); // 7 sends
+        time.elapse(const Duration(minutes: 31)); // 6 sends
+        expect(ops.sos.sends, 6);
         ops.dispose();
         final again = restartFrom(ops);
+        expect(again.sos.sends, 6);
+        // The 7th is ten minutes after the 6th, not five.
+        time.elapse(const Duration(minutes: 2));
+        expect(again.sos.sends, 6);
         time.elapse(const Duration(hours: 2));
-        expect(again.sos.sends, sosMaxSends);
-        expect(radio.sent, hasLength(sosMaxSends));
+        expect(again.sos.sends, greaterThan(12));
+        expect(radio.sent, hasLength(again.sos.sends));
+        expect(again.sos.nextSendAt, isNotNull);
       });
     });
 
@@ -475,7 +488,15 @@ void main() {
         'sends': 99,
       });
       expect(s.active, true);
-      expect(s.sends, sosMaxSends);
+      expect(s.sends, 99, reason: 'the count has no upper limit');
+      expect(
+        SosState.fromJson({
+          'active': true,
+          'startedAt': '2026-11-14T12:00:00.000Z',
+          'sends': -4,
+        }).sends,
+        0,
+      );
     });
   });
 

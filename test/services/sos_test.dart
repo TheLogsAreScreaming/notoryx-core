@@ -96,19 +96,45 @@ void main() {
         '[NOTORYX SOS] All clear | 2026-10-16 14:05 UTC',
       );
     });
-    test('repeats every five minutes, at most twelve times', () {
+    test('repeats every five minutes at first, with no limit', () {
       var s = const SosState(active: true);
       expect(s.dueAt(at), true);
       s = s.sent(at);
       expect(s.dueAt(at.add(const Duration(minutes: 4))), false);
       expect(s.nextSendAt, at.add(sosRepeatInterval));
       expect(s.dueAt(at.add(sosRepeatInterval)), true);
-      for (var i = 1; i < sosMaxSends; i++) {
+      for (var i = 1; i < 200; i++) {
         s = s.sent(at);
       }
-      expect(s.sends, sosMaxSends);
-      expect(s.dueAt(at.add(const Duration(hours: 1))), false);
+      expect(s.sends, 200);
+      expect(s.nextSendAt, at.add(const Duration(minutes: 30)));
+      expect(s.dueAt(at.add(const Duration(minutes: 29))), false);
+      expect(s.dueAt(at.add(const Duration(minutes: 30))), true);
+    });
+    test('the gap grows: 5, 10, 20, then 30 minutes', () {
+      Duration after(int sends) => sosRepeatIntervalAfter(sends);
+      for (var sends = 0; sends < 6; sends++) {
+        expect(after(sends), const Duration(minutes: 5), reason: '$sends');
+      }
+      for (var sends = 6; sends < 12; sends++) {
+        expect(after(sends), const Duration(minutes: 10), reason: '$sends');
+      }
+      for (var sends = 12; sends < 18; sends++) {
+        expect(after(sends), const Duration(minutes: 20), reason: '$sends');
+      }
+      expect(after(18), const Duration(minutes: 30));
+      expect(after(500), const Duration(minutes: 30));
+    });
+    test('ended repeats send nothing more and survive a save', () {
+      final s = SosState(active: true, startedAt: at).sent(at).finished();
+      expect(s.sends, 1);
+      expect(s.dueAt(at.add(const Duration(days: 1))), false);
       expect(s.nextSendAt, isNull);
+      final back = SosState.fromJson(s.toJson());
+      expect(back.ended, true);
+      expect(back.nextSendAt, isNull);
+      expect(back.sent(at).ended, true);
+      expect(back.acknowledged('Sam').ended, true);
     });
     test('acknowledgement stops repeats', () {
       final s = const SosState(active: true).sent(at).acknowledged('Sam');

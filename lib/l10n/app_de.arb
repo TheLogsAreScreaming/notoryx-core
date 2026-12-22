@@ -3128,8 +3128,6 @@
   "sos_notSent": "SOS nicht gesendet: {error}",
   "sos_acknowledged": "Bestätigt von {name}. Wiederholungen gestoppt.",
   "sos_waitingForRadio": "Warte darauf, dass das Funkgerät sendet…",
-  "sos_repeatsFinished": "{sends} von {max} Mal gesendet. Wiederholungen beendet; noch keine Antwort.",
-  "sos_nextAt": "{sends} von {max} Mal gesendet. Nächste um {time}.",
   "sos_active": "SOS AKTIV",
   "sos_stop": "STOPP",
   "sos_imSafe": "ICH BIN IN SICHERHEIT",
@@ -6143,5 +6141,12 @@
   "tak_markerHeard": "Gemeldet um {time}",
   "tak_markerSource": "Aus einer TAK-App. Nicht überprüft.",
   "lookalike_title": "Name sieht aus wie {trusted}",
-  "lookalike_body": "{name} ist ein anderes Funkgerät als {trusted}, aber der Name sieht fast gleich aus. Jeder kann jeden Namen wählen; im Zweifel beim Besitzer nachfragen, bevor man vertraut."
+  "lookalike_body": "{name} ist ein anderes Funkgerät als {trusted}, aber der Name sieht fast gleich aus. Jeder kann jeden Namen wählen; im Zweifel beim Besitzer nachfragen, bevor man vertraut.",
+  "sos_repeatsEnded": "{sends} Mal gesendet. Wiederholungen beendet; noch keine Antwort.",
+  "sos_nextRepeatAt": "{sends} Mal gesendet. Nächste um {time}. Wiederholt sich, bis jemand antwortet oder du es stoppst.",
+  "safety_beaconSos": "SOS",
+  "safety_beaconDrill": "SOS-Übung. Nur ein Test, kein echter Notfall.",
+  "safety_beaconAllClear": "SOS-Entwarnung",
+  "safety_beaconPosition": "Position {position}",
+  "duress_limitsSignature": "In einem Kanal geht ein verborgenes SOS ohne die Signatur hinaus, die ein normales SOS trägt. Wer Signaturen prüft, könnte die beiden unterscheiden."
 }

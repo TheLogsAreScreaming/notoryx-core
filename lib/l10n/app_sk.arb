@@ -2992,8 +2992,6 @@
   "sos_notSent": "SOS nebolo odoslané: {error}",
   "sos_acknowledged": "Potvrdil(a) {name}. Opakovanie zastavené.",
   "sos_waitingForRadio": "Čaká sa, kým rádio odošle…",
-  "sos_repeatsFinished": "Odoslané {sends} z {max}-krát. Opakovanie skončilo; zatiaľ bez odpovede.",
-  "sos_nextAt": "Odoslané {sends} z {max}-krát. Ďalšie o {time}.",
   "sos_active": "SOS AKTÍVNE",
   "sos_stop": "ZASTAVIŤ",
   "sos_imSafe": "SOM V BEZPEČÍ",
@@ -6009,5 +6007,12 @@
   "tak_markerHeard": "Nahlásené o {time}",
   "tak_markerSource": "Z aplikácie TAK. Neoverené.",
   "lookalike_title": "Meno sa podobá na {trusted}",
-  "lookalike_body": "{name} je iné rádio ako {trusted}, ale jeho meno vyzerá takmer rovnako. Ktokoľvek si môže zvoliť akékoľvek meno, preto sa pred dôverou opýtajte majiteľa."
+  "lookalike_body": "{name} je iné rádio ako {trusted}, ale jeho meno vyzerá takmer rovnako. Ktokoľvek si môže zvoliť akékoľvek meno, preto sa pred dôverou opýtajte majiteľa.",
+  "sos_repeatsEnded": "Odoslané {sends} krát. Opakovania sa skončili; zatiaľ žiadna odpoveď.",
+  "sos_nextRepeatAt": "Odoslané {sends} krát. Ďalšie o {time}. Opakuje sa, kým niekto neodpovie alebo to nezastavíte.",
+  "safety_beaconSos": "SOS",
+  "safety_beaconDrill": "Cvičný SOS. Len nácvik, nie skutočná núdza.",
+  "safety_beaconAllClear": "SOS odvolaný",
+  "safety_beaconPosition": "Poloha {position}",
+  "duress_limitsSignature": "V kanáli odchádza skrytý SOS bez podpisu, ktorý má bežný SOS. Kto kontroluje podpisy, mohol by ich rozlíšiť."
 }

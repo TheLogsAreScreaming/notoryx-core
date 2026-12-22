@@ -31,6 +31,10 @@ const sosTag = '[NOTORYX SOS]';
 const legacyCheckInTag = '[Bastion Check-in]';
 const legacySosTag = '[Bastion SOS]';
 
+/// Tag an older NOTORYX release put on its "Are you OK?" question. Read,
+/// never sent.
+const legacySweepTag = '[NOTORYX Check]';
+
 /// Whether [text] is a check-in from this app or an older Bastion release.
 bool isCheckInText(String text) {
   final t = text.trimLeft();
@@ -44,6 +48,126 @@ bool isSosText(String text) {
   return t.startsWith(sosTag) || t.startsWith(legacySosTag);
 }
 
+/// What a safety message heard from someone else is.
+enum SafetyAlertKind {
+  /// A real call for help.
+  sos,
+
+  /// The sender says the emergency is over.
+  allClear,
+
+  /// A practice beacon. Never treated as a real SOS.
+  drill,
+}
+
+/// A safety message from another radio, read from either format the
+/// NOTORYX apps send.
+class SafetyAlert {
+  final SafetyAlertKind kind;
+  final double? latitude;
+  final double? longitude;
+
+  /// Words the sender added, when the format carries any.
+  final String? note;
+
+  /// Whether it came as a MECP beacon instead of tagged text.
+  final bool mecp;
+
+  const SafetyAlert(
+    this.kind, {
+    this.latitude,
+    this.longitude,
+    this.note,
+    this.mecp = false,
+  });
+
+  bool get hasPosition => usablePosition(latitude, longitude);
+}
+
+final _mecpHead = RegExp(r'^MECP/(\d+)/([A-Z]\d{2})(?=\s|$)');
+final _mecpCode = RegExp(r'^[A-Z]\d{2}$');
+final _latLon = RegExp(r'(-?\d{1,2}(?:\.\d+)?),\s?(-?\d{1,3}(?:\.\d+)?)');
+
+/// Whether [text] is a MECP emergency message (a beacon, a drill or an all
+/// clear). Older NOTORYX PRO releases send their SOS only in this form.
+bool isMecpText(String text) => _mecpHead.hasMatch(text.trimLeft());
+
+/// Reads [text] as an SOS, an all clear or a drill from another radio, or
+/// returns null when it is none of those.
+///
+/// Tagged text: `[NOTORYX SOS] Need help | ...` and `[NOTORYX SOS] All
+/// clear | ...` (and the older Bastion tag). MECP: `MECP/0/B01`, then an
+/// optional `D01` and `P05`, a `lat,lon` pair and a note, is a beacon. It
+/// is a drill when it carries `D01`. `MECP/3/B03` is the all clear.
+SafetyAlert? safetyAlertOf(String text) {
+  final t = text.trim();
+  if (isSosText(t)) {
+    final body = t.substring(t.indexOf(']') + 1).trim();
+    final allClear = body.toLowerCase().startsWith('all clear');
+    final where = allClear ? null : _latLon.firstMatch(body);
+    return SafetyAlert(
+      allClear ? SafetyAlertKind.allClear : SafetyAlertKind.sos,
+      latitude: where == null ? null : double.tryParse(where.group(1)!),
+      longitude: where == null ? null : double.tryParse(where.group(2)!),
+    );
+  }
+  final head = _mecpHead.firstMatch(t);
+  if (head == null) return null;
+  final code = head.group(2)!;
+  if (code == 'B03') {
+    return const SafetyAlert(SafetyAlertKind.allClear, mecp: true);
+  }
+  if (code != 'B01' || head.group(1) != '0') return null;
+  var words = t.substring(head.end).trim().split(RegExp(r'\s+'));
+  var drill = false;
+  while (words.isNotEmpty && _mecpCode.hasMatch(words.first)) {
+    if (words.first == 'D01') drill = true;
+    words = words.sublist(1);
+  }
+  double? latitude, longitude;
+  if (words.isNotEmpty) {
+    final where = _latLon.matchAsPrefix(words.first);
+    if (where != null && where.end == words.first.length) {
+      latitude = double.tryParse(where.group(1)!);
+      longitude = double.tryParse(where.group(2)!);
+      words = words.sublist(1);
+    }
+  }
+  final note = words.join(' ').trim();
+  return SafetyAlert(
+    drill ? SafetyAlertKind.drill : SafetyAlertKind.sos,
+    latitude: latitude,
+    longitude: longitude,
+    note: note.isEmpty ? null : note,
+    mecp: true,
+  );
+}
+
+/// Whether [text] is a real call for help from another radio: an SOS in
+/// either format, and never a drill or an all clear.
+bool isRealSosText(String text) =>
+    safetyAlertOf(text)?.kind == SafetyAlertKind.sos;
+
+/// Plain words for a MECP emergency message, for a notification or for
+/// reading aloud: "SOS | Position 51.5007,-0.1246 | fell on the ridge".
+/// Returns null for anything else, including tagged NOTORYX text, which
+/// already reads as words.
+String? beaconAlertText(String text, [AppLocalizations? l10n]) {
+  final alert = safetyAlertOf(text);
+  if (alert == null || !alert.mecp) return null;
+  final t = l10n ?? _en;
+  return [
+    switch (alert.kind) {
+      SafetyAlertKind.sos => t.safety_beaconSos,
+      SafetyAlertKind.drill => t.safety_beaconDrill,
+      SafetyAlertKind.allClear => t.safety_beaconAllClear,
+    },
+    if (alert.hasPosition)
+      t.safety_beaconPosition('${alert.latitude},${alert.longitude}'),
+    ?alert.note,
+  ].join(' | ');
+}
+
 /// The status that asks the team for help without starting an SOS.
 const needHelpLabel = 'Need help';
 
@@ -54,23 +178,39 @@ const pickMeUpLabel = 'Pick me up';
 /// the [checkInLabels] a person reports about themselves.
 const areYouOkLabel = 'Are you OK?';
 
+/// The statuses this app sends. Every NOTORYX app sends these exact words,
+/// so each can read the others' check-ins.
 const checkInLabels = [
   "I'm OK",
-  'At Camp',
+  'At camp',
   'Delayed',
-  'Heading Back',
+  'Heading back',
   needHelpLabel,
   pickMeUpLabel,
 ];
 
+/// [label] as this app spells it when it is one of [checkInLabels] in any
+/// letter case ("At Camp" from an older release reads as "At camp"), and
+/// unchanged otherwise.
+String canonicalCheckInLabel(String label) {
+  final lower = label.trim().toLowerCase();
+  for (final known in const [...checkInLabels, areYouOkLabel]) {
+    if (known.toLowerCase() == lower) return known;
+  }
+  return label;
+}
+
 /// Statuses that ask the team to act. They always carry the radio's
 /// position when one is known, because the answer depends on where.
-bool checkInAsksForHelp(String label) =>
-    label == needHelpLabel || label == pickMeUpLabel;
+bool checkInAsksForHelp(String label) {
+  final known = canonicalCheckInLabel(label);
+  return known == needHelpLabel || known == pickMeUpLabel;
+}
 
 /// The status words of a check-in [text] ("I'm OK", "Pick me up"), or null
-/// when it isn't a check-in. Unknown words come back as they are, so a
-/// status another app adds still shows.
+/// when it isn't a check-in. Known statuses come back as this app spells
+/// them whatever their letter case; unknown words come back as they are,
+/// so a status another app adds still shows.
 String? checkInStatusOf(String text) {
   final t = text.trimLeft();
   final String rest;
@@ -78,12 +218,18 @@ String? checkInStatusOf(String text) {
     rest = t.substring(checkInTag.length);
   } else if (t.startsWith(legacyCheckInTag)) {
     rest = t.substring(legacyCheckInTag.length);
+  } else if (t.startsWith(legacySweepTag)) {
+    // Only the sweep question was ever sent under this tag.
+    rest = t.substring(legacySweepTag.length);
+    final end = rest.indexOf(' | ');
+    final label = (end < 0 ? rest : rest.substring(0, end)).trim();
+    return canonicalCheckInLabel(label) == areYouOkLabel ? areYouOkLabel : null;
   } else {
     return null;
   }
   final end = rest.indexOf(' | ');
   final label = (end < 0 ? rest : rest.substring(0, end)).trim();
-  return label.isEmpty ? null : label;
+  return label.isEmpty ? null : canonicalCheckInLabel(label);
 }
 
 /// One "Are you OK?" sweep: who was asked, and what each has said since.
@@ -567,11 +713,26 @@ String messageStatusLabel(String status, {AppLocalizations? l10n}) {
   };
 }
 
-/// Time between SOS repeats; keeps an emergency from flooding the mesh.
+/// Time between the first SOS repeats; keeps an emergency from flooding
+/// the mesh.
 const sosRepeatInterval = Duration(minutes: 5);
 
-/// SOS transmissions per activation (the first plus repeats): one hour.
-const sosMaxSends = 12;
+/// How long to wait before the next SOS once [sends] have gone out. An SOS
+/// repeats until someone acknowledges it or the sender stops it, so the
+/// gap grows to spare the mesh and the battery: 5 minutes for the first
+/// six sends, then 10, then 20, then 30 for as long as it runs. Every
+/// NOTORYX app uses this schedule.
+Duration sosRepeatIntervalAfter(int sends) {
+  if (sends < 6) return sosRepeatInterval;
+  if (sends < 12) return const Duration(minutes: 10);
+  if (sends < 18) return const Duration(minutes: 20);
+  return const Duration(minutes: 30);
+}
+
+/// An SOS found running after a restart this long after it began stays
+/// shown but sends nothing more, so a phone revived days later doesn't
+/// alert everyone again.
+const sosResumeLimit = Duration(hours: 24);
 
 /// The SOS message. Unlike a check-in it always carries the radio's
 /// position when one is known, because that is what responders need.
@@ -645,6 +806,10 @@ class SosState {
   /// and logs nothing about it.
   final bool silent;
 
+  /// Repeats were ended without a reply (see [sosResumeLimit]). The SOS
+  /// stays shown until the sender stops it.
+  final bool ended;
+
   const SosState({
     this.active = false,
     this.startedAt,
@@ -652,6 +817,7 @@ class SosState {
     this.sends = 0,
     this.acknowledgedBy,
     this.silent = false,
+    this.ended = false,
   });
 
   /// The same SOS, no longer hidden.
@@ -661,6 +827,7 @@ class SosState {
     lastSentAt: lastSentAt,
     sends: sends,
     acknowledgedBy: acknowledgedBy,
+    ended: ended,
   );
 
   static const idle = SosState();
@@ -669,14 +836,14 @@ class SosState {
   bool dueAt(DateTime now) =>
       active &&
       acknowledgedBy == null &&
-      sends < sosMaxSends &&
-      (lastSentAt == null || now.difference(lastSentAt!) >= sosRepeatInterval);
+      !ended &&
+      (lastSentAt == null ||
+          now.difference(lastSentAt!) >= sosRepeatIntervalAfter(sends));
 
   /// When the next repeat goes out, or null when none will.
-  DateTime? get nextSendAt =>
-      !active || acknowledgedBy != null || sends >= sosMaxSends
+  DateTime? get nextSendAt => !active || acknowledgedBy != null || ended
       ? null
-      : lastSentAt?.add(sosRepeatInterval);
+      : lastSentAt?.add(sosRepeatIntervalAfter(sends));
 
   SosState sent(DateTime at) => SosState(
     active: active,
@@ -685,6 +852,7 @@ class SosState {
     sends: sends + 1,
     acknowledgedBy: acknowledgedBy,
     silent: silent,
+    ended: ended,
   );
 
   SosState acknowledged(String by) => SosState(
@@ -694,17 +862,19 @@ class SosState {
     sends: sends,
     acknowledgedBy: by,
     silent: silent,
+    ended: ended,
   );
 
-  /// The same SOS with its repeats used up, so it stays shown but sends
+  /// The same SOS with its repeats ended, so it stays shown but sends
   /// nothing more.
   SosState finished() => SosState(
     active: active,
     startedAt: startedAt,
     lastSentAt: lastSentAt,
-    sends: sosMaxSends,
+    sends: sends,
     acknowledgedBy: acknowledgedBy,
     silent: silent,
+    ended: true,
   );
 
   Map<String, dynamic> toJson() => {
@@ -714,6 +884,7 @@ class SosState {
     'sends': sends,
     'acknowledgedBy': acknowledgedBy,
     if (silent) 'silent': true,
+    if (ended) 'ended': true,
   };
 
   /// Reads a saved SOS; anything unreadable is treated as no SOS.
@@ -726,9 +897,11 @@ class SosState {
       active: true,
       startedAt: startedAt,
       lastSentAt: DateTime.tryParse(json['lastSentAt'] as String? ?? ''),
-      sends: sends is int ? sends.clamp(0, sosMaxSends) : 0,
+      // No upper limit: an SOS keeps counting for as long as it runs.
+      sends: sends is int && sends > 0 ? sends : 0,
       acknowledgedBy: json['acknowledgedBy'] as String?,
       silent: json['silent'] == true,
+      ended: json['ended'] == true,
     );
   }
 }

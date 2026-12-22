@@ -98,6 +98,19 @@ void main() {
     expect(messages.where((m) => m.isFiltered), isEmpty);
   });
 
+  test('MECP beacons, drills and all clears are never hidden', () async {
+    await receive('Bob', 'MECP/0/B01 P05 51.5007,-0.1246 cheap coins');
+    await receive(
+      'Cy',
+      'MECP/0/B01 D01 51.5007,-0.1246 cheap coins',
+      secondsAgo: 4,
+    );
+    await receive('Di', 'MECP/3/B03', secondsAgo: 3);
+    final messages = radio.getChannelMessages(channel);
+    expect(messages, hasLength(3));
+    expect(messages.where((m) => m.isFiltered), isEmpty);
+  });
+
   test('a channel left out of filtering shows everything', () async {
     await filter.setChannelExcluded(
       MeshCoreConnector.messageFilterChannelId(channel),

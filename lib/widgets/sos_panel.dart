@@ -1,4 +1,5 @@
 import '../theme/mesh_theme.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -6,7 +7,6 @@ import 'package:provider/provider.dart';
 import '../connector/meshcore_connector.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
-import '../models/field_ops.dart';
 import '../services/field_ops_service.dart';
 import 'field_report_sheet.dart';
 import 'quick_trip_setup.dart';
@@ -148,11 +148,10 @@ class _ActiveSos extends StatelessWidget {
     } else if (sos.sends == 0) {
       status = l10n.sos_waitingForRadio;
     } else if (next == null) {
-      status = l10n.sos_repeatsFinished(sos.sends, sosMaxSends);
+      status = l10n.sos_repeatsEnded(sos.sends);
     } else {
-      status = l10n.sos_nextAt(
+      status = l10n.sos_nextRepeatAt(
         sos.sends,
-        sosMaxSends,
         TimeOfDay.fromDateTime(next).format(context),
       );
     }
