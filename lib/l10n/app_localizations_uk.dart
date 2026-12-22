@@ -16820,4 +16820,14 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tak_markerSource => 'Із застосунку TAK. Не перевірено.';
+
+  @override
+  String lookalike_title(String trusted) {
+    return 'Імʼя схоже на $trusted';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return '$name — це інша рація, не $trusted, але імʼя майже таке саме. Будь-хто може вибрати будь-яке імʼя, тому перш ніж довіряти, уточніть у власника.';
+  }
 }

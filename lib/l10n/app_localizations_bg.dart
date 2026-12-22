@@ -16770,4 +16770,14 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get tak_markerSource => 'От TAK приложение. Не е проверено.';
+
+  @override
+  String lookalike_title(String trusted) {
+    return 'Името прилича на $trusted';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return '$name е друго радио от $trusted, но името му изглежда почти същото. Всеки може да избере всяко име, затова проверете със собственика, преди да му се доверите.';
+  }
 }

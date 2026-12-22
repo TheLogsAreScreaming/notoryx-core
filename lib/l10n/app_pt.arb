@@ -6007,5 +6007,7 @@
   "tak_markerKindContact": "Contacto do TAK",
   "tak_markerKindMarker": "Marcador do TAK",
   "tak_markerHeard": "Comunicado às {time}",
-  "tak_markerSource": "De uma app TAK. Não verificado."
+  "tak_markerSource": "De uma app TAK. Não verificado.",
+  "lookalike_title": "O nome parece com {trusted}",
+  "lookalike_body": "{name} é um rádio diferente de {trusted}, mas o nome é quase igual. Qualquer pessoa pode escolher qualquer nome, por isso confirme com o dono antes de confiar."
 }

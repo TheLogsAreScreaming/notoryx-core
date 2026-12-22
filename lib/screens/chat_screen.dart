@@ -21,6 +21,8 @@ import '../helpers/path_helper.dart';
 import '../helpers/reaction_helper.dart';
 import '../helpers/share_links.dart';
 import '../widgets/route_health_banner.dart';
+import '../widgets/lookalike_banner.dart';
+import '../services/name_lookalike.dart';
 import '../widgets/ember_backdrop.dart';
 import '../widgets/add_first_banner.dart';
 import '../widgets/quick_messages.dart';
@@ -428,8 +430,14 @@ class _ChatScreenState extends State<ChatScreen> {
           builder: (context, connector, child) {
             final messages = connector.getMessages(widget.contact);
             final contact = _resolveContact(connector);
+            final imitated = NameLookalike.imitates(
+              contact,
+              connector.contacts,
+            );
             return Column(
               children: [
+                if (imitated != null)
+                  LookalikeBanner(contact: contact, trusted: imitated),
                 if (contact.type == advTypeChat)
                   AddFirstBanner(contact: contact, messages: messages),
                 Expanded(

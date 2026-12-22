@@ -6012,5 +6012,7 @@
   "tak_markerKindContact": "TAK 联系人",
   "tak_markerKindMarker": "TAK 标记",
   "tak_markerHeard": "报告时间：{time}",
-  "tak_markerSource": "来自 TAK 应用。未经验证。"
+  "tak_markerSource": "来自 TAK 应用。未经验证。",
+  "lookalike_title": "名称与 {trusted} 相似",
+  "lookalike_body": "{name} 与 {trusted} 是不同的电台，但名称几乎一样。任何人都可以随意取名，所以在信任之前请先向机主确认。"
 }

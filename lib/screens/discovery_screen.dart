@@ -10,6 +10,7 @@ import '../connector/meshcore_protocol.dart';
 import '../l10n/l10n.dart';
 import '../l10n/contact_localization.dart';
 import '../models/contact.dart';
+import '../services/name_lookalike.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/contact_search.dart';
 import '../utils/node_import.dart';
@@ -199,6 +200,10 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     final connector = context.watch<MeshCoreConnector>();
 
     final discoveredContacts = connector.discoveredContacts;
+    final lookalikes = NameLookalike.imitators([
+      ...connector.contacts,
+      ...discoveredContacts,
+    ]);
     final filteredAndSorted = _filterAndSortContacts(
       discoveredContacts,
       connector,
@@ -357,6 +362,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                           contact,
                           connector,
                           index,
+                          lookalike: lookalikes[contact.publicKeyHex],
                         );
                         return tile;
                       },
@@ -372,8 +378,9 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     BuildContext context,
     Contact contact,
     MeshCoreConnector connector,
-    int index,
-  ) {
+    int index, {
+    Contact? lookalike,
+  }) {
     final scheme = Theme.of(context).colorScheme;
     final isChat = contact.type == advTypeChat;
 
@@ -418,6 +425,33 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                       fontSize: 15,
                     ),
                   ),
+                  if (lookalike != null) ...[
+                    const SizedBox(height: 2),
+                    Row(
+                      key: ValueKey(
+                        'discovered-lookalike-${contact.publicKeyHex}',
+                      ),
+                      children: [
+                        Icon(
+                          Icons.content_copy_outlined,
+                          size: 14,
+                          color: MeshPalette.warn,
+                        ),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            context.l10n.lookalike_title(lookalike.name),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: MeshPalette.warn,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                   const SizedBox(height: 4),
                   Row(
                     children: [

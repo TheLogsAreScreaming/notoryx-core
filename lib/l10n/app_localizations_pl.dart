@@ -16811,4 +16811,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get tak_markerSource => 'Z aplikacji TAK. Niezweryfikowane.';
+
+  @override
+  String lookalike_title(String trusted) {
+    return 'Nazwa przypomina $trusted';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return '$name to inne radio niż $trusted, ale jego nazwa jest prawie taka sama. Każdy może wybrać dowolną nazwę, więc zanim zaufasz, sprawdź to u właściciela.';
+  }
 }

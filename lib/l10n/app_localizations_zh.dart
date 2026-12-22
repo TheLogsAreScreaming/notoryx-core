@@ -15762,4 +15762,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tak_markerSource => '来自 TAK 应用。未经验证。';
+
+  @override
+  String lookalike_title(String trusted) {
+    return '名称与 $trusted 相似';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return '$name 与 $trusted 是不同的电台，但名称几乎一样。任何人都可以随意取名，所以在信任之前请先向机主确认。';
+  }
 }

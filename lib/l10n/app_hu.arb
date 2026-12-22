@@ -6045,5 +6045,7 @@
   "tak_markerKindContact": "TAK-kapcsolat",
   "tak_markerKindMarker": "TAK-jelölő",
   "tak_markerHeard": "Jelentve: {time}",
-  "tak_markerSource": "TAK-alkalmazásból. Nincs ellenőrizve."
+  "tak_markerSource": "TAK-alkalmazásból. Nincs ellenőrizve.",
+  "lookalike_title": "A név hasonlít erre: {trusted}",
+  "lookalike_body": "A(z) {name} nem ugyanaz a rádió, mint a(z) {trusted}, de a neve szinte azonos. Bárki bármilyen nevet választhat, ezért bizalom előtt kérdezd meg a tulajdonosát."
 }

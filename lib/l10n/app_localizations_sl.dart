@@ -16762,4 +16762,14 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get tak_markerSource => 'Iz aplikacije TAK. Ni preverjeno.';
+
+  @override
+  String lookalike_title(String trusted) {
+    return 'Ime je podobno imenu $trusted';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return '$name je drugačna postaja kot $trusted, a ime je skoraj enako. Vsak lahko izbere poljubno ime, zato pred zaupanjem preverite pri lastniku.';
+  }
 }

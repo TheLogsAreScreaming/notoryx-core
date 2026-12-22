@@ -6141,5 +6141,7 @@
   "tak_markerKindContact": "TAK 연락처",
   "tak_markerKindMarker": "TAK 마커",
   "tak_markerHeard": "{time}에 보고됨",
-  "tak_markerSource": "TAK 앱에서 받음. 검증되지 않음."
+  "tak_markerSource": "TAK 앱에서 받음. 검증되지 않음.",
+  "lookalike_title": "이름이 {trusted}와(과) 비슷합니다",
+  "lookalike_body": "{name}은(는) {trusted}와(과) 다른 무전기이지만 이름이 거의 같습니다. 누구나 이름을 마음대로 정할 수 있으니 신뢰하기 전에 소유자에게 확인하세요."
 }

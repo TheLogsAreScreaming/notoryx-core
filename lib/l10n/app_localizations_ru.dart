@@ -16816,4 +16816,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tak_markerSource => 'Из приложения TAK. Не проверено.';
+
+  @override
+  String lookalike_title(String trusted) {
+    return 'Имя похоже на $trusted';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return '$name — это другая рация, не $trusted, но имя почти такое же. Любой может выбрать любое имя, поэтому перед тем как доверять, уточните у владельца.';
+  }
 }

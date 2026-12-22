@@ -5310,5 +5310,7 @@
   "tak_markerKindContact": "Контакт TAK",
   "tak_markerKindMarker": "Метка TAK",
   "tak_markerHeard": "Сообщено в {time}",
-  "tak_markerSource": "Из приложения TAK. Не проверено."
+  "tak_markerSource": "Из приложения TAK. Не проверено.",
+  "lookalike_title": "Имя похоже на {trusted}",
+  "lookalike_body": "{name} — это другая рация, не {trusted}, но имя почти такое же. Любой может выбрать любое имя, поэтому перед тем как доверять, уточните у владельца."
 }

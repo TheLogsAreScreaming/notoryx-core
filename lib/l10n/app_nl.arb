@@ -6007,5 +6007,7 @@
   "tak_markerKindContact": "TAK-contact",
   "tak_markerKindMarker": "TAK-markering",
   "tak_markerHeard": "Gemeld om {time}",
-  "tak_markerSource": "Uit een TAK-app. Niet geverifieerd."
+  "tak_markerSource": "Uit een TAK-app. Niet geverifieerd.",
+  "lookalike_title": "Naam lijkt op {trusted}",
+  "lookalike_body": "{name} is een andere radio dan {trusted}, maar de naam lijkt er bijna op. Iedereen kan elke naam kiezen, dus controleer bij de eigenaar voordat je vertrouwt."
 }

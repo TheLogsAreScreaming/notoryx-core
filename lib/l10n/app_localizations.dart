@@ -27722,6 +27722,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From a TAK app. Not verified.'**
   String get tak_markerSource;
+
+  /// No description provided for @lookalike_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Name looks like {trusted}'**
+  String lookalike_title(String trusted);
+
+  /// No description provided for @lookalike_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is a different radio from {trusted}, but its name looks almost the same. Anyone can pick any name, so check with the owner before trusting it.'**
+  String lookalike_body(String name, String trusted);
 }
 
 class _AppLocalizationsDelegate
