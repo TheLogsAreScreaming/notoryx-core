@@ -8,6 +8,7 @@ Mark each row **Pass**, **Fail** (say what happened) or **Not tried**. A row tha
 
 - **SOS and status checks send a real alert** to whoever is a trip contact or on the channel. Use only your own second phone and radio as the trip contact, tell anyone else who could hear, and cancel as soon as the row says so.
 - Use the #testing channel and test words only. Do not name the app in any message sent over the air, and do not put real node names or IDs in the notes you share.
+- Check first that notifications are allowed for Core in Android settings. Several rows depend on them.
 - Turn **Remove old nodes automatically** off again after section D. It deletes contacts from the radio.
 
 **You need:** phone A with Core and radio A, phone B with its own radio (the second node), and for section G one repeater you own. Sections marked *optional* need extra gear; skip them if you don't have it.
@@ -58,7 +59,7 @@ Needs contacts the radio has not heard for a while. Check the Contacts list for 
 
 | # | Check | Result | Notes |
 |---|---|---|---|
-| D1 | App Settings, **Remove old nodes automatically** (off by default; periods run from 5 to 90 days). Turn it on with a period short enough to catch an old contact: the confirmation says how many contacts will go right now, and Cancel leaves everything alone | | |
+| D1 | App Settings, **Remove old nodes automatically** (off by default; periods start at 3 days). If it is already on, switch it off first so the confirmation dialog shows. Turn it on with a period short enough to catch an old contact: the confirmation says how many contacts will go right now, and Cancel leaves everything alone | | |
 | D2 | Confirm: those contacts are removed from the radio and from the list. Their chats on the phone go too, as the confirmation said | | |
 | D3 | A favourite that is past the period stays | | |
 | D4 | A contact with unread messages that is past the period stays | | |
@@ -68,7 +69,7 @@ Needs contacts the radio has not heard for a while. Check the Contacts list for 
 
 ## E. Look-alike names (PR 520)
 
-You need two contacts on phone A whose names differ only by look-alike letters, for example one name and a copy with a zero for the letter o. Favourite one of them. Names are yours; use made-up names.
+You need at least one favourite, and a second contact whose name differs only by look-alike letters, for example one name and a copy with a zero for the letter o. Names are yours; use made-up names.
 
 | # | Check | Result | Notes |
 |---|---|---|---|
@@ -89,7 +90,7 @@ You need two contacts on phone A whose names differ only by look-alike letters, 
 | F3 | Field ops > **Are you OK? sweep** > Ask everyone: confirm the prompt, then B sees "<name> asks: are you OK?" with one-tap answers | | |
 | F4 | Answer from B: A shows B as answered. With a second trip contact that does not answer, **Ask the ones who have not answered** asks only them | | |
 | F5 | **Clear** resets the sweep | | |
-| F6 | Security > Duress PIN: without an unlock PIN set, it says to set an unlock PIN first. Set an unlock PIN, then a different duress PIN | | |
+| F6 | Security: the Duress PIN row is hidden until App lock is on and an unlock PIN is set. Turn on App lock, set an unlock PIN, then set a different duress PIN | | |
 | F7 | Lock the app, unlock with your normal PIN: opens normally, nothing sent | | |
 | F8 | Lock the app, unlock with the duress PIN: the app opens as usual with no banner, no chat entry and no log line, and phone B receives the quiet alert (or the one message you wrote). Cancel the alert on B afterwards | | |
 | F8a | While the app is open on the duress PIN, Security shows no sign that a duress PIN exists. Lock and unlock with your normal PIN: it shows again | | |
@@ -109,7 +110,7 @@ You need two contacts on phone A whose names differ only by look-alike letters, 
 
 | # | Check | Result | Notes |
 |---|---|---|---|
-| H1 | App Settings, **Quiet radio alert**: note the setting (default 45 minutes, can be changed or turned off). Set it to the shortest option and leave radio A connected in a place that hears nothing, with the phone locked | | |
+| H1 | Notifications must be allowed for Core in Android settings, and the radio must hear nothing for the whole wait (for example a shielded radio). App Settings, **Quiet radio alert**: note the setting (default 45 minutes, can be changed or turned off). Set it to the shortest option and leave radio A connected in a place that hears nothing, with the phone locked | | |
 | H2 | After that time, a notification titled "Your radio has gone quiet" says nothing was heard for that many minutes. The app was not open | | |
 | H3 | Any received packet pushes the alert back (check by receiving a message before the time is up: no alert) | | |
 | H4 | Put the setting back to your normal value | | |

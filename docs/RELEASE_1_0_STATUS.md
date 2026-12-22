@@ -46,6 +46,7 @@ Suggested order, so one session covers the most:
 | Date | Phone / Android | Radio / firmware | Transport | Cases | Result |
 |---|---|---|---|---|---|
 | 2026-11-14 | Galaxy A15 5G / Android 16 | Seeed T1000-E / MeshCore v1.18.0 | Bluetooth | 1, 5 (one way), 9, 10, 14, 16 | Pass; Back and signal-data failures, both fixed in rc.3 but not re-checked |
+| 2026-12-22 | Galaxy A15 / Android 17 | Seeed T1000-E / MeshCore v1.19.0 | Bluetooth | [Since rc.2 sheet](test-sessions/RADIO_CHECK_SINCE_RC2_10.1.0-rc.51.md): A1, A2, F6 to F8a, I3, I4 | Pass; both rc.2 failures fixed on hardware. Everything needing a second phone or radio is Not tried (10.1.0-rc.51) |
 | | | | | | |
 
 ## Gate C: privacy, licensing and distribution
