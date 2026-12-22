@@ -26,7 +26,7 @@ Prepared 2026-11-13 from `dev` at `4fdb1e86` (10.0.0-rc.46), updated 2026-11-14 
 
 ## Gate B: physical-device tests
 
-Nothing was recorded for 10.0.0 itself. Since then, one partial session has been recorded: [RELEASE_HARDWARE_CHECK_10.1.0-rc.2.md](test-sessions/RELEASE_HARDWARE_CHECK_10.1.0-rc.2.md). Use the sheets in [test-sessions/](test-sessions/) for new results, including [TWO_RADIO_CHECK.md](test-sessions/TWO_RADIO_CHECK.md) for multiple radios. For each case, note the Android version, phone, radio model, firmware, transport and pass or fail.
+Nothing was recorded for 10.0.0 itself. Since then, one partial session has been recorded: [RELEASE_HARDWARE_CHECK_10.1.0-rc.2.md](test-sessions/RELEASE_HARDWARE_CHECK_10.1.0-rc.2.md). Use the sheets in [test-sessions/](test-sessions/) for new results, including [TWO_RADIO_CHECK.md](test-sessions/TWO_RADIO_CHECK.md) for multiple radios and [RADIO_CHECK_SINCE_RC2.md](test-sessions/RADIO_CHECK_SINCE_RC2.md) for everything shipped since rc.2. For each case, note the Android version, phone, radio model, firmware, transport and pass or fail.
 
 **From the rc.2 session:** Bluetooth connect, a channel message out (heard via 2 repeaters), reconnect after a radio reboot, history after force-close, upgrade keeping data, and the radio-features check all passed. Two failures were found and fixed in code in rc.3, but **neither fix has been re-checked on hardware**:
 - Pressing Back on Home dropped the radio link (fixed in #338).
