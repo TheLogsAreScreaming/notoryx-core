@@ -47,6 +47,7 @@ import '../helpers/share_links.dart';
 import '../widgets/share_in_chat.dart';
 import '../widgets/node_avatar.dart';
 import '../widgets/node_look_sheet.dart';
+import '../services/name_lookalike.dart';
 import 'chat_screen.dart';
 import 'discovery_screen.dart';
 import 'follow_contact_screen.dart';
@@ -778,6 +779,7 @@ class _ContactsScreenState extends State<ContactsScreen>
       ),
     );
     final contacts = connector.contacts;
+    final lookalikes = NameLookalike.imitators(contacts);
     final waitingForInitialContacts =
         connector.isConnected &&
         !connector.hasLoadedContacts &&
@@ -1075,6 +1077,7 @@ class _ContactsScreenState extends State<ContactsScreen>
                             unreadCount: unreadCount,
                             failedMessage: connector.lastFailedMessage(contact),
                             isFavorite: contact.isFavorite,
+                            lookalike: lookalikes[contact.publicKeyHex],
                             reachabilityVerdict: verdict,
                             onTap: () => _openChat(context, contact),
                             onLongPress: () => _showContactOptions(
@@ -1785,6 +1788,9 @@ class _ContactTile extends StatelessWidget {
   /// The last message sent to this contact, when it failed.
   final Message? failedMessage;
   final bool isFavorite;
+
+  /// The favourite whose name this contact's name imitates.
+  final Contact? lookalike;
   final ReachabilityVerdict? reachabilityVerdict;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
@@ -1797,6 +1803,7 @@ class _ContactTile extends StatelessWidget {
     required this.unreadCount,
     this.failedMessage,
     required this.isFavorite,
+    this.lookalike,
     this.reachabilityVerdict,
     required this.onTap,
     required this.onLongPress,
@@ -1822,6 +1829,7 @@ class _ContactTile extends StatelessWidget {
     final l10n = context.l10n;
     final emoji = firstEmoji(contact.name);
     final hasUnread = unreadCount > 0;
+    final like = lookalike;
     // What it is and when we last heard it; how far sits on the right.
     // A stale node says so in words and with an icon, not by colour alone,
     // and its age is from when it was last heard.
@@ -1932,6 +1940,31 @@ class _ContactTile extends StatelessWidget {
                             ),
                           ],
                         ),
+                        if (like != null) ...[
+                          const SizedBox(height: 2),
+                          Row(
+                            key: const ValueKey('contact-lookalike'),
+                            children: [
+                              Icon(
+                                Icons.content_copy_outlined,
+                                size: 14,
+                                color: MeshPalette.warn,
+                              ),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  l10n.lookalike_title(like.name),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: MeshPalette.warn,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -2184,6 +2217,9 @@ class _ContactTileEntrance extends StatelessWidget {
   /// The last message sent to this contact, when it failed.
   final Message? failedMessage;
   final bool isFavorite;
+
+  /// The favourite whose name this contact's name imitates.
+  final Contact? lookalike;
   final ReachabilityVerdict? reachabilityVerdict;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
@@ -2197,6 +2233,7 @@ class _ContactTileEntrance extends StatelessWidget {
     required this.unreadCount,
     this.failedMessage,
     required this.isFavorite,
+    this.lookalike,
     this.reachabilityVerdict,
     required this.onTap,
     required this.onLongPress,
@@ -2214,6 +2251,7 @@ class _ContactTileEntrance extends StatelessWidget {
         unreadCount: unreadCount,
         failedMessage: failedMessage,
         isFavorite: isFavorite,
+        lookalike: lookalike,
         reachabilityVerdict: reachabilityVerdict,
         onTap: onTap,
         onLongPress: onLongPress,

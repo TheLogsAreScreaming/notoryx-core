@@ -6007,5 +6007,7 @@
   "tak_markerKindContact": "TAK контакт",
   "tak_markerKindMarker": "TAK маркер",
   "tak_markerHeard": "Съобщено в {time}",
-  "tak_markerSource": "От TAK приложение. Не е проверено."
+  "tak_markerSource": "От TAK приложение. Не е проверено.",
+  "lookalike_title": "Името прилича на {trusted}",
+  "lookalike_body": "{name} е друго радио от {trusted}, но името му изглежда почти същото. Всеки може да избере всяко име, затова проверете със собственика, преди да му се доверите."
 }

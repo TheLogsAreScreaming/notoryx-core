@@ -16674,4 +16674,14 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get tak_markerSource => 'Från en TAK-app. Inte verifierad.';
+
+  @override
+  String lookalike_title(String trusted) {
+    return 'Namnet liknar $trusted';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return '$name är en annan radio än $trusted, men namnet ser nästan likadant ut. Vem som helst kan välja vilket namn som helst, så fråga ägaren innan du litar på den.';
+  }
 }

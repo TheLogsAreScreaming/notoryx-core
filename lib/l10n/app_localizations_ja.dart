@@ -16049,4 +16049,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tak_markerSource => 'TAKアプリから。未検証です。';
+
+  @override
+  String lookalike_title(String trusted) {
+    return '名前が$trustedに似ています';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return '$nameは$trustedとは別の無線機ですが、名前がほとんど同じです。名前は誰でも自由に付けられるため、信頼する前に持ち主に確認してください。';
+  }
 }

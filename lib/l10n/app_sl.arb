@@ -6007,5 +6007,7 @@
   "tak_markerKindContact": "Stik TAK",
   "tak_markerKindMarker": "Oznaka TAK",
   "tak_markerHeard": "Sporočeno ob {time}",
-  "tak_markerSource": "Iz aplikacije TAK. Ni preverjeno."
+  "tak_markerSource": "Iz aplikacije TAK. Ni preverjeno.",
+  "lookalike_title": "Ime je podobno imenu {trusted}",
+  "lookalike_body": "{name} je drugačna postaja kot {trusted}, a ime je skoraj enako. Vsak lahko izbere poljubno ime, zato pred zaupanjem preverite pri lastniku."
 }

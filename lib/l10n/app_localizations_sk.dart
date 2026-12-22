@@ -16729,4 +16729,14 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tak_markerSource => 'Z aplikácie TAK. Neoverené.';
+
+  @override
+  String lookalike_title(String trusted) {
+    return 'Meno sa podobá na $trusted';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return '$name je iné rádio ako $trusted, ale jeho meno vyzerá takmer rovnako. Ktokoľvek si môže zvoliť akékoľvek meno, preto sa pred dôverou opýtajte majiteľa.';
+  }
 }

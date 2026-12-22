@@ -6007,5 +6007,7 @@
   "tak_markerKindContact": "TAK-kontakt",
   "tak_markerKindMarker": "TAK-markör",
   "tak_markerHeard": "Rapporterad {time}",
-  "tak_markerSource": "Från en TAK-app. Inte verifierad."
+  "tak_markerSource": "Från en TAK-app. Inte verifierad.",
+  "lookalike_title": "Namnet liknar {trusted}",
+  "lookalike_body": "{name} är en annan radio än {trusted}, men namnet ser nästan likadant ut. Vem som helst kan välja vilket namn som helst, så fråga ägaren innan du litar på den."
 }

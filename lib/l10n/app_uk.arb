@@ -5987,5 +5987,7 @@
   "tak_markerKindContact": "Контакт TAK",
   "tak_markerKindMarker": "Мітка TAK",
   "tak_markerHeard": "Повідомлено о {time}",
-  "tak_markerSource": "Із застосунку TAK. Не перевірено."
+  "tak_markerSource": "Із застосунку TAK. Не перевірено.",
+  "lookalike_title": "Імʼя схоже на {trusted}",
+  "lookalike_body": "{name} — це інша рація, не {trusted}, але імʼя майже таке саме. Будь-хто може вибрати будь-яке імʼя, тому перш ніж довіряти, уточніть у власника."
 }

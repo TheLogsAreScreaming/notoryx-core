@@ -6141,5 +6141,7 @@
   "tak_markerKindContact": "TAK-Kontakt",
   "tak_markerKindMarker": "TAK-Markierung",
   "tak_markerHeard": "Gemeldet um {time}",
-  "tak_markerSource": "Aus einer TAK-App. Nicht überprüft."
+  "tak_markerSource": "Aus einer TAK-App. Nicht überprüft.",
+  "lookalike_title": "Name sieht aus wie {trusted}",
+  "lookalike_body": "{name} ist ein anderes Funkgerät als {trusted}, aber der Name sieht fast gleich aus. Jeder kann jeden Namen wählen; im Zweifel beim Besitzer nachfragen, bevor man vertraut."
 }

@@ -16811,4 +16811,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tak_markerSource => 'Aus einer TAK-App. Nicht überprüft.';
+
+  @override
+  String lookalike_title(String trusted) {
+    return 'Name sieht aus wie $trusted';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return '$name ist ein anderes Funkgerät als $trusted, aber der Name sieht fast gleich aus. Jeder kann jeden Namen wählen; im Zweifel beim Besitzer nachfragen, bevor man vertraut.';
+  }
 }

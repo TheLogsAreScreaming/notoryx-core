@@ -6045,5 +6045,7 @@
   "tak_markerKindContact": "Kontakt TAK",
   "tak_markerKindMarker": "Znacznik TAK",
   "tak_markerHeard": "Zgłoszono o {time}",
-  "tak_markerSource": "Z aplikacji TAK. Niezweryfikowane."
+  "tak_markerSource": "Z aplikacji TAK. Niezweryfikowane.",
+  "lookalike_title": "Nazwa przypomina {trusted}",
+  "lookalike_body": "{name} to inne radio niż {trusted}, ale jego nazwa jest prawie taka sama. Każdy może wybrać dowolną nazwę, więc zanim zaufasz, sprawdź to u właściciela."
 }

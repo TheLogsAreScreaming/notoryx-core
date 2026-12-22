@@ -16751,4 +16751,14 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tak_markerSource => 'TAK-alkalmazásból. Nincs ellenőrizve.';
+
+  @override
+  String lookalike_title(String trusted) {
+    return 'A név hasonlít erre: $trusted';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return 'A(z) $name nem ugyanaz a rádió, mint a(z) $trusted, de a neve szinte azonos. Bárki bármilyen nevet választhat, ezért bizalom előtt kérdezd meg a tulajdonosát.';
+  }
 }

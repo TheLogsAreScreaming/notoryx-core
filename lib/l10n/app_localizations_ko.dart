@@ -16062,4 +16062,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tak_markerSource => 'TAK 앱에서 받음. 검증되지 않음.';
+
+  @override
+  String lookalike_title(String trusted) {
+    return '이름이 $trusted와(과) 비슷합니다';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return '$name은(는) $trusted와(과) 다른 무전기이지만 이름이 거의 같습니다. 누구나 이름을 마음대로 정할 수 있으니 신뢰하기 전에 소유자에게 확인하세요.';
+  }
 }

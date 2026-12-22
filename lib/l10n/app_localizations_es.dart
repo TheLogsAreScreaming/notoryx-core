@@ -16796,4 +16796,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tak_markerSource => 'De una app TAK. Sin verificar.';
+
+  @override
+  String lookalike_title(String trusted) {
+    return 'El nombre se parece a $trusted';
+  }
+
+  @override
+  String lookalike_body(String name, String trusted) {
+    return '$name es una radio distinta de $trusted, pero su nombre es casi igual. Cualquiera puede elegir cualquier nombre, así que consulta con su dueño antes de fiarte.';
+  }
 }
