@@ -1,5 +1,13 @@
 [
   {
+    "version": "10.1.0-rc.53",
+    "date": "2026-12-23",
+    "fixed": [
+      "GIF search works again. It was missing from rc.52 and rc.49.",
+      "The download is much smaller, about a third of the size. It no longer carries files for processors the phone does not have."
+    ]
+  },
+  {
     "version": "10.1.0-rc.52",
     "date": "2026-12-23",
     "new": [
