@@ -69,6 +69,34 @@ android {
         }
     }
 
+    // `flutter build apk --target-platform android-arm64` builds the app and
+    // the Flutter engine for arm64 only, but libraries that come prebuilt with
+    // plugins (ONNX Runtime, the barcode scanner, USB serial) were still packed
+    // for x86_64 and armeabi-v7a. Those copies cannot run without the app's own
+    // code for the same processor, and added about 63 MB to the arm64 APK.
+    // Flutter passes the processors it is building for as the Gradle property
+    // "target-platform"; leave out prebuilt libraries for all the others. When
+    // the property is not set (app bundle builds), nothing is left out.
+    val abiByFlutterPlatform = mapOf(
+        "android-arm" to "armeabi-v7a",
+        "android-arm64" to "arm64-v8a",
+        "android-x64" to "x86_64",
+    )
+    val builtAbis = (project.findProperty("target-platform") as String?)
+        ?.split(',')
+        ?.mapNotNull { abiByFlutterPlatform[it.trim()] }
+        ?.toSet()
+        .orEmpty()
+    if (builtAbis.isNotEmpty()) {
+        packaging {
+            jniLibs {
+                (abiByFlutterPlatform.values + "x86" - builtAbis).forEach { abi ->
+                    excludes += "lib/$abi/**"
+                }
+            }
+        }
+    }
+
     signingConfigs {
         create("release") {
             if (hasReleaseKey) {
