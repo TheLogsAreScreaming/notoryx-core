@@ -132,7 +132,7 @@ void main() {
       );
       expect(
         checkInStatusOf('[Bastion Check-in] At Camp | 2026-01-01 10:00 UTC'),
-        'At Camp',
+        'At camp',
       );
       // A status this app doesn't know still comes back as written.
       expect(

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -6130,16 +6131,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get sos_waitingForRadio => 'Várakozás a rádió küldésére…';
-
-  @override
-  String sos_repeatsFinished(int sends, int max) {
-    return 'Elküldve $sends/$max alkalommal. Az ismétlések befejeződtek; még nincs válasz.';
-  }
-
-  @override
-  String sos_nextAt(int sends, int max, String time) {
-    return 'Elküldve $sends/$max alkalommal. Következő: $time.';
-  }
 
   @override
   String get sos_active => 'SOS AKTÍV';
@@ -16761,4 +16752,33 @@ class AppLocalizationsHu extends AppLocalizations {
   String lookalike_body(String name, String trusted) {
     return 'A(z) $name nem ugyanaz a rádió, mint a(z) $trusted, de a neve szinte azonos. Bárki bármilyen nevet választhat, ezért bizalom előtt kérdezd meg a tulajdonosát.';
   }
+
+  @override
+  String sos_repeatsEnded(int sends) {
+    return '$sends alkalommal elküldve. Az ismétlések véget értek; még nincs válasz.';
+  }
+
+  @override
+  String sos_nextRepeatAt(int sends, String time) {
+    return '$sends alkalommal elküldve. Következő: $time. Addig ismétlődik, amíg valaki válaszol, vagy le nem állítod.';
+  }
+
+  @override
+  String get safety_beaconSos => 'SOS';
+
+  @override
+  String get safety_beaconDrill =>
+      'SOS gyakorlat. Csak próba, nem valódi vészhelyzet.';
+
+  @override
+  String get safety_beaconAllClear => 'SOS lefújva, minden rendben';
+
+  @override
+  String safety_beaconPosition(String position) {
+    return 'Pozíció: $position';
+  }
+
+  @override
+  String get duress_limitsSignature =>
+      'Csatornán a rejtett SOS a szokásos SOS aláírása nélkül megy ki. Aki ellenőrzi az aláírásokat, meg tudná különböztetni a kettőt.';
 }

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -6122,16 +6123,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get sos_waitingForRadio => 'Čaká sa, kým rádio odošle…';
-
-  @override
-  String sos_repeatsFinished(int sends, int max) {
-    return 'Odoslané $sends z $max-krát. Opakovanie skončilo; zatiaľ bez odpovede.';
-  }
-
-  @override
-  String sos_nextAt(int sends, int max, String time) {
-    return 'Odoslané $sends z $max-krát. Ďalšie o $time.';
-  }
 
   @override
   String get sos_active => 'SOS AKTÍVNE';
@@ -16739,4 +16730,33 @@ class AppLocalizationsSk extends AppLocalizations {
   String lookalike_body(String name, String trusted) {
     return '$name je iné rádio ako $trusted, ale jeho meno vyzerá takmer rovnako. Ktokoľvek si môže zvoliť akékoľvek meno, preto sa pred dôverou opýtajte majiteľa.';
   }
+
+  @override
+  String sos_repeatsEnded(int sends) {
+    return 'Odoslané $sends krát. Opakovania sa skončili; zatiaľ žiadna odpoveď.';
+  }
+
+  @override
+  String sos_nextRepeatAt(int sends, String time) {
+    return 'Odoslané $sends krát. Ďalšie o $time. Opakuje sa, kým niekto neodpovie alebo to nezastavíte.';
+  }
+
+  @override
+  String get safety_beaconSos => 'SOS';
+
+  @override
+  String get safety_beaconDrill =>
+      'Cvičný SOS. Len nácvik, nie skutočná núdza.';
+
+  @override
+  String get safety_beaconAllClear => 'SOS odvolaný';
+
+  @override
+  String safety_beaconPosition(String position) {
+    return 'Poloha $position';
+  }
+
+  @override
+  String get duress_limitsSignature =>
+      'V kanáli odchádza skrytý SOS bez podpisu, ktorý má bežný SOS. Kto kontroluje podpisy, mohol by ich rozlíšiť.';
 }

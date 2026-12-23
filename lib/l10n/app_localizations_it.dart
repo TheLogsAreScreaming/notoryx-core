@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5831,8 +5832,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           '$count salti non hanno una posizione specifica — il percorso mostrato è parziale',
-      one:
-          '1 salto non ha una posizione specifica — il percorso mostrato è parziale',
+      one: '1 salto non ha una posizione specifica — il percorso mostrato è parziale',
     );
     return '$_temp0';
   }
@@ -6160,16 +6160,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sos_waitingForRadio => 'In attesa che la radio invii…';
-
-  @override
-  String sos_repeatsFinished(int sends, int max) {
-    return 'Inviato $sends volte su $max. Ripetizioni terminate; ancora nessuna risposta.';
-  }
-
-  @override
-  String sos_nextAt(int sends, int max, String time) {
-    return 'Inviato $sends volte su $max. Prossimo alle $time.';
-  }
 
   @override
   String get sos_active => 'SOS ATTIVO';
@@ -16812,4 +16802,33 @@ class AppLocalizationsIt extends AppLocalizations {
   String lookalike_body(String name, String trusted) {
     return '$name è una radio diversa da $trusted, ma il nome è quasi identico. Chiunque può scegliere qualsiasi nome: chiedi al proprietario prima di fidarti.';
   }
+
+  @override
+  String sos_repeatsEnded(int sends) {
+    return 'Inviato $sends volte. Ripetizioni terminate; ancora nessuna risposta.';
+  }
+
+  @override
+  String sos_nextRepeatAt(int sends, String time) {
+    return 'Inviato $sends volte. Prossimo alle $time. Si ripete finché qualcuno risponde o lo fermi.';
+  }
+
+  @override
+  String get safety_beaconSos => 'SOS';
+
+  @override
+  String get safety_beaconDrill =>
+      'Esercitazione SOS. Solo una prova, non una vera emergenza.';
+
+  @override
+  String get safety_beaconAllClear => 'SOS cessato allarme';
+
+  @override
+  String safety_beaconPosition(String position) {
+    return 'Posizione $position';
+  }
+
+  @override
+  String get duress_limitsSignature =>
+      'Su un canale, un SOS nascosto parte senza la firma che ha un SOS normale. Chi controlla le firme potrebbe distinguerli.';
 }

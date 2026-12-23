@@ -132,8 +132,9 @@ class FieldOpsService extends ChangeNotifier {
   );
 
   /// Starts an SOS: sends now to the trip contacts and the SOS channel, then
-  /// repeats every [sosRepeatInterval] until acknowledged, stopped, or
-  /// [sosMaxSends] transmissions. Works without an active trip.
+  /// repeats until someone acknowledges it or it is stopped, with the gap
+  /// growing as [sosRepeatIntervalAfter] sets out. Works without an active
+  /// trip.
   Future<void> startSos() async {
     final reason = sosUnavailable;
     if (sos.active && sos.silent) {
@@ -227,13 +228,7 @@ class FieldOpsService extends ChangeNotifier {
         longitude: connector.selfLongitude,
         battery: connector.batteryPercent,
       );
-      await _sendSosText(text, 'SOS ${sos.sends}/$sosMaxSends');
-      if (sos.active && !sos.silent && sos.sends >= sosMaxSends) {
-        await record(
-          'sos',
-          'SOS repeats finished after $sosMaxSends sends. The SOS stays shown until you stop it.',
-        );
-      }
+      await _sendSosText(text, 'SOS ${sos.sends}');
     } finally {
       _sosSending = false;
       _notify();
@@ -350,13 +345,12 @@ class FieldOpsService extends ChangeNotifier {
   }
 
   /// An SOS that was running when the app closed carries on: it stays shown
-  /// and its remaining repeats go out once the radio is connected. One that
-  /// began longer ago than its whole repeat schedule stays shown but sends
-  /// nothing more, so a dead phone revived days later doesn't re-alert.
+  /// and keeps repeating once the radio is connected. One that began more
+  /// than [sosResumeLimit] ago stays shown but sends nothing more, so a
+  /// dead phone revived days later doesn't re-alert.
   Future<void> _resumeSos() async {
     final startedAt = sos.startedAt!;
-    final stale =
-        _now().difference(startedAt) >= sosRepeatInterval * sosMaxSends;
+    final stale = _now().difference(startedAt) >= sosResumeLimit;
     if (stale && sos.nextSendAt != null) sos = sos.finished();
     await record(
       'sos',

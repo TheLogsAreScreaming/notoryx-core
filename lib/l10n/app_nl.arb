@@ -2992,8 +2992,6 @@
   "sos_notSent": "SOS niet verzonden: {error}",
   "sos_acknowledged": "Bevestigd door {name}. Herhalingen gestopt.",
   "sos_waitingForRadio": "Wachten tot de radio verzendt…",
-  "sos_repeatsFinished": "{sends} van {max} keer verzonden. Herhalingen klaar; nog geen antwoord.",
-  "sos_nextAt": "{sends} van {max} keer verzonden. Volgende om {time}.",
   "sos_active": "SOS ACTIEF",
   "sos_stop": "STOP",
   "sos_imSafe": "IK BEN VEILIG",
@@ -6009,5 +6007,12 @@
   "tak_markerHeard": "Gemeld om {time}",
   "tak_markerSource": "Uit een TAK-app. Niet geverifieerd.",
   "lookalike_title": "Naam lijkt op {trusted}",
-  "lookalike_body": "{name} is een andere radio dan {trusted}, maar de naam lijkt er bijna op. Iedereen kan elke naam kiezen, dus controleer bij de eigenaar voordat je vertrouwt."
+  "lookalike_body": "{name} is een andere radio dan {trusted}, maar de naam lijkt er bijna op. Iedereen kan elke naam kiezen, dus controleer bij de eigenaar voordat je vertrouwt.",
+  "sos_repeatsEnded": "{sends} keer verzonden. Herhalingen beëindigd; nog geen antwoord.",
+  "sos_nextRepeatAt": "{sends} keer verzonden. Volgende om {time}. Herhaalt tot iemand antwoordt of je het stopt.",
+  "safety_beaconSos": "SOS",
+  "safety_beaconDrill": "SOS-oefening. Alleen een oefening, geen echte noodsituatie.",
+  "safety_beaconAllClear": "SOS voorbij, alles veilig",
+  "safety_beaconPosition": "Positie {position}",
+  "duress_limitsSignature": "In een kanaal gaat een verborgen SOS uit zonder de handtekening die een normale SOS heeft. Iemand die handtekeningen controleert, kan ze uit elkaar houden."
 }

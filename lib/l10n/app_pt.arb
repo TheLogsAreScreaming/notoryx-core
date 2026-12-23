@@ -2992,8 +2992,6 @@
   "sos_notSent": "SOS não enviado: {error}",
   "sos_acknowledged": "Confirmado por {name}. Repetições paradas.",
   "sos_waitingForRadio": "À espera que o rádio envie…",
-  "sos_repeatsFinished": "Enviado {sends} de {max} vezes. Repetições terminadas; ainda sem resposta.",
-  "sos_nextAt": "Enviado {sends} de {max} vezes. Próximo às {time}.",
   "sos_active": "SOS ATIVO",
   "sos_stop": "PARAR",
   "sos_imSafe": "ESTOU EM SEGURANÇA",
@@ -6009,5 +6007,12 @@
   "tak_markerHeard": "Comunicado às {time}",
   "tak_markerSource": "De uma app TAK. Não verificado.",
   "lookalike_title": "O nome parece com {trusted}",
-  "lookalike_body": "{name} é um rádio diferente de {trusted}, mas o nome é quase igual. Qualquer pessoa pode escolher qualquer nome, por isso confirme com o dono antes de confiar."
+  "lookalike_body": "{name} é um rádio diferente de {trusted}, mas o nome é quase igual. Qualquer pessoa pode escolher qualquer nome, por isso confirme com o dono antes de confiar.",
+  "sos_repeatsEnded": "Enviado {sends} vezes. Repetições terminadas; ainda sem resposta.",
+  "sos_nextRepeatAt": "Enviado {sends} vezes. Próximo às {time}. Repete até alguém responder ou você parar.",
+  "safety_beaconSos": "SOS",
+  "safety_beaconDrill": "Simulação de SOS. Apenas treino, não é uma emergência real.",
+  "safety_beaconAllClear": "SOS encerrado, tudo bem",
+  "safety_beaconPosition": "Posição {position}",
+  "duress_limitsSignature": "Num canal, um SOS oculto sai sem a assinatura que um SOS normal leva. Quem verificar assinaturas poderia distingui-los."
 }

@@ -254,11 +254,11 @@ class _FieldOpsState extends State<BastionFieldOpsScreen> {
   AppLocalizations get _l10n => context.l10n;
 
   /// The on-screen name for a check-in status; the radio sends the English.
-  String _checkInLabel(String label) => switch (label) {
+  String _checkInLabel(String label) => switch (canonicalCheckInLabel(label)) {
     "I'm OK" => _l10n.checkIn_labelOk,
-    'At Camp' => _l10n.checkIn_labelAtCamp,
+    'At camp' => _l10n.checkIn_labelAtCamp,
     'Delayed' => _l10n.checkIn_labelDelayed,
-    'Heading Back' => _l10n.checkIn_labelHeadingBack,
+    'Heading back' => _l10n.checkIn_labelHeadingBack,
     needHelpLabel => _l10n.checkIn_labelNeedHelp,
     pickMeUpLabel => _l10n.checkIn_labelPickMeUp,
     _ => label,

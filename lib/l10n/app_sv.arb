@@ -2993,8 +2993,6 @@
   "sos_notSent": "SOS skickades inte: {error}",
   "sos_acknowledged": "Bekräftat av {name}. Upprepningar stoppade.",
   "sos_waitingForRadio": "Väntar på att radion ska skicka…",
-  "sos_repeatsFinished": "Skickat {sends} av {max} gånger. Upprepningar klara; inget svar än.",
-  "sos_nextAt": "Skickat {sends} av {max} gånger. Nästa kl. {time}.",
   "sos_active": "SOS AKTIVT",
   "sos_stop": "STOPPA",
   "sos_imSafe": "JAG ÄR I SÄKERHET",
@@ -6009,5 +6007,12 @@
   "tak_markerHeard": "Rapporterad {time}",
   "tak_markerSource": "Från en TAK-app. Inte verifierad.",
   "lookalike_title": "Namnet liknar {trusted}",
-  "lookalike_body": "{name} är en annan radio än {trusted}, men namnet ser nästan likadant ut. Vem som helst kan välja vilket namn som helst, så fråga ägaren innan du litar på den."
+  "lookalike_body": "{name} är en annan radio än {trusted}, men namnet ser nästan likadant ut. Vem som helst kan välja vilket namn som helst, så fråga ägaren innan du litar på den.",
+  "sos_repeatsEnded": "Skickat {sends} gånger. Upprepningarna har avslutats; inget svar ännu.",
+  "sos_nextRepeatAt": "Skickat {sends} gånger. Nästa {time}. Upprepas tills någon svarar eller du stoppar det.",
+  "safety_beaconSos": "SOS",
+  "safety_beaconDrill": "SOS-övning. Bara övning, inget verkligt nödläge.",
+  "safety_beaconAllClear": "SOS faran över",
+  "safety_beaconPosition": "Position {position}",
+  "duress_limitsSignature": "I en kanal skickas ett dolt SOS utan signaturen som ett vanligt SOS har. Den som kontrollerar signaturer kan skilja dem åt."
 }

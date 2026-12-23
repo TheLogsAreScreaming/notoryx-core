@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -6163,16 +6164,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get sos_waitingForRadio => 'Очікування надсилання радіостанцією…';
-
-  @override
-  String sos_repeatsFinished(int sends, int max) {
-    return 'Надіслано $sends з $max разів. Повтори завершено; відповіді ще немає.';
-  }
-
-  @override
-  String sos_nextAt(int sends, int max, String time) {
-    return 'Надіслано $sends з $max разів. Наступне о $time.';
-  }
 
   @override
   String get sos_active => 'SOS АКТИВНИЙ';
@@ -16830,4 +16821,33 @@ class AppLocalizationsUk extends AppLocalizations {
   String lookalike_body(String name, String trusted) {
     return '$name — це інша рація, не $trusted, але імʼя майже таке саме. Будь-хто може вибрати будь-яке імʼя, тому перш ніж довіряти, уточніть у власника.';
   }
+
+  @override
+  String sos_repeatsEnded(int sends) {
+    return 'Надіслано $sends разів. Повтори завершено; відповіді ще немає.';
+  }
+
+  @override
+  String sos_nextRepeatAt(int sends, String time) {
+    return 'Надіслано $sends разів. Наступне о $time. Повторюється, доки хтось не відповість або ви не зупините.';
+  }
+
+  @override
+  String get safety_beaconSos => 'SOS';
+
+  @override
+  String get safety_beaconDrill =>
+      'Навчальний SOS. Лише тренування, не справжня тривога.';
+
+  @override
+  String get safety_beaconAllClear => 'Відбій SOS';
+
+  @override
+  String safety_beaconPosition(String position) {
+    return 'Позиція $position';
+  }
+
+  @override
+  String get duress_limitsSignature =>
+      'У каналі прихований SOS надсилається без підпису, який має звичайний SOS. Той, хто перевіряє підписи, може їх розрізнити.';
 }

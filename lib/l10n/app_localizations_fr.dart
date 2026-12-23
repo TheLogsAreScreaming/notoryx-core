@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -6174,16 +6175,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sos_waitingForRadio => 'En attente de l\'envoi par la radio…';
-
-  @override
-  String sos_repeatsFinished(int sends, int max) {
-    return 'Envoyé $sends fois sur $max. Répétitions terminées ; pas encore de réponse.';
-  }
-
-  @override
-  String sos_nextAt(int sends, int max, String time) {
-    return 'Envoyé $sends fois sur $max. Prochain à $time.';
-  }
 
   @override
   String get sos_active => 'SOS ACTIF';
@@ -16859,4 +16850,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String lookalike_body(String name, String trusted) {
     return '$name est une autre radio que $trusted, mais son nom est presque identique. N\'importe qui peut choisir n\'importe quel nom : vérifiez auprès du propriétaire avant de faire confiance.';
   }
+
+  @override
+  String sos_repeatsEnded(int sends) {
+    return 'Envoyé $sends fois. Répétitions terminées ; pas encore de réponse.';
+  }
+
+  @override
+  String sos_nextRepeatAt(int sends, String time) {
+    return 'Envoyé $sends fois. Prochain à $time. Se répète jusqu’à ce que quelqu’un réponde ou que vous l’arrêtiez.';
+  }
+
+  @override
+  String get safety_beaconSos => 'SOS';
+
+  @override
+  String get safety_beaconDrill =>
+      'Exercice SOS. Simple entraînement, pas une urgence réelle.';
+
+  @override
+  String get safety_beaconAllClear => 'Fin d’alerte SOS';
+
+  @override
+  String safety_beaconPosition(String position) {
+    return 'Position $position';
+  }
+
+  @override
+  String get duress_limitsSignature =>
+      'Sur un canal, un SOS caché part sans la signature que porte un SOS normal. Une personne qui vérifie les signatures pourrait les distinguer.';
 }

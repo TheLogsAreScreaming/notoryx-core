@@ -6,6 +6,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import '../connector/meshcore_connector.dart';
 import '../helpers/gif_helper.dart';
 import '../helpers/reaction_helper.dart';
+import '../models/field_ops.dart' show beaconAlertText;
 import '../models/message.dart';
 import 'app_settings_service.dart';
 
@@ -43,6 +44,9 @@ String? spokenText(String text) {
       ReactionHelper.parseReaction(t) != null) {
     return null;
   }
+  // A MECP beacon is codes, not words: say what it means instead.
+  final beacon = beaconAlertText(t);
+  if (beacon != null) t = beacon.replaceFirst(RegExp(r'^SOS\b'), 'S O S');
   t = t
       .replaceFirst(RegExp(r'^\[(?:NOTORYX|Bastion) SOS\]\s*'), 'S O S. ')
       .replaceFirst(

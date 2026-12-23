@@ -2992,8 +2992,6 @@
   "sos_notSent": "SOS ni bil poslan: {error}",
   "sos_acknowledged": "Potrdil(a) {name}. Ponavljanje ustavljeno.",
   "sos_waitingForRadio": "Čakanje, da radio pošlje…",
-  "sos_repeatsFinished": "Poslano {sends} od {max}-krat. Ponavljanje končano; odgovora še ni.",
-  "sos_nextAt": "Poslano {sends} od {max}-krat. Naslednje ob {time}.",
   "sos_active": "SOS AKTIVEN",
   "sos_stop": "USTAVI",
   "sos_imSafe": "NA VARNEM SEM",
@@ -6009,5 +6007,12 @@
   "tak_markerHeard": "Sporočeno ob {time}",
   "tak_markerSource": "Iz aplikacije TAK. Ni preverjeno.",
   "lookalike_title": "Ime je podobno imenu {trusted}",
-  "lookalike_body": "{name} je drugačna postaja kot {trusted}, a ime je skoraj enako. Vsak lahko izbere poljubno ime, zato pred zaupanjem preverite pri lastniku."
+  "lookalike_body": "{name} je drugačna postaja kot {trusted}, a ime je skoraj enako. Vsak lahko izbere poljubno ime, zato pred zaupanjem preverite pri lastniku.",
+  "sos_repeatsEnded": "Poslano {sends} krat. Ponovitve so končane; odgovora še ni.",
+  "sos_nextRepeatAt": "Poslano {sends} krat. Naslednje ob {time}. Ponavlja se, dokler kdo ne odgovori ali ga ne ustavite.",
+  "safety_beaconSos": "SOS",
+  "safety_beaconDrill": "Vaja SOS. Samo vaja, ni prava nujna situacija.",
+  "safety_beaconAllClear": "SOS preklican",
+  "safety_beaconPosition": "Položaj {position}",
+  "duress_limitsSignature": "V kanalu se skriti SOS pošlje brez podpisa, ki ga ima običajni SOS. Kdor preverja podpise, bi ju lahko ločil."
 }

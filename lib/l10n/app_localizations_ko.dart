@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5844,16 +5845,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sos_waitingForRadio => '무전기가 전송하기를 기다리는 중…';
-
-  @override
-  String sos_repeatsFinished(int sends, int max) {
-    return '$max회 중 $sends회 전송했습니다. 반복 전송이 끝났지만 아직 응답이 없습니다.';
-  }
-
-  @override
-  String sos_nextAt(int sends, int max, String time) {
-    return '$max회 중 $sends회 전송했습니다. 다음 전송: $time.';
-  }
 
   @override
   String get sos_active => 'SOS 발신 중';
@@ -16072,4 +16063,32 @@ class AppLocalizationsKo extends AppLocalizations {
   String lookalike_body(String name, String trusted) {
     return '$name은(는) $trusted와(과) 다른 무전기이지만 이름이 거의 같습니다. 누구나 이름을 마음대로 정할 수 있으니 신뢰하기 전에 소유자에게 확인하세요.';
   }
+
+  @override
+  String sos_repeatsEnded(int sends) {
+    return '$sends회 보냈습니다. 반복이 끝났습니다. 아직 답장이 없습니다.';
+  }
+
+  @override
+  String sos_nextRepeatAt(int sends, String time) {
+    return '$sends회 보냈습니다. 다음은 $time. 누군가 답하거나 직접 중지할 때까지 반복합니다.';
+  }
+
+  @override
+  String get safety_beaconSos => 'SOS';
+
+  @override
+  String get safety_beaconDrill => 'SOS 훈련. 연습일 뿐 실제 비상 상황이 아닙니다.';
+
+  @override
+  String get safety_beaconAllClear => 'SOS 해제';
+
+  @override
+  String safety_beaconPosition(String position) {
+    return '위치 $position';
+  }
+
+  @override
+  String get duress_limitsSignature =>
+      '채널에서는 숨겨진 SOS가 일반 SOS에 붙는 서명 없이 전송됩니다. 서명을 확인하는 사람은 둘을 구별할 수 있습니다.';
 }

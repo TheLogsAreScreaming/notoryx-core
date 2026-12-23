@@ -15,6 +15,7 @@ import '../models/app_settings.dart' show NotificationPreview;
 import '../helpers/message_url_image_helper.dart';
 import '../helpers/reaction_helper.dart';
 import '../l10n/app_localizations.dart';
+import '../models/field_ops.dart' show beaconAlertText;
 import '../utils/platform_info.dart';
 import 'notification_deduper.dart';
 
@@ -1131,7 +1132,7 @@ class NotificationService {
       _PendingNotification(
         type: _NotificationType.message,
         title: contactName,
-        body: message,
+        body: beaconAlertText(message, _l10n) ?? message,
         urlImagesEnabled: urlImagesEnabled,
         id: contactId,
         badgeCount: badgeCount,
@@ -1175,7 +1176,7 @@ class NotificationService {
       _PendingNotification(
         type: _NotificationType.channelMessage,
         title: channelName,
-        body: '$senderName: $message',
+        body: '$senderName: ${beaconAlertText(message, _l10n) ?? message}',
         urlImagesEnabled: urlImagesEnabled,
         id: channelIndex?.toString(),
         badgeCount: badgeCount,

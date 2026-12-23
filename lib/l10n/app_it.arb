@@ -3126,8 +3126,6 @@
   "sos_notSent": "SOS non inviato: {error}",
   "sos_acknowledged": "Confermato da {name}. Ripetizioni interrotte.",
   "sos_waitingForRadio": "In attesa che la radio invii…",
-  "sos_repeatsFinished": "Inviato {sends} volte su {max}. Ripetizioni terminate; ancora nessuna risposta.",
-  "sos_nextAt": "Inviato {sends} volte su {max}. Prossimo alle {time}.",
   "sos_active": "SOS ATTIVO",
   "sos_stop": "FERMA",
   "sos_imSafe": "SONO AL SICURO",
@@ -6143,5 +6141,12 @@
   "tak_markerHeard": "Segnalato alle {time}",
   "tak_markerSource": "Da un'app TAK. Non verificato.",
   "lookalike_title": "Il nome somiglia a {trusted}",
-  "lookalike_body": "{name} è una radio diversa da {trusted}, ma il nome è quasi identico. Chiunque può scegliere qualsiasi nome: chiedi al proprietario prima di fidarti."
+  "lookalike_body": "{name} è una radio diversa da {trusted}, ma il nome è quasi identico. Chiunque può scegliere qualsiasi nome: chiedi al proprietario prima di fidarti.",
+  "sos_repeatsEnded": "Inviato {sends} volte. Ripetizioni terminate; ancora nessuna risposta.",
+  "sos_nextRepeatAt": "Inviato {sends} volte. Prossimo alle {time}. Si ripete finché qualcuno risponde o lo fermi.",
+  "safety_beaconSos": "SOS",
+  "safety_beaconDrill": "Esercitazione SOS. Solo una prova, non una vera emergenza.",
+  "safety_beaconAllClear": "SOS cessato allarme",
+  "safety_beaconPosition": "Posizione {position}",
+  "duress_limitsSignature": "Su un canale, un SOS nascosto parte senza la firma che ha un SOS normale. Chi controlla le firme potrebbe distinguerli."
 }
