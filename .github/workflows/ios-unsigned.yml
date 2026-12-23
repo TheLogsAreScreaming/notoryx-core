@@ -1,0 +1,58 @@
+name: iOS unsigned build
+
+# Builds NOTORYX Core for iPhone without signing and saves it as an unsigned
+# .ipa. The file can't be installed as it is: a tester signs it with their own
+# Apple ID first (Sideloadly does this). Nothing is published; the file is a
+# workflow artifact that expires after 14 days.
+#
+# Run it by hand from the Actions tab, or push to ci/ios-unsigned-ipa.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ci/ios-unsigned-ipa
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      # Same Xcode and Flutter as the ios job in build.yml.
+      - name: Use Xcode 26
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          test -n "$XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.6"
+          channel: "stable"
+          cache: true
+      - run: flutter pub get
+      - run: flutter build ios --dart-define=GIPHY_API_KEY=${{ secrets.GIPHY_API_KEY }} --release --no-codesign --no-pub
+      - name: Pack the unsigned .ipa
+        run: |
+          version=$(sed -n 's/^version: *//p' pubspec.yaml | head -1 | cut -d+ -f1)
+          app=build/ios/iphoneos/Runner.app
+          test -d "$app"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa"
+          zip -qry "NOTORYX-Core-$version-ios-unsigned.ipa" Payload
+          ls -l ./*.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NOTORYX-Core-ios-unsigned
+          path: ${{ runner.temp }}/ipa/*.ipa
+          if-no-files-found: error
+          retention-days: 14
