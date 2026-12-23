@@ -4,7 +4,7 @@
     "date": "2026-12-23",
     "fixed": [
       "GIF search works again. It was missing from rc.52 and rc.49.",
-      "The download is much smaller, about a third of the size. It no longer carries files for processors the phone does not have."
+      "The download is about a third smaller. It no longer carries files for processors the phone does not have."
     ]
   },
   {
