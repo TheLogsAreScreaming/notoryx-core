@@ -3476,8 +3476,8 @@
       }
     }
   },
-  "sos_holdHint": "Hold 2 seconds. Sends your position to your trip contacts every 5 minutes until someone replies.",
-  "sos_holdHintChannel": "Hold 2 seconds. Sends your position to your trip contacts and {channel} every 5 minutes until someone replies.",
+  "sos_holdHint": "Hold 2 seconds. Sends your position to your trip contacts repeatedly until someone replies.",
+  "sos_holdHintChannel": "Hold 2 seconds. Sends your position to your trip contacts and {channel} repeatedly until someone replies.",
   "@sos_holdHintChannel": {
     "placeholders": {
       "channel": {
