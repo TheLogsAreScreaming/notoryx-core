@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5832,7 +5831,8 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           '$count salti non hanno una posizione specifica — il percorso mostrato è parziale',
-      one: '1 salto non ha una posizione specifica — il percorso mostrato è parziale',
+      one:
+          '1 salto non ha una posizione specifica — il percorso mostrato è parziale',
     );
     return '$_temp0';
   }
@@ -6141,11 +6141,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sos_holdHint =>
-      'Tieni premuto 2 secondi. Invia la tua posizione ai contatti dell\'uscita ogni 5 minuti finché qualcuno non risponde.';
+      'Tieni premuto 2 secondi. Invia la tua posizione ai contatti dell\'uscita ripetutamente finché qualcuno non risponde.';
 
   @override
   String sos_holdHintChannel(String channel) {
-    return 'Tieni premuto 2 secondi. Invia la tua posizione ai contatti dell\'uscita e a $channel ogni 5 minuti finché qualcuno non risponde.';
+    return 'Tieni premuto 2 secondi. Invia la tua posizione ai contatti dell\'uscita e a $channel ripetutamente finché qualcuno non risponde.';
   }
 
   @override

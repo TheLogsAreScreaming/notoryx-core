@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5826,11 +5825,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get sos_holdHint => '2초간 길게 누르세요. 누군가 응답할 때까지 5분마다 여정 연락처에 위치를 보냅니다.';
+  String get sos_holdHint => '2초간 길게 누르세요. 누군가 응답할 때까지 반복해서 여정 연락처에 위치를 보냅니다.';
 
   @override
   String sos_holdHintChannel(String channel) {
-    return '2초간 길게 누르세요. 누군가 응답할 때까지 5분마다 여정 연락처와 $channel에 위치를 보냅니다.';
+    return '2초간 길게 누르세요. 누군가 응답할 때까지 반복해서 여정 연락처와 $channel에 위치를 보냅니다.';
   }
 
   @override

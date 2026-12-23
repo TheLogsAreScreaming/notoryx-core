@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -6108,11 +6107,11 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get sos_holdHint =>
-      'Pridržite 2 sekundi. Vsakih 5 minut pošlje vaš položaj stikom na turi, dokler se nekdo ne odzove.';
+      'Pridržite 2 sekundi. Večkrat pošlje vaš položaj stikom na turi, dokler se nekdo ne odzove.';
 
   @override
   String sos_holdHintChannel(String channel) {
-    return 'Pridržite 2 sekundi. Vsakih 5 minut pošlje vaš položaj stikom na turi in na $channel, dokler se nekdo ne odzove.';
+    return 'Pridržite 2 sekundi. Večkrat pošlje vaš položaj stikom na turi in na $channel, dokler se nekdo ne odzove.';
   }
 
   @override

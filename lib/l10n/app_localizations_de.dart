@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5832,7 +5831,8 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           '$count Sprünge haben keinen Standort - der angezeigte Pfad ist unvollständig',
-      one: '1 Sprung hat keinen Standort - der angezeigte Pfad ist unvollständig',
+      one:
+          '1 Sprung hat keinen Standort - der angezeigte Pfad ist unvollständig',
     );
     return '$_temp0';
   }
@@ -6141,11 +6141,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sos_holdHint =>
-      '2 Sekunden halten. Sendet deine Position alle 5 Minuten an deine Tourkontakte, bis jemand antwortet.';
+      '2 Sekunden halten. Sendet deine Position wiederholt an deine Tourkontakte, bis jemand antwortet.';
 
   @override
   String sos_holdHintChannel(String channel) {
-    return '2 Sekunden halten. Sendet deine Position alle 5 Minuten an deine Tourkontakte und $channel, bis jemand antwortet.';
+    return '2 Sekunden halten. Sendet deine Position wiederholt an deine Tourkontakte und $channel, bis jemand antwortet.';
   }
 
   @override

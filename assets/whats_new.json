@@ -1,5 +1,20 @@
 [
   {
+    "version": "10.1.0-rc.52",
+    "date": "2026-12-23",
+    "new": [
+      "SOS keeps repeating until someone replies or you stop it. It used to stop after 12 sends. The gap grows: every 5 minutes at first, then 10, then 20, then every 30 minutes.",
+      "An SOS in the older MECP format from other apps is shown as an SOS with its position and note. The channel filter never hides it. Drills are shown but do not alert as a real SOS.",
+      "A real SOS now alerts on a channel set to mentions only. Muted channels stay muted.",
+      "Lookalike name warning. A different radio using a favourite's name with swapped or look-alike letters is marked in the contacts and discovery lists, and its chat shows a banner."
+    ],
+    "fixed": [
+      "Check-ins send At camp and Heading back the same way the other NOTORYX apps do, and read either spelling.",
+      "An older Are you OK? request from other NOTORYX apps is recognised.",
+      "The duress PIN screen says a hidden SOS on a channel goes out unsigned."
+    ]
+  },
+  {
     "version": "10.1.0-rc.51",
     "date": "2026-12-21",
     "new": [

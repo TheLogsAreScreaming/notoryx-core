@@ -10309,13 +10309,13 @@ abstract class AppLocalizations {
   /// No description provided for @sos_holdHint.
   ///
   /// In en, this message translates to:
-  /// **'Hold 2 seconds. Sends your position to your trip contacts every 5 minutes until someone replies.'**
+  /// **'Hold 2 seconds. Sends your position to your trip contacts repeatedly until someone replies.'**
   String get sos_holdHint;
 
   /// No description provided for @sos_holdHintChannel.
   ///
   /// In en, this message translates to:
-  /// **'Hold 2 seconds. Sends your position to your trip contacts and {channel} every 5 minutes until someone replies.'**
+  /// **'Hold 2 seconds. Sends your position to your trip contacts and {channel} repeatedly until someone replies.'**
   String sos_holdHintChannel(String channel);
 
   /// No description provided for @sos_notSent.

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -6112,11 +6111,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get sos_holdHint =>
-      'Tartsa nyomva 2 másodpercig. 5 percenként elküldi a pozícióját a túrakapcsolatainak, amíg valaki nem válaszol.';
+      'Tartsa nyomva 2 másodpercig. Ismételten elküldi a pozícióját a túrakapcsolatainak, amíg valaki nem válaszol.';
 
   @override
   String sos_holdHintChannel(String channel) {
-    return 'Tartsa nyomva 2 másodpercig. 5 percenként elküldi a pozícióját a túrakapcsolatainak és a(z) $channel csatornának, amíg valaki nem válaszol.';
+    return 'Tartsa nyomva 2 másodpercig. Ismételten elküldi a pozícióját a túrakapcsolatainak és a(z) $channel csatornának, amíg valaki nem válaszol.';
   }
 
   @override
