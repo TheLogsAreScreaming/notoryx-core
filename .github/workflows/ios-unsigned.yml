@@ -21,7 +21,8 @@ concurrency:
 
 jobs:
   ipa:
-    runs-on: macos-15-intel
+    # Fork only: macos-15, because this account got no machine for the usual type.
+    runs-on: macos-15
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
